@@ -80,11 +80,19 @@ than figures.
 - Keep the `Fig. N |` title short and nominal; no numbers/results in the figure
   *title* line (numbers live in the panels and stats).
 
-## 中文图注要点
+## Legend Craft Notes
 
-- 结构铁律:`图 N | 加粗名词短语总题` → `a/b/c` 现在时电报式分面 → 统计(n、误差、检验)写进图注 → "Source data are provided as a Source Data file." 套语。
-- 时态:视觉事实用现在时,制作方法用过去时。
-- 自足:颜色/形状映射、样本量、关键数值(PDB/RMSD/单位)都写进图注,使其脱离正文可读。
-- 图内图例按展示标签处理,普通描述首字母大写,同时保留 `XGBoost`、`DeepSeek`、`GPT-5.2`、`RF` 等规范拼写;正文仍按句法大小写,不要盲目自动 title case。
-- 进阶:图注末句可给一句推断结论,但须确有面板支撑。
-- 综述图注:聚合他人系统时逐子图一句话定性,并标注"adapted with permission from refs… by Springer Nature"授权。
+- Structural rule: `Fig. N | bold nominal title` → telegraphic present-tense `a/b/c`
+  panel sentences → statistics (n, error, test) inside the legend → the
+  "Source data are provided as a Source Data file." formula.
+- Tense: present tense for visual facts, past tense for how the work was done.
+- Self-sufficiency: colour and shape mappings, sample sizes, and key values
+  (PDB, RMSD, units) all belong in the legend, so it reads without the main text.
+- Treat in-figure legends as display labels: sentence-case ordinary descriptions
+  while preserving canonical spellings such as `XGBoost`, `DeepSeek`, `GPT-5.2`,
+  and `RF`. The main text still follows sentence case — never auto-title-case blindly.
+- Advanced: the closing sentence of a legend may state an inferred conclusion, but
+  only where the panels genuinely support it.
+- Review legends: when aggregating other groups' systems, give one qualifying
+  sentence per subpanel and mark the permission —
+  "adapted with permission from refs… by Springer Nature".

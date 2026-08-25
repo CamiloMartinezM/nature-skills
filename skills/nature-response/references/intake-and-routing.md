@@ -22,12 +22,11 @@ the editorial decision before drafting strategy or prose.
 
 - If an editor letter explicitly says `Major Revision` or `Minor Revision`, use that value and do
   not ask a redundant question.
-- If the user explicitly says 大修、小修, major review, minor review, major revision, or minor
-  revision, normalize it to the corresponding revision type.
-- If neither source resolves it, ask in the user's language and pause. Chinese default:
-  `这是 Major Revision（大修）还是 Minor Revision（小修）？如果决定信没有明确写，请把决定信发给我，我帮你判断。`
-  English default: `Is this a Major Revision or a Minor Revision? If the decision letter does
-  not state it clearly, please send it and I can help classify the decision.`
+- If the user explicitly says major review, minor review, major revision, or minor revision,
+  normalize it to the corresponding revision type.
+- If neither source resolves it, ask and pause: `Is this a Major Revision or a Minor Revision?
+  If the decision letter does not state it clearly, please send it and I can help classify
+  the decision.`
 - Never guess from the number or apparent difficulty of reviewer comments. Reviewer requests and
   editor instructions can be serious even when the package is labelled Minor Revision.
 - `revise-and-resubmit` and `transfer after review` remain distinct decision types; do not force

@@ -63,7 +63,7 @@ Default output is a single full-paper `paper.md` file. It must include:
 - a compact equation index when the paper contains three or more display equations
 - source anchors on every substantive text, figure, caption, and table block
 - a terminology table for recurring technical terms (from the Terminology Ledger)
-- a short `阅读提示` / `critical reading notes` section only after the bilingual body, not as a replacement for it
+- a short `critical reading notes` section only after the bilingual body, not as a replacement for it
 - short uncertainty notes only when extraction is weak
 
 Do not add an interactive Q&A panel or follow-up widget in the Markdown deliverable. If a browser preview is explicitly requested, a companion `reader.html` can be generated as a secondary artifact, but the Markdown file remains the primary output.

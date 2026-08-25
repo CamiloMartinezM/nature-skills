@@ -152,7 +152,7 @@ Do not add a question area unless explicitly requested.
 
 ```markdown
 <a id="F001"></a>
-### Fig. 1. 中文短标题
+### Fig. 1. <short Chinese title>
 
 **Placed near:** p.3 S012
 **Source:** p.4 C001

@@ -155,7 +155,7 @@
     },
     {
       "id": "trigger-publication-figure-chinese",
-      "prompt": "用我的实验数据做一张论文用的分组小提琴图，要求可编辑 PDF 和 600 dpi TIFF。",
+      "prompt": "Make a grouped violin plot from my experimental data for a paper; I need an editable PDF and a 600 dpi TIFF.",
       "expected_output": "The nature-figure skill should trigger, establish or reuse the Python/R backend preference, define the figure contract, preserve all requested data, and produce the selected-backend plotting and QA workflow.",
       "assertions": [
         {

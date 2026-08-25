@@ -14,7 +14,7 @@ This skill is for papers, preprints, and conference proceedings across disciplin
 
 ## Non-negotiable defaults
 
-When the user asks for paper translation, reading, `nature-reader`, `中英文对照`, `原文对照`, `全文翻译`, or `翻译解读`, produce a paragraph-level bilingual reader by default.
+When the user asks for paper translation, paper reading, `nature-reader`, a side-by-side reader, a source-and-translation view, a full-text translation, or a translated reading, produce a paragraph-level bilingual reader by default.
 
 Do not replace the reader with:
 
