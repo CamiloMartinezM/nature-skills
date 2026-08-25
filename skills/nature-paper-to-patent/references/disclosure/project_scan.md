@@ -62,7 +62,7 @@ scan only `.md` and source code.
    existing `.md` files and source code, and summarize it into the patent-point material table.
 4. **Parsing focus**: tables, numbered lists, **each slide's title and body**, **the Word
    body outside tracked-changes regions**, and **speaker notes** (`pptx_to_md` writes them
-   into a "备注" subsection). All are sources of patentable description.
+   into a `**Notes**` subsection). All are sources of patentable description.
 
 ## Images and bare image directories (skip standalone image recognition)
 

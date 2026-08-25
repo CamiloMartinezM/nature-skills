@@ -356,9 +356,9 @@ python3 scripts/disclosure/pptx_to_md.py --input path/to/review-deck.pptx --outp
 python3 scripts/disclosure/pptx_to_md.py -i ./raw/deck.pptx -o ./knowledge/deck.md --media-dir ./knowledge/deck_media
 ```
 
-Each slide gets an `## 第 N 页` second-level heading followed by that slide's **text and
+Each slide gets an `## Slide N` second-level heading followed by that slide's **text and
 tables** (simplified to pipe tables) and its image references. **Speaker notes**, where
-present, are appended to the slide as a 「备注」 subsection.
+present, are appended to the slide as a `**Notes**` subsection.
 
 ### Limitations (python-pptx)
 

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-将 Word（.docx）转为 Markdown，并把内嵌图片抽取到磁盘，便于 Step 2 扫描与 Agent Read。
+Convert Word (.docx) to Markdown and extract embedded images to disk, so Step 2 can scan
+them and the agent can Read them.
 
-依赖 mammoth（见仓库根目录 requirements.txt）。
+Depends on mammoth (see the repository-root requirements.txt).
 
-用法:
+Usage:
   python docx_to_md.py --input design.docx --output outputs/case/design.md
   python docx_to_md.py -i a.docx -o b/out.md --media-dir b/my_images
 
-默认图片目录：与输出 .md 同级的「{md 文件名}_media/」，Markdown 中为相对路径引用。
+Default image directory: "{md basename}_media/" beside the output .md, referenced from the
+Markdown by relative path.
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ def _require_mammoth():
         import mammoth
     except ImportError:
         print(
-            "缺少依赖 mammoth。请在技能根目录执行: pip install -r requirements.txt",
+            "missing dependency mammoth; run from the skill root: pip install -r requirements.txt",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -47,10 +49,10 @@ def _run(
     mammoth = _require_mammoth()
 
     if not input_docx.is_file():
-        print(f"输入文件不存在: {input_docx}", file=sys.stderr)
+        print(f"input file does not exist: {input_docx}", file=sys.stderr)
         return 2
     if input_docx.suffix.lower() != ".docx":
-        print("警告: 期望 .docx（Office Open XML）；旧版 .doc 不支持。", file=sys.stderr)
+        print("warning: expected .docx (Office Open XML); legacy .doc is not supported.", file=sys.stderr)
 
     output_md = output_md.resolve()
     output_md.parent.mkdir(parents=True, exist_ok=True)
@@ -72,7 +74,7 @@ def _run(
             with image.open() as f:
                 out_path.write_bytes(f.read())
         except Exception as e:
-            print(f"警告: 抽取图片失败 ({filename}): {e}", file=sys.stderr)
+            print(f"warning: image extraction failed ({filename}): {e}", file=sys.stderr)
             return {"src": "", "alt": ""}
 
         try:
@@ -94,24 +96,24 @@ def _run(
 
     text = (result.value or "").strip()
     header = (
-        f"<!-- 由 docx_to_md.py 自 {input_docx.name} 转换，勿手改本行元信息 -->\n\n"
+        f"<!-- converted from {input_docx.name} by docx_to_md.py; do not edit this metadata line -->\n\n"
     )
     output_md.write_text(header + text + ("\n" if text else ""), encoding="utf-8")
 
-    print(f"已写入: {output_md}")
-    print(f"图片目录: {media_dir}")
+    print(f"wrote: {output_md}")
+    print(f"image directory: {media_dir}")
     return 0
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Word (.docx) → Markdown + 抽取图片")
-    p.add_argument("-i", "--input", required=True, type=Path, help="输入 .docx 路径")
-    p.add_argument("-o", "--output", required=True, type=Path, help="输出 .md 路径")
+    p = argparse.ArgumentParser(description="Word (.docx) -> Markdown + extracted images")
+    p.add_argument("-i", "--input", required=True, type=Path, help="input .docx path")
+    p.add_argument("-o", "--output", required=True, type=Path, help="output .md path")
     p.add_argument(
         "--media-dir",
         type=Path,
         default=None,
-        help="图片输出目录（默认：与 .md 同级的 {md 主名}_media）",
+        help="image output directory (default: {md basename}_media beside the .md)",
     )
     args = p.parse_args()
     return _run(args.input, args.output, args.media_dir)
