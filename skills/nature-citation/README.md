@@ -1,93 +1,45 @@
-# `nature-citation` Skill
+# `nature-citation` 技能
 
-`nature-citation` turns paper paragraphs, manuscript excerpts, or scientific claims into reviewable Nature / CNS series reference candidates, and exports files directly importable by reference managers.
+[English](README_EN.md)
 
-This skill supports multilingual input. Users can make requests like "segment citation", "Nature series citations", "CNS and sister journals", "add citations", "supporting literature", "export Zotero", etc.; the skill will search using English scientific concepts and return review explanations in English.
+`nature-citation` 用于把论文段落、手稿片段或单条科学判断拆成可引用的 claim，并为每个 claim 寻找 Nature Portfolio、Science family 和 Cell Press 范围内的支撑文献。
 
-## Features
+## 适合用它做什么
 
-- Splits manuscripts into citable claim units with stable numbering, e.g., `S001`, `S002`, `S003`.
-- Generates search queries for structured metadata sources like Crossref for each segment.
-- Restricts results to Nature Portfolio, AAAS Science family, Cell Press, or flagship-only scopes.
-- Matches candidate references for each segment and suggests insertion points in the text.
-- Exports an `ENW`, `RIS`, or Zotero `RDF` reference management file.
-- Optionally generates JSON, TSV, Markdown, and HTML review materials for manual screening.
-- Supports long-article batch processing, partial checkpoints, failure retries, and local paragraph runs.
-- Supports DOI-only export, suitable for scenarios where the user has already confirmed a reference list.
+- 给 introduction、discussion 或 reviewer response 中的关键判断补引用。
+- 将长段落拆成稳定编号的 claim 单元，例如 `S001`、`S002`。
+- 限定只查 Nature、Science、Cell 及其子刊，或只保留旗舰刊。
+- 为每个候选文献说明支撑位置、证据强度和插入建议。
+- 默认导出可检查的 RIS 文件，并在导出前拦截缺失名字、仅有姓氏或作者列表不完整的记录。
+- 通过 DOI 或 PMID 获取结构化作者信息，保留作者顺序、名字/首字母、后缀和团体作者。
 
-## Source Hierarchy
+## 典型请求
 
-- Crossref structured metadata and DOI records.
-- PubMed / NCBI E-utilities for biomedical cross-checking when relevant.
-- Official publisher pages of Nature Portfolio, AAAS Science, and Cell Press.
-- Secondary academic indexes are used only as discovery leads and cannot serve as sole supporting evidence.
+- “把这段 introduction 分段补 Nature 系列引用。”
+- “只用 CNS 及子刊，为这些 claim 找近五年的支撑文献。”
+- “我已经确认这些 DOI，帮我导出 Zotero 可导入文件。”
 
-## File Structure
+## 你需要提供
 
-This skill adopts a router/static-dynamic architecture: `SKILL.md` acts as a short router, while `manifest.yaml` determines persistent content and on-demand reference files. `nature-citation` is a linear workflow without a content axis, thus primarily consisting of persistent core content and on-demand references.
+- 待引用的段落、claim 列表、DOI 清单或 PMID 清单。
+- 期刊范围、时间范围、是否允许综述、是否只要旗舰刊。
+- 目标引用格式和导出格式，例如 `RIS`、`ENW` 或 Zotero `RDF`。
 
-```text
-nature-citation/
-├── SKILL.md                     # Short router
-├── manifest.yaml                # always_load core + on-demand references
-├── README.md
-├── static/
-│   └── core/                    # Always loaded
-│       ├── principles.md        # Artifacts, journal scope, source hierarchy, search rules
-│       └── workflow.md          # 7-step workflow and report format
-├── references/                  # Opened on demand
-│   ├── script-usage.md          # nature_citation.py arguments and long-article batching
-│   ├── journal-scope.md
-│   ├── ris-endnote.md
-│   └── search-strategy.md
-└── scripts/
-    └── nature_citation.py
-```
+## 产出
 
-## Applicable Scenarios
+- claim 分段表和候选文献表。
+- 每个 claim 的建议插入位置、候选 DOI、期刊、年份和支撑说明。
+- 可选的 JSON、TSV、Markdown、HTML 审查材料。
+- 可导入文献管理器的引用文件。默认使用 RIS，EndNote 导入时选择 `Reference Manager (RIS)`。
 
-- Adding citations to abstracts, introductions, results, discussions, or single paragraphs.
-- Splitting long texts into "segment - candidate reference" correspondence tables.
-- Restricting searches exclusively to `Nature series`, `CNS`, `CNS and sister journals`, or `Flagship only`.
-- Exporting records for EndNote, Zotero, or other reference managers.
-- Assessing whether a statement receives direct support, partial support, or background support.
-- Generating HTML review pages allowing users to filter by year, select references, and download records.
+## 边界
 
-## Long Text Processing
+- 只把论文作为候选支撑，不会替作者保证其必然适合最终引用。
+- 不会使用博客、新闻稿或搜索摘要作为唯一依据。
+- 当文献只能支撑相邻但不完全相同的 claim 时，会明确标注证据偏差。
 
-Short inputs use a standard one-time search workflow. Longer inputs can be processed in batches, writing partial export checkpoints after each batch to prevent progress loss if subsequent batches fail. Temporary Crossref failures are retried automatically.
+## 相关技能
 
-Rule of thumb:
-
-- 1-10 segments: Standard run.
-- 11-25 segments: Prefer batch mode.
-- 26+ segments: Prefer running section by section.
-
-## Design Intent
-
-This skill prioritizes defensibility over the quantity of reference candidates. Its goal is to help users discover potential supporting literature within scope, rather than treating metadata as evidence itself. Each exported record preserves authentic metadata without fabricating missing fields, and clearly indicates that manual reading of abstracts or full texts is required to confirm support strength.
-
-For long manuscripts, design goals also emphasize operational stability: smaller batches, fewer interruptions, and clearer checkpoint trails.
-
-## Reference Files
-
-- `search-strategy.md`: Claim decomposition, support grading, and common search failure modes.
-- `journal-scope.md`: Nature / Science / Cell family boundaries and flagship journal explanations.
-- `ris-endnote.md`: `ENW`, `RIS`, and Zotero `RDF` export instructions.
-- `scripts/nature_citation.py`: Local CLI for segmentation, Crossref searching, export, and HTML review page generation.
-
-## Common CLI Arguments
-
-- `--batch-size 2`: Splits long texts into smaller batches for processing.
-- `--max-segments 12`: Limits the number of segments processed in a single run.
-- `--max-retries 2`: Retries temporary Crossref failures.
-- `--sleep 0.3`: Shortens default waiting time between requests.
-- `--with-artifacts`: Generates HTML, TSV, JSON, and Markdown review files.
-
-## Notes
-
-- The default artifact is a single reference management file; other review materials must be explicitly enabled.
-- `metadata-only candidate` indicates that manual review of the abstract or full text is still required before citing.
-- The HTML review page can export user-selected records as `ENW`, `RIS`, or Zotero `RDF`.
-- For long texts, `--with-artifacts` is recommended since HTML pages are most convenient for manual screening.
-- Batch mode continuously writes `.partial.enw`, `.partial.ris`, or `.partial.rdf` checkpoints before final export.
+- `nature-academic-search`：更宽范围的文献搜索和引用指标审计。
+- `nature-ref-verifier`：校验已选参考文献的元数据。
+- `nature-writing`：把引用选择整合回手稿论证。

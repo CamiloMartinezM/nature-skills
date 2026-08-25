@@ -1,108 +1,44 @@
-# `nature-paper2ppt` Skill
+# `nature-paper2ppt` 技能
 
-`nature-paper2ppt` converts scientific papers into concise PowerPoint presentations for journal clubs, group meetings, lab meetings, or paper sharing, structured with a Nature-style evidence narrative.
+[English](README_EN.md)
 
-The skill accepts paper PDFs, preprints, article texts, abstracts plus figure legends, or structured reading notes. It classifies the paper type, extracts the scientific argument, selects key figures/tables that support the argument, writes slide content and speaker notes, generates a real `.pptx`, and runs lightweight QA on the presentation package.
+`nature-paper2ppt` 用于把科研论文、预印本、PDF、图注或阅读笔记转换为中文 PowerPoint，适合组会、文献汇报、论文分享和答辩前讲稿准备。
 
-## Features
+## 适合用它做什么
 
-- Converts scientific papers into a 10-16 slide presentation.
-- Uses the paper's scientific argument as the presentation spine rather than blindly copying manuscript section order.
-- Determines paper type first, then selects the narrative logic.
-- Treats key figures, tables, or panels as evidence rather than decoration.
-- Crops or splits dense multi-panel figures when full figures are difficult to read at presentation scale.
-- Writes slide titles, concise bullet points, captions, takeaways, and speaker notes.
-- Generates an editable `.pptx` as the primary deliverable.
-- Records an asset manifest when extracting figures and tables.
-- Runs lightweight QA on slide count, embedded media, speaker notes, figure crops, layout alignment, AI template phrasing, and PPTX package structure.
+- 将论文重组为 10-16 页中文汇报，而不是照搬原文章节。
+- 提取研究问题、关键 claim、核心证据、局限和可复用价值。
+- 选择支撑叙事的关键图表，并对密集图版进行裁剪或拆分。
+- 生成可编辑 `.pptx`、speaker notes 和轻量 QA 报告。
+- 将 Nature 风格证据叙事转化为现场报告的短句和页面结构。
 
-## Origins and Design Hierarchy
+## 典型请求
 
-- Nature-style scientific narrative: problem, gap, claim, evidence, validation, reusability value, limitations, and discussion.
-- Academic journal club practice: short slides tailored for live presentation, rather than dense reading notes.
-- Evidence-first slide design: result slides focus on a main figure or table as the centerpiece.
-- Lean production overhead: time-consuming OCR, image extraction, and rendering are performed only when they materially improve the final presentation.
+- “把这篇 Nature Communications 论文做成 12 页中文组会 PPT。”
+- “根据摘要和图注先做一版文献汇报，不要太密。”
+- “把这篇机器学习论文做成方法、结果、局限都清楚的 PPT。”
 
-## File Structure
+## 你需要提供
 
-This skill uses a router/static-dynamic structure: a short `SKILL.md` router combined with `manifest.yaml` loads only the fragments needed for the current task.
+- 论文 PDF、DOI、arXiv 链接、出版社页面、摘要加图注或阅读笔记。
+- 报告时长、听众背景、页数范围和是否需要 speaker notes。
+- 是否必须保留原图、是否允许裁剪或重画示意图。
 
-```text
-nature-paper2ppt/
-├── SKILL.md                     # Short router: identifies paper_type, loads fragments
-├── manifest.yaml                # always_load core + paper_type axis + on-demand references
-├── README.md
-├── scripts/
-│   └── audit_pptx_quality.py     # PPTX XML quality audit: bounds, cropping, alignment, boilerplate
-├── static/
-│   ├── core/                    # Always loaded
-│   │   ├── principles.md        # Purpose, core principles, lean mode, inputs, language
-│   │   ├── toolchain.md         # Cross-platform Python stack and default fast path
-│   │   ├── workflow.md          # 9-step workflow spine
-│   │   └── output-and-quality.md# Output package, citation, quality, fallback rules
-│   └── fragments/
-│       └── paper_type/          # One reporting arc per paper category
-│           ├── discovery.md     # question-to-evidence
-│           ├── methods.md       # problem-to-solution
-│           ├── resource.md      # workflow-to-validation
-│           ├── clinical.md      # design-to-inference
-│           ├── materials.md     # property-to-mechanism / design-to-performance
-│           └── review.md        # evidence-map
-└── references/                  # Loaded on demand
-    ├── design-and-layout.md     # Composition, layout, typography, anti-template, archetypes
-    ├── figure-assets.md         # Figure selection, extraction, crop self-check
-    └── self-review.md           # Self-review loop, severity grading, programmatic checks, verification
-```
+## 产出
 
-The shared terminology ledger `../_shared/core/terminology-ledger.md` is loaded on every run to ensure technical terms remain consistent across slides.
+- 可编辑 PowerPoint 文件。
+- 图表资产清单和裁剪/引用说明。
+- 每页标题、要点、takeaway 和 speaker notes。
+- 包体检查结果，例如媒体嵌入、页数、备注和布局风险。
 
-## Use Cases
+## 边界
 
-- Creating PPT or PPTX presentations from research paper PDFs.
-- Preparing for journal clubs, group meetings, lab seminars, paper sharing, or thesis defenses.
-- Summarizing Nature-family papers into structured presentation decks.
-- Converting article text, figure legends, or reading notes into presentations.
-- Requiring figure-integrated decks rather than just outlines or summaries.
-- Requiring speaker notes, source labels, and QA reports.
+- 不会把论文内容改写成无法回溯来源的泛泛介绍。
+- 图像质量不足、PDF 扫描质量差或原图无法提取时，会说明替代方案。
+- 如果任务是全文翻译或逐段阅读，优先使用 `nature-reader`。
 
-## Default Output Package
+## 相关技能
 
-The default output is a small workspace directory:
-
-```text
-output/
-├── final_presentation.pptx
-├── qa_report.md
-├── asset_manifest.md          # Generated when source figures are extracted
-└── assets/
-    └── figures/
-```
-
-Outlines or script files can be optionally generated if helpful for review or debugging, but `.pptx` is always the primary deliverable.
-
-## Reporting Logic
-
-The default narrative arc helps the audience answer:
-
-1. Why does this problem matter?
-2. What gap or bottleneck does the paper address?
-3. What did the authors do?
-4. What is the key evidence?
-5. Why should we trust the result?
-6. What is new, reusable, or broadly meaningful?
-7. Where are the boundaries and open questions?
-
-The skill adjusts this arc based on paper type. Discovery papers use question-to-evidence logic; methods, AI, and tool papers use problem-to-solution; resource and atlas papers use workflow-to-validation; reviews use an evidence-map structure.
-
-## Design Intent
-
-This skill creates decks ready for oral academic reporting. It is concise, figure-led, evidence-sensitive, and does not fabricate values, methods, mechanisms, datasets, or image interpretations unsupported by the source paper.
-
-Dense result figures are cropped, split, or placed on individual slides, rather than squeezed into unreadable symmetrical two-column layouts. On-slide text is short, with detailed explanations placed in speaker notes.
-
-## Notes
-
-- Default language is English. Technical terms, abbreviations, gene names, model names, equations, and statistical terms are preserved accurately.
-- Applicable across multiple scientific disciplines, not limited to biomedical papers.
-- If a reliable headless renderer is unavailable, the skill performs structural QA and records why rendered preview QA was skipped.
-- Run `scripts/audit_pptx_quality.py` after generating the PPTX; high-severity issues must be fixed before delivery.
+- `nature-reader`：先建立全文中英对照和图表 source map。
+- `nature-figure`：重画汇报中的机制图或方法图。
+- `presentations`：对生成的 PPTX 做进一步版式编辑。

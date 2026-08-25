@@ -1,6 +1,19 @@
 # LaTeX layout & float typesetting for Nature-style manuscripts
 
-Deep reference for **typesetting/layout** requests: loose pages, stranded
+## Contents
+
+- [0. Diagnosis workflow (do this first)](#0-diagnosis-workflow-do-this-first)
+- [1. The "loose / 松散" float page — top-align the glue](#1-the-loose-松散-float-page-top-align-the-glue)
+- [2. Wide-and-short figures can never fill a portrait page — fix at the source](#2-wide-and-short-figures-can-never-fill-a-portrait-page-fix-at-the-source)
+- [3. Do NOT rotate to landscape (Nature house style)](#3-do-not-rotate-to-landscape-nature-house-style)
+- [4. Float backlog → stranded section headings](#4-float-backlog-stranded-section-headings)
+- [5. [H] and placeins — sharp edges](#5-h-and-placeins-sharp-edges)
+- [6. Multi-panel main-text figures — stack, don't cram](#6-multi-panel-main-text-figures-stack-dont-cram)
+- [7. Page-count is not the metric — fullness is](#7-page-count-is-not-the-metric-fullness-is)
+- [8. Quick checklist](#8-quick-checklist)
+
+
+Deep reference for **typesetting/layout** requests (排版): loose pages, stranded
 headings, figures that don't fill the page, "Float too large", page-splitting
 figures, Supplementary Information that looks sparse. This is about *placement*,
 not prose. Load it when the user asks to fix layout, spacing, figure placement,
@@ -27,7 +40,7 @@ layout from the `.tex` alone. Measure, don't guess.
 
 ---
 
-## 1. The "loose" float page — top-align the glue
+## 1. The "loose / 松散" float page — top-align the glue
 
 **Symptom:** a page holding only floats (two tables, or a figure) has a big band of
 whitespace in the middle / above, content seemingly centered with gaps.

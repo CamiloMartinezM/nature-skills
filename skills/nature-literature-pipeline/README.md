@@ -1,100 +1,46 @@
-# nature-literature-pipeline
+# `nature-literature-pipeline` 技能
 
-Literature discovery engine + daily push application layer. A complete automated literature discovery and tracking system.
+[English](README_EN.md)
 
-## What It Is
+`nature-literature-pipeline` 用于搭建持续运行的文献发现管线：多源检索、六维评分、精读摘要、推送和归档，适合每天或每周跟踪一个研究方向。
 
-Not just a simple "search for a few papers" tool—it is a structured pipeline: Multi-source search → Six-dimensional scoring & screening → Detailed reading → Formatted push → Archiving. Supports daily automatic execution via cron.
+## 适合用它做什么
 
-## Relationship with nature-academic-search
+- 为固定主题建立自动化文献监测。
+- 从 arXiv、OpenAlex、Crossref、Semantic Scholar 等来源收集候选论文。
+- 对候选文献按方向匹配、方法价值、期刊质量、网络关联、工程价值和归档价值打分。
+- 把 Top 文献整理成可推送的中文/英文精读摘要。
+- 维护 DOI、arXiv ID、主题标签和已读状态，减少重复阅读。
 
-`nature-academic-search` is for **on-demand search** ("find me a few papers on XX right now"), while this skill is for **automated subscription** ("keep an eye on this field daily and push new papers to me"). They are complementary, and installing both is recommended.
+## 与 `nature-academic-search` 的关系
 
-## Pipeline Architecture
+`nature-academic-search` 适合一次性检索和引用核查；`nature-literature-pipeline` 适合持续订阅和周期性推送。前者回答“现在帮我找”，后者回答“持续帮我盯”。
 
-```
-Multi-source search (30 candidates)
-  arXiv / OpenAlex / Crossref / Semantic Scholar (automatic degradation)
-       ↓
-Six-dimensional screening (30 → 5 papers)
-  Topic match × 35 + Methodology × 20 + Journal quality × 15
-  + Network relevance × 10 + Applied value × 10 + Archival value × 10
-       ↓
-Detailed reading (top 5)
-  Source tagging: Full-text / Abstract only / Metadata only
-       ↓
-Push delivery
-  🏅 Rank | Title | Journal | ⭐ Score | 💡 One-liner | 🔬 Methods | 📊 Key data | 🧭 Commentary
-       ↓
-Archiving
-  DOI/arXiv deduplication → Classification → Notes → Update index
-```
+## 典型请求
 
-## Installation
+- “每天早上帮我跟踪海洋混凝土氯离子扩散和机器学习方向的新论文。”
+- “为这个关键词组建一条每周推送的文献管线。”
+- “把过去 7 天候选论文按六维评分筛到 Top 5，并归档。”
 
-```bash
-# Codex
-Install nature-literature-pipeline from this repository:
-https://github.com/Yuan1z0825/nature-skills.git
-Please install skills/nature-literature-pipeline/ completely, including references/ and templates/
+## 你需要提供
 
-# Hermes / Claude Code
-git clone https://github.com/Yuan1z0825/nature-skills.git
-cp -r nature-skills/skills/nature-literature-pipeline ~/.hermes/skills/research/
-# Restart session or /reload-skills
-```
+- 研究主题、关键词、排除词、重点期刊或重点作者。
+- 推送频率、每次候选数量和最终精读数量。
+- 输出位置，例如 Markdown 目录、飞书/Telegram 接口或本地归档文件夹。
 
-## Initial Configuration
+## 产出
 
-After installation, tell the agent:
+- 候选文献表和去重后的 Top 列表。
+- 每篇重点论文的精读卡片：问题、方法、关键数据、局限和与你课题的关系。
+- 可复用的管线配置、归档索引和失败/降级说明。
 
-```
-My research field is perovskite solar cells, keywords: perovskite solar cell, PSC stability,
-hole transport layer, interface passivation,
-push literature to messaging group "Daily Literature", archive to ~/research/literature/
-```
+## 边界
 
-The agent will configure the keywords, push target, and archive path. Then set up cron:
+- 自动推送依赖本机 cron、消息接口或用户配置的调度器。
+- 无法访问全文时，会明确标注 `Abstract only` 或 `Metadata only`。
+- 不会把评分当作论文质量的最终判断；高分候选仍需要人工阅读确认。
 
-```
-Set up a daily literature push at 8:30 AM, 30 candidates, pushing top 5
-```
+## 相关技能
 
-## File Structure
-
-```
-nature-literature-pipeline/
-├── SKILL.md                                ← Skill entry point
-├── README.md                               ← This file
-├── references/
-│   ├── scoring-system.md                   ← Six-dimensional scoring rubric
-│   ├── gap-analysis.md                     ← Literature gap analysis methodology
-│   ├── note-template.md                    ← Standardized literature note template
-│   ├── push-format.md                      ← Push message formatting specification
-│   ├── cron-setup.md                       ← Cron creation/verification/recovery
-│   └── review-compilation-workflow.md      ← Review compilation workflow
-└── templates/
-    └── literature-push-template.md         ← Shareable general configuration template
-```
-
-## Built-in Safeguards
-
-- **Score validation**: Each dimension cannot exceed its cap; total score is automatically recalculated.
-- **Triple deduplication**: DOI / arXiv ID / OpenAlex ID.
-- **Automatic degradation**: If Semantic Scholar is unavailable → automatically switch to OpenAlex + Crossref + arXiv.
-- **Read-only archive**: The daily pipeline only writes to the `raw/` directory and will not automatically modify the wiki/knowledge base.
-
-## FAQ
-
-**Q: How does it work with nature-citation?**
-The pipeline discovers new papers → use nature-citation to export CNS-formatted citations for insertion into manuscripts.
-
-**Q: What models are required?**
-DeepSeek V3 or higher is recommended. For daily cron jobs, faster/lighter models can be used to reduce costs.
-
-**Q: What if my field is not materials/chemistry?**
-Everything is configurable. Simply replace the keywords with those from your field—it works equally well for medicine, biology, CS, and social sciences.
-
-## Author
-
-Shiwu (JL Lab) — Built on real scientific research workflows, running stably in production.
+- `nature-academic-search`：一次性多源检索、引用指标和严格他引审计。
+- `nature-reader`：把候选论文做成全文中英对照阅读材料。

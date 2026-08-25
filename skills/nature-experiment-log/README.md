@@ -1,62 +1,48 @@
-# experiment-log
+# `nature-experiment-log` 技能
 
-A standardized experiment logging tool. Ingests raw materials such as images, audio recordings, and text notes, and automatically generates structured logs with YAML frontmatter.
+[English](README_EN.md)
 
-## What is this?
+`nature-experiment-log` 用于把实验图片、语音、文字和零散观察整理成可追溯的结构化实验日志，并写入 Obsidian 或普通 Markdown 工作流。
 
-This is not just a generic "note-taking helper" — it is a standardized logging pipeline: ingest raw records → extract structured information → generate unique IDs → write standard formatted logs → archive raw files.
+## 使用方式
 
-It is applicable to any research field requiring rigorous, traceable experimental records.
+- 在当前会话直接上传图片、音频、语音转录或文字。
+- 提供本地文件或文件夹路径，由 agent 读取并整理。
+- 可选使用 `feishu-cli-integration` 从飞书群获取消息和附件。
+- 输出可以保存到普通本地文件夹，也可以写入 Obsidian vault；未指定目录时，先返回可保存的 Markdown。
 
-## Installation
+## 适合用它做什么
 
-```bash
-git clone https://github.com/Jiahao8595/research-pipeline.git
-cp -r research-pipeline/experiment-log ~/.hermes/skills/
-```
+- 将当天实验记录整理成带 YAML frontmatter 的标准日志。
+- 从照片、显微图、称量记录、仪器截图或语音转写中提取实验要素。
+- 为样品、条件、观察、异常、下一步动作和原始附件建立稳定链接。
+- 把飞书、聊天记录或 CLI 输入中的原始材料归档为同一套实验记录格式。
 
-After installation, run `/reload-skills`.
+## 典型请求
 
-**Prerequisites:**
+- “记录一个实验：316L 在 500°C 氯盐腐蚀 300 h，Ar 气氛，失重 0.0032 g。”
+- “把这几张实验照片整理成今天的 Obsidian 实验日志。”
+- “根据这段语音转写补一条标准实验记录，并列出缺失信息。”
 
-```bash
-hermes skills install feishu-cli-integration   # For messaging app integration (Path B)
-hermes skills install obsidian                 # For vault file management
-```
+## 你需要提供
 
-## Usage
+- 实验日期、样品、条件、处理步骤、观察结果或原始附件。
+- 目标 vault / 输出目录；如果没有指定，技能会先生成可保存的 Markdown。
+- 需要固定的命名规则、项目编号或样品编号。
 
-**Path A — Direct CLI Submission:**
-```text
-"Record an experiment: Performed 316L chloride salt corrosion at 500°C for 300h under Ar atmosphere, weight loss 0.0032g"
-```
-Attach images or transcripts, and the agent will analyze them to extract structured data and generate a standard log.
+## 产出
 
-**Path B — Messaging Group Submission:**
-Send experimental photos and voice notes to your configured research chat group; the agent will automatically scan and process them.
+- 一条带 YAML frontmatter 的实验日志。
+- 对原始图片、音频、表格或聊天记录的附件索引。
+- 缺失字段清单和后续实验动作建议。
 
-## File Structure
+## 边界
 
-```text
-experiment-log/
-├── SKILL.md                    ← Skill entry point
-├── README.md                   ← This file
-└── references/
-    └── example-log.md          ← Complete log example
-```
+- 不会替作者编造温度、时间、配比、设备型号或实验结果。
+- 对无法从材料中确认的信息，会保留 `AUTHOR_INPUT_NEEDED` 或中文确认项。
+- 核心流程不依赖飞书或 Obsidian；只有使用相应集成时，才需要本机 CLI、bot 权限或 vault 目录权限。
 
-## Core Design
+## 相关技能
 
-- **Unified ID System** — System Code + Equipment Code + Date + Sequence Number, enabling cross-experiment tracking.
-- **Sample Batch Tracking** — Consistent sample batch IDs across multiple experiments, queryable via Dataview.
-- **YAML Frontmatter** — Combines structured data with free text for both human readability and machine querying.
-- **Messaging CLI Integration** — Take photos on your phone and send to a group chat → automatically archived into your vault.
-- **Anomaly Tracking** — Automatically detects experimental anomalies and appends them to the anomaly log.
-
-## Customization
-
-Equipment codes, system codes, and experiment type directories can all be customized for your laboratory setup. See the "Customization Guide" in `SKILL.md` for details.
-
-## Author
-
-Community contribution (JL Lab)
+- `nature-data`：把实验数据整理成投稿用 Data Availability 与 FAIR 清单。
+- `nature-figure`：把实验数据或图像进一步做成投稿级图件。

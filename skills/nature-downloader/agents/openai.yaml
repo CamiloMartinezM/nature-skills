@@ -1,4 +1,4 @@
 interface:
-  display_name: "Institutional Literature Downloader"
-  short_description: "Download PDFs and supplementary materials using logged-in institutional library sessions (SSO/CARSI/Shibboleth), handling authentication retries and verifying full-text readability."
-  default_prompt: "Please use the nature-downloader skill to download and read literature via my logged-in institutional library browser session; handle SSO/CARSI or publisher verification using safe handover procedures."
+  display_name: "Nature Downloader"
+  short_description: "Retrieve lawful full text and supporting information"
+  default_prompt: "Use $nature-downloader to retrieve this paper and its requested supporting information through lawful access routes."

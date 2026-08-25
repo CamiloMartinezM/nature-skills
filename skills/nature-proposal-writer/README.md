@@ -1,112 +1,62 @@
-# researchwrite
+# `nature-proposal-writer` 技能
 
-A proposal-first scientific writing state machine. This is not a generic "write a paper for me" tool—it enforces argumentation architecture prior to drafting, followed by a four-layer QA pipeline.
+[English](README_EN.md)
 
-## What is it?
+`nature-proposal-writer` 是 proposal-first 的科研写作工作流，用于把题目、想法、草稿或章节扩展为有论证结构、证据边界和质量闸门的科研文本。
 
-Three modes + four quality gates:
+## 适合用它做什么
 
-```
-Your Input                  Mode           What it does
-─────────────            ─────          ──────────────────
-Title, direction, vague idea →  compose       9 steps: from research canon to .docx export
-Existing paragraphs/sections →  revise        9 steps: gap analysis → compare before/after
-Existing draft + expansion   →  hybrid        combination of compose + revise
-```
+- 从模糊研究方向搭建 research canon、问题链和章节契约。
+- 修改已有段落，使论证顺序、贡献边界和证据支撑更清楚。
+- 将已有草稿扩写为 proposal、论文章节、综述框架或项目说明。
+- 在写作后执行内容、语言、引用和格式层面的 QA。
 
-Automated QA pipeline after drafting:
+## 三种模式
 
-```
-Gate 2: professor Expert Review (Content Layer)
-  ├── Paper → Methodology Expert + Domain Expert
-  ├── Proposal → Feasibility Expert + Innovation Expert
-  └── Review → Coverage Expert + Critical Depth Expert
-      ↓
-Gate 1: avoid-ai-writing (Language Layer, English only)
-      ↓
-Gate 3: Automated Validation (Citations present? Reproducible? Consecutive numbering?)
-      ↓
-Gate 4: Scoring Threshold (≥7.0 passes, <7.0 targeted rollback ≤3 rounds)
-```
+| 模式 | 输入 | 适合场景 |
+|------|------|----------|
+| `compose` | 题目、方向、粗略想法 | 从零建立论证和章节 |
+| `revise` | 已有段落或章节 | 做差距分析、重排和润色 |
+| `hybrid` | 草稿加扩写目标 | 保留已有文本，同时补足结构 |
 
-## Core Principles
+## 典型请求
 
-| # | Principle | Description |
-|---|------|------|
-| 1 | Evidence before prose | Must establish research_canon and evidence_table before drafting |
-| 2 | Argument before sections | Must complete argument_map before writing main body text |
-| 3 | Contracts before paragraphs | Each section requires defined purpose / allowed claims / forbidden claims |
-| 4 | Dynamic experts | Summon domain experts tailored to specific failure modes |
-| 5 | Content before language | Diagnose scientific logic before performing language polishing |
-| 6 | Stop when appropriate | Plateaus and missing evidence are valid reasons to stop |
+- “我有一个基金题目，帮我先拆科学问题和研究内容，不要直接写正文。”
+- “这段 introduction 太散，按 proposal-first 的方式重构。”
+- “把这份草稿扩成 proposal 框架，并标出证据缺口。”
 
-## Installation
+## 你需要提供
 
-```bash
-# Hermes / Claude Code
-git clone https://github.com/Jiahao8595/research-pipeline.git
-cp -r research-pipeline/researchwrite ~/.hermes/skills/
-```
+- 研究主题、目标读者、拟投稿/申报类型和已有材料。
+- 已确认的事实、数据、图表、参考文献或不能改动的表述。
+- 希望输出的长度、语言和文件格式。
 
-After installation, run `/reload-skills`.
+## 产出
 
-**Dependencies:**
+- 论证架构、章节契约和写作顺序。
+- 可粘贴的正文草稿或修订版。
+- QA 结果：内容缺口、语言风险、引用/编号问题和需要作者确认的事实。
 
-```bash
-hermes skills install brainstorm     # Entry-point follow-up questioning
-hermes skills install professor      # Dynamic expert review
-hermes skills install avoid-ai-writing  # English anti-AI-slop
-hermes skills install docx           # Word document export
-```
+## 边界
 
-## Usage Examples
+- 不会替作者虚构实验结果、参考文献、合作基础或可行性证据。
+- 对缺失事实会标记 `AUTHOR_INPUT_NEEDED`，而不是用流畅文字掩盖。
+- 如果只是句子级英文润色，优先使用 `nature-polishing`。
 
-```
-# Write a proposal from scratch
-"Use researchwrite to draft a research proposal on perovskite stability optimization"
+## 完整参考资料
 
-# Review existing text
-"Use researchwrite to review this discussion section, paper gear"
+技能随附 20 个按需加载的 reference 文件，覆盖：
 
-# Quick scan
-"Quickly scan this abstract" (marks issues only without running full QA)
-```
+- `compose`、`revise`、`hybrid` 三种模式的完整流程；
+- foundation 文件、项目状态、章节范围和已批准框架内写作；
+- 动态专家分派、评分、停止规则和自动校验；
+- 中文科研写作清理、综述结构与批判性方法；
+- 引用编号级联、修订交接、导出归档和完整填写示例。
 
-## Four Gears
+完整文件索引和加载条件见 [`SKILL.md`](SKILL.md#reference-文件索引)。reference 应按当前任务选择性加载，避免把整套资料一次性注入上下文。
 
-| Gear | Scenario | Threshold | Description |
-|------|------|:---:|------|
-| `paper` | Journal submission | 7.0 | Full run |
-| `proposal` | Research proposal | 7.0 | Full run |
-| `internal` | Internal report | 5.0 | Skip expert review |
-| `quick` | Quick scan | — | Mark P0 issues only |
+## 相关技能
 
-## File Structure
-
-```
-researchwrite/
-├── SKILL.md                       ← Skill entry point
-├── README.md                      ← This file
-├── references/
-│   ├── evaluation-rubric.md       ← 8 dimensions × 4 anchor scoring system
-│   ├── stopping-rules.md          ← Iteration stopping conditions
-│   ├── foundation-files.md        ← Establishing foundation files
-│   └── validation-checklist.md    ← Automated validation checklist
-├── scripts/
-│   └── build_proposal_docx.py     ← .md → .docx build script
-└── templates/                     ← Empty templates (for new projects)
-    ├── 00_scope.md
-    ├── 01_research_canon.md
-    ├── 02_evidence_table.md
-    ├── 03_argument_map.md
-    ├── 04_section_contracts.md
-    ├── 05_style_guide.md
-    ├── qa_report.md
-    └── revision_brief.md
-```
-
-> **Complete reference files** (detailed explanations of compose/revise/hybrid modes, expert dispatch, export archiving, review frameworks, etc., 12 files total) are not included in the public release. Contact the author via [GitHub issue](https://github.com/Jiahao8595/research-pipeline/issues) or email if needed.
-
-## Author
-
-JL Lab — A writing framework built on doctoral research practice.
+- `nature-writing`：Nature 风格手稿章节起草。
+- `nature-polishing`：英文稿件润色、重构和翻译。
+- `nsfc-proposal`：国家自然科学基金申请书的专项写作。

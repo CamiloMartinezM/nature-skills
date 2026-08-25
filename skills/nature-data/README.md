@@ -1,59 +1,46 @@
-# `nature-data` Skill
+# `nature-data` 技能
 
-`nature-data` prepares or audits Data Availability statements, data repository plans, dataset citations, and FAIR metadata checks for Nature / Springer Nature style submissions.
+[English](README_EN.md)
 
-This skill supports author notes in any language. Users can describe situations like "data available upon request", "raw data", "restricted data", or "public repository"; the skill converts these into submission-ready English statements and provides English confirmation checklists when needed.
+`nature-data` 用于准备、审查或修改 Nature / Springer Nature 风格的 Data Availability statement、数据仓储计划、数据集引用和 FAIR 元数据清单。
 
-## Features
+## 适合用它做什么
 
-- Drafts Data Availability statements ready to paste directly into manuscripts.
-- Audits weak or incomplete data availability statements prior to submission.
-- Maps each dataset supporting the results to a repository, accession number, DOI, or access route.
-- Differentiates between public data, controlled-access data, third-party data, supplementary material data, and not-applicable scenarios.
-- Prepares FAIR metadata and DataCite-style dataset citation checks.
-- Flags missing repository records, licenses, provenance, embargo details, and access conditions.
-- Aligns author intent with Nature-style English data availability wording.
+- 起草可放入稿件的 Data Availability statement。
+- 审查“数据可向通讯作者索取”“原始数据见补充材料”等表述是否充分。
+- 为每个支撑论文结论的数据集匹配仓储、accession、DOI、许可证或访问条件。
+- 区分公开数据、受控访问数据、第三方数据、补充材料数据和不适用场景。
+- 将中文作者笔记转成投稿可用英文，并列出需要作者确认的信息。
+- 对旗舰 `Nature Article` 检查声明位置、强制仓储、审稿访问、中心代码、材料和结构数据文件。
+- 对 `Nature Machine Intelligence`（NMI）检查 Data Availability、其后独立的 Code availability、审稿期数据/中心代码访问、限制条件和 Software Submission Checklist。
 
-## Source Hierarchy
+## 典型请求
 
-- Research data policies of Nature Portfolio and Springer Nature.
-- Reporting standards for the availability of data, code, materials, and experimental protocols from Nature Portfolio.
-- Best practices from Scientific Data regarding repositories, originality, long-term preservation, and data citation.
-- FAIR Guiding Principles and DataCite metadata specifications.
+- “帮我把这篇稿子的 Data Availability 写成 Nature 风格。”
+- “这些数据有一部分不能公开，帮我写受控访问说明。”
+- “检查我的数据声明是否缺 accession、仓储或许可证。”
 
-## File Structure
+## 你需要提供
 
-This skill adopts a router/static-dynamic architecture: `SKILL.md` acts as a short router, while `manifest.yaml` loads the persistent core and on-demand references. `nature-data` is a linear workflow without a content axis.
+- 支撑每个图表或结论的数据来源。
+- 数据是否已上传、仓储链接、accession、DOI、embargo 或访问限制。
+- 代码、材料、实验方案和第三方数据的可用性边界。
 
-```text
-nature-data/
-├── SKILL.md                     # Short router
-├── manifest.yaml                # always_load core + on-demand references
-├── README.md
-├── agents/
-│   └── openai.yaml
-├── static/
-│   └── core/                    # Always loaded
-│       ├── stance.md            # Default stance and source hierarchy
-│       └── workflow.md          # 8-step workflow and output format
-└── references/
-    ├── fair-metadata-checklist.md
-    ├── policy-principles.md
-    ├── repository-and-identifiers.md
-    ├── source-basis.md
-    └── statement-patterns.md
-```
+## 产出
 
-## Applicable Scenarios
+- 可粘贴的英文 Data Availability statement。
+- 数据集到图表/结论的映射表。
+- 缺失信息清单和 FAIR / DataCite 元数据检查。
+- 对受限数据、第三方数据或补充材料数据的保守表述建议。
 
-- Preparing Data Availability statements for Nature series or Springer Nature journals.
-- Deciding which repository to deposit data into prior to submission.
-- Revising vague "available on request" statements.
-- Handling controlled-access, human participant, commercial proprietary, or third-party data.
-- Citing datasets with DOIs, accession numbers, Handles, ARKs, or repository records.
-- Checking whether data archiving meets the FAIR standards required for submission.
-- Converting informal data availability notes into accurate English submission text.
+## 边界
 
-## Design Intent
+- 不会编造 accession、DOI、许可证、仓储记录或访问限制。
+- 信息缺失时，会给出可用草稿和短确认清单，而不是假装完整。
+- 受伦理、隐私、商业或第三方协议限制的数据，需要作者提供真实限制条件。
 
-This skill requires every dataset supporting paper conclusions to have an explicit, traceable access route. It never fabricates accession numbers, licenses, restrictions, or repository metadata. When information is missing, it provides a usable draft along with a concise checklist of items the author must confirm. All outputs and explanations are provided exclusively in English.
+## 相关技能
+
+- `nature-experiment-log`：把实验记录和原始附件整理成可追溯数据来源。
+- `nature-statistics`：检查统计报告和 source data 表述。
+- `nature-response`：回应审稿人关于数据可用性的质疑。

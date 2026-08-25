@@ -1,52 +1,44 @@
-# nature-ref-verifier
+# `nature-ref-verifier` 技能
 
-## Purpose
+[English](README_EN.md)
 
-Verify academic reference metadata accuracy entry-by-entry. Ideal for pre-submission checks, responding to reviewer citation queries, and regular Zotero library maintenance.
+`nature-ref-verifier` 用于对参考文献逐条执行多源交叉验证，比较作者、题名、年份、卷期、页码、DOI 和出版状态，并输出可修正的结构化报告。
 
-## Workflow Overview
+## 适合用它做什么
 
-1. **Parse Input** — Accepts reference lists from entire manuscripts, single citations, BibTeX files, or Zotero item keys.
-2. **Multi-Source Parallel Query** — Queries Crossref / IEEE Xplore / Web Search / Zotero concurrently based on available tools.
-3. **Field-Level Comparison** — Compares fields individually, categorizing discrepancies by severity into 🔴 Critical (must fix) / 🟡 Warning (suggest checking) / 🟢 Info (for reference).
-4. **Confidence Evaluation** — Outputs ✅ Verified / ⚠️ Check suggested / ❌ Needs fix / ❓ Unverifiable.
-5. **Output Report** — Generates Markdown summaries / BibTeX patches / Zotero update instructions.
+- 投稿前检查整篇论文参考文献是否准确。
+- 针对审稿意见核查某几条引用是否写错。
+- 清理 Zotero / BibTeX 库中的错误元数据。
+- 标记卷年与 DOI 年冲突、作者顺序异常、页码偏差、题名不一致和 DOI 指向错误。
+- 对中文参考文献结合 CNKI 或中文来源核验作者名、刊名和页码。
 
-## Design Background
+## 典型请求
 
-This skill originated from real-world reference verification issues encountered in academic writing:
+- “帮我逐条检查这 50 条参考文献，标出必须修正的。”
+- “这几条 DOI 好像不对，帮我查真实题名和页码。”
+- “把 BibTeX 里的错误字段整理成 patch 建议。”
 
-| Issue Type | Example | Detection Method |
-|---|---|---|
-| Fabricated Author | Smogavec P → Leckebusch J | CrossRef DOI lookup |
-| Reversed Author Order | Vainikainen → Mikhnev | Official journal/IEEE website |
-| Volume Year vs. DOI Year | Dadrass Vol. 2025 / Online 2024 | Multi-source comparison |
-| Incorrect Page Numbers | Noon: 1444-1449 → 1309-1319 | IEEE Xplore |
-| Author Name Misspelling | Zhao Y. → Zhao T. | Publisher database |
-| DOI Pointing to Wrong Paper | Abidi: Incorrect DOI | CrossRef |
+## 你需要提供
 
-A single search engine (Google Scholar / Bing / Crossref) is insufficient to cover all issue types; multi-source cross-verification is required.
+- 参考文献列表、单条引用、BibTeX、RIS、Zotero item key 或论文参考文献页。
+- 允许使用的数据源，例如 Crossref、PubMed、IEEE、CNKI、出版社页面或 Zotero。
+- 是否需要生成可直接导入的修正文件。
 
-## Environment and Dependencies
+## 产出
 
-Optional tools (enabled if present):
+- 字段级核查表：原始值、可信来源值、差异和证据链接。
+- 严重程度分级：必须修正、建议核对、仅供参考、无法验证。
+- 可选 BibTeX patch、Zotero 更新建议或 Markdown 审查报告。
+- 对不确定条目的人工核查清单。
 
-- `zotero-cli` / `zotero-mcp` — Read Zotero libraries and update entries
-- `academic-search` — Academic database search
-- `WebSearch` / `FetchURL` — General web search fallback
+## 边界
 
-## Usage
+- 不会把单一搜索结果当作最终事实；关键字段优先回到 DOI、出版社或权威数据库。
+- DOI、卷期和在线发表年份不一致时，会解释冲突而不是强行合并。
+- 无法访问的数据库或中文来源会被标注为未验证。
 
-Simply instruct the agent:
+## 相关技能
 
-```
-Please verify the references in this paper
-```
-
-```
-Verify this citation: Farquharson G, Langman A. ... 1999
-```
-
-```
-Check my bib file and output the corrected version
-```
+- `nature-academic-search`：检索论文元数据和引用指标。
+- `nature-citation`：为手稿 claim 选择候选引用。
+- `nature-response`：回应审稿人关于参考文献错误的意见。

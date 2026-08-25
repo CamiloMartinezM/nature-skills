@@ -1,106 +1,57 @@
-# nature-paper-to-patent Skill
+# `nature-paper-to-patent` 技能
 
-`nature-paper-to-patent` is an evidence-grounded workflow for converting scientific papers, academic theses, technical reports, source code, figures, and inventor notes into structured invention patent application drafts.
+[English](README_EN.md)
 
-This skill generates formal patent documentation in English while maintaining clear agent-facing analysis and routing instructions that can be transferred across AI agent workflows.
+`nature-paper-to-patent` 用于把科研论文、学位论文、技术报告、源代码、图表或发明人笔记转换为证据约束的中国发明专利草稿，也支持从项目文档与代码中挖掘专利点并生成可交给代理人继续修改的中文技术交底书。
 
-## Features
+## 适合用它做什么
 
-- Maps manuscript prose, formulas, figures, code, and supplementary evidence to stable source IDs.
-- Extracts technical problems, synergistic technical solutions, implementation chains, and specific technical outputs.
-- Builds an evidence ledger prior to drafting claims.
-- Maps every substantive claim feature back to source evidence.
-- Supports full application drafts, claim sets only, technical disclosure analysis, and paper-patent audits.
-- Handles selectable PDF text, scanned PDFs, pasted text, and mixed project folders.
-- Routes algorithm/software, apparatus/system, process/material, and mixed inventions to specialized drafting rules.
-- Preserves source-supported core formulas and renders them as editable Office Math in DOCX.
-- Generates black-and-white flowchart SVGs and PNGs aligned with claim steps.
-- Reuses the principal claim flowchart as the abstract drawing and specification figure.
-- Generates separate DOCX documents: Claims, Specification, Abstract, Abstract Drawings, and a Complete Review Draft.
-- Validates claim structure, evidence traceability, formula coverage, figure alignment, terminology consistency, and quality thresholds.
+- 从论文或技术资料中识别可专利化技术贡献。
+- 扫描项目文档、代码、Word、PPT，形成候选专利点并融合为一篇技术交底书。
+- 优先使用国知局公布公告站并结合公开链接做现有技术查新。
+- 生成含 Mermaid 系统框图/流程图的交底书 `.md` 与 `.docx`。
+- 在已有交底书上继续合并材料、纠错、调整保护点，并保留时间戳版本与修订记录。
+- 建立 source ID 和 evidence ledger，再起草权利要求。
+- 将算法、装置、系统、工艺、材料或混合型发明路由到对应规则。
+- 生成权利要求书、说明书、摘要、摘要附图和完整审阅稿。
+- 检查每个权利要求特征是否能回溯到来源证据。
 
-## File Structure
+## 典型请求
 
-```text
-nature-paper-to-patent/
-├── README.md
-├── SKILL.md
-├── manifest.yaml
-├── static/
-│   └── core/
-│       ├── stance.md
-│       ├── workflow.md
-│       └── output-contract.md
-├── references/
-│   ├── cn-patent-drafting-guide.md
-│   ├── draft-schema.md
-│   └── patent-figure-guide.md
-├── scripts/
-│   ├── audit_claims.py
-│   ├── build_patent_package.py
-│   ├── init_patent_project.py
-│   ├── render_flowchart_svg.py
-│   ├── render_patent_docx.py
-│   └── validate_patent_draft.py
-├── tests/
-│   └── test_validation.py
-└── evals/
-    └── evals.json
-```
+- “把这篇论文转成中国发明专利交底书和权利要求草稿。”
+- “扫一下这个项目，挖几个专利点，生成技术交底书。”
+- “基于这版交底书补充新材料，另存一版 Word。”
+- “只提取可专利点，先不要写完整说明书。”
+- “对比论文 claim 和专利 claim，看看哪些技术特征缺证据。”
 
-## Routing Model
+## 你需要提供
 
-The short `SKILL.md` acts as the router. `manifest.yaml` selects only the fragments needed for the current request:
+- 论文 PDF、技术报告、代码、图表、实验记录或发明人补充说明。
+- 希望保护的对象：方法、系统、装置、材料、工艺或软件流程。
+- 已知现有技术、不能公开的信息和必须保留的术语。
 
-- `source_format`: `pdf-text`, `scanned-pdf`, `pasted-text`, or `mixed-project`
-- `task_mode`: `full-draft`, `claim-set`, `disclosure-analysis`, or `paper-patent-audit`
-- `invention_type`: `algorithm-software`, `apparatus-system`, `process-material`, or `mixed`
+## 产出
 
-The always-loaded core defines evidence discipline, staged drafting workflows, and output contracts.
+- 技术问题、技术方案、实施链条和有益效果分析。
+- 技术交底书 Markdown / Word，含查新结论、系统框图、流程图、公式与参数一致性自检。
+- 权利要求草稿及每个特征的证据映射。
+- 说明书、摘要、附图说明和黑白流程图。
+- 可选 DOCX、SVG、PNG 和审阅报告。
 
-## Default Workflow
+## 运行和依赖
 
-1. Record inputs, publication status, inventor questions, and ownership notes.
-2. Establish a full-text source map.
-3. Build terminology, formula, figure, and input-operation-output inventories.
-4. Construct the evidence ledger.
-5. Formulate the inventive concept and claim strategy.
-6. Draft and review the claim set.
-7. Align the specification, formulas, drawings, embodiments, and abstract.
-8. Validate and generate the complete application package.
+- 完整功能依赖技能目录中的 `manifest.yaml`、`static/`、`references/`、`scripts/` 和 `requirements.txt`。
+- 需要生成 DOCX、公式或流程图时，会使用本机 Python 依赖和脚本。
+- 交底书分支的 Office 转换、Mermaid 渲染、国知局查新脚本位于 `scripts/disclosure/`；可选国知局检索依赖见 `scripts/disclosure/requirements-cnipa.txt`。
 
-Each stage includes explicit quality gates. Unsupported features are excluded from formal claims, and unresolved facts are retained as inventor questions rather than fabricated.
+## 边界
 
-## Installation
+- 这是技术起草辅助，不替代专利代理师或法律意见。
+- 不会虚构实施例、实验数据、权利要求特征或现有技术对比。
+- 证据不足的特征会被标记为缺口，而不是写进主权利要求。
 
-Install the entire directory rather than just `SKILL.md`, as the router depends on `manifest.yaml`, `static/`, `references/`, and `scripts/`.
+## 相关技能
 
-Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-Run verification tests:
-```bash
-pytest tests/
-```
-
-## Example Requests
-
-- "Please read and follow the nature-paper-to-patent skill."
-- "Analyze paper/paper.pdf and generate an invention patent draft."
-- "Create separate DOCX files for Claims, Specification, Abstract, and Abstract Drawings."
-- "Preserve core source formulas as editable Office Math."
-- "Generate main flowcharts and methodology drawings aligned with the claims."
-- "Map every substantive claim feature to source evidence."
-
-## Default Deliverables
-
-```text
-outputs/
-├── patent-claims.docx
-├── patent-specification.docx
-├── patent-abstract.docx
-├── patent-abstract-drawings.docx
-└── patent-complete-review.docx
-```
+- `nature-reader`：先把论文转成可追溯阅读材料。
+- `nature-writing`：提炼论文贡献和技术叙事。
+- `nature-figure`：生成专利流程图或结构示意图草稿。

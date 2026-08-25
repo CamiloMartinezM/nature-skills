@@ -1,68 +1,78 @@
-# 2026-05-09 One-Time Literature Push Troubleshooting Log
+# Scheduled literature delivery: verification and recovery
 
-## Symptoms
+This synthetic example shows how to verify a one-shot or recurring literature-delivery job and recover when a scheduled run does not appear. All identifiers, dates, targets, and paths below are placeholders.
 
-User reported: At almost 9 AM, the 08:30 one-time literature push scheduled the previous evening had not been received.
+## Scenario
 
-Original job info:
+A user reports that a scheduled literature digest was not delivered at the expected time.
 
-- job_id: `a20ff6e2672d`
-- name: `one-time-literature-push-5-papers-tomorrow-morning`
-- scheduled: `2026-05-09T08:30:00+00:00`
-- repeat: once
+Example job configuration:
 
-## Troubleshooting Findings
+- job ID: `<JOB_ID>`
+- name: `literature-digest`
+- schedule: `<SCHEDULE>`
+- delivery target: `<DELIVERY_TARGET>`
 
-- `cronjob(action="list")` returned `count=0`, no jobs present.
-- `cronjob(action="run", job_id="a20ff6e2672d")` returned `Job with ID ... not found`.
-- `send_message(action="list")` showed `feishu:your-group-name` was available.
-- In shell, `hermes` CLI was not in path: `bash: hermes: command not found`, preventing further CLI checks.
-- Current container had no `~/.hermes/logs/gateway.log`.
+## Verification sequence
 
-Conclusion: Not a messaging reachability issue, but rather the one-time cron job was not persisted in the current cron storage/profile, or the current scheduler did not take over. This may be related to container restarts, profile/runtime changes, or WSL/Docker/gateway/scheduler stopping.
+1. List scheduled jobs and confirm that `<JOB_ID>` exists in the current profile.
+2. Inspect the job's schedule, repeat policy, delivery target, and enabled state.
+3. Run the job manually in a test mode.
+4. Verify delivery independently from archival.
+5. Confirm that the archive contains the expected note and deduplication marker.
 
-## Remediation Actions
+A successful create response is not sufficient: always read the stored job back from the scheduler.
 
-Immediately ran a manual targeted search using OpenAlex API with keywords including:
+## Recovery path
 
-- `molten chloride salt corrosion MgCl2 KCl NaCl`
-- `molten chloride salt electrochemical monitoring corrosion`
-- `MgOHCl molten chloride salt corrosion`
-- `chloride salt purification electrochemical corrosion`
-- `institution keyword1 keyword2 author1 author2`
+If the job is missing or cannot run:
 
-Filtered and pushed 5 papers:
+1. Recreate it from the intended configuration.
+2. Run a reduced retrieval query manually.
+3. Deliver a short test digest to `<DELIVERY_TARGET>`.
+4. Archive the result under a generic project-relative path.
+5. Re-list the scheduler and record the new job ID outside the public template.
 
-1. Gong & Ding 2022 — Electrochemical monitoring of corrosive impurities, Category A.
-2. Gong 2022 — Purified MgCl2-KCl-NaCl at 700 °C / Fe-based alloys, Category A.
-3. Witteman 2024 — Continuous electrochemical purification reactor, Category A.
-4. Ding 2021 — Continuous electrolytic purification with dual Mg electrodes, Category A.
-5. Hao 2025 — CA corrosion simulation of Ni-based alloys in NaCl-KCl-MgCl2, Category B.
+Example retrieval themes:
 
-Successful re-delivery:
+- `topic keyword method`
+- `material property application`
+- `author institution research question`
 
-- target: `feishu:your-group-name`
-- chat_id: `oc_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
-- message_id: `om_x100b50dc2a1a40a8c108780f4171def`
+Example result set:
 
-## Archival Results
+1. Study A — monitoring method for a representative system.
+2. Study B — processing route and performance evaluation.
+3. Study C — continuous purification or separation method.
+4. Study D — electrochemical characterization workflow.
+5. Study E — modeling study for a generic alloy system.
 
-Written to local raw literature vault:
+## Placeholder delivery record
 
-- `/vault/raw/molten_salt/literature/A_Core_Thread/notes/gong2022_mgohcl_monitoring.md`
-- `/vault/raw/molten_salt/literature/A_Core_Thread/notes/gong2022_purified_mgcl2_fe_alloys_700c.md`
-- `/vault/raw/molten_salt/literature/A_Core_Thread/notes/witteman2024_continuous_electrochemical_purification.md`
-- `/vault/raw/molten_salt/literature/A_Core_Thread/notes/ding2021_continuous_electrolytic_purification_mg_electrodes.md`
-- `/vault/raw/molten_salt/literature/B_Chapter_Support/notes/hao2025_ca_ni_alloys_nacl_kcl_mgcl2.md`
+- target: `<DELIVERY_TARGET>`
+- chat ID: `<CHAT_ID>`
+- message ID: `<MESSAGE_ID>`
 
-And attempted updates to:
+Never publish real chat IDs, message IDs, group names, scheduler IDs, or delivery logs in an example.
 
-- `/vault/raw/molten_salt/literature/A_Core_Thread/references.ris`
-- `/vault/raw/molten_salt/literature/B_Chapter_Support/references.ris`
+## Placeholder archive layout
 
-## Lessons
+```text
+<ARCHIVE_ROOT>/literature/
+├── core/
+│   ├── study-a.md
+│   └── study-b.md
+├── supporting/
+│   └── study-c.md
+└── references.ris
+```
 
-- After creating a cron job, must immediately run `cronjob(action="list")` to verify it is visible under the current profile; seeing create success alone is insufficient.
-- For one-time or next-morning tasks, clarify to the user that agent cron jobs rely on local/profile scheduling rather than a cloud alarm clock.
-- When a scheduled delivery fails, prioritize manual re-delivery over lengthy troubleshooting; messaging and archival pathways can be executed manually.
-- If a permanent daily job is needed, deploy it separately and verify: list check, manual run check, messaging delivery check, archival check, and failure notifications.
+Use project-relative placeholders in public documentation. Keep machine-specific home, mount, vault, and organization paths in private configuration.
+
+## Operational lessons
+
+- Verify every created job by listing it from the same profile and runtime.
+- Test retrieval, delivery, and archival as separate stages.
+- For time-sensitive digests, restore delivery first and investigate the scheduler second.
+- Recurring jobs need a manual-run check, delivery check, archive check, deduplication check, and failure alert.
+- Document troubleshooting as a synthetic scenario rather than publishing a real incident transcript.

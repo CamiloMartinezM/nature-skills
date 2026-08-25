@@ -1,166 +1,195 @@
 # nature-downloader
 
 <p align="center">
-  <img src="assets/banner.jpg" alt="nature-downloader — Completing the missing PDF retrieval step in the Nature workflow" width="100%">
+  <img src="assets/banner.jpg" alt="nature-downloader — 合法 OA、出版商 API 与机构授权全文下载" width="100%">
 </p>
 
-`nature-downloader` is an academic full-text/PDF download skill operating under legitimate institutional entitlements. It integrates two primary capabilities:
-
-- **Initial Resource Portal Setup**: Records the electronic resource portal link actually used by the researcher, identifies the university, SSO/CARSI/EZproxy/WebVPN/resource aggregation platform information, and saves the configuration to `~/.config/lit-dl/school.json`.
-- **Authentic Full-Text Retrieval**: Reuses the user's logged-in Chrome session via a web-access CDP proxy to download legally accessible PDFs into the project folder. If the library subscription only provides HTML full text, it saves the HTML/text and explicitly notes that no PDF is available.
-- **Chinese Literature Defaulting to CNKI**: When downloading by Chinese title, it defaults to using the user's logged-in/authorized CNKI portal; a dedicated library CNKI portal can be specified via school configuration or `--cnki-url`.
-- **Open Access Priority**: If an article is Open Access or published in an open journal, it retrieves the legal OA PDF directly. If the institutional library explicitly lacks entitlement, it informs the user directly.
-
-It does NOT bypass paywalls, use mirror sites, break CAPTCHAs, or read/export cookies, passwords, localStorage, or session files. When encountering SSO/CARSI logins, CAPTCHAs, Cloudflare checks, SMS/OTP, or human verification, it pauses and prompts the user to complete the step in Chrome.
-
-## Quick Start
-
-Copy the following instruction to your agent to automatically guide you through initial setup:
+`nature-downloader` 按文献语言、出版商和可用凭据自动选择合法下载路线：
 
 ```text
-Please use the nature-downloader skill to help me complete initial library resource setup: ask me for my library's electronic resource/database portal link, identify the authorization path, and save the configuration; if login is needed, guide me to complete SSO/CARSI authentication in Chrome; finally, run configuration display and connectivity health check to confirm that the library resource can be reused for literature downloading.
+确认是否下载 SI
+→ 中文文献：只走 CNKI / 知网机构授权
+→ 英文文献
+   ├─ Elsevier / Springer Nature / IEEE 且有可用 Key
+   │  ├─ 出版商 API 成功：结束，不强制判断 OA
+   │  └─ API 失败：PMC → Unpaywall → 出版商 OA / 合法仓储
+   └─ 其他出版商：先查 OA，OA 不可用时走 Web Access 机构授权
 ```
 
-### 1. Configure Resource Portal
+## 工作方式
 
-For new users, prioritize providing the library electronic resource/database portal link rather than entering a university name:
+1. 先判断文献语言、出版商和 SI 需求，再决定路由。
+2. 能走合法 API 就优先走 API；API 不通时再降级到 OA / 仓储 / 机构授权路径。
+3. 输出时同时记录访问路径、失败原因和可复用配置，方便后续批量任务。
+4. 全程不绕过付费墙、DRM、验证码或双重认证，也不读取或导出浏览器 cookie、密码、localStorage 或 session 文件。
+
+## 下载前必须确认 SI
+
+所有下载命令必须显式选择一次：
 
 ```bash
-python3 scripts/configure_school.py infer "https://whu.metaersp.cn/personalIndex"
-python3 scripts/configure_school.py url "https://whu.metaersp.cn/personalIndex"
+--no-si  # 只下载正文
+--si     # 下载正文和可找到的 Supporting Information
+```
+
+两者均未提供时，脚本返回 `si_confirmation_required`，且不会创建输出目录或下载文件。两者同时提供时参数校验失败。批量任务的选择作用于整个批次。
+
+## 配置
+
+### 图书馆与 CNKI
+
+优先保存用户实际使用的图书馆资源入口：
+
+```bash
+python3 scripts/configure_school.py infer "https://example.edu/library/resources"
+python3 scripts/configure_school.py url "https://example.edu/library/resources"
 python3 scripts/configure_school.py show
-```
-
-`infer` only evaluates the authorization path without saving; `url` writes to the configuration. For example, Wuhan University's `whu.metaersp.cn` will be identified as a resource aggregation portal, redirecting to `cas.whu.edu.cn` when login is required.
-
-If no resource portal link is available, use preset universities as a fallback:
-
-```bash
-python3 scripts/configure_school.py preset ShanghaiJiaoTongUniversity
-python3 scripts/configure_school.py show
-```
-
-View available presets:
-
-```bash
-python3 scripts/configure_school.py list
-```
-
-Run connectivity health check:
-
-```bash
 python3 scripts/configure_school.py health --force
 ```
 
-The default configuration path is `~/.config/lit-dl/school.json`. For testing or multi-profile scenarios, override it using `LIT_DL_CONFIG_DIR=/path/to/configdir`.
+普通配置保存在 `~/.config/lit-dl/school.json`。
 
-### 2. Prepare Browser Login State
+### 出版商 API
 
-1. Open your university library or academic resource aggregation portal in Chrome.
-2. Complete SSO/CARSI login using your institutional credentials.
-3. Confirm that Web of Science or target publisher pages display full-text links normally in Chrome.
-4. Open `chrome://inspect/#remote-debugging` and allow remote debugging for the current browser instance.
-5. Start the web-access CDP proxy.
+非 OA 英文文献命中对应出版商时才需要配置：
 
-### 3. Download Literature
+- Elsevier：[Developer Portal](https://dev.elsevier.com/)
+- Springer Nature：[API Access](https://dev.springernature.com/docs/quick-start/api-access/)
+- IEEE：[Developer Registration](https://developer.ieee.org/member/register)
 
-Download by DOI:
+使用隐藏输入保存 API key：
+
+```bash
+python3 scripts/configure_credentials.py set elsevier
+python3 scripts/configure_credentials.py set springer_nature
+python3 scripts/configure_credentials.py set ieee --fulltext-endpoint 'https://issued-endpoint.example/articles/{doi}'
+python3 scripts/configure_credentials.py show
+python3 scripts/configure_credentials.py validate elsevier
+python3 scripts/configure_credentials.py delete elsevier
+```
+
+当用户已经主动在对话中提供出版商 API key 时，agent 应直接使用标准输入安全保存，不要求重新生成，也不在命令参数、回复或 manifest 中回显：
+
+```bash
+python3 scripts/configure_credentials.py set elsevier --stdin
+```
+
+未主动提供时仍优先使用本地隐藏输入。机构密码、OTP、Cookie 和会话令牌不适用此规则。
+
+Elsevier 获得机构 token 时可额外传入 `--insttoken` 或 `--authtoken`。IEEE 普通 Metadata API key 不代表收费全文权限；只有获得 Full-Text Access API 产品后，才配置由 IEEE 提供的 endpoint 模板。秘密保存在 `~/.config/lit-dl/credentials.json`，文件权限为 `0600`，展示时只显示末四位。
+
+Unpaywall 需要合规联系邮箱：
+
+```bash
+python3 scripts/configure_credentials.py contact-email researcher@example.org
+```
+
+该邮箱保存在非秘密配置 `~/.config/lit-dl/settings.json`。
+
+## 下载示例
+
+按 DOI 下载正文：
 
 ```bash
 node scripts/batch_download.mjs \
   --dois "10.1007/s00122-021-03957-1,10.1111/pbi.14066" \
-  --out "./literature-automatic-download"
+  --no-si \
+  --out "./文献自动下载"
 ```
 
-Download by Chinese title (defaults to CNKI):
+中文题名只走知网：
 
 ```bash
 node scripts/batch_download.mjs \
-  --title "Digital Governance under Rural Revitalization" \
-  --out "./literature-automatic-download"
+  --title "乡村振兴背景下数字治理研究" \
+  --no-si \
+  --out "./文献自动下载"
 ```
 
-If you only want PDF and not CAJ, add `--cnki-format pdf`. When CNKI has no explicit PDF download button, the script will report that no authorized PDF was found rather than saving `.caj`:
+默认 PDF 优先、允许 CAJ；只接受 PDF 时增加 `--cnki-format pdf`。学校提供专用知网入口时增加 `--cnki-url URL`。
 
-```bash
-node scripts/batch_download.mjs \
-  --title "Digital Governance under Rural Revitalization" \
-  --cnki-format pdf \
-  --out "./literature-automatic-download"
-```
-
-If the university library provides a dedicated CNKI portal, specify it explicitly:
-
-```bash
-node scripts/batch_download.mjs \
-  --title "Digital Governance under Rural Revitalization" \
-  --cnki-url "https://kns.cnki.net/kns8s/defaultresult/index" \
-  --out "./literature-automatic-download"
-```
-
-Search by topic on Web of Science and download the top N papers:
-
-```bash
-node scripts/batch_download.mjs \
-  --topic "rice blast resistance gene" \
-  --count 10 \
-  --out "./literature-automatic-download"
-```
-
-Download Open Access papers by exact title (suitable for arXiv papers or papers without DOIs):
+英文 OA 精确题名：
 
 ```bash
 node scripts/batch_download.mjs \
   --title "Attention Is All You Need" \
   --open-access \
-  --out "./literature-automatic-download"
+  --no-si \
+  --out "./文献自动下载"
 ```
 
-Download and verify directly when the PDF address is known:
+主题检索并下载 SI：
+
+```bash
+node scripts/batch_download.mjs \
+  --topic "rice blast resistance gene" \
+  --count 10 \
+  --si \
+  --out "./文献自动下载"
+```
+
+已知合法全文 URL：
 
 ```bash
 node scripts/batch_download.mjs \
   --pdf-url "https://arxiv.org/pdf/1706.03762" \
   --title "Attention Is All You Need" \
-  --out "./literature-automatic-download"
+  --no-si \
+  --out "./文献自动下载"
 ```
 
-By default, only the main PDF is downloaded. Include supporting information only when explicitly requested:
+元数据冲突时可用 `--language zh|en` 或 `--route cnki|open_access|elsevier|springer_nature|ieee|web_access` 覆盖。`--source-url` 指向 CNKI 时强制中文 CNKI 路由。
+
+## API 失败与 Web Access 回退
+
+三家 API 返回无 entitlement 或无全文时，会先自动尝试 PMC、Unpaywall、出版商 OA 和合法仓储。只有 API 与 OA 都未取得全文时，才返回 `api_fallback_confirmation_required`；确认后按出版商重新运行：
 
 ```bash
-node scripts/batch_download.mjs --dois "10.xxxx/example" --out "./literature-automatic-download" --si
+--api-fallback-web-for elsevier
+--no-api-fallback-web-for springer_nature
 ```
 
-Output directory:
+全批次统一选择也可使用 `--api-fallback-web` 或 `--no-api-fallback-web`。Web Access 复用用户已登录的 Chrome 机构会话；登录、QR、OTP 和复杂验证仍由用户本人完成。
+
+如果 PMC/Unpaywall 等 OA 检查无法确认文章状态，manifest 会记录 OA assessment 为 `unknown`，但不会把它误标为非 OA；后续仍可使用机构 Web Access 寻找授权全文。
+
+## 输出
+
+- 本地 PDF、HTML、文本或 CNKI 原生全文文件。
+- `manifest.json` 记录每篇文献的访问路径、OA/API 回退历史、保存路径、完整性哈希、SI 选择和失败原因。
+- 可复用学校入口配置，通常保存在 `~/.config/lit-dl/school.json`。
 
 ```text
-literature-automatic-download/
+文献自动下载/
   PDFs/
+  FullText/
+  CNKI/
   SupportingInformation/
+  manifest.json
 ```
 
-The script outputs JSON status. Common statuses include `downloaded`, `open_access_downloaded`, `full_text_html_available`, `library_no_permission`, `carsi_waiting_user`, `publisher_verification_waiting_user`, `sciencedirect_robot_check`, `no_authorized_pdf_found`, and `failed_after_retry`. When the status is `full_text_html_available`, it indicates that readable HTML full text was retrieved but no valid PDF is available under the current entitlement; this must be clearly explained to the user. When the status is `library_no_permission`, it indicates that the institutional library lacks full-text entitlement for the reference, which must also be explicitly stated.
+`manifest.json` 记录规范 DOI、语言、出版商、路由、OA 证据、访问模式、正文格式、MIME、大小、SHA-256、SI 选择和失败原因，并递归移除 API key、token、cookie 等秘密字段。
 
-## Current Implementation Boundaries
+正文成功格式包括：
 
-- Implemented: School configuration, config file I/O, preset library, connectivity health checks, Web of Science portal config reading, PDF download under Chrome login state, PDF header verification, status code system.
-- Implemented: Chinese title defaulting to CNKI routing, reusing Chrome library/CNKI login state to download authorized PDF/CAJ; `--cnki-format pdf` can be used to restrict downloads to PDF only.
-- Verified Path: Shanghai Jiao Tong University (SJTU) + Web of Science + CARSI/Chrome session as the primary real-world download path.
-- New User Setup Policy: Prioritizes identifying authorization chains from library resource portal links; school presets serve as a fallback.
-- Verified Open Access Path: `--title "Attention Is All You Need" --open-access` accurately matches arXiv titles and downloads PDFs.
-- Workflow Strategy: Open Access articles are downloaded directly; non-OA articles route through configured library resources; lack of institutional entitlement is explicitly communicated to the user.
-- Extensible Paths: Other universities can be configured via `data/schools.yaml` for SSO/CARSI and `discovery.web_of_science_url`.
-- Out of Scope: Downloading without login state, bypassing publisher restrictions, automated handling of CAPTCHA/OTP/Cloudflare, unlimited batch downloading.
-- Note: `--topic` performs a Web of Science topic search and does not guarantee exact title matching; prioritize `--title` for exact titles.
+- PDF：`downloaded` / `open_access_downloaded`
+- CNKI CAJ、Springer JATS/XML：`native_fulltext_downloaded`
+- 可读 HTML 全文：`full_text_html_available`
+- 正文和 SI：`downloaded_with_si`
 
-## Dependencies
+## 边界
 
-```bash
-pip install -r requirements.txt
-node --version  # Node.js 22+ recommended
-```
+- 不绕过付费墙，不使用镜像站，也不读取或导出 cookie、密码、localStorage 或 session 文件。
+- 对可见滑块、复选框、机器人校验或简单确认按钮，只在同一已授权浏览器标签页中最多尝试两次，并在页面确认成功后继续。
+- 图片选择、二维码确认、短信/OTP、通行密钥、硬件密钥或双重认证必须由用户本人完成。
+- 没有合法访问权限时，只报告状态、失败原因和可能替代路线。
 
-## Verification
+## 相关技能
+
+- `nature-reader`：把已获取的 PDF/HTML 转成全文阅读材料。
+- `nature-academic-search`：从题名、DOI 或主题查找目标文献。
+
+## 验证
 
 ```bash
 python3 -m unittest discover -s tests/python
@@ -168,5 +197,3 @@ node --test tests/unit/*.test.mjs
 node --check scripts/batch_download.mjs
 node --check scripts/browser_pdf_downloader.mjs
 ```
-
-See `SKILL.md` for the complete workflow, security boundaries, status code system, and failure handling.

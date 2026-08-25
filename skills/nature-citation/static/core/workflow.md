@@ -32,7 +32,7 @@ python scripts/nature_citation.py \
   --text "PASTE MANUSCRIPT TEXT HERE" \
   --scope cns \
   --outdir /tmp/nature-citation \
-  --format enw \
+  --format ris \
   --with-artifacts
 ```
 
@@ -54,7 +54,17 @@ Never cite a `metadata-only candidate` as support without checking the abstract 
 
 Default behavior: write one reference-manager file; support publication time filters with `--from-year` and `--to-year`; for long or ambiguous texts, use `--with-artifacts` so the HTML browser is available.
 
-Default file is `references.enw` (EndNote tagged export). Optionally `references.ris` (if the user requests RIS) or `references.rdf` (Zotero RDF). If the user asks to choose the download format, treat `ENW`, `RIS`, and `Zotero RDF` as the supported options and return only one export file unless they explicitly ask for multiple. Do not invent missing fields: if DOI, pages, volume, or issue are missing, leave them absent. See `references/ris-endnote.md` for format details.
+Default file is `references.ris`. Optionally write `references.enw` for EndNote tagged import or `references.rdf` for Zotero RDF. If the user asks to choose the download format, treat `RIS`, `ENW`, and `Zotero RDF` as the supported options and return only one export file unless they explicitly ask for multiple. Do not invent missing fields. If DOI, pages, volume, or issue are missing, leave them absent.
+
+Before writing any reference-manager file, run the author-integrity gate.
+
+- Use the complete ordered author list from structured Crossref, PubMed, or publisher metadata. Never derive `AU` fields from a display citation, an `et al.` string, or a surname-only list.
+- Write one `AU` line per person in `Family, Given` form and retain initials, suffixes, particles, and ordering supplied by the source.
+- Encode a consortium or institutional author as a corporate author with a trailing comma so EndNote does not invert it.
+- If any personal author lacks a family name or given name/initials, stop the export. Refetch by DOI or PMID and compare against the publisher record. Do not label the file EndNote-ready while the author list is incomplete.
+- Permit `--allow-incomplete-authors` only as an explicit emergency override, and keep warnings in the exported record.
+
+See `references/ris-endnote.md` for format details and the EndNote import option.
 
 ## 6. Optional review artifacts
 
@@ -65,22 +75,22 @@ Generate review artifacts (HTML/TSV/JSON/report) for long or ambiguous runs — 
 Unless the user asks for a different format, return:
 
 ```text
-Interactive Citation Browser
-- [absolute path to citation_visualization.html]  ← Open this file in your browser to filter, select, and download references
+交互式引用浏览器
+- [absolute path to citation_visualization.html]  ← 在浏览器中打开此文件，可筛选/选择/下载引用
 
-Search Scope
+检索范围
 - [Nature Portfolio / Science family / Cell Press / flagship only, plus date limits]
 
-Segment-to-Citation Mapping
+分段引用对应关系
 S001: [source segment]
   - [Author, year, title, journal, DOI]
-  - Support level: [strong/partial/background/limiting/metadata-only]
-  - Insertion suggestion: [e.g. after sentence / after clause]
+  - 支撑等级: [strong/partial/background/limiting/metadata-only]
+  - 插入建议: [e.g. after sentence / after clause]
 
-Exported Files
-- [absolute path to references.enw / references.ris / references.rdf]
+导出文件
+- [absolute path to references.ris / references.enw / references.rdf]
 
-Risks and Gaps
+风险和缺口
 - [missing full-text check, contradictory evidence, no direct CNS literature, etc.]
 ```
 

@@ -1,58 +1,52 @@
-# `nature-academic-search` Skill
+# `nature-academic-search` 技能
 
-`nature-academic-search` is an academic retrieval skill package for agentic coding workflows, integrating CrossRef, PubMed, arXiv, Scopus, and ScienceDirect literature data sources.
+[English](README_EN.md)
 
-## Features
+`nature-academic-search` 用于多源学术检索、文献元数据核查、引用格式生成、严格他引审计和高影响力引用者分析。
 
-- **Multi-source concurrent search**: Queries CrossRef, PubMed, and arXiv by default, merging the results.
-- **Fetch details by ID**: Supports automatic identification and retrieval by DOI, PMID, or arXiv ID.
-- **Formatted citations**: Supports APA, Nature, IEEE, Vancouver, and other citation styles.
-- **MeSH vocabulary lookup**: Helps construct precise PubMed search strategies.
-- **Literature management scripts**: Supports format conversion across `.nbib`, `.ris`, `.bib`, and `.enw`.
-- **Scopus / ScienceDirect**: Supports searches for papers, authors, affiliations, journals, citation overviews, PlumX metrics, and ScienceDirect article metadata.
-- **Strict independent citation & high-profile citer audits**: Evaluates whether citing papers are strict independent citations by excluding self-citations, team citations, and obvious collaborative network citations; compiles tables containing article title, publication date, authors, affiliations, citation count, strict independent citation count, and DOI; further identifies influential citers (e.g., academy members, institutional leaders, talent awardees, fellows, highly cited researchers) and extracts how they cite the target paper in the full text.
+## 适合用它做什么
 
-## MCP Execution
+- 在 CrossRef、PubMed、arXiv、Scopus、ScienceDirect 等来源中检索论文。
+- 根据 DOI、PMID 或 arXiv ID 获取结构化文献信息。
+- 生成 Nature、APA、IEEE、Vancouver 等引用格式。
+- 构建 MeSH 检索式，辅助医学和生命科学主题检索。
+- 审计目标论文的严格他引，排除自引、团队引和明显合作网络引用。
+- 识别院士、Fellow、高被引学者、院校领导或领域专家如何引用目标论文。
 
-The plugin starts an isolated execution environment using `uv` by default:
+## 典型请求
 
-```bash
-uv run --no-project --directory <mcp-server> --with "mcp>=1.0.0,<2.0.0" --with "requests>=2.28.0,<3.0.0" --with "toml>=0.10.2,<2.0.0" --with "lxml>=4.9.0,<6.0.0" --with "pybliometrics>=4.4.1,<5.0.0" python academic_search_server.py
-```
+- “帮我查这篇论文的严格他引，并列出高影响力引用者。”
+- “按这个主题找 20 篇近五年的 Nature/Science/Cell 相关论文。”
+- “把这些 DOI 转成 Nature 格式引用，并导出 RIS。”
+- “为 PubMed 检索式补 MeSH 词和同义词。”
 
-PubMed requires configuring an email address in the `PUBMED_EMAIL` environment variable or in `mcp-server/config.toml`. Scopus / ScienceDirect are optional providers that reuse local `pybliometrics` configuration, reading from `~/.config/pybliometrics.cfg` by default; do not store Elsevier API keys directly in plugin files.
+## 你需要提供
 
-`search_papers` invokes the Elsevier-backed provider only when `sources` explicitly includes `scopus` / `sciencedirect` to avoid unintentionally consuming Elsevier API quotas.
+- 检索主题、关键词、时间范围、期刊范围或目标文献 DOI。
+- 是否允许使用 Scopus / ScienceDirect 等需要本机配置的来源。
+- 严格他引的排除口径，例如是否排除同机构、共同作者或课题组网络。
 
-## MCP Tools
+## 产出
 
-| Tool | Description |
-|------|-------------|
-| `search_papers` | Default concurrent search across three sources; can explicitly add Scopus / ScienceDirect |
-| `get_paper_by_id` | Fetch details by DOI, PMID, or arXiv ID |
-| `get_citation` | Generate formatted citation string |
-| `lookup_mesh` | Query MeSH vocabulary |
-| `search_scopus` | Scopus advanced search |
-| `get_scopus_abstract` | Scopus abstract and detailed metadata |
-| `get_scopus_citation_overview` | Scopus citation overview |
-| `search_scopus_authors` / `get_scopus_author` | Author search and details |
-| `search_scopus_affiliations` / `get_scopus_affiliation` | Affiliation search and details |
-| `search_scopus_serial_titles` / `get_scopus_serial_title` | Journal and serial title search and details |
-| `get_scopus_plumx_metrics` | PlumX metrics |
-| `search_sciencedirect` | ScienceDirect search |
-| `get_sciencedirect_article_metadata` | ScienceDirect article metadata |
+- 去重后的文献表，包含标题、作者、年份、期刊、DOI 和来源。
+- 引用格式文本或 `.ris`、`.bib`、`.nbib`、`.enw` 等文献管理文件。
+- 严格他引统计表和引用上下文摘要。
+- 查询策略、数据源说明和无法验证的条目列表。
 
-## Strict Independent Citations & Citer Profiling
+## 运行和依赖
 
-When the user asks about strict independent citations, self-citation exclusion, who cited an article, influential citers, article citation tables, or citation tabulation, this skill loads `references/workflows/wf6-strict-other-citation-impact-audit.md`.
+- PubMed 检索需要配置 `PUBMED_EMAIL` 或 `mcp-server/config.toml`。
+- Scopus / ScienceDirect 依赖本机 `pybliometrics` 配置，默认读取 `~/.config/pybliometrics.cfg`。
+- 不要把 Elsevier API key 写入仓库文件；只在本机安全配置中保存。
 
-The default standard for this workflow is stricter than general "non-self-citation":
+## 边界
 
-1. First confirm the target paper's DOI, authors, affiliations, and available author IDs.
-2. Compile citing papers from Scopus, Web of Science, Semantic Scholar, OpenAlex, CrossRef, or publisher cited-by pages, noting coverage limits.
-3. Exclude direct self-citations, same-team/same-group citations, obvious collaborative network citations, and cases with insufficient metadata.
-4. If a table is requested, output: `Title / Publication Date / Authors / Affiliations / Total Citations / Strict Independent Citations / DOI / Evidence Notes`.
-5. For strict independent or potential external citers, verify status signals such as academy member, university president/dean, national talent awardee, Fellow, or highly cited researcher.
-6. Extract citation context from accessible full texts to classify whether the target paper is cited as background, method, comparison, extension, reproduction, critique, or review.
+- 二级学术索引只能作为发现线索，关键字段应回到 DOI、PubMed、出版社页面或数据库记录核实。
+- 严格他引判断需要明确排除规则；没有作者/机构信息时会标注不确定。
+- 无权限数据库不会被绕过，只会报告缺失来源或需要用户登录。
 
-All status labels must be accompanied by evidence sources; cases where identity cannot be confirmed must be marked as `unverified`.
+## 相关技能
+
+- `nature-citation`：为手稿 claim 匹配 Nature/CNS/Cell 支撑文献。
+- `nature-literature-pipeline`：把一次性检索升级为持续文献监测。
+- `nature-ref-verifier`：逐条核查参考文献字段。

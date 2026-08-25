@@ -1,4 +1,7 @@
-"""Preset institution library loading and matching module."""
+"""Optional user-maintained institution preset loader.
+
+The distributed schools.yaml is intentionally empty.
+"""
 
 from __future__ import annotations
 
@@ -24,23 +27,11 @@ def _parse_scalar(value: str) -> Any:
         if not inner:
             return []
         return [part.strip().strip('"') for part in inner.split(",")]
-    # Convert numeric and boolean strings so the fallback parser
-    # matches what PyYAML would produce
-    for cast in (int, float):
-        try:
-            return cast(value)
-        except (ValueError, TypeError):
-            pass
-    low = value.lower()
-    if low in ("true", "yes", "on"):
-        return True
-    if low in ("false", "no", "off"):
-        return False
     return value
 
 
 def _load_schools_without_yaml(text: str) -> list[dict[str, Any]]:
-    """Read schools.yaml in fixed format without PyYAML dependency."""
+    """读取本仓库固定格式的 schools.yaml，避免 PyYAML 缺失时预设库失效。"""
     schools: list[dict[str, Any]] = []
     current: Optional[dict[str, Any]] = None
     section: Optional[str] = None
@@ -78,7 +69,7 @@ def _load_schools_without_yaml(text: str) -> list[dict[str, Any]]:
 
 
 def load_schools() -> list[dict[str, Any]]:
-    """Load preset institutions. Use PyYAML if available, fallback to basic parser."""
+    """加载预设学校库。优先用 PyYAML，缺失时使用内置简易解析器。"""
     if not SCHOOLS_FILE.exists():
         return []
     text = SCHOOLS_FILE.read_text(encoding="utf-8")
@@ -89,10 +80,10 @@ def load_schools() -> list[dict[str, Any]]:
 
 
 def match_school(query: str) -> Optional[dict[str, Any]]:
-    """Fuzzy match institution name.
+    """模糊匹配学校。
 
-    Matching order: exact name -> exact alias -> substring match.
-    Returns matched institution dict or None.
+    匹配顺序：精确名称 → 别名精确 → 包含匹配。
+    返回匹配到的学校字典，未匹配返回 None。
     """
     query = query.strip().lower()
     if not query:
@@ -102,23 +93,23 @@ def match_school(query: str) -> Optional[dict[str, Any]]:
     if not schools:
         return None
 
-    # 1. Exact match on name
+    # 1. 精确匹配 name
     for s in schools:
         if s["name"].lower() == query:
             return s
 
-    # 2. Exact match on aliases
+    # 2. 别名精确匹配
     for s in schools:
         for alias in s.get("aliases", []):
             if alias.lower() == query:
                 return s
 
-    # 3. Substring match on name
+    # 3. name 包含匹配
     for s in schools:
         if query in s["name"].lower():
             return s
 
-    # 4. Substring match on aliases
+    # 4. 别名包含匹配
     for s in schools:
         for alias in s.get("aliases", []):
             if query in alias.lower():
@@ -128,19 +119,10 @@ def match_school(query: str) -> Optional[dict[str, Any]]:
 
 
 def list_school_names() -> list[str]:
-    """Return a list of all preset institution names."""
+    """返回所有预设学校名称列表。"""
     return [s["name"] for s in load_schools()]
 
 
 if __name__ == "__main__":
     schools = load_schools()
-    print(f"Preset institutions: {len(schools)}")
-    for s in schools[:5]:
-        print(f"  - {s['name']} ({', '.join(s.get('aliases', []))})")
-    if len(schools) > 5:
-        print(f"  ... and {len(schools) - 5} more")
-
-    print("\n=== Matching Test ===")
-    for q in ["SJTU", "Tsinghua", "Fudan", "Nonexistent School"]:
-        m = match_school(q)
-        print(f"  '{q}' -> {m['name'] if m else 'Not matched'}")
+    print(f"用户维护的机构预设数量：{len(schools)}")
