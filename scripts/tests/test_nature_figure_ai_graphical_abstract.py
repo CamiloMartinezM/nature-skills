@@ -61,14 +61,12 @@ class NatureFigureAIGraphicalAbstractTests(unittest.TestCase):
         self.assertIn("planning or auditing only", skill)
         self.assertIn("internal design use and submission eligibility", provider)
 
-    def test_bilingual_readmes_and_eval_cover_the_new_contract(self) -> None:
-        readme_zh = read("skills/nature-figure/README.md")
-        readme_en = read("skills/nature-figure/README_EN.md")
+    def test_readme_and_eval_cover_the_new_contract(self) -> None:
+        readme = read("skills/nature-figure/README.md")
         evals = json.loads(read("skills/nature-figure/evals/evals.json"))
 
-        for text in (readme_zh, readme_en):
-            self.assertIn("ai-graphical-abstract-workflow.md", text)
-            self.assertIn("Nature Careers", text)
+        self.assertIn("ai-graphical-abstract-workflow.md", readme)
+        self.assertIn("Nature Careers", readme)
 
         ids = {case["id"] for case in evals["evals"]}
         self.assertIn("ai-graphical-abstract-policy-and-accountability-gate", ids)

@@ -15,7 +15,6 @@ description: >
 
 always_load:
   - static/core/stance.md
-  - static/core/chinese-mode.md
   - static/core/workflow.md
 
 references:
@@ -26,8 +25,6 @@ references:
       path: references/nature-article-requirements.md
     - condition: target is Nature Machine Intelligence, or exact NMI Data Availability, Code availability, repository, reviewer-access, central-code, software-checklist, or statement-placement rules are needed
       path: ../nature-shared/journal-formats/nature-machine-intelligence.md
-    - condition: the user writes in Chinese, needs bilingual wording, or provides Chinese availability notes
-      path: references/chinese-author-alignment.md
     - condition: ready-to-adapt Data Availability statement patterns
       path: references/statement-patterns.md
     - condition: repository choice, accession, DOI, embargo, versioning, or dataset citation guidance

@@ -141,13 +141,11 @@ class NatureMachineIntelligenceSubmissionRequirementsTests(unittest.TestCase):
         for skill in skill_roots:
             manifest = read(f"skills/{skill}/manifest.yaml")
             skill_router = read(f"skills/{skill}/SKILL.md")
-            readme_zh = read(f"skills/{skill}/README.md")
-            readme_en = read(f"skills/{skill}/README_EN.md")
+            readme = read(f"skills/{skill}/README.md")
 
             self.assertIn("nature-machine-intelligence.md", manifest)
             self.assertIn("nature-machine-intelligence.md", skill_router)
-            self.assertIn("Nature Machine Intelligence", readme_zh)
-            self.assertIn("Nature Machine Intelligence", readme_en)
+            self.assertIn("Nature Machine Intelligence", readme)
 
         shared = read("skills/nature-shared/manifest.yaml")
         self.assertIn("journal-formats/nature-machine-intelligence.md", shared)

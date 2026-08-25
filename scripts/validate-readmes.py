@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-TOP_READMES = (ROOT / "README.md", ROOT / "README_EN.md")
+TOP_READMES = (ROOT / "README.md",)
 
 
 def fail(message: str) -> None:
@@ -26,9 +26,9 @@ def read(path: Path) -> str:
 
 def count_skill_index_rows(text: str) -> int:
     try:
-        section = text.split("## 6.", 1)[1].split("## 7.", 1)[0]
+        section = text.split("## 4.", 1)[1].split("## 5.", 1)[0]
     except IndexError:
-        fail("README is missing the section 6 skill index or section 7 boundary")
+        fail("README is missing the section 4 skill index or section 5 boundary")
     return len(re.findall(r"^\| \[`nature-[^`]+`\]\(", section, flags=re.MULTILINE))
 
 
@@ -58,14 +58,11 @@ def validate_skill_readmes(skill_dirs: list[Path]) -> None:
         name = skill_dir.name
         manifest = skill_dir / "manifest.yaml"
         readme = skill_dir / "README.md"
-        readme_en = skill_dir / "README_EN.md"
         if not manifest.is_file():
             fail(f"{name} is missing manifest.yaml")
         if not readme.is_file():
             fail(f"{name} is missing README.md")
-        if not readme_en.is_file():
-            fail(f"{name} is missing README_EN.md")
-        print(f"ok: {name} includes manifest.yaml, README.md, and README_EN.md")
+        print(f"ok: {name} includes manifest.yaml and README.md")
 
 
 def main() -> int:

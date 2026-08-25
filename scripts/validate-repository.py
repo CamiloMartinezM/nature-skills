@@ -18,7 +18,7 @@ from dataclasses import dataclass
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-README_FILES = (ROOT / "README.md", ROOT / "README_EN.md")
+README_FILES = (ROOT / "README.md",)
 SKILL_LINK_RE = re.compile(r"\[`(nature-[^`]+)`\]\(skills/([^/)]+)/README(?:_EN)?\.md\)")
 BADGE_RE = re.compile(r"badge/skills-(\d+)-")
 EXCLUDED_INDEX_DIRS = {"nature-shared"}
@@ -48,7 +48,7 @@ def skill_dirs() -> list[pathlib.Path]:
 
 def validate_skill_layout(skills: list[pathlib.Path]) -> list[ValidationError]:
     errors: list[ValidationError] = []
-    required_files = ("SKILL.md", "README.md", "README_EN.md", "manifest.yaml")
+    required_files = ("SKILL.md", "README.md", "manifest.yaml")
     for skill in skills:
         for filename in required_files:
             if not (skill / filename).is_file():

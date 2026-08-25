@@ -3,7 +3,7 @@
 
 Checks:
 - the number of listed triggerable skills matches the skill index count
-- every non-support skill appears in the README and README_EN tables
+- every non-support skill appears in the README table
 - every index entry points to an existing skill README
 - nature-shared stays excluded from the triggerable skill count
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 SUPPORT_ONLY = {"nature-shared"}
-INDEX_RE = re.compile(r"^\| \[`([^`]+)`\]\((skills/[^)]+/README(?:_EN)?\.md)\) \|", re.M)
+INDEX_RE = re.compile(r"^\| \[`([^`]+)`\]\((skills/[^)]+/README\.md)\) \|", re.M)
 PLACEHOLDER_SKILL = "nature-<topic>"
 
 
@@ -40,43 +40,31 @@ def main() -> int:
     skills = sorted(p.name for p in SKILLS_DIR.iterdir() if p.is_dir())
     triggerable = [s for s in skills if s not in SUPPORT_ONLY]
 
-    zh = read_text(ROOT / "README.md")
-    en = read_text(ROOT / "README_EN.md")
-    zh_entries = parse_index(zh)
-    en_entries = parse_index(en)
-    zh_index = filter_entries(zh_entries)
-    en_index = filter_entries(en_entries)
+    readme = read_text(ROOT / "README.md")
+    index = filter_entries(parse_index(readme))
 
-    if len(zh_index) != len(triggerable):
+    if len(index) != len(triggerable):
         errors.append(
-            f"README.md index count {len(zh_index)} does not match triggerable skills {len(triggerable)}"
-        )
-    if len(en_index) != len(triggerable):
-        errors.append(
-            f"README_EN.md index count {len(en_index)} does not match triggerable skills {len(triggerable)}"
+            f"README.md index count {len(index)} does not match triggerable skills {len(triggerable)}"
         )
 
-    zh_names = [name for name, _ in zh_index]
-    en_names = [name for name, _ in en_index]
-
-    if zh_names != en_names:
-        errors.append("README.md and README_EN.md index skill order differs")
+    names = [name for name, _ in index]
 
     expected = expected_skill_list(skills)
-    if zh_names != expected:
-        missing = [s for s in expected if s not in zh_names]
-        extra = [s for s in zh_names if s not in expected]
+    if names != expected:
+        missing = [s for s in expected if s not in names]
+        extra = [s for s in names if s not in expected]
         if missing:
             errors.append(f"README skill index missing: {missing}")
         if extra:
             errors.append(f"README skill index has unexpected entries: {extra}")
 
-    for name, rel in zh_index + en_index:
+    for name, rel in index:
         target = ROOT / rel
         if not target.exists():
             errors.append(f"Missing index target: {rel} for {name}")
 
-    if "nature-shared" in zh_names or "nature-shared" in en_names:
+    if "nature-shared" in names:
         errors.append("nature-shared must not appear in the triggerable skill index")
 
     if errors:
@@ -87,7 +75,7 @@ def main() -> int:
 
     print(
         f"Skill index validation passed: {len(triggerable)} triggerable skills, "
-        f"{len(zh_entries)} listed entries."
+        f"{len(index)} listed entries."
     )
     return 0
 

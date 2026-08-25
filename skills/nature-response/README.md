@@ -1,59 +1,57 @@
-# `nature-response` 技能
+# `nature-response` Skill
 
-[English](README_EN.md)
+`nature-response` drafts, audits, and revises revision correspondence, including mutually isolated point-by-point reviewer responses, revision cover letters, red-marked manuscript excerpts, and editable LaTeX templates.
 
-`nature-response` 用于起草、审查和修改返修通信材料，包括互相隔离的逐点 reviewer response、revision cover letter、标红修改稿摘录和可编辑 LaTeX 模板。
+## What To Use It For
 
-## 适合用它做什么
+- Parse editor decision letters, revision emails, and reviewer reports.
+- Confirm whether the decision is Major Revision or Minor Revision before applying the corresponding revision strategy.
+- Split comments into stable IDs such as `E.1`, `R1.1`, and `R2.3`.
+- Treat different reviewers as mutually blind by default. Keep a master tracker internally while giving each reviewer a standalone response that reveals no other reviewer's comments, IDs, recommendation, or response text.
+- Answer repeated concerns fully for each reviewer. Reconcile conflicting requests only in the internal/editor master without telling one reviewer what another requested.
+- Build response strategy, manuscript-change actions, and evidence needs for each comment.
+- Track response action, task progress, and package readiness separately, with inspectable evidence for completed work.
+- Draft formal, restrained, submission-ready English point-by-point responses and cover letters.
+- Audit rebuttal drafts for missed replies, defensive tone, unsupported claims, and missing line numbers.
+- When a reviewer misses material already present in the manuscript, treat it as a clarity problem and improve the presentation instead of replying that it was already stated.
+- Answer the reviewer fully in the letter but keep manuscript changes to what readers need for the central inference; every new main-text sentence triggers a replacement, compression, deletion, or SI-relocation check to prevent revision accretion.
+- Mechanically check LaTeX revision packages for quoted-text drift, comment-response count mismatches, and clean-versus-marked manuscript text drift.
 
-- 解析编辑部决定信、返修邮件和 reviewer reports。
-- 先确认是 Major Revision（大修）还是 Minor Revision（小修），再采用对应的返修策略。
-- 将意见拆成稳定编号，例如 `E.1`、`R1.1`、`R2.3`。
-- 默认将不同审稿人视为互盲。内部保留总表，给每位审稿人的回复独立成文，不泄露其他审稿人的意见、编号、建议或回复内容。
-- 多位审稿人提出相同问题时分别完整回答。意见冲突只在内部或给编辑的总表中协调，不向某位审稿人提及另一位审稿人的要求。
-- 为每条意见制定回应策略、手稿修改动作和证据需求。
-- 分开记录“采用什么回应动作”“任务做到哪一步”“整个回复包能否提交”，并要求完成状态有可核验材料。
-- 起草正式、克制、可提交的英文逐点回复和 cover letter。
-- 审查 rebuttal 草稿中的遗漏回复、防御性语气、无支撑声称和行号缺口。
-- 审稿人没有看到原文已有内容时，将其视为表达不够清楚，主动补充说明或调整位置，而不是回复“文中已经写过”。
-- 回复信完整回应审稿人，但手稿修改只保留读者理解中央结论所必需的内容；每次新增主文句子都检查能否替换、压缩或移至 SI，防止返修累积。
-- 对 LaTeX 返修包自动核对回复信引用、意见与回复数量，以及清稿和标红稿的正文一致性。
+## Typical Requests
 
-## 典型请求
+- "Here is the editor email and reviewer comments; generate a point-by-point response framework."
+- "Turn my Chinese revision notes into English reviewer responses."
+- "Check whether this rebuttal misses anything, sounds too strong, or lacks evidence."
 
-- “这是编辑邮件和审稿意见，帮我生成逐点回复框架。”
-- “把我的中文修改说明改成英文 reviewer response。”
-- “检查这份 rebuttal 是否漏回、语气是否太强、有没有缺证据。”
+## What You Need To Provide
 
-## 你需要提供
+- Editor decision letter, reviewer comments, revision requirements, or existing rebuttal draft.
+- If the decision letter does not state it, whether this is a Major Revision or Minor Revision.
+- Completed or planned experiments, analyses, figures, line numbers, and manuscript-change locations.
+- Target journal, manuscript ID, title, and required submission files.
 
-- 编辑决定信、审稿意见、返修要求或已有 rebuttal 草稿。
-- 若决定信未明确说明，请告知这是 Major Revision（大修）还是 Minor Revision（小修）。
-- 已完成或计划完成的实验、分析、图表、行号和手稿修改位置。
-- 目标期刊、稿件号、题名和提交材料要求。
+## Outputs
 
-## 产出
+- Response strategy summary.
+- Separate point-by-point response letters for each reviewer, a revision cover letter, or a LaTeX response package.
+- An author/editor master tracker clearly labelled as not reviewer-facing.
+- Manuscript-change checklist, missing-information checklist, and risk notes.
+- Per-item tracker with work status, required input, expected output, and finalization-blocking state.
+- Optional red-marked manuscript excerpts; manuscript text must come from the author.
+- A mechanical package-consistency report; compiled page locations, colors, citations, and references still require final PDF verification.
 
-- Response strategy summary。
-- 给每位审稿人分别生成的逐点回复信、返修 cover letter 或 LaTeX response package。
-- 供作者或编辑核对的总表，明确标记为不面向审稿人。
-- 手稿修改清单、缺失信息清单和风险提示。
-- 带任务状态、所需输入、预期产物和是否阻塞最终提交的逐条 tracker。
-- 可选标红修改稿摘录；原文修改必须基于作者提供的文本。
-- 返修包机械一致性报告；编译页码、颜色、引用和参考文献仍需在最终 PDF 中核验。
+## Boundaries
 
-## 边界
+- The skill does not invent experiments, analyses, line numbers, figures, statistical results, or editor requirements.
+- It does not use cross-reviewer phrases such as "another reviewer also noted" or "see our response to Reviewer 2" in a reviewer-facing response.
+- It does not rebuke reviewers with "we already stated this". It answers directly, clarifies the presentation, and identifies the revised location.
+- It does not turn the main text into a pre-emptive reviewer response or keep appending non-central robustness and recursive reconciliation prose to Results.
+- Information that needs author confirmation is marked in Chinese rather than written as fact.
+- For pre-submission simulated review, use `nature-reviewer`.
 
-- 不会编造实验、分析、行号、图版、统计结果或编辑要求。
-- 不会在某位审稿人的回复中写“另一位审稿人也提出了”或“见我们对 Reviewer 2 的回复”等交叉信息。
-- 不会用“我们已经在文章中说明”责备审稿人，而会直接回答、进一步澄清并标明修改后的具体位置。
-- 不会把主文写成预防性 reviewer response，也不会把非核心稳健性和解释性递归不断追加到 Results。
-- 对需要作者确认的信息会用中文标记，而不是直接写成事实。
-- 如果任务是模拟投稿前审稿意见，优先使用 `nature-reviewer`。
+## Related Skills
 
-## 相关技能
-
-- `nature-reviewer`：投稿前模拟审稿人意见。
-- `nature-polishing`：回复信和 cover letter 的英文语气打磨。
-- `nature-statistics`：处理统计相关审稿意见。
-- `nature-ref-verifier`：核查参考文献错误类意见。
+- `nature-reviewer`: simulate reviewer comments before submission.
+- `nature-polishing`: polish reviewer-response and cover-letter English.
+- `nature-statistics`: handle statistical reviewer comments.
+- `nature-ref-verifier`: verify reference-error comments.

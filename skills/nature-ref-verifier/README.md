@@ -1,44 +1,42 @@
-# `nature-ref-verifier` 技能
+# `nature-ref-verifier` Skill
 
-[English](README_EN.md)
+`nature-ref-verifier` performs multi-source cross-verification of references, comparing authors, title, year, volume, issue, pages, DOI, and publication status, then outputs a structured fixable report.
 
-`nature-ref-verifier` 用于对参考文献逐条执行多源交叉验证，比较作者、题名、年份、卷期、页码、DOI 和出版状态，并输出可修正的结构化报告。
+## What To Use It For
 
-## 适合用它做什么
+- Check an entire manuscript reference list before submission.
+- Verify a few citations raised in reviewer comments.
+- Clean incorrect metadata in a Zotero / BibTeX library.
+- Flag volume-year conflicts, author-order problems, page mismatches, title differences, and wrong DOI targets.
+- Verify Chinese references through CNKI or Chinese-language sources for author names, journal names, and pages.
 
-- 投稿前检查整篇论文参考文献是否准确。
-- 针对审稿意见核查某几条引用是否写错。
-- 清理 Zotero / BibTeX 库中的错误元数据。
-- 标记卷年与 DOI 年冲突、作者顺序异常、页码偏差、题名不一致和 DOI 指向错误。
-- 对中文参考文献结合 CNKI 或中文来源核验作者名、刊名和页码。
+## Typical Requests
 
-## 典型请求
+- "Check these 50 references one by one and mark the ones that must be fixed."
+- "These DOIs may be wrong; find the real titles and page ranges."
+- "Turn the incorrect fields in this BibTeX file into patch suggestions."
 
-- “帮我逐条检查这 50 条参考文献，标出必须修正的。”
-- “这几条 DOI 好像不对，帮我查真实题名和页码。”
-- “把 BibTeX 里的错误字段整理成 patch 建议。”
+## What You Need To Provide
 
-## 你需要提供
+- Reference list, single citation, BibTeX, RIS, Zotero item key, or manuscript bibliography page.
+- Allowed sources such as Crossref, PubMed, IEEE, CNKI, publisher pages, or Zotero.
+- Whether a directly importable correction file is needed.
 
-- 参考文献列表、单条引用、BibTeX、RIS、Zotero item key 或论文参考文献页。
-- 允许使用的数据源，例如 Crossref、PubMed、IEEE、CNKI、出版社页面或 Zotero。
-- 是否需要生成可直接导入的修正文件。
+## Outputs
 
-## 产出
+- Field-level verification table: original value, trusted-source value, difference, and evidence link.
+- Severity labels: must fix, check suggested, reference only, or unverifiable.
+- Optional BibTeX patch, Zotero update suggestion, or Markdown review report.
+- Human-check checklist for uncertain records.
 
-- 字段级核查表：原始值、可信来源值、差异和证据链接。
-- 严重程度分级：必须修正、建议核对、仅供参考、无法验证。
-- 可选 BibTeX patch、Zotero 更新建议或 Markdown 审查报告。
-- 对不确定条目的人工核查清单。
+## Boundaries
 
-## 边界
+- A single search result is not treated as final truth; key fields are verified against DOI records, publishers, or authoritative databases.
+- DOI year, volume year, and online-publication year conflicts are explained rather than force-merged.
+- Inaccessible databases or Chinese sources are marked as unverified.
 
-- 不会把单一搜索结果当作最终事实；关键字段优先回到 DOI、出版社或权威数据库。
-- DOI、卷期和在线发表年份不一致时，会解释冲突而不是强行合并。
-- 无法访问的数据库或中文来源会被标注为未验证。
+## Related Skills
 
-## 相关技能
-
-- `nature-academic-search`：检索论文元数据和引用指标。
-- `nature-citation`：为手稿 claim 选择候选引用。
-- `nature-response`：回应审稿人关于参考文献错误的意见。
+- `nature-academic-search`: retrieve paper metadata and citation indicators.
+- `nature-citation`: choose candidate citations for manuscript claims.
+- `nature-response`: respond to reviewer comments about reference errors.
