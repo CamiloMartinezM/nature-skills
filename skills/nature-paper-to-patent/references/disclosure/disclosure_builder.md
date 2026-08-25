@@ -1,21 +1,25 @@
-# 技术交底书生成模板（Step 7）
+# Technical Disclosure Generation Template (Step 7)
+
+> The disclosure itself is a Chinese CNIPA document. Chinese strings quoted in this
+> file — chapter headings, the header template, and disclaimer text — are the literal
+> content of the deliverable and must be emitted verbatim. The guidance around them
+> is in English.
 
 ## Contents
 
-- [7.1 章节结构](#71-章节结构)
-- [7.2 文档头部模板](#72-文档头部模板)
-- [注意事项](#注意事项)
-- [7.3 输出文件命名（用户产出目录，必遵循）](#73-输出文件命名用户产出目录必遵循)
-- [7.4 系统框图与流程图要点](#74-系统框图与流程图要点)
-- [7.5 脱敏要求](#75-脱敏要求)
-- [7.7 符号与公式体例（必遵）](#77-符号与公式体例必遵)
-- [定稿交付：Markdown + Word（必做）](#定稿交付markdown-word必做)
-- [7.6 交付回复：权利要求偏向点（建议交互，必做）](#76-交付回复权利要求偏向点建议交互必做)
+- [7.1 Chapter structure](#71-chapter-structure)
+- [7.2 Document header template](#72-document-header-template)
+- [7.3 Output file naming (user output directory, mandatory)](#73-output-file-naming-user-output-directory-mandatory)
+- [7.4 System block diagrams and flowcharts](#74-system-block-diagrams-and-flowcharts)
+- [7.5 De-identification requirements](#75-de-identification-requirements)
+- [7.7 Symbol and formula conventions (mandatory)](#77-symbol-and-formula-conventions-mandatory)
+- [Final delivery: Markdown + Word (mandatory)](#final-delivery-markdown--word-mandatory)
+- [7.6 Delivery reply: claim-emphasis prompt (interactive, mandatory)](#76-delivery-reply-claim-emphasis-prompt-interactive-mandatory)
 
+Detailed chapter examples and **mermaid** diagram templates live in
+**`template_reference.md`** in this directory.
 
-详细章节范例与 **mermaid** 图示模版见同目录 **`template_reference.md`**。
-
-## 7.1 章节结构
+## 7.1 Chapter structure
 
 ```
 1. 注意事项
@@ -35,13 +39,27 @@
 7. 六、其它（实施例、技术效果、参数示例）
 ```
 
-**第一章 1.1 撰写硬性要求**：在「按技术方向分类」的**每一条**现有技术（专利或文献）末尾或表格中，必须给出 **经核验的公开源 URL**（规范与示例见 `prior_art_search.md` 与 `template_reference.md` §1.1）。**国知局检索**（`EPUB_HITS_JSON`）中对该专利给出的 **`abstract` 非空时**：文中「技术方案 / 应用 / 局限」类表述**须以摘要理解为前提**（消化后重写，非整段粘贴），**禁止**与摘要明显矛盾或脱离摘要杜撰；详见 **`prior_art_search.md`**「`abstract` 必用」。
+**Hard requirement for chapter 1.1**: every prior-art item listed under "grouped by
+technical direction" (patent or paper) must carry a **verified public source URL**, at
+the end of the entry or in the table (conventions and examples in
+`prior_art_search.md` and `template_reference.md` §1.1). When the CNIPA search
+(`EPUB_HITS_JSON`) returns a **non-empty `abstract`** for that patent, the "technical
+solution / application / limitation" statements in the text **must be grounded in that
+abstract** — digested and rewritten, never pasted wholesale. Statements that plainly
+contradict the abstract, or that invent content the abstract does not support, are
+forbidden. See the "`abstract` is mandatory" section of **`prior_art_search.md`**.
 
-**禁止输出**：交底书正文中**不得**包含「自检清单」章节，例如检查项表格或带状态符号的清单列。自检见 `disclosure_self_check.md`，**内部执行**，不写入交付正文。
+**Do not emit**: the disclosure body must **not** contain a self-check section — no
+checklist tables, no status-symbol columns. Self-checking is described in
+`disclosure_self_check.md`, runs **internally**, and never reaches the delivered text.
 
-**禁止仓库/技能脚注**：交付用 Markdown **末尾不得**出现任何指向本技能或示例仓库的说明，例如「本文件为 `patent-disclosure-skill` 仓库内教学示例」「不构成任何法律或技术承诺」「虚构教学」「详见 `examples/`」等。正文**止于第六章及此前章节**；**不要**在文末追加斜体免责或仓库署名。
+**No repository or skill footers**: the delivered Markdown must **not** end with any
+note pointing at this skill or an example repository — no "this file is a teaching
+example in the `patent-disclosure-skill` repository", no "constitutes no legal or
+technical commitment", no "fictional teaching material", no "see `examples/`". The body
+**ends at chapter six**; do not append an italic disclaimer or a repository byline.
 
-## 7.2 文档头部模板
+## 7.2 Document header template
 
 ```markdown
 # 技术交底书
@@ -64,97 +82,172 @@
 （3）在与代理人沟通时，对于代理人咨询的技术问题，应给予回答并认真讲解，并且按要求及时正确地补充相应技术材料。
 ```
 
-## 7.3 输出文件命名（用户产出目录，必遵循）
+## 7.3 Output file naming (user output directory, mandatory)
 
-在用户目录（如 `outputs/{案件标识}/`）写入交底书 **Markdown / Word** 时，**主文件名须体现正文中的「案件名称」**，且**凡向用户落盘交付的定稿均须带时间戳后缀**（见下第 5 点），避免无区分度的固定名（如一律 `disclosure_draft.md`）。
+When writing the disclosure **Markdown / Word** into the user's directory (for example
+`outputs/{case-id}/`), the **main filename must reflect the "案件名称" (case name) in
+the body**, and **every finalized file delivered to disk must carry a timestamp suffix**
+(point 5 below). Avoid undifferentiated fixed names such as always writing
+`disclosure_draft.md`.
 
-1. **提取**：从 `**案件名称**：` 行取完整发明名称；去掉占位（如 `[待填写]`、`【待填写】`）、首尾空格。
-2. **规范化**：删除或替换 Windows 非法字符 `\ / : * ? " < > |` 与换行；连续空格可压为单个空格或删去（中文标题通常无空格亦可）。
-3. **长度**：文件名（不含扩展名）建议 **≤ 80 个字符**；超长则**截断**到约 80 字并保留语义完整（例如截在「方法及系统」等结尾词之前），勿用无意义随机串。
-4. **定稿命令**：`mermaid_render.py` 的 `-o` / `--docx` 须使用**同一主文件名**，且该主名**必须符合第 5 点**（**案件名 + `_` + 14 位时间戳**）。示例（案件名已按上文规范化、过长已截断时）：
+1. **Extract**: take the full invention name from the `**案件名称**：` line; strip
+   placeholders (`[待填写]`, `【待填写】`) and leading/trailing whitespace.
+2. **Normalize**: remove or replace the Windows-illegal characters `\ / : * ? " < > |`
+   and any newlines; collapse runs of spaces to one, or drop them (Chinese titles
+   generally need no spaces).
+3. **Length**: keep the filename (without extension) to **≤ 80 characters**; if it is
+   longer, **truncate** to roughly 80 while preserving a complete meaning (cut before a
+   closing phrase such as "方法及系统"). Never substitute a meaningless random string.
+4. **Finalization command**: `mermaid_render.py`'s `-o` / `--docx` must use the **same
+   main filename**, and that name **must satisfy point 5** (case name + `_` + a 14-digit
+   timestamp). Example, with the case name already normalized and truncated:
 
-   `python3 scripts/disclosure/mermaid_render.py -i "…草稿.md" -o "一种异构计算环境下基于资源画像与限频重排队的批任务调度方法及系统_20260408143025.md"`
+   `python3 scripts/disclosure/mermaid_render.py -i "…draft.md" -o "一种异构计算环境下基于资源画像与限频重排队的批任务调度方法及系统_20260408143025.md"`
 
-   默认同目录生成同名 `.docx`。过程性中间稿（仅自用、非交付）文件名可自定，但**最终交付**不得省略时间戳。
+   A matching `.docx` is generated in the same directory by default. Intermediate
+   working drafts (for your own use, not delivered) may use any filename, but the
+   **final delivery** must never omit the timestamp.
 
-5. **时间戳后缀（凡落盘交付必遵循）**：凡写入用户产出目录、作为**向用户交付**的技术交底书 **`.md` / `.docx`**，主文件名须为：
-   **`{§7.3 规范化案件名}_{YYYYMMDDHHmmss}.md`** 与同名 **`.docx`**。
-   - **首次定稿**与**迭代合并/纠正**适用**同一规则**；每次交付取**当次落盘时**的**本地时间** 14 位数字（年月日时分秒各 2 位，如 `20260408143025`）。
-   - **不要覆盖**已有交付文件；新一次交付即**新时间戳**、新文件名。用户**明确要求**覆盖某路径时从其意。
-   - **`mermaid_render.py`** 的 `-o` 与可选 `--docx` 须与上述主名一致。
-   - **例外**：用户书面指定文件名时从其意（仍建议保留时间戳以免混淆）。
+5. **Timestamp suffix (mandatory for every delivered file)**: any technical disclosure
+   **`.md` / `.docx`** written to the user's output directory **as a delivery** must use
+   the main filename **`{normalized case name per §7.3}_{YYYYMMDDHHmmss}.md`** plus the
+   matching **`.docx`**.
+   - The **same rule** applies to the **first finalization** and to every **merge or
+     correction iteration**. Each delivery takes the **local time at the moment of
+     writing** as 14 digits (two each for year, month, day, hour, minute, second — for
+     example `20260408143025`).
+   - **Never overwrite** an existing delivered file; a new delivery means a **new
+     timestamp** and a new filename. Honour an explicit user request to overwrite a
+     specific path.
+   - **`mermaid_render.py`**'s `-o` and optional `--docx` must match that main name.
+   - **Exception**: honour a filename the user specifies in writing (keeping the
+     timestamp is still recommended, to avoid confusion).
 
-Agent **落盘时**即采用上述命名，并在回复中写明路径，便于用户对照标题与磁盘文件。
+Use this naming **at the moment you write to disk**, and state the path in your reply so
+the user can match the title against the file.
 
-## 7.4 系统框图与流程图要点
+## 7.4 System block diagrams and flowcharts
 
-- **系统框图与流程图**均仅用 **fenced mermaid**（本地 `mmdc` 渲染，不依赖外网 PlantUML）；Word 中以 PNG 为准，**无需**再附 ASCII 文字框图
-- mermaid 内节点标签用简短中文/数字，避免 ①②③。可另写简短「流程说明」段落概括各步，**不得**用 ASCII 框线箭头代替图示
+- Both **system block diagrams and flowcharts** use **fenced mermaid** only (rendered
+  locally through `mmdc`, with no dependency on an external PlantUML service). The PNG
+  is authoritative in Word; **no** ASCII text diagram is needed alongside it.
+- Keep mermaid node labels short (Chinese text or numbers) and avoid ①②③. You may add a
+  short "flow description" paragraph summarizing the steps, but **never** substitute
+  ASCII box-and-arrow art for the diagram.
 
-## 7.5 脱敏要求
+## 7.5 De-identification requirements
 
-| 类型 | 脱敏方式 | 示例 |
+| Type | How to de-identify | Example |
 |------|----------|------|
-| 业务/行业 | 抽象为通用描述 | 「XX检测」→「多标签分类场景」 |
-| 具体分类 | 用 ABC 等替代 | 「类别1、类别2」→「分类A、分类B、分类C」 |
-| 具体数值 | 用范围或示例说明 | 「每日 N 人」→「每日一定规模」 |
-| 公司/产品 | 不出现具体名称 | 删除或替换为「某系统」 |
+| Business or industry | Abstract to a generic description | "XX inspection" → "a multi-label classification scenario" |
+| Specific categories | Replace with A, B, C | "category 1, category 2" → "class A, class B, class C" |
+| Specific values | Give a range or an illustrative figure | "N people per day" → "a certain daily scale" |
+| Company or product | Never name them | Delete, or replace with "a certain system" |
 
-## 7.7 符号与公式体例（必遵）
+## 7.7 Symbol and formula conventions (mandatory)
 
-撰写 **3.4.1**、**3.5** 及全文含 LaTeX 的段落时须遵循；正/反例与符号表示例见 **`template_reference.md` §3.4.1**。
+Follow these when writing **3.4.1**, **3.5**, and any passage containing LaTeX.
+Positive/negative examples and a symbol-table example are in
+**`template_reference.md` §3.4.1**.
 
-### 符号表先行
+### The symbol table comes first
 
-- 撰写 **3.4.1** 或全文含 LaTeX 时，**先写符号与变量定义**（可按（1）任务/对象下标、（2）节点/环境下标、（3）标量与向量分组），每项至少含：**符号、含义、下标含义（如 \(i\)=任务、\(j\)=节点）、量纲或取值范围**。
-- 其后公式、**3.5 参数表**、**第六章实施例**中出现的符号须与符号表 **同形、同义**。
-- **禁止同一字母多义**：例如任务侧权重用 \(b\)，节点侧饱和度应改用 \(g\)、\(h\) 等其它字母，勿任务/节点共用 \(b\) 表示不同物理量。
+- Before writing **3.4.1**, or any LaTeX elsewhere, **define symbols and variables
+  first** (optionally grouped as (1) task/object subscripts, (2) node/environment
+  subscripts, (3) scalars and vectors). Each entry needs at least: **symbol, meaning,
+  subscript meaning** (for example \(i\)=task, \(j\)=node), **and dimension or value range**.
+- Symbols appearing later in formulas, the **3.5 parameter table**, and the **chapter six
+  embodiments** must be **identical in form and meaning** to the symbol table.
+- **No letter may carry two meanings**: if task-side weight uses \(b\), node-side
+  saturation must use a different letter such as \(g\) or \(h\). Never let task and node
+  share \(b\) for different physical quantities.
 
-### 下标与上标
+### Subscripts and superscripts
 
-- **资源维度/类型标签**（cpu、mem、io、peak 等）一律写入 **下标**，维度名用 `\mathrm{cpu}`、`\mathrm{mem}` 等正体，例如 `b_{i,\mathrm{cpu}}`、`a_{j,\mathrm{mem}}`。
-- **禁止**用 `^{cpu}`、`^{mem}`、`^{io}` 等 **上标** 表示维度或字段名（易被读作幂次，亦不符合专利正文常见写法）。
-- **上标仅用于**：幂次、转置、序号、撇号类标记；**下标用于**对象编号与维度标签。
+- **Resource dimension and type labels** (cpu, mem, io, peak, …) always go in the
+  **subscript**, with the dimension name upright — `\mathrm{cpu}`, `\mathrm{mem}` — as in
+  `b_{i,\mathrm{cpu}}` and `a_{j,\mathrm{mem}}`.
+- **Never** use `^{cpu}`, `^{mem}`, `^{io}` and similar **superscripts** for a dimension
+  or field name: they read as exponents and do not match usual patent-body practice.
+- **Superscripts are only for** powers, transposes, indices, and prime-style marks;
+  **subscripts carry** object numbering and dimension labels.
 
-### LaTeX 分隔与写法（全文统一）
+### LaTeX delimiters and style (consistent throughout)
 
-- **行内公式**：全文统一 **`\(...\)`** 或 **`$...$`** 二选一，**不得混用**。
-- **块级公式**：全文统一 **`\[...\]`** 或 **`$$...$$`** 二选一，**不得混用**。
-- 比较符优先写 `\leq`、`\geq`（定稿工具可兼容 `\le`/`\ge`，正文仍推荐 `\leq`/`\geq`）。
-- 块级公式尽量 **单行写完**；需编号时用 `\tag{1}` 或正文写「式 (1)」，**全文择一**并保持体例一致。
-- 逻辑连接词（「且」「或」）优先写在公式 **外** 的中文叙述中；若必须写入公式内，用 `\land`/`\lor`，**避免** `\text{且}` 等复杂文本命令（定稿渲染易失败）。
+- **Inline formulas**: pick **`\(...\)`** or **`$...$`** for the whole document; **never mix**.
+- **Display formulas**: pick **`\[...\]`** or **`$$...$$`** for the whole document; **never mix**.
+- Prefer `\leq` and `\geq` for comparisons (the finalization tool also accepts
+  `\le`/`\ge`, but the body should use `\leq`/`\geq`).
+- Keep display formulas **on a single line** where possible. When numbering is needed, use
+  `\tag{1}` or write "式 (1)" in the body — **pick one** and stay consistent.
+- Put logical connectives ("and", "or") in the **prose outside** the formula. If one must
+  go inside, use `\land`/`\lor` and **avoid** complex text commands such as `\text{且}`,
+  which often fail to render at finalization.
 
-### 跨节一致
+### Cross-section consistency
 
-- **3.4.1 符号表**、正文首次定义式、**3.5「符号」列**、**第六章实施例** 四处须 **逐字同形**。
-- 修改任一处符号时，须同步核对上述各处及 3.3/3.4 文字叙述中的同名变量。
+- The **3.4.1 symbol table**, the first defining equation in the body, the **3.5 "符号"
+  column**, and the **chapter six embodiments** must all be **character-for-character identical**.
+- When you change a symbol anywhere, re-check all four places plus the prose in 3.3 and 3.4
+  that names the same variable.
 
 ---
 
-## 定稿交付：Markdown + Word（必做）
+## Final delivery: Markdown + Word (mandatory)
 
-**版本与覆盖**：凡交付均以 **§7.3 第 5 点**「**案件名 + 时间戳**」落盘，同目录下多文件即版本历史。**可选**：另存 `versions/` 手工快照非强制。
+**Versioning and overwrites**: every delivery is written with the **case name plus
+timestamp** from **§7.3 point 5**, so multiple files in one directory are the version
+history. Keeping manual snapshots in `versions/` is **optional**, not required.
 
-须**同时**交付：
+Deliver **both**:
 
-1. **Markdown**：定稿 `.md` **保留** `` ```mermaid`` 围栏源码，并含 ``<!-- ![图示](…png) -->`` 注释引用（由 `mermaid_render.py` 生成）。
-2. **Word**：对上一文件执行 `md_to_docx.py`，或使用一条命令：
+1. **Markdown**: the finalized `.md` **keeps** the `` ```mermaid `` fenced source and
+   carries `` <!-- ![diagram](…png) --> `` comment references (generated by `mermaid_render.py`).
+2. **Word**: run `md_to_docx.py` on that file, or use the single command:
 
-`python3 scripts/disclosure/mermaid_render.py -i <含图示的草稿.md> -o "<案件名_YYYYMMDDHHmmss>.md"`（默认在同目录生成**同名** `.docx`；可用 `--docx` 指定路径，`--no-docx` 跳过 Word。Word 失败时见终端提示的手动命令。）
+`python3 scripts/disclosure/mermaid_render.py -i <draft-with-diagrams.md> -o "<case-name_YYYYMMDDHHmmss>.md"`
+(generates the **matching** `.docx` in the same directory by default; `--docx` sets a
+path, `--no-docx` skips Word. When Word generation fails, the terminal prints the manual
+command.)
 
-（mermaid 依赖 Node/mmdc、`pip install -r requirements.txt` 见 `references/disclosure/tooling.md`。）
+(Mermaid needs Node and `mmdc`; see `references/disclosure/tooling.md` for
+`pip install -r requirements.txt`.)
 
-## 7.6 交付回复：权利要求偏向点（建议交互，必做）
+## 7.6 Delivery reply: claim-emphasis prompt (interactive, mandatory)
 
-每次向用户**交付**本技能产出的定稿（已写明 **`{案件名}_{YYYYMMDDHHmmss}.md` / `.docx` 路径**）时，在**同一条对话回复**中**追加**一段**仅供用户选用**的交互引导（**不得**写入交底书正文、不得出现在 `.md`/`.docx` 内）。
+Every time you **deliver** a finalized output of this skill to the user (having stated the
+**`{case-name}_{YYYYMMDDHHmmss}.md` / `.docx` paths**), **append** to the **same chat reply**
+a short interactive prompt that is **purely optional for the user**. It must **never** be
+written into the disclosure body, and never appear in the `.md` or `.docx`.
 
-**须交代清楚：**
+**Make these points clear:**
 
-1. 用户若希望对**第五章「技术关键点和欲保护点」**做更贴近**权利要求书撰写习惯**的强化，可**用一句话说明侧重点**。
-2. 承接方式：Agent **`Read`** **`iteration_context.md`**，再按 **`merger.md`** 以**当前交付稿为基准**合并，**另存**新时间戳 **`.md` / `.docx`**（§7.3 第 5 点），并维护 **`交底书修订对话记录.md`**。
-3. **禁止捏造偏向**：对话里提出的「可对举的两类侧重点」**必须**能从**当前定稿与上游已用材料**中推出——包括 Step 2 扫描文档、Step 3–4 已整理专利点、**第三至五章已写明的技术方案与保护点表述**；**不得**为了凑交互而编造本案未涉及的场景、模块或行业词。若全文仅有一条清晰保护主线，**只须忠实概括该主线**并询问是否改为更「方法/系统/流程步骤」或更「装置/模块」等**书式侧重**（仍须对应文中已有结构，不新增技术事实）。
-4. 在满足上条前提下，可给出**两组可对举的偏向**（用语须**摘编或概括**自正文已有概念，而非套用泛例）；句式可参考：
+1. If the user wants **chapter five ("技术关键点和欲保护点")** strengthened toward the
+   conventions of **claim drafting**, they can **state the emphasis in one sentence**.
+2. How you will follow up: the agent **`Read`s** **`iteration_context.md`**, then merges per
+   **`merger.md`** using **the current delivered draft as the baseline**, saves a **new
+   timestamped** **`.md` / `.docx`** (§7.3 point 5), and maintains **`交底书修订对话记录.md`**.
+3. **Never invent an emphasis**: the "two contrastable emphases" you offer **must** be
+   derivable from the **current finalized draft and the upstream material already used** —
+   the Step 2 scanned documents, the Step 3–4 patent points, and the **technical solutions
+   and protection points already written in chapters three to five**. Do **not** fabricate
+   scenarios, modules, or industry terms this case never touched, just to have something to
+   offer. If the document has only one clear line of protection, **summarize that line
+   faithfully** and ask whether to shift the **drafting emphasis** — more "method / system /
+   process step" or more "apparatus / module" — still corresponding to structures already in
+   the text, adding no new technical facts.
+4. Given the point above, you may offer **two contrastable emphases**, phrased as an
+   **excerpt or summary of concepts already in the body** rather than a generic example.
+   A usable sentence pattern:
 
-> 若您希望权利要求/保护点表述更偏「……」或更偏「……」（**二者均须与本稿已阐述的技术路线或保护点一致，仅为书式或强调重心之择**），请说明侧重点；我可按 **`iteration_context.md`** 与 **`merger.md`** 另存一版，对**第五章做权利要求书式强化**（无新材料时其它章节以衔接一致为前提，尽量保持既有结论）。
+> If you would like the claims or protection points to lean more toward "……" or more toward
+> "……" (**both must be consistent with the technical route and protection points this draft
+> already sets out; this is only a choice of drafting form or emphasis**), tell me the
+> emphasis and I can save another version per **`iteration_context.md`** and **`merger.md`**,
+> **strengthening chapter five toward claim-drafting form** (with no new material, other
+> chapters keep their existing conclusions as far as consistency allows).
 
-**合并 / 纠正迭代**若再次交付定稿，**仍须**附带本节同类引导（可缩短为 1～2 句，但须保留「第五章」「新时间戳」「iteration_context + merger」三要素之一或等效说明，且**仍遵守「不捏造」**）。
+**Merge and correction iterations** that deliver another finalized draft **must still** carry
+the same kind of prompt. It may shrink to one or two sentences, but must keep at least one of
+the three elements — "chapter five", "new timestamp", "iteration_context + merger" — or an
+equivalent statement, and must **still respect the no-fabrication rule**.

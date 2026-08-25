@@ -1,56 +1,75 @@
-# 项目文档扫描（Step 2）
+# Project Document Scanning (Step 2)
 
-## 目标
+## Goal
 
-按优先级扫描并提取**可专利化**内容。**根据当前项目结构调整扫描路径**。
+Scan by priority and extract **patentable** content. **Adjust the scan paths to the
+current project structure.**
 
-## 优先级表
+## Priority table
 
-| 优先级 | 文档类型 | 关注内容 |
+| Priority | Document type | What to look for |
 |--------|----------|----------|
-| 1 | 专利相关文档 | 专利点分析、已有交底书、专利申报建议、创新点汇总 |
-| 2 | 详细设计/方案文档 | 详细设计、方案讨论、流程图、完整流程、技术对比分析 |
-| 3 | 核心实现代码 | 算法与策略实现、业务逻辑与流程编排、数据处理与转换、规则引擎与决策逻辑、接口与集成设计、状态机与调度机制、性能优化与缓存策略、安全与权限控制等（依项目领域灵活识别） |
-| 4 | 系统设计文档 | 系统设计、架构说明、模块划分、数据流与控制流 |
+| 1 | Patent-related documents | Patent-point analyses, existing disclosures, filing recommendations, innovation summaries |
+| 2 | Detailed design and solution documents | Detailed designs, solution discussions, flowcharts, complete processes, technical comparisons |
+| 3 | Core implementation code | Algorithm and strategy implementations, business logic and flow orchestration, data processing and transformation, rule engines and decision logic, interface and integration design, state machines and scheduling, performance tuning and caching, security and access control (recognize flexibly by project domain) |
+| 4 | System design documents | System designs, architecture notes, module decomposition, data and control flow |
 
-## 扫描目标目录模版
+## Scan target directory template
 
-执行时按项目实际目录填写：
+Fill in the project's actual directories when running:
 
 ```
-[项目根目录]/
-├── [专利或文档目录]/     ← 专利点分析、交底书、申报建议
-├── [设计文档目录]/       ← 详细设计、方案讨论、流程图、技术对比
-├── [代码目录]/           ← 算法实现、业务逻辑、规则引擎、接口与集成、调度机制等
-└── [根目录]/             ← 系统设计、架构说明、模块与数据流
+[project root]/
+├── [patent or document directory]/   ← patent-point analyses, disclosures, filing recommendations
+├── [design document directory]/      ← detailed designs, solution discussions, flowcharts, comparisons
+├── [code directory]/                 ← algorithms, business logic, rule engines, interfaces, scheduling
+└── [root]/                           ← system design, architecture, modules and data flow
 ```
 
-## 执行提示
+## Execution notes
 
-- 大仓库先用搜索 / 语义检索定位关键文件，再精读。
-- 记录**引用路径或文件名**，便于在交底书中写「参见某设计」时脱敏表述。
-- 凡出现 **`.docx` / `.pptx`**，**必须**按下一节 **「Office 文档」** 先转 Markdown 再读，不可跳过或只扫纯文本而漏掉 Office。
+- In a large repository, locate key files with search or semantic retrieval first, then
+  read them closely.
+- Record the **reference path or filename**, so the disclosure can say "see a certain
+  design" in de-identified form.
+- Wherever **`.docx` / `.pptx`** appear, you **must** convert them to Markdown first per
+  the next section. Never skip them or scan only plain text and miss the Office files.
 
-## Office 文档（.docx / .pptx）：必先转换再读
+## Office documents (.docx / .pptx): convert before reading
 
-**格式**：脚本仅支持 OOXML（**`.docx` / `.pptx`**）。旧版 **`.doc` / `.ppt`** 须先在 Office / WPS 中**另存为**新格式后再走下列流程。
+**Formats**: the scripts support OOXML only (**`.docx` / `.pptx`**). Legacy **`.doc` /
+`.ppt`** must be re-saved to the new format in Office or WPS before this flow.
 
-Agent **不得**因「只能舒适读取文本」而**遗漏**项目内的 Word / PPT：**必须先转为 Markdown 再纳入扫描**，不能只扫 `.md` 与源码。
+The agent must **not** skip the project's Word and PowerPoint files just because plain
+text is easier to read: **convert them to Markdown and include them in the scan**. Do not
+scan only `.md` and source code.
 
-1. **发现**：在扫描目录内 **`Glob` 或列举** `*.docx`、`*.pptx`（含子目录，如 `docs/sample_*.docx`）。
-2. **转换（本技能脚本）**：在技能根目录或给出脚本绝对路径执行（路径按实际替换）：
+1. **Discover**: `Glob` or list `*.docx` and `*.pptx` inside the scan directories,
+   including subdirectories (for example `docs/sample_*.docx`).
+2. **Convert (with this skill's scripts)**: run from the skill root, or give the script's
+   absolute path (substitute the real paths):
 
    ```bash
-   python3 scripts/disclosure/docx_to_md.py -i "<路径>/<名>.docx" -o "<同目录或 docs>/<名>.md"
-   python3 scripts/disclosure/pptx_to_md.py -i "<路径>/<名>.pptx" -o "<同目录或 docs>/<名>.md"
+   python3 scripts/disclosure/docx_to_md.py -i "<path>/<name>.docx" -o "<same dir or docs>/<name>.md"
+   python3 scripts/disclosure/pptx_to_md.py -i "<path>/<name>.pptx" -o "<same dir or docs>/<name>.md"
    ```
 
-   需已 `pip install -r requirements.txt`。输出旁会生成 **`{md 主名}_media/`**，内为嵌入图，**以生成的 `.md` 正文与图片引用为扫描依据**。
-3. **再读**：**`Read`** 上述新生成的 `.md`（及必要时扫一眼 `_media` 文件名用于脱敏引用），与原有 `.md`、代码**同等对待**，摘要进专利点材料表。
-4. **解析重点**：表格、编号列表、**PPT 每页标题与正文**、**Word 修订区以外的正文**、**备注**（`pptx_to_md` 会写入「备注」小节）——均属可专利化叙述来源。
+   Requires `pip install -r requirements.txt`. A **`{md basename}_media/`** directory is
+   written alongside the output holding the embedded images; **scan the generated `.md`
+   body and its image references**.
+3. **Read**: **`Read`** the newly generated `.md` (and glance at the `_media` filenames
+   when you need them for de-identified references). Treat it **exactly like** the
+   existing `.md` files and source code, and summarize it into the patent-point material table.
+4. **Parsing focus**: tables, numbered lists, **each slide's title and body**, **the Word
+   body outside tracked-changes regions**, and **speaker notes** (`pptx_to_md` writes them
+   into a "备注" subsection). All are sources of patentable description.
 
-## 图片与裸图目录（跳过单独识图）
+## Images and bare image directories (skip standalone image recognition)
 
-- **`sample_assets/`** 等目录下的 **独立 `.png` / `.jpg` / `.webp` 等**：**不作为** Step 2 必须逐个打开、OCR 或描述的对象（与 Word/PPT 内嵌图**通常重复**时更不必重复读图）。
-- **例外**：用户**点名**某图片路径，或某图**未**出现在任何已转换 Office 的 `_media` 中且对专利点明显关键时，再按需处理。
-- Word/PPT 转换后，嵌入图已在 **`![](相对路径)`** 中体现，**以 Markdown 文本扫描为主**即可。
+- **Standalone `.png` / `.jpg` / `.webp` files** under directories such as
+  **`sample_assets/`** are **not** something Step 2 must open, OCR, or describe one by one
+  — especially when they duplicate images already embedded in Word or PowerPoint.
+- **Exceptions**: the user names a specific image path, or an image does **not** appear in
+  any converted Office file's `_media` directory and is clearly central to a patent point.
+- After Office conversion, embedded images already appear as **`![](relative path)`**, so
+  scanning the Markdown text is enough.

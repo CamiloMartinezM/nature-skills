@@ -1,7 +1,7 @@
 # Technical Disclosure
 
-Use this mode for Chinese patent mining and technical disclosure drafts
-(`技术交底书`), especially when the user asks for patent points, disclosure
+Use this mode for Chinese patent mining and technical disclosure drafts,
+especially when the user asks for patent points, disclosure
 materials for a patent attorney, prior-art comparison, or a Markdown/DOCX
 disclosure rather than a full formal application package.
 

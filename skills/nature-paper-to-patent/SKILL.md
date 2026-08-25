@@ -1,6 +1,6 @@
 ---
 name: nature-paper-to-patent
-description: Convert scientific papers, theses, technical reports, source code, figures, inventor notes, or research manuscripts into evidence-grounded Chinese invention patent drafts and attorney-facing technical disclosure materials. Use when an AI agent must mine patent points, draft or revise a Chinese technical disclosure (技术交底书), run prior-art comparison, convert Office project materials, map every claimed feature to source evidence, preserve core formulas as editable Office Math, generate claim-aligned flowcharts and methodology figures, compare a paper with an existing patent, audit support and consistency, or deliver Chinese DOCX patent/disclosure files.
+description: Convert scientific papers, theses, technical reports, source code, figures, inventor notes, or research manuscripts into evidence-grounded Chinese invention patent drafts and attorney-facing technical disclosure materials. Use when an AI agent must mine patent points, draft or revise a Chinese technical disclosure, run prior-art comparison, convert Office project materials, map every claimed feature to source evidence, preserve core formulas as editable Office Math, generate claim-aligned flowcharts and methodology figures, compare a paper with an existing patent, audit support and consistency, or deliver Chinese DOCX patent/disclosure files.
 ---
 
 # Paper to Chinese Patent
@@ -62,14 +62,17 @@ Agent-facing analysis may use the user's preferred language. Produce formal
 Chinese patent deliverables in Chinese when the task is a formal application
 package:
 
-- 权利要求书;
-- 说明书;
-- 说明书摘要;
-- 摘要附图;
+- Claims (权利要求书);
+- Description (说明书);
+- Abstract (说明书摘要);
+- Abstract drawing (摘要附图);
 - figure labels and descriptions.
 
+The bracketed Chinese names are the section headings CNIPA requires in the filed
+document; keep them verbatim in the deliverable.
+
 For `technical-disclosure` and `disclosure-iteration`, produce the Chinese
-technical disclosure (`技术交底书`) as timestamped Markdown plus matching DOCX,
+technical disclosure as timestamped Markdown plus matching DOCX,
 with Mermaid system/process diagrams rendered through `scripts/disclosure/`.
 
 For algorithmic inventions, retain source-supported core formulas, define every
