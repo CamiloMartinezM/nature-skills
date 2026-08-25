@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCES = ROOT / "skills"
 MIN_LINES = 100
-CONTENTS_RE = re.compile(r"^##\s+(?:Table of Contents|Contents|目录)\s*$", re.IGNORECASE)
+CONTENTS_RE = re.compile(r"^##\s+(?:Table of Contents|Contents)\s*$", re.IGNORECASE)
 H1_RE = re.compile(r"^\ufeff?#\s+\S")
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 

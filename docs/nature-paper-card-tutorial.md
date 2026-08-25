@@ -1,7 +1,5 @@
 # `nature-paper-card` Tutorial
 
-[中文](nature-paper-card-tutorial.md)
-
 ## What It Solves
 
 A conventional abstract summary reports what the authors claim. `nature-paper-card` also examines how the method works, which experiments support each central conclusion, where the conclusion boundaries lie, and which follow-up ideas are worth testing. It produces a reviewable Paper Card with fixed Sections 01–16.

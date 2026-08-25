@@ -502,36 +502,17 @@ Every new skill must include both `README.md` and `README_EN.md`. The README is 
 
 Basic rules:
 
-- The Chinese and English README files must be one-to-one mirrors: same heading count, same order, and same information points. Do not let the English page become a separate template.
-- Start with the skill name, language switch link, and one positioning sentence.
+- This fork is English-only: every skill ships exactly one `README.md`, written in English. Do not add a second language file.
+- Start with the skill name and one positioning sentence.
 - Use the base structure below by default; add optional sections only when they are genuinely needed.
 - Do not repeat repository installation instructions, author bios, changelogs, development history, full file trees, or long internal implementation details inside a single skill README.
 - Put complex rules, API parameters, long tutorials, script explanations, and template indexes in `references/`, `static/`, `scripts/`, or `SKILL.md`. Keep only navigational pointers in the README.
 - If the skill has visual assets, a small preview table is fine; do not turn the README into a large gallery or long technical manual.
 
-Chinese README base structure:
-
-```markdown
-# `nature-<topic>` 技能
-
-[English](README_EN.md)
-
-一句话说明这个技能的定位、主要任务和使用边界。
-
-## 适合用它做什么
-## 典型请求
-## 你需要提供
-## 产出
-## 边界
-## 相关技能
-```
-
-The English README must mirror it as:
+README base structure:
 
 ```markdown
 # `nature-<topic>` Skill
-
-[中文说明](README.md)
 
 One sentence describing the skill's role, main task, and usage boundary.
 
@@ -543,29 +524,24 @@ One sentence describing the skill's role, main task, and usage boundary.
 ## Related Skills
 ```
 
-Optional sections must be inserted in both languages and in the same order. Common optional sections:
+Add optional sections only when they are genuinely needed. Common optional sections:
 
-| Chinese Section | English Section | Use Case |
-|---|---|---|
-| `## 工作方式` | `## Workflow` | Explain the core workflow or routing behavior |
-| `## 运行和依赖` | `## Runtime and Dependencies` | Scripts, MCP services, API keys, local config, or external dependencies |
-| `## 示例预览` | `## Example Preview` | A few figures, screenshots, or visual assets are worth showing |
-| `## 内置参考` | `## Built-In References` | Point to `references/`, `assets/`, or demos |
-| `## 方法来源` | `## Method Sources` | Writing, review, or analysis rules come from specific sources |
-| `## 三种模式` | `## Three Modes` | The skill has clear compose/revise/hybrid-style modes |
-| `## 与 ... 的关系` | `## Relationship With ...` | The skill is easy to confuse with another skill and needs a division-of-labor note |
+| Section | Use Case |
+|---|---|
+| `## Workflow` | Explain the core workflow or routing behavior |
+| `## Runtime and Dependencies` | Scripts, MCP services, API keys, local config, or external dependencies |
+| `## Example Preview` | A few figures, screenshots, or visual assets are worth showing |
+| `## Built-In References` | Point to `references/`, `assets/`, or demos |
+| `## Method Sources` | Writing, review, or analysis rules come from specific sources |
+| `## Three Modes` | The skill has clear compose/revise/hybrid-style modes |
+| `## Relationship With ...` | The skill is easy to confuse with another skill and needs a division-of-labor note |
 
 Before submitting, run at least these README checks:
 
 ```bash
 python scripts/validate-readmes.py
+python scripts/validate-skill-index.py
 git diff --check
-for d in skills/nature-*; do
-  [ -f "$d/README.md" ] && [ -f "$d/README_EN.md" ] || continue
-  rg -q '^\[English\]\(README_EN\.md\)$' "$d/README.md"
-  rg -q '^\[中文说明\]\(README\.md\)$' "$d/README_EN.md"
-  test "$(rg -c '^## ' "$d/README.md")" = "$(rg -c '^## ' "$d/README_EN.md")"
-done
 ```
 
 **4. Record a usage tutorial**

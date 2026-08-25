@@ -26,7 +26,7 @@ EXCLUDED_LINK_DIRS = {"nature-shared", "nature-<topic>"}
 JSON_FILE_RE = re.compile(r"(^|/)package-lock\.json$|\.json$")
 TOML_FILE_RE = re.compile(r"\.toml$")
 REFERENCE_CONTENTS_RE = re.compile(
-    r"^##\s+(?:Table of Contents|Contents|目录)\s*$",
+    r"^##\s+(?:Table of Contents|Contents)\s*$",
     flags=re.IGNORECASE | re.MULTILINE,
 )
 MAX_REFERENCE_LINES_WITHOUT_CONTENTS = 100
