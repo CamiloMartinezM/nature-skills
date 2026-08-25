@@ -1,80 +1,110 @@
-# 提案内写作：在已立项本子框架内深化研究计划
+# Writing Inside an Approved Grant: Deepening a Plan Within a Funded Frame
 
-当用户在已立项项目框架下写研究计划——本子已批，不能改立意，但可以加深和细化执行方案。
+For a user writing a research plan inside an already-funded project: the grant is
+approved, its framing cannot change, but the execution plan can be deepened and
+made concrete.
 
-## 触发条件
+## Trigger conditions
 
-- 用户说"本子下来了""他们申请的，我需要按照本子写研究计划"
-- 用户不能分享完整本子（敏感材料），只能复制片段
-- 本子有固定章节结构、研究内容分块、明确的分工（你的课题 vs. 别人的课题）
-- 用户说"不要标新立异""不能改变立意"
+- The user says "the grant came through" or "they applied for it; I need to write the
+  research plan to match the grant"
+- The user cannot share the whole grant (sensitive material) and can only paste fragments
+- The grant has a fixed section structure, blocked-out research content, and an explicit
+  division of labour (your work package vs. someone else's)
+- The user says "do not strike out on your own" or "the framing cannot change"
 
-## 与 compose 模式的差异
+## Differences from compose mode
 
-| 维度 | 标准 compose | 提案内写作 |
+| Dimension | Standard compose | Writing inside an approved grant |
 |---|---|---|
-| 研究问题来源 | 从文献空白凝练 | 本子已给定，可深化但不可改写 |
-| 研究内容结构 | 自由设计 | 本子子内容固定，在本子框架内填充 |
-| 创新点 | 独立论证 | 作为自然组成嵌入，不另立旗帜 |
-| 科学张力 | 自建 narrative arc | 在本子已有张力基础上深化 |
-| 参考文献库 | 自由检索 | 本子已有文献 + 用户自有综述 |
-| 写作边界 | 用户定义 | 本子划定，超出需确认 |
+| Source of the research question | Distilled from a literature gap | Already given by the grant; deepen it, do not rewrite it |
+| Structure of research content | Freely designed | Grant sub-content is fixed; fill in within that frame |
+| Novelty | Argued independently | Embedded as a natural component, never flagged as a separate banner |
+| Scientific tension | Build your own narrative arc | Deepen the tension the grant already establishes |
+| Reference library | Free literature search | The grant's existing references plus the user's own review |
+| Writing boundary | Defined by the user | Drawn by the grant; going beyond it needs confirmation |
 
-## 信息接收阶段
+## Intake stage
 
-本子内容通常是片段式接收的（用户复制粘贴各节），需要：
+Grant content usually arrives in fragments as the user pastes each section, so:
 
-1. **先收全再分析**：确认收到摘要、研究现状（你的部分）、研究内容、研究目标、关键科学问题、研究方法、技术路线、创新点、预期成果后再开始规划
-2. **标注每条信息的来源位置**：摘要 → §0；研究内容 → §3.2.3；方法 → §4.1.4 等，方便后续引用
-3. **识别分工边界**：明确哪些内容属于其他工作包、哪些属于当前作者，避免越界
-4. **提取硬约束**：性能指标、禁用表述、材料或工况范围、格式要求
+1. **Collect everything before analysing**: confirm you have the abstract, state of the
+   art (your portion), research content, objectives, key scientific questions, methods,
+   technical route, novelty, and expected outcomes before starting to plan.
+2. **Record the source location of every item**: abstract → §0, research content →
+   §3.2.3, methods → §4.1.4, and so on, so you can cite them later.
+3. **Identify the division of labour**: be explicit about what belongs to other work
+   packages and what belongs to the current author, so you do not overstep.
+4. **Extract the hard constraints**: performance targets, banned phrasings, material or
+   operating-condition ranges, and formatting requirements.
 
-## 写作策略
+## Writing strategy
 
-### 1. 在本子框架内深化，不另起炉灶
+### 1. Deepen inside the grant's frame; do not start over
 
-- 研究内容编号与本子一致（如“3.2.3 (1) 关键变量”）
-- 使用本子已经定义的术语体系，不擅自更名或重新分组
-- 引用本子已有文献时标注"[n]"（对应本子参考文献编号）
-- 不在科学问题层面"超越"本子——本子的科学问题是团队的，你的是课题三的具体化
+- Keep research-content numbering identical to the grant (for example "3.2.3 (1) Key variables")
+- Use the terminology the grant already defines; do not rename or regroup on your own
+- When citing the grant's existing references, mark them "[n]" (matching the grant's
+  reference numbering)
+- Do not "surpass" the grant at the level of the scientific question — the grant's
+  scientific question belongs to the team; yours is the concrete form of work package three
 
-### 2. 加法放在执行层面
+### 2. Put your additions at the execution level
 
-本子通常在研究方案层面较空泛（"采用……等方法，研究……"），你的加法空间在：
-- **实验矩阵**：具体梯度、平行样数、温度点、时间点
-- **方法细节**：电极材料、电位参数、气氛配比、表征手段组合
-- **判断标准**：什么算成功、什么算失败、失败后怎么办
-- **独立执行策略**：不依赖其他课题尚未产出的数据
+Grants are usually vague at the research-plan level ("using methods such as …, study …").
+Your room to add is in:
+- **Experimental matrix**: concrete gradients, replicate counts, temperature points, time points
+- **Method detail**: electrode materials, potential parameters, atmosphere ratios,
+  combinations of characterization techniques
+- **Decision criteria**: what counts as success, what counts as failure, and what happens after a failure
+- **Independent execution strategy**: not depending on data other work packages have not produced yet
 
-### 3. 自己的武器自然嵌入
+### 3. Embed your own tools naturally
 
-你有而本子没有的方法，不要单独成章标新立异，而是：
-- 作为既有研究任务的一种候选手段嵌入
-- 作为效果评价或状态监测工具嵌入
-- 在技术路线中作为自然的方法组合出现
-- 用“参照既有方法，探索在目标体系中的适用性”而非“本研究首创”
+For a method you have that the grant does not, do not give it its own chapter as a
+novelty banner. Instead:
+- Embed it as one candidate technique within an existing research task
+- Embed it as an evaluation or state-monitoring tool
+- Let it appear as a natural method combination in the technical route
+- Write "following established methods, explore its applicability to the target system"
+  rather than "this work is the first to …"
 
-### 4. 独立执行策略必须有
+### 4. An independent execution strategy is mandatory
 
-如果本子包含多条并行主线，当前研究计划必须写明：
-- 输入样品或数据如何独立获得，不依赖其他工作包尚未产出的结果
-- 关键模型参数和边界条件从哪里获得
-- 实验或评价在哪个平台完成
-- 其他工作包数据产生后如何交叉验证，而不是把它们设为前置依赖
+If the grant contains several parallel main lines, the current research plan must state:
+- How input samples or data are obtained independently, without depending on results other
+  work packages have not produced yet
+- Where key model parameters and boundary conditions come from
+- Which platform the experiments or evaluations run on
+- How cross-validation happens once other work packages produce data, rather than
+  making those data a prerequisite
 
-## Foundation 文件注意事项
+## Notes on the foundation files
 
-- `01_research_canon.md` 需双重来源：文献事实 + **本子约束**（作为独立一节）
-- `02_evidence_table.md` 中标注哪些 claim 来自本子、哪些来自用户自有综述、哪些是推论
-- `03_argument_map.md` 的科学张力从本子已有空白出发，不另造张力
-- `04_section_contracts.md` 的研究内容编号与本子保持一致
-- `05_style_guide.md` 强调"不另立旗帜""不声称首创"
+- `01_research_canon.md` needs two sources: literature facts plus **grant constraints**
+  (as a separate section)
+- `02_evidence_table.md` should mark which claims come from the grant, which from the
+  user's own review, and which are inferences
+- `03_argument_map.md` takes its scientific tension from the gap the grant already
+  establishes, rather than manufacturing new tension
+- `04_section_contracts.md` keeps research-content numbering identical to the grant
+- `05_style_guide.md` stresses "no separate banner" and "no first-ever claims"
 
-## 常见陷阱
+## Common traps
 
-1. **把本子当文献综述用**：本子是项目申报书，不是发表的论文——引用时标注"（本子 §X.X）"，不要把它当已发表文献引用
-2. **越界到其他工作包**：不要在当前方案中替其他负责人设计实验或承诺交付
-3. **把假设写成结论**：本子中标记为“尚待验证”的路线，在研究计划中仍是待验证假设，不能写成“将建立”
-4. **忘记兜底**：探索性方法（如电化学纯化）必须有失败兜底方案
-5. **博士生不等于项目负责人，预期成果不照搬项目 KPI**：论文数、专利数或人员培养数可能是项目总指标，不一定适合作为个人研究计划的科学交付。优先写数据集、方法、工艺方案或判据等研究层面产出。
-6. **不可行的技术路径退出主线**：当证据表明某条路线不可行时，从核心目标和交付中删除或明确降级。是否在正文解释失败原因取决于文本目的；不得用额外文字把已否定路线包装成可交付主线。
+1. **Treating the grant as a literature review**: a grant is a funding application, not a
+   published paper — cite it as "(grant §X.X)" and never as published literature.
+2. **Overstepping into another work package**: do not design experiments or promise
+   deliverables on another lead's behalf inside this plan.
+3. **Writing a hypothesis as a conclusion**: a route the grant marks "yet to be verified"
+   is still an unverified hypothesis in the research plan and must not become "will establish".
+4. **Forgetting the fallback**: an exploratory method (electrochemical purification, say)
+   must have a failure fallback.
+5. **A PhD student is not the project lead, and expected outcomes are not the project KPI**:
+   paper counts, patent counts, or training numbers may be whole-project targets and are
+   not necessarily the right scientific deliverables for an individual research plan.
+   Prefer research-level outputs: datasets, methods, process plans, or decision criteria.
+6. **Infeasible technical routes leave the main line**: when the evidence shows a route is
+   not viable, delete it from the core objectives and deliverables, or downgrade it
+   explicitly. Whether to explain the failure in the body depends on the document's
+   purpose; never use extra prose to repackage a rejected route as a deliverable main line.

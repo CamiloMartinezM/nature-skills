@@ -51,7 +51,7 @@ The skill includes 20 references that are loaded on demand, covering:
 - Chinese research-writing cleanup, review architecture, and critical synthesis;
 - citation renumbering, revision handoffs, export and archival workflows, and a completed example.
 
-See the [reference index and loading conditions](SKILL.md#reference-文件索引) in `SKILL.md`. Load only the references required by the current task rather than injecting the entire set into context.
+See the [reference index and loading conditions](SKILL.md#reference-file-index) in `SKILL.md`. Load only the references required by the current task rather than injecting the entire set into context.
 
 ## Related Skills
 

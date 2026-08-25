@@ -13,7 +13,7 @@ Optional export:
 exports/proposal_final.pdf
 ```
 
-**.docx 必须用 python-docx 脚本生成，禁止用 pandoc**。pandoc 输出的 .docx 格式粗糙（标题蓝色、无中文字体、无段落格式），不可直接交付。使用 `scripts/build_proposal_docx.py`，该脚本实现以下格式：Times New Roman 12pt + 宋体，Heading 黑体或宋体加粗黑色，1.5 倍行距，四边 1 英寸页边距，表格 10pt 带网格。Load `pdf` only when PDF is requested.
+**Generate .docx with the python-docx script, never with pandoc.** Pandoc emits crude .docx formatting (blue headings, no CJK font fallback, no paragraph formatting) and is not deliverable as-is. Use `scripts/build_proposal_docx.py`, which produces: Times New Roman 12pt with a CJK fallback face, headings in bold black, 1.5 line spacing, 1-inch margins on all sides, and 10pt gridded tables. Load `pdf` only when PDF is requested.
 
 ## Pre-delivery checks
 
@@ -24,24 +24,24 @@ exports/proposal_final.pdf
 - Version name and date clear
 - Target threshold reached or remaining risks reported
 
-## docx 格式要求
+## docx formatting requirements
 
-pandoc 默认输出格式粗糙，正式提交版需用 python-docx 生成：
-- 标题：居中、Times New Roman + 宋体、18pt 加粗、黑色
-- Heading 1/2/3：Times New Roman + 宋体、16/14/12pt、加粗、黑色
-- 正文：Times New Roman + 宋体、12pt、1.5 倍行距、无首行缩进（西文论文风格）
-- 页边距：四边 1 英寸
-- 表格：10pt、Table Grid 样式
-- 代码块：Consolas 9pt
+Pandoc's default output is crude; generate the submission version with python-docx:
+- Title: centered, Times New Roman with CJK fallback, 18pt bold, black
+- Heading 1/2/3: Times New Roman with CJK fallback, 16/14/12pt, bold, black
+- Body: Times New Roman with CJK fallback, 12pt, 1.5 line spacing, no first-line indent
+- Margins: 1 inch on all sides
+- Tables: 10pt, Table Grid style
+- Code blocks: Consolas 9pt
 
-参考脚本：`scripts/build_proposal_docx.py`（解析 markdown → 格式化 docx）
+Reference script: `scripts/build_proposal_docx.py` (parses markdown -> formatted docx)
 
 ## Archive rule
 
 Before writing to an external archive, vault, or synced folder, ask for explicit approval:
 
 ```text
-是否归档到 <archive-root>/researchwrite/<project-slug>/？
+Archive to <archive-root>/researchwrite/<project-slug>/?
 ```
 
 Keep external archival outside the default pipeline unless the user explicitly requests it.

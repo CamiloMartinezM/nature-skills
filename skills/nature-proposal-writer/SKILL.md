@@ -9,144 +9,153 @@ metadata:
     related_skills: [brainstorming, professor, avoid-ai-writing, docx]
 ---
 
-# researchwrite — proposal-first 科研写作 pipeline
+# researchwrite — proposal-first research writing pipeline
 
-受 autonovel（状态机+打分）、professor（动态专家）、brainstorming（入口追问）、anti-AI-writing（语言清理）启发的科研写作状态机。**不是通用"帮我写论文"prompt。**
+A research-writing state machine inspired by autonovel (state machine + scoring),
+professor (dynamic specialists), brainstorming (intake questioning), and
+anti-AI-writing (language cleanup). **This is not a generic "write my paper" prompt.**
 
-`researchwrite` 是为兼容既有安装保留的触发名称，仓库目录名仍为
-`nature-proposal-writer`。不要在没有迁移方案时修改 frontmatter 名称。需要初始化模板、
-按条件加载参考资料或执行导出脚本时，先读取 `manifest.yaml`，只加载与当前条件匹配的路径。
+`researchwrite` is the trigger name kept for compatibility with existing installs;
+the repository directory is still `nature-proposal-writer`. Do not change the
+frontmatter name without a migration plan. When you need to initialize templates,
+conditionally load references, or run export scripts, read `manifest.yaml` first and
+load only the paths matching the current condition.
 
-## 核心原则
+## Core principles
 
-1. **证据先于文字** — 起草前必须建立或读取 `research_canon` 和 `evidence_table`
-2. **论证先于章节** — 写正文前必须完成 `argument_map`
-3. **契约先于段落** — 每节需要 purpose / allowed claims / forbidden claims / inputs / validation
-4. **范围先于完备** — 如果是分阶段写作，先锁定阶段边界
-5. **动态专家，不设固定池** — 用 `professor` 按失败模式召唤对应专家
-6. **内容先于语言** — 诊断科学逻辑后再做 anti-slop / 语言打磨
-7. **不自动升级事实** — 永远不把 "may indicate" 改成 "proves"，除非有证据支撑
-8. **删除胜于解释** — 当某主张不可行，直接删除。正文干净，解释留给答辩
-9. **该停就停** — 平台期、专家冲突、证据缺失是停止理由，不是润色理由
+1. **Evidence before prose** — establish or read `research_canon` and `evidence_table` before drafting
+2. **Argument before sections** — finish `argument_map` before writing body text
+3. **Contracts before paragraphs** — every section needs purpose / allowed claims / forbidden claims / inputs / validation
+4. **Scope before completeness** — for staged writing, lock the stage boundary first
+5. **Dynamic specialists, no fixed pool** — summon the matching specialist via `professor` by failure mode
+6. **Content before language** — diagnose the scientific logic before any anti-slop or language polish
+7. **Never auto-upgrade a fact** — never turn "may indicate" into "proves" without supporting evidence
+8. **Deleting beats explaining** — when a claim is untenable, delete it. Keep the body clean and leave the explanation for the defence
+9. **Stop when you should** — a plateau, a specialist conflict, or missing evidence is a reason to stop, not a reason to polish
 
-## 模式分派
+## Mode dispatch
 
-| 输入 | 模式 |
+| Input | Mode |
 |---|---|
-| 题目、方向、模糊想法 | `compose` — 加载 `references/compose-mode.md` |
-| 已有段落/章节/完整 proposal | `revise` — 加载 `references/revise-mode.md` |
-| 已有草稿 + 扩写/补写/重构 | `hybrid` — 加载 `references/hybrid-mode.md` |
+| A topic, a direction, a vague idea | `compose` — load `references/compose-mode.md` |
+| An existing paragraph, section, or complete proposal | `revise` — load `references/revise-mode.md` |
+| An existing draft plus expansion, infill, or restructuring | `hybrid` — load `references/hybrid-mode.md` |
 
-模糊时推断默认模式。只在选择会改变工作流时才问用户。
+Infer the default mode when it is ambiguous. Ask the user only when the choice
+changes the workflow.
 
-## 项目结构
+## Project structure
 
-**工作目录**：`<outputs>/researchwrite/<project-slug>/`
+**Working directory**: `<outputs>/researchwrite/<project-slug>/`
 
-**标准文件**：
+**Standard files**:
 
 ```
-00_scope.md              写作任务边界
-01_research_canon.md     硬事实和约束
-02_evidence_table.md      claim → evidence 映射表
-03_argument_map.md        论证架构
-04_section_contracts.md   每节的 purpose / inputs / allowed & forbidden claims
-05_style_guide.md         风格、术语、禁用表达
-state.json                项目状态（mode、round、scores、technical_debts）
-sources/                  用户材料、文献、数据
-drafts/                   草稿和分节文件
-revision_briefs/          修订简报
-qa_logs/                  诊断、专家审查、anti-slop、打分记录
-exports/                  最终输出（.md + .docx）
+00_scope.md              writing-task boundary
+01_research_canon.md     hard facts and constraints
+02_evidence_table.md     claim -> evidence mapping
+03_argument_map.md       argument architecture
+04_section_contracts.md  per-section purpose / inputs / allowed & forbidden claims
+05_style_guide.md        style, terminology, banned expressions
+state.json               project state (mode, round, scores, technical_debts)
+sources/                 user material, literature, data
+drafts/                  drafts and per-section files
+revision_briefs/         revision briefs
+qa_logs/                 diagnosis, specialist review, anti-slop, and scoring records
+exports/                 final output (.md + .docx)
 ```
 
-新建项目时按 `manifest.yaml` 的 `templates.on_demand` 路由从 `templates/` 取空模板。
-`references/worked-example-quaternary-proposal.md` 提供了基于通用材料科学领域的完整填写示例。
+When creating a project, take blank templates from `templates/` through the
+`templates.on_demand` routing in `manifest.yaml`.
+`references/worked-example-quaternary-proposal.md` gives a complete filled-in example
+grounded in a general materials-science setting.
 
-## Reference 文件索引
+## Reference file index
 
-完整 reference 按任务需要加载，不要一次性注入全部文件：
+Load references as the task needs them; never inject every file at once:
 
-| Reference | 加载时机 |
+| Reference | Load when |
 |---|---|
-| `references/compose-mode.md` | 模式 = compose（9 步流程） |
-| `references/revise-mode.md` | 模式 = revise（9 步流程） |
-| `references/hybrid-mode.md` | 模式 = hybrid |
-| `references/evaluation-rubric.md` | 使用 8 维 × 4 锚点评分体系时 |
-| `references/research-anti-slop.md` | 清理中文 proposal 的模板化和空泛表达时 |
-| `references/chinese-review-writing-style.md` | 撰写或修订中文综述时 |
-| `references/stopping-rules.md` | 判断继续迭代、拆分范围或停止时 |
-| `references/professor-dispatch.md` | 按失败模式分派动态专家时 |
-| `references/foundation-files.md` | 建立或修复 foundation 五文件时 |
-| `references/project-structure.md` | 初始化项目目录或维护 `state.json` 时 |
-| `references/export-archive.md` | 导出和归档 `.md` / `.docx` 时 |
-| `references/partial-proposal-scope.md` | 分阶段写作并防止范围蔓延时 |
-| `references/ref-renumbering-cascade.md` | 处理参考文献增删和编号级联时 |
-| `references/review-paper-framework.md` | 设计综述论文框架时 |
-| `references/review-critique-methodology.md` | 建立综述的批判性分析时 |
-| `references/validation-checklist.md` | 自动检查主张、引用、编号和可复现性时 |
-| `references/gpt-handoff-revision-brief.md` | 生成跨 agent 修订交接简报时 |
-| `references/within-approved-proposal.md` | 在已批准的 proposal 框架内扩写时 |
-| `references/worked-example-quaternary-proposal.md` | 需要查看完整 foundation 文件填写示例时 |
-| `references/降承诺提案模式.md` | 证据不足，需要降低承诺强度时 |
+| `references/compose-mode.md` | mode = compose (9-step flow) |
+| `references/revise-mode.md` | mode = revise (9-step flow) |
+| `references/hybrid-mode.md` | mode = hybrid |
+| `references/evaluation-rubric.md` | using the 8-dimension x 4-anchor scoring system |
+| `references/research-anti-slop.md` | clearing templated and empty phrasing out of a proposal |
+| `references/review-writing-style.md` | drafting or revising a review article |
+| `references/stopping-rules.md` | deciding whether to iterate, split scope, or stop |
+| `references/professor-dispatch.md` | dispatching dynamic specialists by failure mode |
+| `references/foundation-files.md` | building or repairing the five foundation files |
+| `references/project-structure.md` | initializing the project directory or maintaining `state.json` |
+| `references/export-archive.md` | exporting and archiving `.md` / `.docx` |
+| `references/partial-proposal-scope.md` | staged writing, guarding against scope creep |
+| `references/ref-renumbering-cascade.md` | handling reference additions, removals, and number cascades |
+| `references/review-paper-framework.md` | designing a review-paper framework |
+| `references/review-critique-methodology.md` | building the critical analysis of a review |
+| `references/validation-checklist.md` | auto-checking claims, citations, numbering, and reproducibility |
+| `references/gpt-handoff-revision-brief.md` | producing a cross-agent revision handoff brief |
+| `references/within-approved-proposal.md` | expanding text inside an already approved proposal |
+| `references/worked-example-quaternary-proposal.md` | needing a complete foundation-file example |
+| `references/de-commit-pattern.md` | evidence is insufficient and commitment strength must be lowered |
 
-## 运行交付
+## Run deliverables
 
-每次运行结束时输出：
+At the end of every run, output:
 
-1. 当前文件路径或修订后文本
-2. 当前分数/状态
-3. 剩余风险
-4. 一条建议的下一步
+1. The current file path or the revised text
+2. The current score or status
+3. Remaining risks
+4. One suggested next step
 
-## QA Mode — 四层质量保障 Pipeline
+## QA Mode — the four-layer quality pipeline
 
-当用户说"审查这段/跑 QA/检查方案/过 pipeline"时，进入 QA 模式。
+Enter QA mode when the user says "review this passage", "run QA", "check the plan",
+or "put it through the pipeline".
 
-### 情境挡位
+### Context tiers
 
-| 挡位 | 适用场景 | 阈值 |
+| Tier | Applies to | Threshold |
 |------|---------|------|
-| `paper` | 投稿论文 | 7.0 |
-| `proposal` | 研究方案/开题 | 7.0 |
-| `internal` | 内部汇报/周报 | 5.0 |
-| `quick` | 快速扫读 | 无 |
+| `paper` | A manuscript for submission | 7.0 |
+| `proposal` | A research plan or opening report | 7.0 |
+| `internal` | An internal report or weekly update | 5.0 |
+| `quick` | A fast skim | none |
 
-### Pipeline 顺序（先内容后语言）
+### Pipeline order (content before language)
 
 ```
-Gate 2: professor Convener（内容层）
-  ├── 论文 → 方法论专家 + 领域专家
-  ├── proposal → 可行性专家 + 创新性专家
-  └── 文献综述 → 覆盖面专家 + 批判深度专家
+Gate 2: professor Convener (content layer)
+  ├── paper       -> methodology specialist + domain specialist
+  ├── proposal    -> feasibility specialist + novelty specialist
+  └── review      -> coverage specialist + critical-depth specialist
   │
   ▼
-Gate 1: avoid-ai-writing 模式 detect-only
-  └── 只对英文有效，中文跳过或降级为手工扫读
+Gate 1: avoid-ai-writing in detect-only mode
   │
   ▼
-Gate 3: auto-validation（格式/完整性层）
-  └── 每个 claim 有 citation？方法可复现？编号连续？
+Gate 3: auto-validation (format and completeness layer)
+  └── Does every claim carry a citation? Is the method reproducible? Is the numbering continuous?
   │
   ▼
-Gate 4: 评分阈值（分维度打分）
-  ├── 总分≥阈值 → 通过 ✅
-  └── 总分<阈值 → 按低分维度定向回退（不超过 3 轮）
+Gate 4: score threshold (scored per dimension)
+  ├── total >= threshold -> pass ✅
+  └── total <  threshold -> targeted rollback on the low-scoring dimensions (at most 3 rounds)
 ```
 
-**Gate 2 在 Gate 1 之前** — 避免改了句子后被专家打回重写。
+**Gate 2 runs before Gate 1** — so a specialist does not send back sentences you have
+already rewritten.
 
-### 使用方法
+### How to use it
 
 ```
-用户: "用 researchwrite 审查这段 discussion，paper 挡位"
-  → 自动走 Gate 2 → Gate 1 → Gate 3 → Gate 4
-  → 返回审查报告 + 定向修改建议
+User: "Use researchwrite to review this discussion, paper tier"
+  -> runs Gate 2 -> Gate 1 -> Gate 3 -> Gate 4
+  -> returns a review report plus targeted revision suggestions
 
-用户: "快速扫一下这个邮件"
-  → 走 quick 挡位，只标记 P0 问题
+User: "Give this email a quick scan"
+  -> runs the quick tier and flags only P0 problems
 ```
 
-## 配置你的研究域
+## Configuring your research domain
 
-首次使用告诉 agent 你的研究背景，agent 会调用 `professor` 建立领域专家知识。后续写作中专家审查会基于你的领域。
+On first use, tell the agent your research background; it calls `professor` to build
+domain-specialist knowledge. Specialist review in later writing is grounded in that domain.

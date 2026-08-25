@@ -68,7 +68,7 @@ Score each dimension on a 1-10 scale, then report per-dimension scores alongside
 ### D6: Overstatement and Over-Extrapolation
 
 **What to check**:
-- Absolute or superlative language: "most", "best", "first", "only", "always", "never", "唯一", "最", "首次"
+- Absolute or superlative language: "most", "best", "first", "only", "always", "never"
 - Claims that exceed the evidence base cited (e.g., one study positioned as representing the whole field)
 - Overly precise quantitative claims without qualifiers: error bars, condition ranges, applicability limits
 - **Red flag**: Author's narrative commitment drives stronger claims than the data support.

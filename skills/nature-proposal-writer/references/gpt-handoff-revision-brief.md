@@ -1,44 +1,44 @@
-# GPT 改稿交接模式
+# GPT Revision Handoff Pattern
 
-当用户使用外部 LLM（GPT/Codex 等）进行 proposal 修订时，用本模板生成结构化修改指令。
+Use this template to produce structured revision instructions when the user revises a proposal with an external LLM (GPT, Codex, and similar).
 
-## 使用时机
+## When to use it
 
-- 用户说“让 GPT 去改”或“交给 Codex”
-- proposal 审查完成后需要将修改点整理为独立指令文件
-- 需要向外部 LLM 提供：任务书 + 原稿 + 修改指令 三件套
+- The user says "have GPT revise it" or "hand it to Codex"
+- The proposal review is finished and the revision points need collecting into a standalone instruction file
+- The external LLM needs the full set: task brief + original draft + revision instructions
 
-## 指令文件结构
+## Instruction file structure
 
 ```
-# 项目名 — 修订要点（给 GPT 的修改指令）
-> 基于 [日期] 多轮讨论 + professor 审查结论
+# <Project name> — Revision points (instructions for GPT)
+> Based on the [date] discussion rounds and the professor review conclusions
 
-## 一、核心定位调整
-[一句话新定位，原定位 → 新定位]
+## 1. Core positioning change
+[One-sentence new positioning: old positioning -> new positioning]
 
-## 二–N、逐条修改要点
-[按 P0/P1/P2 优先级排序]
-每条包含：原稿问题 → 改为 → 具体位置
+## 2–N. Revision points, one by one
+[Ordered by P0/P1/P2 priority]
+Each item contains: problem in the draft -> change to -> exact location
 
-## 末、最终主线句
-[替换原稿的定位段]
+## Last. Final main-line sentence
+[Replaces the draft's positioning paragraph]
 ```
 
-## 原则
+## Principles
 
-- **P0 先于 P1**：GPT 按优先级顺序修改
-- **给出具体位置**：指明 § 编号和原稿表述，不让 GPT 自己找
-- **给出替换文本**：不确定的地方写方向，确定的地方写原句
-- **标注"不动"**：明确告诉 GPT 哪些结构和表述保持不变
-- **三件套缺一不可**：任务书摘要 + 原稿 + 修改指令
+- **P0 before P1**: GPT revises in priority order
+- **Give the exact location**: name the § number and the original wording; do not make GPT hunt for it
+- **Give replacement text**: give a direction where you are unsure, and the exact sentence where you are not
+- **Mark what stays**: tell GPT explicitly which structures and phrasings must not change
+- **All three parts are required**: task-brief summary + original draft + revision instructions
 
-## 文件命名
+## File naming
 
-`revision_briefs/GPT修改指令_YYYY-MM-DD.md`
+`revision_briefs/gpt-revision-instructions_YYYY-MM-DD.md`
 
-## 交付检查
+## Delivery checks
 
-- 修订指令不依赖当前会话中的隐含上下文。
-- 所有 P0/P1 项都有原稿位置和验收标准。
-- 任务书摘要、原稿和修改指令中的术语与版本保持一致。
+- The revision instructions depend on no implicit context from the current session.
+- Every P0 and P1 item carries a draft location and an acceptance criterion.
+- Terminology and version are consistent across the task-brief summary, the draft, and the instructions.

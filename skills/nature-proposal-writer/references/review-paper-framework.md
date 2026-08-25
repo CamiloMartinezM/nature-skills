@@ -127,9 +127,9 @@ Rules:
 - Inspect every figure for scientific, typographic, and citation accuracy.
 - Place a figure near the paragraph where it is first interpreted.
 
-## Phase 9: Chinese review style
+## Phase 9: Review writing style
 
-Load `references/chinese-review-writing-style.md`. In particular:
+Load `references/review-writing-style.md`. In particular:
 
 - keep one analytical point per paragraph;
 - replace filler transitions with explicit logical relations;

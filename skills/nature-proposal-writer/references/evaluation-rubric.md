@@ -4,12 +4,12 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 
 ## Contents
 
-- [Dimensions 1-4: Problem, tension, evidence, and logic](#1-研究问题清晰度--does-the-text-clearly-state-the-problem)
-- [Dimensions 5-8: Feasibility, novelty, risk, and language](#5-方法可行性--concrete-enough-to-reproduce-or-challenge)
+- [Dimensions 1-4: Problem, tension, evidence, and logic](#1-problem-clarity--does-the-text-clearly-state-the-problem)
+- [Dimensions 5-8: Feasibility, novelty, risk, and language](#5-method-feasibility--concrete-enough-to-reproduce-or-challenge)
 - [Scoring procedure](#scoring-procedure)
 - [Thresholds](#thresholds)
 
-## 1. 研究问题清晰度 — Does the text clearly state the problem?
+## 1. Problem clarity — Does the text clearly state the problem?
 
 | Score | Anchor |
 |---|---|
@@ -18,9 +18,9 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 | 7 | Question stated explicitly, but embedded in background section rather than standing alone. |
 | 9 | Question stated in a dedicated section; precise and falsifiable. |
 
-**Common fix**: Extract the core question into a standalone "科学问题" paragraph or section.
+**Common fix**: Extract the core question into a standalone "Scientific question" paragraph or section.
 
-## 2. 科学张力 — Known → unknown → why the gap matters
+## 2. Scientific tension — Known → unknown → why the gap matters
 
 | Score | Anchor |
 |---|---|
@@ -29,7 +29,7 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 | 7 | Gap clearly stated with partial motivation; the consequence of filling the gap is implied but not explicit. |
 | 9 | Gap is a genuine contradiction or engineering constraint (e.g., improving one target property invalidates the established control route). Reader can see why the tension matters. |
 
-## 3. 证据匹配 — Claims backed, hypotheses flagged
+## 3. Evidence match — Claims backed, hypotheses flagged
 
 | Score | Anchor |
 |---|---|
@@ -40,7 +40,7 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 
 **Red flags**: simulation/model results reported to 3+ significant figures; figure data cited without acknowledging it needs experimental verification.
 
-## 4. 逻辑链 — Background → gap → question → objectives → methods → outcomes
+## 4. Logic chain — Background → gap → question → objectives → methods → outcomes
 
 | Score | Anchor |
 |---|---|
@@ -49,7 +49,7 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 | 7 | Chain is coherent end-to-end. At least one sub-chain is exceptionally tight (e.g., a specific problem → a specific method designed to address it). |
 | 9 | Every objective maps to a method, every method to an expected outcome. No orphaned objectives or untethered methods. |
 
-## 5. 方法可行性 — Concrete enough to reproduce or challenge
+## 5. Method feasibility — Concrete enough to reproduce or challenge
 
 | Score | Anchor |
 |---|---|
@@ -60,7 +60,7 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 
 **Common pitfall**: "take sample, then add metal coupon, then re-heat" — if atmosphere control during the intermediate step is not described, flag it.
 
-## 6. 创新性 — Specific contribution, not slogan
+## 6. Novelty — Specific contribution, not slogan
 
 | Score | Anchor |
 |---|---|
@@ -69,7 +69,7 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 | 7 | Contribution is specific and motivated (e.g., "establishing whether treatment A can replace treatment B under the target operating conditions"). Innovation is implicit in the argument chain rather than listed as bullet points. |
 | 9 | Contribution is explicit, specific, and novel enough that a reviewer can immediately place it relative to the literature. |
 
-## 7. 风险边界 — Uncertainty, alternatives, and limitations acknowledged
+## 7. Risk boundaries — Uncertainty, alternatives, and limitations acknowledged
 
 | Score | Anchor |
 |---|---|
@@ -78,11 +78,11 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 | 7 | Conditional outcome logic present ("if X, then Y; if not, then Z"). Backup paths identified for key uncertain steps. |
 | 9 | Decision tree for major uncertainties; explicit "if all candidates fail" fallback; abnormal-condition handling protocol described. |
 
-## 8. 语言质量 — Clear, non-template, free of unsupported intensifiers
+## 8. Language quality — Clear, non-template, free of unsupported intensifiers
 
 | Score | Anchor |
 |---|---|
-| 3 | Dense anti-patterns: 具有重要意义, 填补空白, 显著, 系统, 首先/其次/再次 scaffolding, background too broad. |
+| 3 | Dense anti-patterns: "of major significance", "fills a gap", unsupported "significantly"/"systematically", first/second/third scaffolding, background too broad. |
 | 5 | Some anti-patterns present; sentences overly long (>100 characters); expected-outcomes section bloated relative to methods. |
 | 7 | Minimal anti-patterns. Literature citations contextualized, not listed. Long sentences exist but are readable. |
 | 9 | No detectable anti-patterns. Prose is efficient, precise, and domain-appropriate. |
@@ -98,10 +98,10 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 ## Thresholds
 
 ```text
-< 6.0    不可交付，必须重构
-6.0-7.0  内部草稿
-7.0-8.0  可给导师看
-> 8.0    正式版本打磨
+< 6.0    Not deliverable; must be restructured
+6.0-7.0  Internal draft
+7.0-8.0  Ready to show a supervisor
+> 8.0    Polish toward the formal version
 ```
 
 Stage thresholds:
