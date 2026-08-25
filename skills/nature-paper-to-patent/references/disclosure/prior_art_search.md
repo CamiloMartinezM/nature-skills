@@ -1,29 +1,52 @@
-# 联网检索查新（Step 5）
+# Online Prior-Art Search (Step 5)
+
+> Search terms and the "检索说明" example stay in Chinese: they are query strings sent to
+> a Chinese database, and text that is emitted verbatim into the Chinese deliverable.
 
 ## Contents
 
-- [必做时机](#必做时机)
-- [检索渠道（优先国知局公布公告站，再降级 WebSearch）](#检索渠道优先国知局公布公告站再降级-websearch)
-- [分析要求](#分析要求)
-- [记录习惯](#记录习惯)
+- [When it is mandatory](#when-it-is-mandatory)
+- [Search channels (CNIPA gazette first, WebSearch as fallback)](#search-channels-cnipa-gazette-first-websearch-as-fallback)
+- [Analysis requirements](#analysis-requirements)
+- [Note-taking habits](#note-taking-habits)
 
+## When it is mandatory
 
-## 必做时机
+Run it **before or during** generation of the full disclosure. The search conclusions go
+into chapter one **1.1 现有技术** and the **differentiation argument** against this case.
 
-生成交底书全文**之前或生成过程中**必须执行；检索结论写入第一章 **1.1 现有技术** 及与本案的**区别论述**。
+## Search channels (**CNIPA gazette first, WebSearch as fallback**)
 
-## 检索渠道（**优先国知局公布公告站，再降级 WebSearch**）
+### A. China patent publication gazette (**preferred**, official site)
 
-### A. 中国专利公布公告（**优先**，官方站点）
+1. **Site**: [CNIPA China Patent Publication Gazette](http://epub.cnipa.gov.cn/) (**only** `epub.cnipa.gov.cn`).
+2. **Tool** (this skill's `scripts/disclosure/`): **`cnipa_epub_search.py`** — performs the
+   gazette search and result parsing in **one step** (Playwright gets past the site WAF).
+   Result-page HTML is **processed in memory and never written to disk**. On success the
+   terminal shows **`EPUB_NOTE:`** (ASCII, for example `html_bytes=… disk=0`) and a single
+   **`EPUB_HITS_JSON:`** line (a JSON array of title, publication number, link,
+   **`abstract`**, and more).
+3. **CNIPA search terms (mandatory at generation time, before assembling the Bash command)**
 
-1. **站点**：[国家知识产权局 中国专利公布公告](http://epub.cnipa.gov.cn/)（**仅** `epub.cnipa.gov.cn`）。
-2. **工具**（本技能 `scripts/disclosure/`）：**`cnipa_epub_search.py`** —— **一步**完成公布站检索与结果解析（Playwright 过站点 WAF）；结果页 HTML **仅在内存中处理，不落盘**。成功时终端含 **`EPUB_NOTE:`**（ASCII，如 `html_bytes=… disk=0`）与 **`EPUB_HITS_JSON:`** 一行（JSON 数组：标题、公开号、链接、**`abstract`** 等）。
-3. **国知局检索词（生成阶段必做，须在拼 Bash 之前完成）**
-
-   - **拆分责任在 Agent**：在**生成/构造命令阶段**，从本案技术方案、专利点或用户主题中归纳 **2～8 个与方案相关度高的检索单位**，**仅用 ASCII 空格分隔**，再写入 `cnipa_epub_search.py` 的参数。每一单位宜为 **有检索意义的语义块**，例如：**专业术语**、**名词短语**、**名动组合（如「批量调度」「异构调度」）**、**业内固定搭配**；**不要**拆成过碎的单字、泛义双字（如单独 `检索`、`增强`、`系统`、`方法` 等泛词），也**不要**把无关联词硬凑成一串。
-   - **禁止**把**无空格的一整句长中文**当作**唯一**参数（例如不要：`".../cnipa_epub_search.py" "知识库检索增强大语言模型"`）。长串在公布站单框内易被当作整句 AND，**极易 0 条**。
-   - **Agent 执行时**：**每一轮 `Bash` 只传一个**检索单位（一个词块一句参数）；**2～8 个单位须对应 2～8 次**独立调用，**禁止**在一次工具调用里把多个词块同时作为多个 argv 传给 `cnipa_epub_search.py`（脚本虽支持多词单次进程内合并，**仅供本地/人工**；Agent 为控时、降单次 Playwright 链路与 IDE/终端超时风险，**必须**拆进程）。
-   - 示意（须按本案替换；**三次调用、每次一词**）：
+   - **Splitting is the agent's job**: while **generating or constructing the command**,
+     distil **2–8 search units** highly relevant to this case from its technical solution,
+     patent points, or the user's topic. Separate them with **ASCII spaces only**, then pass
+     them to `cnipa_epub_search.py`. Each unit should be a **semantically meaningful block**:
+     a technical term, a noun phrase, a verb-noun compound (「批量调度」, 「异构调度」), or a
+     fixed industry collocation. **Do not** split into over-fine single characters or vague
+     two-character generics (`检索`, `增强`, `系统`, `方法` on their own), and **do not** stitch
+     unrelated words into one string.
+   - **Never** pass **one long space-free Chinese sentence** as the **only** argument (for
+     example, do not write `".../cnipa_epub_search.py" "知识库检索增强大语言模型"`). In the
+     gazette's single input box a long string is treated as one AND-ed sentence and **very
+     often returns zero hits**.
+   - **When the agent runs it**: pass **one search unit per `Bash` round** (one term block per
+     invocation); **2–8 units means 2–8 separate calls**. **Never** pass several term blocks
+     as multiple argv values to `cnipa_epub_search.py` in a single tool call. The script does
+     support multi-term in-process merging, but that is **for local or manual use only**; the
+     agent must **split into separate processes** to bound runtime and reduce the risk of a
+     single long Playwright chain timing out in the IDE or terminal.
+   - Illustration (substitute this case's terms; **three calls, one term each**):
 
      ```bash
      python3 …/cnipa_epub_search.py 知识库
@@ -31,80 +54,139 @@
      python3 …/cnipa_epub_search.py 大语言模型
      ```
 
-   - **脚本不做**自动分词或自动拆长中文；若确需**整句一次** AND 检索，改用 **`cnipa_epub_crawler.py`** 单传一句。
+   - **The script does not** tokenize or split long Chinese automatically. If you genuinely
+     need one whole-sentence AND search, use **`cnipa_epub_crawler.py`** with a single sentence.
 
-4. **执行方式**（Step 5 在读完本文件后**先尝试**）：
+4. **How to run it** (Step 5 **tries this first**, after reading this file):
 
    ```bash
    pip install -r scripts/disclosure/requirements-cnipa.txt
    python -m playwright install chromium
-   # Agent：对上一节每个检索单位各执行一次（示例仅展示首轮）
+   # Agent: run once per search unit from the previous section (first round shown)
    python3 scripts/disclosure/cnipa_epub_search.py 词甲
    ```
 
-   - **合并责任在 Agent**：每次调用解析 **stdout** 上**唯一一行** **`EPUB_HITS_JSON:`** 后的 JSON 数组；在推理中按 **`pub_number`** 为主键去重合并（无则 **`link`**，再否则可用标题前缀），得到**一份**总表后再写入查新笔记与 1.1。
-   - **`cnipa_epub_search.py`** 若人工单次传入多词，会按空白拆段、进程内**一段一查**并去重（**stderr** 可出现 **`EPUB_MERGE:`**）；与 Agent **分多次调用**策略无关。
-   - 成功时 **stdout 仅一行** **`EPUB_HITS_JSON:`** + JSON 数组（UTF-8，含中文 `abstract`）；**`EPUB_MERGE:`** / **`EPUB_NOTE:`** / **`EPUB_HINT:`** 等在 **stderr** 且为 **ASCII**（减轻 PowerShell 把中文 stderr 当成错误流）。解析命中时请以 **stdout 该行 JSON 为准**，勿因 stderr 或终端编码误判「未命中」而不必要地降级 WebSearch。Windows 乱码与 PowerShell 注意见 **`references/disclosure/tooling.md`**（`chcp 65001` / `PYTHONUTF8=1`、勿滥用 `2>&1`）。
-   - 将 JSON 中**可核验**的公开号、标题、**国知局站点内详情链接**写入查新笔记与 1.1（见下 **`abstract` 必用**）。
-   - **降级条件**（满足任一则进入 **B**）：命令非 0 退出、超时、无 Playwright、**`EPUB_HITS_JSON` 为空数组**、或条目经人工核对明显与主题无关。
+   - **Merging is the agent's job**: parse the JSON array after the **single**
+     **`EPUB_HITS_JSON:`** line on **stdout** for each call, then deduplicate and merge in
+     reasoning keyed on **`pub_number`** (falling back to **`link`**, then a title prefix), to
+     get **one** combined table before writing the search notes and 1.1.
+   - When **`cnipa_epub_search.py`** is given several terms manually, it splits on whitespace,
+     queries each segment in-process, and deduplicates (**stderr** may show **`EPUB_MERGE:`**).
+     That is unrelated to the agent's **multiple-call** strategy.
+   - On success **stdout is a single line**: **`EPUB_HITS_JSON:`** plus the JSON array (UTF-8,
+     including Chinese `abstract` values). **`EPUB_MERGE:`**, **`EPUB_NOTE:`**, and
+     **`EPUB_HINT:`** go to **stderr** as **ASCII** (so PowerShell does not treat Chinese
+     stderr as an error stream). Take **the stdout JSON line as authoritative** for hits;
+     never fall back to WebSearch unnecessarily because stderr or terminal encoding made it
+     look like a miss. For Windows encoding and PowerShell notes see
+     **`references/disclosure/tooling.md`** (`chcp 65001` / `PYTHONUTF8=1`; do not overuse `2>&1`).
+   - Write the **verifiable** publication numbers, titles, and **CNIPA detail links** from the
+     JSON into the search notes and 1.1 (see "**`abstract` is mandatory**" below).
+   - **Fallback conditions** (any one sends you to **B**): non-zero exit, timeout, no
+     Playwright, **`EPUB_HITS_JSON` is an empty array**, or entries that manual review shows
+     are plainly off-topic.
 
-5. **`abstract` 字段（国知局条目，规定必用）**
+5. **The `abstract` field (CNIPA entries; mandatory use)**
 
-   若 **`EPUB_HITS_JSON`** 中某项含非空的 **`abstract`**（解析自公布站结果页摘要），对**该条专利**须同时遵守：
+   When an item in **`EPUB_HITS_JSON`** carries a non-empty **`abstract`** (parsed from the
+   gazette result page), that **patent** must additionally obey:
 
-   - **必用**：查新笔记、交底书 **1.1** 中对该专利的**技术方案概括、应用场景与局限性分析**，**必须先基于对该 `abstract` 的完整阅读与理解**后再撰写；**禁止**仅凭标题、公开号或 URL **臆造**方案要点或与摘要矛盾的表述。
-   - **充分理解**：在写入 1.1 或查新笔记前，Agent 须在**推理过程内**明确：摘要所涉**技术领域、解决什么问题、核心手段/模块、主要效果或流程**；若摘要与标题存在差异，**以摘要为准**概括该技术。
-   - **正文呈现**：交底书 1.1 中**不得**大段逐字粘贴官方摘要（避免抄袭与超字数）；应**消化后**用**自己的话**压缩为「方案概括 + 应用 + 缺点/局限」；查新笔记可保留稍长的摘录供自用核对，但须标注来源于公布站摘要。
-   - **缺失时**：若某条 JSON **无** `abstract` 或为空（旧版页面 / 表格布局未解析到等），须在查新笔记中注明「该条无摘要字段」，并改用**详情页**或 **Google Patents** 等可核验来源补全理解后再写 1.1，**不得**留空理由含糊带过。
+   - **Mandatory use**: the **summary of its technical solution, application scenario, and
+     limitations** in the search notes and disclosure **1.1** must be written **only after
+     reading and understanding that `abstract` in full**. **Never** invent solution points
+     from the title, publication number, or URL alone, and never write anything contradicting
+     the abstract.
+   - **Understand it fully**: before writing into 1.1 or the search notes, the agent must be
+     explicit in its **reasoning** about the abstract's **technical field, the problem it
+     solves, its core means or modules, and its main effect or flow**. Where abstract and
+     title diverge, **the abstract governs** the summary.
+   - **How it appears in the body**: disclosure 1.1 must **not** paste long verbatim stretches
+     of the official abstract (that risks plagiarism and blows the word count). **Digest it**
+     and compress it **in your own words** into "solution summary + application +
+     shortcomings/limitations". The search notes may keep a longer excerpt for your own
+     cross-checking, marked as coming from the gazette abstract.
+   - **When it is missing**: if an entry has **no** `abstract` or it is empty (an older page
+     layout, an unparsed table, and so on), note in the search notes that the entry has no
+     abstract field, then complete your understanding from the **detail page**, **Google
+     Patents**, or another verifiable source before writing 1.1. **Never** leave it blank with
+     a vague reason.
 
-6. **链接与著录**：国知局详情 URL 以脚本输出为准；**禁止编造**；若仅能从公布站得到公开号，可再配 **Google Patents** 稳定页 `https://patents.google.com/patent/CN…/en` 作为**补充**公开源（仍须打开校验）。
+6. **Links and bibliographic data**: take the CNIPA detail URL from the script's output;
+   **never invent one**. If the gazette yields only a publication number, add a stable
+   **Google Patents** page — `https://patents.google.com/patent/CN…/en` — as a
+   **supplementary** public source (still open it to verify).
 
-### B. Google 学术与 Google Patents（**降级 / 补充**）
+### B. Google Scholar and Google Patents (**fallback / supplement**)
 
-在 **A 不可用或结果不足**时启用，与历史约定一致：
+Use these when **A is unavailable or its results are insufficient**, consistent with prior practice:
 
-1. **中文文献与学术**：[Google 学术搜索](https://scholar.google.com)（`scholar.google.com`）。
-   - 用**中文关键词**、技术方案核心术语、应用场景；可组合 2–3 组查询。
-   - 强化「中国」语境时可加：`中国`、`site:.cn`、`专利`、`CN`（与专利号区分使用）等，以实际命中为准。
-   - 通过 **WebSearch** 或浏览器可用能力检索 Scholar；结果中优先选用**可打开、与标题/作者匹配**的条目链接。
-2. **中国专利公开文献（补充）**：[Google Patents](https://patents.google.com/) 检索中文标题、申请人或公开号（`CN…A` / `CN…B` 等），每条使用**稳定著录页 URL**。
-3. **其它来源**：英文文献、非中国专利等可继续用 Google Patents、出版社页面、DOI、arXiv 等 + WebSearch。
-4. **关键词构造**：技术方案核心术语、应用场景与方法名称，可组合 2–3 组查询。
+1. **Chinese literature and scholarship**: [Google Scholar](https://scholar.google.com) (`scholar.google.com`).
+   - Search with **Chinese keywords**, the core terms of the technical solution, and the
+     application scenario; 2–3 combined queries are reasonable.
+   - To strengthen the Chinese context you can add `中国`, `site:.cn`, `专利`, or `CN` (kept
+     distinct from a patent number), judged by what actually hits.
+   - Reach Scholar through **WebSearch** or available browser capability; prefer result links
+     that **open and match the title and authors**.
+2. **Chinese published patents (supplementary)**: search [Google Patents](https://patents.google.com/)
+   by Chinese title, applicant, or publication number (`CN…A` / `CN…B`), using the **stable
+   bibliographic page URL** for each entry.
+3. **Other sources**: for English literature and non-Chinese patents, keep using Google
+   Patents, publisher pages, DOIs, arXiv, and WebSearch.
+4. **Keyword construction**: core terms of the technical solution, the application scenario,
+   and method names; 2–3 combined queries.
 
-## 分析要求
+## Analysis requirements
 
-对检索到的、与方案**高度相关**的现有专利或公开文献逐项概括：
+Summarize each **highly relevant** prior patent or publication found:
 
-- 专利号 / 文献标识
-- 技术方案要点（**若为国知局 JSON 且含 `abstract`，要点须与摘要理解一致**，见上文「`abstract` 必用」）
-- 应用场景
-- **局限性**
-- **公开源 URL（必填）**：每一条必须附带**至少一个可公开访问、与著录项一致**的链接，写入查新笔记与交底书 1.1，便于代理人复核。**禁止编造或猜测 URL**；写入前应在浏览器中打开确认页面可访问且对应同一文献/专利。
+- Patent number / document identifier
+- Key points of the technical solution (**for a CNIPA JSON entry carrying an `abstract`, the
+  points must match your understanding of that abstract**; see "`abstract` is mandatory" above)
+- Application scenario
+- **Limitations**
+- **Public source URL (required)**: every entry must carry **at least one publicly reachable
+  link consistent with its bibliographic data**, written into the search notes and disclosure
+  1.1 so the attorney can re-check it. **Never invent or guess a URL**; open it in a browser
+  first and confirm the page loads and matches the same document or patent.
 
-### 链接来源与格式（须准确）
+### Link sources and formats (must be accurate)
 
-| 类型 | 推荐 URL 形式 | 说明 |
+| Type | Recommended URL form | Notes |
 |------|----------------|------|
-| 美国等专利（公开出版物号） | `https://patents.google.com/patent/US20240118920A1/en` | 将 `US20240118920A1` 替换为实际公开号；以 Google Patents 页面能打开且标题/摘要匹配为准。 |
-| 中国专利 | **`https://patents.google.com/patent/CNXXXXXXXXXA/en`**（或对应 B 型等） | **优先**国知局公布站或 Google Patents 稳定著录页；勿依赖易过期的检索会话 URL。 |
-| 学术论文（含 Scholar） | Scholar 条目页、出版社官方页或 **`https://doi.org/10.xxxx/...`** | Scholar 链接若重定向或镜像，以最终可长期解析的 DOI/出版社页为准。 |
-| arXiv 预印本 | `https://arxiv.org/abs/2008.09213` | `abs` 页为规范条目页；勿用未经验证的镜像域名冒充官方。 |
-| 期刊 / 会议 | 出版社 DOI：`https://doi.org/10.xxxx/...` 或官方摘要页 | 以 DOI 解析后页面与文献一致为准。 |
+| US and similar patents (publication number) | `https://patents.google.com/patent/US20240118920A1/en` | Replace `US20240118920A1` with the real publication number; the Google Patents page must open with a matching title and abstract. |
+| Chinese patents | **`https://patents.google.com/patent/CNXXXXXXXXXA/en`** (or the corresponding B-type) | **Prefer** the CNIPA gazette or a stable Google Patents bibliographic page; do not rely on a search-session URL that expires. |
+| Academic papers (including Scholar) | The Scholar entry page, the publisher's official page, or **`https://doi.org/10.xxxx/...`** | Where a Scholar link redirects or mirrors, use the DOI or publisher page that resolves long-term. |
+| arXiv preprints | `https://arxiv.org/abs/2008.09213` | The `abs` page is the canonical entry page; never pass an unverified mirror domain off as official. |
+| Journals / conferences | Publisher DOI `https://doi.org/10.xxxx/...` or the official abstract page | The page the DOI resolves to must match the document. |
 
-文末给出：**检索总结**与**本发明与现有技术的本质区别**，与 1.1 结尾及 1.2 缺点呼应。
+End with a **search summary** and the **essential differences between this invention and the
+prior art**, echoing the end of 1.1 and the shortcomings in 1.2.
 
-## 记录习惯
+## Note-taking habits
 
-便于写进交底书：保留专利号、标题、**消化摘要后的**一两句方案概括（有 **`abstract`** 时概括须可追溯至该摘要）；**每条另起一行或表格列给出「来源 URL」**。避免大段抄袭权利要求或整段粘贴官方摘要。
+To make writing the disclosure easier, keep the patent number, the title, and a one- or
+two-sentence solution summary **written after digesting the abstract** (where an
+**`abstract`** exists, the summary must be traceable to it). Give the **source URL on its own
+line or in a table column for every entry**. Avoid copying long stretches of claims or pasting
+whole official abstracts.
 
-### 1.1「检索说明」写法（交付正文，必遵）
+### How to write the 1.1 "检索说明" (delivered body, mandatory)
 
-写入交底书 **1.1** 开头的「检索说明」时，面向**代理人/审查员**表述，**不要**暴露 Agent 查新流程或本技能工具实现。
+The "检索说明" at the start of disclosure **1.1** addresses the **attorney and examiner**.
+It must **not** expose the agent's search workflow or this skill's tooling.
 
-- **须写**：实际使用的**公开数据库或渠道名称**（如「国家知识产权局专利公布公告系统」）、本案**主要检索词**（与 Step 5 用词一致或概括）；若部分条目经 **Google Patents** 等公开页复核著录项，可一句带过。
-- **禁止写入 1.1 正文**：脚本/文件名（如 **`cnipa_epub_search.py`**、**`cnipa_epub_crawler.py`**）、「查新优先使用…检索工具」「是否触发 Google 学术降级」、Playwright、WebSearch、Agent、技能仓库名等**内部或流程元信息**。
-- **示例（须按本案替换检索词与渠道）**：
+- **Must include**: the **names of the public databases or channels** actually used (for
+  example 「国家知识产权局专利公布公告系统」) and this case's **main search terms** (matching or
+  summarizing the Step 5 terms). If some entries had their bibliographic data re-checked on
+  **Google Patents** or similar, one clause covering that is enough.
+- **Must never appear in the 1.1 body**: script or file names (**`cnipa_epub_search.py`**,
+  **`cnipa_epub_crawler.py`**), phrasing such as "the search preferentially used … tooling" or
+  "whether the Google Scholar fallback triggered", Playwright, WebSearch, "Agent", the skill's
+  repository name, or any other **internal or process metadata**.
+- **Example** (replace the search terms and channels with this case's):
 
   > 检索说明：在**国家知识产权局专利公布公告系统**及 **Google Patents** 中，以「批任务调度」「异构集群调度」「任务队列重排」「负载感知调度」等为检索词进行检索；部分条目的公开文本与著录项以 Google Patents 页面复核。
 
-查新笔记（Agent 内部或对话留档）仍可记录是否调用脚本、是否降级 WebSearch；**上述内容不得原样抄进交底书 1.1**。
+The search notes (internal to the agent, or logged in the conversation) may still record
+whether the script ran and whether WebSearch was used as a fallback; **none of that may be
+copied into disclosure 1.1**.
