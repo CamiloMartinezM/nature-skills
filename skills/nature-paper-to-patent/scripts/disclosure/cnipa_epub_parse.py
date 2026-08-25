@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-解析 http://epub.cnipa.gov.cn/ 检索结果页 HTML，提取公布公告列表中的标题、公开号、详情链接、摘要（若有）。
+Parse a result-page HTML from http://epub.cnipa.gov.cn/ and extract each gazette entry's
+title, publication number, detail link, and abstract where present.
 
-与 `cnipa_epub_crawler.py` / **`cnipa_epub_search.py`**（一步检索+解析）配合：爬虫落盘 HTML 后可用本模块单独再解析；也可被其它脚本 import。
+The CJK literals in the regexes below match the CNIPA page's own text and must stay.
+
+Works alongside `cnipa_epub_crawler.py` and **`cnipa_epub_search.py`** (search and parse in
+one step): once the crawler has written HTML to disk this module can re-parse it on its own,
+and other scripts can import it.
 """
 from __future__ import annotations
 
@@ -17,7 +22,7 @@ EPUB_BASE = "http://epub.cnipa.gov.cn/"
 
 @dataclass
 class EpubSearchHit:
-    """单条检索命中（字段随页面结构尽力解析，可能为空）。"""
+    """One search hit (fields are best-effort against the page structure and may be empty)."""
 
     raw_html: str
     title: str | None = None
@@ -27,7 +32,7 @@ class EpubSearchHit:
 
 
 def _html_fragment_to_plain(html_snippet: str) -> str:
-    """从一小段 HTML 抽取可读纯文本（用于摘要等）。"""
+    """Extract readable plain text from a fragment of HTML (used for abstracts)."""
     t = re.sub(r"<script[^>]*>.*?</script>", "", html_snippet, flags=re.I | re.DOTALL)
     t = re.sub(r"<style[^>]*>.*?</style>", "", t, flags=re.I | re.DOTALL)
     t = re.sub(r"<[^>]+>", " ", t)
@@ -37,7 +42,7 @@ def _html_fragment_to_plain(html_snippet: str) -> str:
 
 
 def _extract_abstract_from_item_html(item_html: str) -> str | None:
-    """从单条 ``div.item`` 内 ``dt`` 摘要对应的 ``dd`` 中抽取全文（含折叠 span）。"""
+    """Extract the full text from the ``dd`` matching the abstract ``dt`` inside one ``div.item`` (collapsed span included)."""
     m = re.search(
         r'<dt[^>]*>\s*摘要\s*[：:]\s*</dt>\s*<dd[^>]*>(.*?)</dd>',
         item_html,
@@ -59,10 +64,11 @@ def _abs_url(href: str) -> str:
 
 def parse_search_result_html(html: str, base_url: str = EPUB_BASE) -> list[EpubSearchHit]:
     """
-    解析「公布公告」检索结果列表页 HTML。
-    兼容常见表格行 / 带链接的条目（站点改版时需调整正则或选择器）。
+    Parse a gazette search-result list page.
+    Handles the common table rows and linked entries; the regexes or selectors need adjusting
+    whenever the site is redesigned.
     """
-    _ = base_url  # 预留与绝对链接拼接策略扩展
+    _ = base_url  # reserved for a future absolute-link joining strategy
     hits: list[EpubSearchHit] = []
     for m in re.finditer(
         r"<tr[^>]*>(.*?)</tr>",
@@ -117,9 +123,10 @@ def parse_search_result_html(html: str, base_url: str = EPUB_BASE) -> list[EpubS
 
 def _parse_overview_card_layout(html: str) -> list[EpubSearchHit]:
     """
-    新版「公布模式」结果页：无表格行，每条为 ``div.item``，题名在 ``h1.title``，
-    详情 URL 多在二维码 ``div.qrcode`` 的 ``title="http://epub.../patent/CN…"`` 上；
-    摘要位于 ``dt`` 为「摘要」的 ``dd`` 内（含 ``span.alltxt`` 折叠段）。
+    The newer publication-mode result page: no table rows; each entry is a ``div.item`` with
+    its title in ``h1.title``. The detail URL usually sits on the QR code
+    ``div.qrcode`` as ``title="http://epub.../patent/CN…"``, and the abstract lives in the
+    ``dd`` whose ``dt`` is the abstract label (including the ``span.alltxt`` collapsed part).
     """
     low = html.lower()
     if "overview-default" not in low and 'class="item"' not in low:
@@ -193,7 +200,7 @@ def _parse_overview_card_layout(html: str) -> list[EpubSearchHit]:
 
 
 def _parse_search_result_fallback_links(html: str) -> list[EpubSearchHit]:
-    """从结果页中抽取指向公布详情的 <a href>。"""
+    """Extract the <a href> values pointing at a publication detail page."""
     hits: list[EpubSearchHit] = []
     for m in re.finditer(
         r'<a\s+[^>]*href="([^"]+)"[^>]*>([^<]*)</a>',
@@ -241,7 +248,7 @@ def _parse_search_result_fallback_links(html: str) -> list[EpubSearchHit]:
 
 
 def hits_to_jsonable(hits: list[EpubSearchHit]) -> list[dict]:
-    """供 JSON 序列化（不含 raw_html 过大字段时可裁剪）。"""
+    """For JSON serialization (trimmable when the oversized raw_html field is not needed)."""
     rows = []
     for h in hits:
         d = asdict(h)
@@ -252,7 +259,7 @@ def hits_to_jsonable(hits: list[EpubSearchHit]) -> list[dict]:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("用法: python cnipa_epub_parse.py <结果页.html>", file=sys.stderr)
+        print("usage: python cnipa_epub_parse.py <result-page.html>", file=sys.stderr)
         sys.exit(2)
     p = Path(sys.argv[1]).expanduser().resolve()
     html = p.read_text(encoding="utf-8")

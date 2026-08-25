@@ -1,36 +1,46 @@
 # -*- coding: utf-8 -*-
 """
-国知局公布站「检索 + 解析」一步完成：内存中持有结果页 HTML，**默认不落盘**。
+CNIPA gazette search and parse in one step: the result-page HTML is held in memory and
+**never written to disk by default**.
 
-内部调用 ``cnipa_epub_crawler.search_epub_keyword``（等同先 ``fetch_epub_result_html`` 再
+Internally it calls ``cnipa_epub_crawler.search_epub_keyword`` (equivalent to
+``fetch_epub_result_html`` followed by
 ``parse_search_result_html``）。
 
-**输出约定**（便于 Agent 抓取且不触发误判降级）：
+**Output contract** (easy for an agent to consume, and hard to misread as a miss):
 
-- **stdout**：**仅一行** ``EPUB_HITS_JSON:`` + JSON 数组（UTF-8，含中文标题与 ``abstract``）。
-- **stderr**：``EPUB_MERGE:`` / ``EPUB_NOTE:`` / ``EPUB_HINT:`` 等为 **ASCII**，减轻 PowerShell 把
-  含中文的 stderr 当成 ``NativeCommandError``，以及 ``2>&1`` 合并流时的乱码。stdout 上 JSON 仍为 UTF-8
-  中文。启动时 ``reconfigure`` UTF-8。
+- **stdout**: **exactly one line**, ``EPUB_HITS_JSON:`` plus a JSON array (UTF-8, including
+  Chinese titles and ``abstract`` values).
+- **stderr**: ``EPUB_MERGE:``, ``EPUB_NOTE:``, and ``EPUB_HINT:`` are **ASCII**, so PowerShell is
+  less likely to treat
+  a CJK stderr line as a ``NativeCommandError``, and merging streams with ``2>&1`` is less
+  likely to mangle encoding. The stdout JSON is still UTF-8. Streams are ``reconfigure``d to
+  UTF-8 at startup.
 
-**检索词拆分（仅按空白）**：命令行中所有参数会按 **Python 空白规则**（`str.split()`）拆成多段；
-**一段一查**，结果按公开号去重合并。**不在本脚本内**对长中文做自动分词或拆字——**相关度高的语义化
-检索单位须在 Agent 生成 Bash 前完成**（见 ``references/disclosure/prior_art_search.md``「国知局检索词（生成阶段必做）」）。
-若需**整句一次**向公布站提交（站内 AND），请改用 ``cnipa_epub_crawler.py`` 单传一句。
+**Term splitting (whitespace only)**: every command-line argument is split on **Python
+whitespace rules** (`str.split()`), each segment is queried separately, and the results are
+deduplicated by publication number. This script does **not** tokenize or segment long Chinese
+text — **the semantically meaningful, highly relevant search units must be decided before the
+agent assembles the Bash command** (see "CNIPA search terms" in
+``references/disclosure/prior_art_search.md``).
+To submit **one whole sentence** to the gazette (a site-side AND), use
+``cnipa_epub_crawler.py`` with a single sentence instead.
 
-需已安装：pip install -r scripts/disclosure/requirements-cnipa.txt && python -m playwright install chromium
+Requires: pip install -r scripts/disclosure/requirements-cnipa.txt && python -m playwright install chromium
 
-用法：
+Usage:
 
-  python scripts/disclosure/cnipa_epub_search.py 词1
-  python scripts/disclosure/cnipa_epub_search.py "短语 含 空格"
-  python scripts/disclosure/cnipa_epub_search.py 词甲 词乙 词丙
+  python scripts/disclosure/cnipa_epub_search.py <term>
+  python scripts/disclosure/cnipa_epub_search.py "phrase with spaces"
+  python scripts/disclosure/cnipa_epub_search.py <term1> <term2> <term3>
 
-**必须**至少有一个非空检索词；**不设默认**。
+At least one non-empty search term is **required**; there is **no default**.
 
-若需将结果页 HTML 保存到磁盘，请改用 ``cnipa_epub_crawler.py``；若只对已有 HTML 文件做解析，
-请用 ``cnipa_epub_parse.py``。
+To save the result-page HTML to disk, use ``cnipa_epub_crawler.py``. To parse an HTML file you
+already have, use ``cnipa_epub_parse.py``.
 
-环境变量：与 ``cnipa_epub_crawler.py`` 相同（如 ``EPUB_WAF_MAX_WAIT_SEC``、``PLAYWRIGHT_HEADED``）。
+Environment variables: the same as ``cnipa_epub_crawler.py`` (``EPUB_WAF_MAX_WAIT_SEC``,
+``PLAYWRIGHT_HEADED``, and so on).
 """
 from __future__ import annotations
 
@@ -42,7 +52,8 @@ _MAX_TERMS = 8
 
 
 def _ensure_utf8_stdio() -> None:
-    """在 Windows 等环境下将 stdout/stderr 设为 UTF-8，避免中文 JSON 在终端乱码导致误判检索失败。"""
+    """Force stdout/stderr to UTF-8 (notably on Windows), so a mangled CJK JSON line in the
+    terminal is not mistaken for a failed search."""
     for stream in (sys.stdout, sys.stderr):
         try:
             if hasattr(stream, "reconfigure"):
@@ -52,7 +63,7 @@ def _ensure_utf8_stdio() -> None:
 
 
 def _terms_from_argv(argv: list[str]) -> list[str]:
-    """从所有 argv 片段中按空白拆分（等价 str.split，连续空格视为一次分隔）。"""
+    """Split every argv fragment on whitespace (like str.split; runs of spaces are one separator)."""
     terms: list[str] = []
     for a in argv:
         for part in (a or "").split():
@@ -157,7 +168,8 @@ def main(argv: list[str] | None = None) -> int:
         file=sys.stderr,
         flush=True,
     )
-    # 仅此一行写入 stdout，供管道/Agent 稳定解析（勿混入多行文本，避免误判未命中）
+    # This is the only line written to stdout, so a pipeline or agent can parse it reliably.
+    # Do not mix in multi-line text: that is what gets misread as a miss.
     print(
         "EPUB_HITS_JSON:",
         json.dumps(hits_to_jsonable(hits), ensure_ascii=False),
