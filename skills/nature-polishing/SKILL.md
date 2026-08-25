@@ -1,6 +1,6 @@
 ---
 name: nature-polishing
-description: Polish, restructure, or translate academic prose into concise Nature-leaning English while preserving facts, evidence boundaries, terminology, and citation intent. Use for manuscript paragraphs, abstracts, introductions, Results, discussions, conclusions, titles, Methods, Chinese drafts, proofreading, language editing, and general academic or scientific writing. Also use to shorten bloated Results, allocate evidence across main text, captions, and Supplementary Information, prevent reviewer-driven revision accretion, reduce repeated statistics or claims, and apply paragraph-necessity checks. Covers LaTeX layout or typesetting fixes such as sparse pages, stranded headings, oversized or split figures, float errors, multi-panel arrangement, and sparse Supplementary Information via references/latex-layout.md. Trigger on 学术写作、科研写作、论文润色、SCI写作、英文论文润色、语言润色、润色、改写、学术英语、排版.
+description: Polish, restructure, or translate academic prose into concise Nature-leaning English while preserving facts, evidence boundaries, terminology, and citation intent. Use for manuscript paragraphs, abstracts, introductions, Results, discussions, conclusions, titles, Methods, Chinese drafts, proofreading, language editing, and general academic or scientific writing. Also use to shorten bloated Results, allocate evidence across main text, captions, and Supplementary Information, prevent reviewer-driven revision accretion, reduce repeated statistics or claims, and apply paragraph-necessity checks. Covers LaTeX layout or typesetting fixes such as sparse pages, stranded headings, oversized or split figures, float errors, multi-panel arrangement, and sparse Supplementary Information via references/latex-layout.md. Trigger on academic writing, research writing, manuscript polishing, SCI writing, English-manuscript polishing, language editing, rewriting, academic English, and typesetting.
 ---
 
 # Nature-Style Academic Polishing — Router
@@ -28,7 +28,7 @@ For each axis in the manifest, decide the value using the manifest's `detect:` h
 
 - `paper_type` — research / methods / hypothesis / algorithmic / review. Default: research.
 - `section` — abstract / intro / results / discussion / conclusion / title / methods. May be multiple. Ask the user if it is ambiguous and matters for the polish.
-- `language` — en or zh-to-en. Detect from the draft itself.
+- `language` — en. All drafting and polishing output is English.
 - `journal` — nature / nat-comms / nat-mach-intell / generic. Default:
   generic. Use `nature` only for flagship Nature, `nat-comms` for Nature
   Communications and `nat-mach-intell` for Nature Machine Intelligence (NMI).
@@ -87,7 +87,7 @@ revision, load
 
 When the job is a whole manuscript rather than a passage, or the text has already been through more than one round of editing, also load `../nature-shared/core/consistency-sweep.md`. Polishing passage by passage cannot see accumulated drift: one experimental factor under several names, the same quantity in two units, a metric at two precisions, or a superlative the paper's own table contradicts. Sweep for those before working on sentences, and repeat the sweep until a pass finds nothing new.
 
-**Layout/typesetting (排版) requests are different.** If the user asks to fix
+**Layout and typesetting requests are different.** If the user asks to fix
 *placement* rather than wording — loose/sparse pages, stranded headings, figures
 that don't fill the page or split across pages, "Float too large", multi-panel
 arrangement, sparse Supplementary Information — skip the prose axes (paper_type,

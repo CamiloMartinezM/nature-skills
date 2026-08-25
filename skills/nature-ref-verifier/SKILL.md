@@ -1,196 +1,223 @@
 ---
 name: nature-ref-verifier
 description: >-
-  对学术文献逐条执行多源交叉验证，逐字段对比作者、标题、年份、卷期、页码，
-  标记卷年/DOI年冲突、作者顺序异常、页码偏差等问题，输出结构化验证报告。
-  可批量处理整篇论文/开题报告的参考文献列表，也可单条校验，支持与 Zotero 同步修正。
+  Cross-verify academic references against multiple sources one entry at a time,
+  comparing author, title, year, volume, issue, and pages field by field. Flags
+  volume-year versus DOI-year conflicts, author-order anomalies, page drift, and
+  similar problems, and emits a structured verification report. Handles a whole
+  manuscript or proposal reference list in batch as well as single entries, and
+  supports pushing corrections back to Zotero.
 ---
 
-# nature-ref-verifier — 学术参考文献多源验证技能
+# nature-ref-verifier — Multi-Source Academic Reference Verification
 
-需要处理批量差异、反复出现的字段错误、DOI/标题冲突、作者顺序异常、页码漂移或
-报告措辞时，读取 `references/common-patterns.md`。其他任务不要预加载该文件；
-`manifest.yaml` 记录了同一按需路由，新增资源时必须同时在本文件中写明加载条件。
+Read `references/common-patterns.md` when handling batch discrepancies, recurring
+field errors, DOI/title conflicts, author-order anomalies, page drift, or report
+wording. Do not preload that file for other tasks; `manifest.yaml` records the same
+on-demand routing, and any new resource must have its load condition written here
+as well.
 
-## 触发词
+## Trigger phrases
 
-`verify references`、`校验文献`、`check references`、`核对参考文献`、`文献验证`、`ref check`
+`verify references`, `check references`, `reference verification`, `ref check`
 
-## 适用场景
+## When to use it
 
-- 开题报告/论文提交前，对全部参考文献做最终核查
-- 收到审稿意见指出引用错误时，精准定位问题
-- 从旧项目迁移参考文献到新论文时，批量验证有效性
-- Zotero 库定期健康检查
+- Final check of a complete reference list before submitting a proposal or manuscript
+- Pinpointing the problem when a reviewer reports a citation error
+- Bulk-validating references migrated from an older project into a new manuscript
+- Periodic health checks on a Zotero library
 
-## 工作流
+## Workflow
 
-### Step 1: 解析输入
+### Step 1: Parse the input
 
-支持三种输入格式：
+Three input formats are supported:
 
-**A. 整篇论文/开题报告**
-- 提取所有 `[N]` 编号的参考文献列表
-- 自动识别每条的 DOI（如有）
+**A. A whole manuscript or proposal**
+- Extract the full `[N]`-numbered reference list
+- Detect each entry's DOI where one is present
 
-**B. 单条参考文献**
-- 用户直接粘贴一条引用文本
-- 或传入 Zotero item key
+**B. A single reference**
+- The user pastes one citation string directly
+- Or passes a Zotero item key
 
-**C. BibTeX 文件**
-- 直接解析 `.bib`，逐条校验
+**C. A BibTeX file**
+- Parse the `.bib` directly and verify entry by entry
 
-### Step 2: 多源并行查询
+### Step 2: Query sources in parallel
 
-**Step 2.0（最便宜、最先做）：DOI 可解析性检查。** 对每条有 DOI 的文献先请求 `https://api.crossref.org/works/<DOI>`：404 → DOI 本身错误（高度疑似错号）；200 → 比对返回记录的标题/作者/卷期页与条目，不一致即"DOI 张冠李戴"。单次请求即可发现实践中最常见的一类错误（一次 35 条核查中 7/9 的错误属于此类）。
+**Step 2.0 (cheapest, do it first): DOI resolvability check.** For every entry that
+has a DOI, request `https://api.crossref.org/works/<DOI>` first: 404 means the DOI
+itself is wrong (very likely a mistyped identifier); 200 means you should compare the
+returned record's title, authors, volume, issue, and pages against the entry, and any
+mismatch is a "DOI pointing at the wrong paper". A single request catches the most
+common class of error in practice (7 of 9 errors in one 35-entry audit were of this
+kind).
 
-对每条文献，并行查询以下来源（可用哪些取决于环境配置）：
+For each entry, query the following sources in parallel (availability depends on the
+environment configuration):
 
-| 来源 | 适用文献 | 典型覆盖率 |
+| Source | Applies to | Typical coverage |
 |------|---------|-----------|
-| **Crossref** | 有 DOI 的外文期刊 | ~70%（IEEE 老文献、中文期刊常有缺失）|
-| **IEEE Xplore** | IEEE 期刊/会议 | IEEE DOI 404 时的备选 |
-| **WebSearch (Bing/Google)** | 无 DOI 或来源缺失的文献 | 兜底方案 |
-| **CNKI/万方** (kimi-datasource / webbridge) | 中文期刊、学位论文 | 中文文献必查 |
-| **Zotero 本地库** (zotero-mcp) | 已入库文献 | 快速比对已有数据 |
+| **Crossref** | Non-Chinese journals with a DOI | ~70% (older IEEE entries and Chinese journals are often missing) |
+| **IEEE Xplore** | IEEE journals and conferences | Fallback when an IEEE DOI 404s |
+| **WebSearch (Bing/Google)** | Entries with no DOI or no indexed source | Last-resort fallback |
+| **CNKI / Wanfang** (kimi-datasource / webbridge) | Chinese journals and theses | Required for Chinese-language references |
+| **Local Zotero library** (zotero-mcp) | Entries already in the library | Fast comparison against existing data |
 
-**查询策略：** 优先用 DOI 查 Crossref，失败后降级用标题+作者搜 Web。
+**Query strategy:** try the DOI against Crossref first; on failure, fall back to a
+title-plus-author web search.
 
-**批量策略：** 超过 20 条时按 10–15 条一组拆给并行子代理，每组独立查询后汇总——35 条规模实测 3 个并行子代理即可在一次往返内完成，串行会慢一个数量级。
+**Batch strategy:** beyond 20 entries, split into groups of 10–15 for parallel
+subagents, query each group independently, then merge. At a 35-entry scale, three
+parallel subagents complete the work in a single round trip; running serially is an
+order of magnitude slower.
 
-### Step 3: 字段级对比
+### Step 3: Field-level comparison
 
-对每条文献执行以下对比矩阵，按严重程度分为三级：
+Run the following comparison matrix over each entry, graded into three severities:
 
-#### 🔴 Critical（必须修正）
+#### 🔴 Critical (must be fixed)
 
-| 检查项 | 说明 | 典型案例 |
+| Check | Description | Typical case |
 |--------|------|---------|
-| 作者**姓名/顺序**不一致 | 第一作者不同、顺序颠倒、完全编造 | Smogavec→Leckebusch、Vainikainen→Mikhnev |
-| 作者**漏人** | 条目作者数少于出版方记录（常见于 5+ 作者文献只录前 3-4 人） | TGRS 2019 PCA 文漏第 5 作者 Ge；TAES 2021 UAV 文漏第 5 作者 Kim |
-| **页码**差异 ≥5 | 页码完全不匹配 | Noon: 1309-1319→1444-1449 |
-| **文章号字母误判** | 文章号含字母被写成形近数字（T/7、l/1、O/0） | SPIE 101880T 误作 1018807 |
-| **标题核心词**不一致 | 非大小写/标点差异 | Iwasaki T→Wu K H、Zhang W→Zhu M H |
-| DOI 指向不同论文 | DOI 存在但标题/作者不对应 | Abidi 1995: 10.1109/4.482157→10.1109/4.482187 |
-| DOI 张冠李戴 | DOI 可解析但解析到**另一篇**论文（比对标题作者即可发现） | JAG 2017 SVD 文 DOI 指向同卷 ERT 论文；AST 2022 旋翼文 DOI 指向涡轮噪声论文 |
+| Author **name or order** mismatch | Different first author, reversed order, or fabricated names | Smogavec→Leckebusch, Vainikainen→Mikhnev |
+| **Missing authors** | Entry lists fewer authors than the publisher record (common when a 5+ author paper records only the first 3–4) | TGRS 2019 PCA paper missing 5th author Ge; TAES 2021 UAV paper missing 5th author Kim |
+| **Page** difference ≥5 | Pages do not match at all | Noon: 1309-1319→1444-1449 |
+| **Article-number letter misread** | A letter in an article number transcribed as a look-alike digit (T/7, l/1, O/0) | SPIE 101880T recorded as 1018807 |
+| **Title keyword** mismatch | Beyond case or punctuation differences | Iwasaki T→Wu K H, Zhang W→Zhu M H |
+| DOI points at a different paper | The DOI exists but its title and authors do not match | Abidi 1995: 10.1109/4.482157→10.1109/4.482187 |
+| DOI mismatched to the wrong record | The DOI resolves, but to **another** paper (comparing title and authors reveals it) | JAG 2017 SVD paper's DOI points at an ERT paper in the same volume; AST 2022 rotor paper's DOI points at a turbine-noise paper |
 
-#### 🟡 Warning（建议核对）
+#### 🟡 Warning (worth confirming)
 
-| 检查项 | 说明 | 典型案例 |
+| Check | Description | Typical case |
 |--------|------|---------|
-| **卷年** ≠ DOI 年 | 卷归属年份与 DOI 编号年不一致 | Dadrass 卷2025/上线2024、Ni 卷2022/DOI含2020 |
-| **Early Access 元数据漂移** | IEEE 等期刊 Early Access 转正式出版后卷/期/页/年会变化，**以 CrossRef 现值为准** | TGRS autoencoder 文 59(12):10437-10449,2021 → 60:1-13,2022 |
-| 作者**中间名缺失/多余** | "Rabiner L" vs "Rabiner L R" | 一般不影响检索 |
-| **期号**缺失 | 脚本有卷无期 | Smogavec 2025: 17→17(10) |
-| 页码偏差 ≤4 | 细微差异 | Leckebusch 15-24→15-25 |
-| 出版社名写法差异 | "IET" vs "IEE" | 历史名称变更 |
+| **Volume year** ≠ DOI year | The volume's year does not match the year encoded in the DOI | Dadrass volume 2025 / online 2024; Ni volume 2022 / DOI contains 2020 |
+| **Early Access metadata drift** | When IEEE and similar journals move an Early Access paper to formal publication, volume, issue, pages, and year change; **take the current CrossRef values as authoritative** | TGRS autoencoder paper 59(12):10437-10449,2021 → 60:1-13,2022 |
+| **Middle name** missing or extra | "Rabiner L" vs "Rabiner L R" | Usually does not affect retrieval |
+| **Issue number** missing | The script has a volume but no issue | Smogavec 2025: 17→17(10) |
+| Page difference ≤4 | Minor discrepancy | Leckebusch 15-24→15-25 |
+| Publisher name spelled differently | "IET" vs "IEE" | Historical name change |
 
-#### 🟢 Info（仅供参考）
+#### 🟢 Info (for reference only)
 
-| 检查项 | 说明 |
+| Check | Description |
 |--------|------|
-| 标题大小写不同 | Title Case vs Sentence case |
-| 期刊名缩写 vs 全称 | "IEEE Trans. AES" vs "IEEE Transactions on Aerospace and Electronic Systems" |
-| 标点/连接词差异 | "and" vs "&" 等 |
+| Different title capitalization | Title Case vs sentence case |
+| Abbreviated vs full journal name | "IEEE Trans. AES" vs "IEEE Transactions on Aerospace and Electronic Systems" |
+| Punctuation or conjunction differences | "and" vs "&" and similar |
 
-### Step 4: 置信度评估
+### Step 4: Confidence assessment
 
-每条文献最终给出一个综合置信度：
+Give each entry a single overall confidence grade:
 
-| 等级 | 含义 |
+| Grade | Meaning |
 |------|------|
-| ✅ **Verified** | 多源一致，无需修改 |
-| ⚠️ **Check suggested** | 存在 🟡 级差异，需人工判断 |
-| ❌ **Needs fix** | 存在 🔴 级差异，必须更正 |
-| ❓ **Unverifiable** | 所有来源均无法查到（如内部报告、老旧学位论文）|
+| ✅ **Verified** | Sources agree; no change needed |
+| ⚠️ **Check suggested** | A 🟡-level discrepancy exists and needs human judgement |
+| ❌ **Needs fix** | A 🔴-level discrepancy exists and must be corrected |
+| ❓ **Unverifiable** | No source could find it (internal reports, older theses) |
 
-### Step 5: 输出报告
+### Step 5: Emit the report
 
-支持以下输出格式：
+The following output formats are supported:
 
-**Markdown 摘要报告：**
+**Markdown summary report:**
 ```markdown
-## 验证结果：56 条文献
+## Verification result: 56 references
 
 - ✅ Verified: 42
 - ⚠️ Check suggested: 8
 - ❌ Needs fix: 4
 - ❓ Unverifiable: 2
 
-### ❌ 必须修正
-| # | 问题 | 当前值 | 正确值 | 来源 |
+### ❌ Must be fixed
+| # | Problem | Current value | Correct value | Source |
 |---|------|--------|--------|------|
-| [6] | 作者错误 | Smogavec P | Leckebusch J | Wiley |
-| [42] | 作者顺序颠倒 | Vainikainen P… | Mikhnev V A… | IEEE |
+| [6] | Wrong author | Smogavec P | Leckebusch J | Wiley |
+| [42] | Author order reversed | Vainikainen P… | Mikhnev V A… | IEEE |
 
-### ⚠️ 建议核对
-| # | 问题 | 详情 |
+### ⚠️ Check suggested
+| # | Problem | Detail |
 |---|------|------|
-| [18] | 卷年/DOI年不一致 | 卷年2025，DOI年2024 |
+| [18] | Volume year / DOI year mismatch | Volume year 2025, DOI year 2024 |
 ```
 
-**BibTeX Patch：** 直接生成修正后的 `.bib` 文件内容。
+**BibTeX patch:** emit the corrected `.bib` file content directly.
 
-**Zotero 更新指令：** 生成修正指令列表，用于批量修正 Zotero 库。注意写入路径的限制（2026 年实测）：
+**Zotero update instructions:** emit a list of correction instructions for bulk-fixing
+a Zotero library. Note the write-path limitations (measured in 2026):
 
-- **Zotero 7 本地 HTTP API（localhost:23119）只读**——写操作返回 501，zotero-mcp 类集成不稳定多源于此层包装或 Zotero 繁忙，直连 curl 加 `--max-time` 探测即可判断；
-- **批量写入首选 pyzotero Web 模式**（需 userID + API key，全功能 CRUD，自带 429 退避）；
-- 无 key 时可用本地 `/connector/saveItems` 端点**新增**条目（不能改已有条目）；
-- 直接改 `zotero.sqlite` 仅在 Zotero 关闭后可行，且需手工维护多表关联与版本号，**仅作最后手段**；
-- 修正前先确认条目在库：按标题检索为空则说明 bib 另有来源（如文献管理 CSV），Zotero 侧无需修正。
+- **The Zotero 7 local HTTP API (localhost:23119) is read-only** — writes return 501.
+  Instability in zotero-mcp-style integrations usually originates in that wrapper layer
+  or in Zotero being busy; a direct `curl` probe with `--max-time` is enough to tell.
+- **Prefer pyzotero in Web mode for bulk writes** (needs userID + API key; full CRUD,
+  with built-in 429 backoff).
+- Without a key, the local `/connector/saveItems` endpoint can **add** items, but
+  cannot modify existing ones.
+- Editing `zotero.sqlite` directly only works with Zotero closed, and requires
+  maintaining cross-table relations and version numbers by hand — **last resort only**.
+- Before correcting, confirm the item is in the library: if a title search returns
+  nothing, the bib came from somewhere else (a reference-management CSV, for example)
+  and nothing needs fixing on the Zotero side.
 
-## 多来源交叉验证策略
+## Multi-source cross-verification strategy
 
 ```text
                    ┌─────────────┐
-                   │  用户输入    │
-                   │  DOI/标题   │
+                   │ User input   │
+                   │ DOI / title  │
                    └──────┬──────┘
                           │
                           ▼
                    ┌─────────────┐
-                   │  字段拆分    │
+                   │ Field split  │
                    │ author/title │
-                   │ year/vol/pg │
+                   │ year/vol/pg  │
                    └──────┬──────┘
                           │
            ┌──────────────┼──────────────┐
            ▼              ▼              ▼
     ┌──────────┐   ┌──────────┐   ┌──────────┐
-    │ CrossRef │   │  IEEE   │   │ WebSearch│
-    │  (DOI)  │   │ Xplore  │   │ (Bing/GG)│
+    │ CrossRef │   │  IEEE    │   │ WebSearch│
+    │  (DOI)   │   │ Xplore   │   │ (Bing/GG)│
     └────┬─────┘   └────┬─────┘   └────┬─────┘
          │              │              │
          ▼              ▼              ▼
     ┌──────────────────────────────────────┐
-    │       字段级对比 + 差异评级          │
+    │   Field comparison + severity grade   │
     │  author / title / year / vol / issue │
     │       pages / DOI / journal          │
     └────────────────┬─────────────────────┘
                      │
                      ▼
             ┌────────────────┐
-            │  置信度评估     │
+            │   Confidence    │
             │ ✅ ⚠️ ❌ ❓    │
             └────────────────┘
 ```
 
-## 已知局限与应对
+## Known limitations and responses
 
-| 局限 | 应对 |
+| Limitation | Response |
 |------|------|
-| **中文 DOI 不在 Crossref 中** | 降级到 CNKI/万方（通过 webbridge 或 WebSearch）|
-| **IEEE 老文献 DOI 返回 404** | 用 IEEE Xplore 直接搜（其 DOI 不在 Crossref 注册）|
-| **学位论文无 DOI** | 用 CNKI / 万方 / ProQuest 验证标题+作者+年份 |
-| **产品手册/专利** | 不验证元数据，只确认来源可访问 |
-| **谷歌学术搜不到部分文献** | 切换搜索引擎（Bing、百度学术、Semantic Scholar）|
+| **Chinese DOIs are not in Crossref** | Fall back to CNKI / Wanfang (via webbridge or WebSearch) |
+| **Older IEEE entries return 404 for their DOI** | Search IEEE Xplore directly (those DOIs are not registered with Crossref) |
+| **Theses have no DOI** | Verify title, author, and year via CNKI / Wanfang / ProQuest |
+| **Product manuals and patents** | Do not verify metadata; only confirm the source is reachable |
+| **Google Scholar cannot find some entries** | Switch search engines (Bing, Baidu Scholar, Semantic Scholar) |
 
-## 环境依赖
+## Environment dependencies
 
-以下工具为可选，有则启用、无则降级：
+The following tools are optional — enable them when present, degrade when absent:
 
-- `pyzotero[cli]`：推荐的 Zotero 读写通道（本地只读 + Web 读写双模式，CLI 可直接被 agent 以 Bash 调用，无常驻进程）
-- `zotero-cli` / `zotero-mcp`：Zotero 库读写（本地包装层，实测稳定性较差）
-- `kimi-datasource`（scholar）：学术搜索
-- `kimi-webbridge`：带登录态的 CNKI 查询
-- 基础 WebSearch / FetchURL：通用兜底
+- `pyzotero[cli]`: the recommended Zotero read/write channel (local read-only plus Web
+  read/write; the CLI can be invoked directly by an agent through Bash, with no
+  long-running process)
+- `zotero-cli` / `zotero-mcp`: Zotero library read/write (local wrapper layer; observed
+  to be less stable)
+- `kimi-datasource` (scholar): academic search
+- `kimi-webbridge`: CNKI queries with an authenticated session
+- Baseline WebSearch / FetchURL: general fallback
