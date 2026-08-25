@@ -85,7 +85,7 @@ Chinese titles use the CNKI route only:
 
 ```bash
 node scripts/batch_download.mjs \
-  --title "乡村振兴背景下数字治理研究" \
+  --title "<Chinese article title>" \
   --no-si \
   --out "./literature-downloads"
 ```

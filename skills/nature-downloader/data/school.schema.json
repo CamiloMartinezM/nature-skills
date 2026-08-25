@@ -1,13 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "SchoolConfig",
-  "description": "用户学校配置文件 schema，对应 ~/.config/lit-dl/school.json",
+  "description": "Schema for the user institution config file at ~/.config/lit-dl/school.json",
   "type": "object",
   "required": ["version", "school", "auth", "libraries"],
   "properties": {
     "version": {
       "type": "integer",
-      "description": "配置版本号，用于后续迁移",
+      "description": "Config version number, used for future migrations",
       "const": 1
     },
     "school": {
@@ -17,21 +17,21 @@
         "name": {
           "type": "string",
           "minLength": 2,
-          "description": "学校全称"
+          "description": "Full institution name"
         },
         "code": {
           "type": ["string", "null"],
-          "description": "学校代码/缩写"
+          "description": "Institution code or abbreviation"
         },
         "configured_at": {
           "type": ["string", "null"],
           "format": "date-time",
-          "description": "配置时间 ISO 8601"
+          "description": "Configuration timestamp, ISO 8601"
         },
         "source": {
           "type": ["string", "null"],
           "enum": ["preset", "manual", "resource_url", null],
-          "description": "配置来源：资源入口链接 / 预设库 / 手动填写"
+          "description": "Configuration source: resource entry link, preset library, or manual entry"
         }
       }
     },
@@ -42,19 +42,19 @@
         "type": {
           "type": "string",
           "enum": ["cas", "sso", "custom"],
-          "description": "认证类型"
+          "description": "Authentication type"
         },
         "sso_domain": {
           "type": "string",
-          "description": "统一身份认证域名，如 login.university.example"
+          "description": "Single sign-on domain, such as login.university.example"
         },
         "carsi_entry": {
           "type": ["string", "null"],
-          "description": "CARSI 联邦认证入口 URL"
+          "description": "CARSI federated authentication entry URL"
         },
         "carsi_sp_entity_id": {
           "type": ["string", "null"],
-          "description": "CARSI SP EntityID（可选）"
+          "description": "CARSI SP EntityID (optional)"
         }
       }
     },
@@ -64,11 +64,11 @@
         "type": {
           "type": ["string", "null"],
           "enum": ["ezproxy", null],
-          "description": "代理类型"
+          "description": "Proxy type"
         },
         "ezproxy_url": {
           "type": ["string", "null"],
-          "description": "EZproxy 登录地址"
+          "description": "EZproxy login address"
         }
       }
     },
@@ -78,26 +78,26 @@
         "type": "string"
       },
       "minItems": 1,
-      "description": "该校订阅的、走机构权限的数据库清单"
+      "description": "Databases this institution subscribes to via institutional entitlement"
     },
     "discovery": {
       "type": "object",
       "properties": {
         "web_of_science_url": {
           "type": ["string", "null"],
-          "description": "Web of Science / 学术资源文献聚合访问服务入口"
+          "description": "Web of Science / aggregated academic resource access entry point"
         },
         "resource_entry_url": {
           "type": ["string", "null"],
-          "description": "用户提供的图书馆电子资源入口"
+          "description": "Library electronic-resource entry point supplied by the user"
         },
         "resource_portal_url": {
           "type": ["string", "null"],
-          "description": "资源聚合门户入口"
+          "description": "Resource aggregation portal entry point"
         },
         "auth_service_host": {
           "type": ["string", "null"],
-          "description": "认证回跳服务域名"
+          "description": "Authentication callback service domain"
         }
       },
       "additionalProperties": true
@@ -105,14 +105,14 @@
     "notes": {
       "type": "string",
       "default": "",
-      "description": "特殊提示"
+      "description": "Special notes"
     },
     "_warnings": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "校验时产生的警告（不阻塞写入）"
+      "description": "Warnings raised during validation (non-blocking)"
     }
   },
   "additionalProperties": false

@@ -12,6 +12,9 @@ import {
 import { fetchAnyToFile, fetchNativeToFile, fetchToFile } from "./pdf-utils.mjs";
 import { handleVerification } from "./anti-bot.mjs";
 
+// CJK literals below are page-text matchers for CNKI and Chinese institutional
+// portals. They match remote pages, not repository text, and must stay.
+
 export const DEFAULT_CNKI_URL = "https://kns.cnki.net/kns8s/defaultresult/index";
 
 const CNKI_HOST_RE = /(^|\.)cnki\.net$|(^|\.)cnki\.com\.cn$/i;

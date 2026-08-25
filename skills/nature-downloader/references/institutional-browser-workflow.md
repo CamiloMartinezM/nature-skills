@@ -31,12 +31,12 @@ Web of Science hosts to recognize: `webofscience.clarivate.cn`, `www.webofscienc
 4. Open the matching record and read it with `/eval`.
 5. Click the full-text route, in this order of preference:
    - `Free Full Text` / `Open Access` if present
-   - library resolver links: `Find it at`, `SFX`, `OpenURL`, `Full Text Links`, `查看全文`, `Full Text available via`, database/provider names such as Ovid
+   - library resolver links: `Find it at`, `SFX`, `OpenURL`, `Full Text Links`, `View Full Text`, `Full Text available via`, database/provider names such as Ovid
    - publisher full-text link: `View Full Text`, the publisher name, or `View PDF`
    - The full-text link should inherit the institutional session, so the publisher often grants access without a second login. If a second institutional handoff appears, complete it once.
 6. On the publisher page, find the PDF link (`PDF`, `View PDF`, `Download PDF`, `pdfft`, `/doi/pdf/`) and save it with `scripts/browser_pdf_downloader.mjs`.
-7. If the full-text resolver opens readable HTML full text but no valid PDF is exposed, save the HTML/text, mark `full_text_html_available`, and tell the user plainly: "已获取 HTML 全文，但当前授权路径没有可下载 PDF." Do not mislabel an HTML page as a PDF; if a PDF probe returns HTML, move it to diagnostics and explain that no valid PDF was downloaded.
-8. If the resolver/provider explicitly says the institution has no entitlement, mark `library_no_permission` and tell the user: "当前图书馆资源没有该文献全文权限." Do not hide this behind `failed_after_retry`.
+7. If the full-text resolver opens readable HTML full text but no valid PDF is exposed, save the HTML/text, mark `full_text_html_available`, and tell the user plainly: "HTML full text was retrieved, but this authorization route exposes no downloadable PDF." Do not mislabel an HTML page as a PDF; if a PDF probe returns HTML, move it to diagnostics and explain that no valid PDF was downloaded.
+8. If the resolver/provider explicitly says the institution has no entitlement, mark `library_no_permission` and tell the user: "This library subscription does not include full-text access to that article." Do not hide this behind `failed_after_retry`.
 9. **Do not download Supporting Information by default.** Only fetch SI if the user explicitly asked; otherwise just note whether SI exists (see `delivery-verification-and-failures.md`).
 10. Record the route taken (OA source or WoS → SFX/OpenURL/full-text provider → publisher/database) in the manifest.
 
@@ -105,13 +105,13 @@ The agent may click a saved-login confirmation button only when all conditions a
 
 ```text
 1. The page is on an expected institutional, library, federation, or database domain for the user's configured route.
-2. The user has explicitly authorized this action in the current conversation, for example: "可以点这个机构登录确认按钮".
-3. The visible action is clearly a login/confirm/continue button, such as 登录, 登 录, 确认登录, 继续登录, Continue, Proceed, or Sign in.
+2. The user has explicitly authorized this action in the current conversation, for example: "go ahead and click that institutional-login confirm button".
+3. The visible action is clearly a login/confirm/continue button, such as Continue, Proceed, Sign in, or the same wording in the page's own language.
 4. There is no visible QR-only login, SMS/OTP field, push-approval prompt, password reset prompt, consent-to-share-new-data prompt, or account/security warning. (Slider CAPTCHAs and simple robot checks are now auto-attemptable — see Boundaries in `../SKILL.md`.)
 5. The agent does not read, reveal, copy, store, type, or modify credentials.
 ```
 
-A federation/WAYF/机构选择 page carries no credentials and may be selected when the institution is unambiguous and the user has authorized it. If any condition is unclear, pause and ask the user to handle that tab. Do not repeatedly click login; one click is enough to test whether the saved-login state works.
+A federation/WAYF/institution-selection page carries no credentials and may be selected when the institution is unambiguous and the user has authorized it. If any condition is unclear, pause and ask the user to handle that tab. Do not repeatedly click login; one click is enough to test whether the saved-login state works.
 
 Create or update `carsi_retry.tsv` whenever institutional authentication blocks a batch. Use this header:
 

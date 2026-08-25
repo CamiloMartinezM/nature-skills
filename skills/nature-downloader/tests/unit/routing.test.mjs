@@ -8,6 +8,8 @@ import {
   parseSiChoice,
 } from "../../scripts/lib/routing.mjs";
 
+// The CJK strings here are fixtures for CNKI language detection and filename
+// sanitization. Replacing them with ASCII would void what these tests check.
 describe("SI confirmation gate", () => {
   test("requires one explicit SI choice before downloading", () => {
     assert.deepEqual(parseSiChoice({ si: false, noSi: false }), {

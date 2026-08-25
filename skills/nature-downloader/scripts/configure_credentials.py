@@ -56,7 +56,7 @@ def cmd_set(args: argparse.Namespace) -> int:
     else:
         api_key = args.api_key or os.environ.get("LIT_DL_API_KEY") or getpass.getpass("API key: ")
     if not api_key:
-        raise SystemExit("API key 不能为空")
+        raise SystemExit("API key cannot be empty")
     values = {"api_key": api_key.strip()}
     if args.insttoken:
         values["insttoken"] = args.insttoken.strip()

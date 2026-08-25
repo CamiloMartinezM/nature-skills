@@ -24,10 +24,10 @@ class ConfigWizardTest(unittest.TestCase):
             if str(SRC) in sys.path:
                 sys.path.remove(str(SRC))
 
-        self.assertIn("图书馆", prompt)
-        self.assertIn("资源", prompt)
-        self.assertIn("链接", prompt)
-        self.assertNotIn("请问你所在的学校或单位是", prompt)
+        self.assertIn("library", prompt)
+        self.assertIn("resource", prompt)
+        self.assertIn("link", prompt)
+        self.assertNotIn("Which institution are you at", prompt)
 
     def test_infer_generic_resource_portal_from_resource_url(self):
         sys.path.insert(0, str(SRC))
@@ -115,7 +115,7 @@ class ConfigWizardTest(unittest.TestCase):
             )
 
         self.assertEqual(result.returncode, 2)
-        self.assertIn("尚未配置", result.stdout)
+        self.assertIn("Not configured yet", result.stdout)
 
     def test_cli_url_configures_from_resource_entry(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -15,7 +15,7 @@ verification and delivery, or when an access attempt reaches a typed failure or 
 
 ## Supporting Information
 
-**Always confirm SI before file download.** Fetch SI only when the user explicitly chooses it (e.g. "连补充材料一起下", "include SI", "download supplementary", "把补充材料也下了"). When the user chooses no, pass `--no-si` and do not perform extra attachment navigation.
+**Always confirm SI before file download.** Fetch SI only when the user explicitly chooses it (e.g. "include SI", "download supplementary", "get the supplementary material too"). When the user chooses no, pass `--no-si` and do not perform extra attachment navigation.
 
 When the user does ask for supporting information, use this method:
 
@@ -90,7 +90,7 @@ FirstAuthor_Year_Journal_short-title_SI.pdf
 For project work, keep a folder like:
 
 ```text
-文献自动下载/
+literature-downloads/
   manifest.tsv
   PDFs/
   SupportingInformation/
@@ -119,7 +119,7 @@ If a page shows publisher bot verification, CAPTCHA, Cloudflare, QR login, SMS/O
 - Record `publisher_verification_waiting_user` in `publisher_verification.tsv`, or `sciencedirect_robot_check` for ScienceDirect.
 - Continue only after the user says the browser step is complete.
 
-If a page shows institutional SSO, CAS, CARSI/Shibboleth, OpenAthens, SAML, federation/WAYF/机构选择, database login, or IP-login options:
+If a page shows institutional SSO, CAS, CARSI/Shibboleth, OpenAthens, SAML, federation/WAYF/institution-selection, database login, or IP-login options:
 
 - Do not ask for or accept institutional credentials in chat. Publisher API keys follow the separate save-on-receipt rule in `../SKILL.md`.
 - If the user has explicitly authorized it and the browser has already filled credentials, click the visible login/confirm button once.
@@ -128,7 +128,7 @@ If a page shows institutional SSO, CAS, CARSI/Shibboleth, OpenAthens, SAML, fede
 
 If the aggregation entry shows no full-text link:
 
-- Try the publisher's own `Institutional login` / `机构登录` / CARSI/Shibboleth/OpenAthens route and select the user's institution when authorized.
+- Try the publisher's own `Institutional login` / CARSI/Shibboleth/OpenAthens route and select the user's institution when authorized.
 - Try the DOI on the publisher page once an institutional session exists.
 - Check open-access copies only from legitimate sources.
 - Record `no_authorized_pdf_found` rather than seeking unauthorized mirrors.
@@ -154,4 +154,4 @@ These items depend on the user's live institution/library session and should be 
 
 1. The exact institutional login, federation, proxy, WebVPN, or database hosts that appear in the address bar.
 2. The base URL / link pattern of the library aggregation or database entries the user actually uses.
-3. Whether a federation/WAYF/机构选择, IP-login, or database-login step appears, and whether the user authorizes selecting the unambiguous institution/login option.
+3. Whether a federation/WAYF/institution-selection, IP-login, or database-login step appears, and whether the user authorizes selecting the unambiguous institution/login option.

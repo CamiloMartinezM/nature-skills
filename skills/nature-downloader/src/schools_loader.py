@@ -31,7 +31,7 @@ def _parse_scalar(value: str) -> Any:
 
 
 def _load_schools_without_yaml(text: str) -> list[dict[str, Any]]:
-    """读取本仓库固定格式的 schools.yaml，避免 PyYAML 缺失时预设库失效。"""
+    """Read the repository's fixed-format schools.yaml so presets still work without PyYAML."""
     schools: list[dict[str, Any]] = []
     current: Optional[dict[str, Any]] = None
     section: Optional[str] = None
@@ -69,7 +69,7 @@ def _load_schools_without_yaml(text: str) -> list[dict[str, Any]]:
 
 
 def load_schools() -> list[dict[str, Any]]:
-    """加载预设学校库。优先用 PyYAML，缺失时使用内置简易解析器。"""
+    """Load the preset institution library, preferring PyYAML and falling back to the built-in parser."""
     if not SCHOOLS_FILE.exists():
         return []
     text = SCHOOLS_FILE.read_text(encoding="utf-8")
@@ -80,10 +80,10 @@ def load_schools() -> list[dict[str, Any]]:
 
 
 def match_school(query: str) -> Optional[dict[str, Any]]:
-    """模糊匹配学校。
+    """Fuzzy-match an institution.
 
-    匹配顺序：精确名称 → 别名精确 → 包含匹配。
-    返回匹配到的学校字典，未匹配返回 None。
+    Match order: exact name -> exact alias -> substring match.
+    Returns the matched institution dict, or None when nothing matches.
     """
     query = query.strip().lower()
     if not query:
@@ -93,23 +93,23 @@ def match_school(query: str) -> Optional[dict[str, Any]]:
     if not schools:
         return None
 
-    # 1. 精确匹配 name
+    # 1. exact name match
     for s in schools:
         if s["name"].lower() == query:
             return s
 
-    # 2. 别名精确匹配
+    # 2. exact alias match
     for s in schools:
         for alias in s.get("aliases", []):
             if alias.lower() == query:
                 return s
 
-    # 3. name 包含匹配
+    # 3. name substring match
     for s in schools:
         if query in s["name"].lower():
             return s
 
-    # 4. 别名包含匹配
+    # 4. alias substring match
     for s in schools:
         for alias in s.get("aliases", []):
             if query in alias.lower():
@@ -119,10 +119,10 @@ def match_school(query: str) -> Optional[dict[str, Any]]:
 
 
 def list_school_names() -> list[str]:
-    """返回所有预设学校名称列表。"""
+    """Return the list of all preset institution names."""
     return [s["name"] for s in load_schools()]
 
 
 if __name__ == "__main__":
     schools = load_schools()
-    print(f"用户维护的机构预设数量：{len(schools)}")
+    print(f"User-maintained institution presets: {len(schools)}")
