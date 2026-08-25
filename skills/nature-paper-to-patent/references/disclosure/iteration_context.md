@@ -1,5 +1,14 @@
 # Iteration Context (read before entering merger / correction)
 
+## Contents
+
+- [What this file is for](#what-this-file-is-for)
+- [When to read it](#when-to-read-it)
+- [Input and output](#input-and-output)
+- [Suggested execution order (short checklist)](#suggested-execution-order-short-checklist)
+- [Forbidden](#forbidden)
+
+
 ## What this file is for
 
 It fixes **what to do first on an iteration, and what to produce**, so the agent does not

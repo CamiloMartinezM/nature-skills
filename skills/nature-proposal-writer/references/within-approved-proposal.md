@@ -1,5 +1,15 @@
 # Writing Inside an Approved Grant: Deepening a Plan Within a Funded Frame
 
+## Contents
+
+- [Trigger conditions](#trigger-conditions)
+- [Differences from compose mode](#differences-from-compose-mode)
+- [Intake stage](#intake-stage)
+- [Writing strategy](#writing-strategy)
+- [Notes on the foundation files](#notes-on-the-foundation-files)
+- [Common traps](#common-traps)
+
+
 For a user writing a research plan inside an already-funded project: the grant is
 approved, its framing cannot change, but the execution plan can be deepened and
 made concrete.
