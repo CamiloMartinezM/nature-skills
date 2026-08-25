@@ -37,20 +37,12 @@ class ProjectMetadataTests(unittest.TestCase):
         }
         self.assertEqual(requirement_names, dependency_names)
 
-    def test_readmes_are_mirrored_without_excluded_preview_assets(self) -> None:
-        readme_cn = (SKILL_ROOT / "README.md").read_text(encoding="utf-8")
-        readme_en = (SKILL_ROOT / "README_EN.md").read_text(encoding="utf-8")
-        self.assertIn("[English](README_EN.md)", readme_cn)
-        self.assertIn("[中文说明](README.md)", readme_en)
-        for readme in (readme_cn, readme_en):
-            self.assertIn("https://github.com/Paul-Jeo/Image2PPT", readme)
-            self.assertIn("config.example.yaml", readme)
-            self.assertIn("config.yaml", readme)
-            self.assertNotIn("assets/readme/", readme)
-        self.assertEqual(
-            len(re.findall(r"^## ", readme_cn, flags=re.MULTILINE)),
-            len(re.findall(r"^## ", readme_en, flags=re.MULTILINE)),
-        )
+    def test_readme_documents_config_without_excluded_preview_assets(self) -> None:
+        readme = (SKILL_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("https://github.com/Paul-Jeo/Image2PPT", readme)
+        self.assertIn("config.example.yaml", readme)
+        self.assertIn("config.yaml", readme)
+        self.assertNotIn("assets/readme/", readme)
 
     def test_public_config_template_contains_no_secret(self) -> None:
         yaml_template = (SKILL_ROOT / "config.example.yaml").read_text(encoding="utf-8")

@@ -24,7 +24,6 @@ class StaticIndependenceTests(unittest.TestCase):
             ROOT / "prompts",
             ROOT / "SKILL.md",
             ROOT / "README.md",
-            ROOT / "README_EN.md",
             ROOT / "references",
             ROOT / "agents",
             ROOT / ".github",

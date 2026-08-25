@@ -20,12 +20,14 @@ from _input_normalization import render_pdf_pages
 class PdfiumBackendTest(unittest.TestCase):
     def test_pdf_page_renders_at_requested_dpi(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "中文 空格"
+            # Non-ASCII path containing a space: pdfium must not fall back to a
+            # byte-oriented path API here.
+            root = Path(tmp) / "Кириллица пробел"
             root.mkdir()
             pdf = root / "source.pdf"
             Image.new("RGB", (100, 60), "white").save(pdf, "PDF", resolution=72.0)
 
-            outputs = render_pdf_pages(pdf, root / "输出 页", dpi=144)
+            outputs = render_pdf_pages(pdf, root / "вывод страниц", dpi=144)
             pdf.unlink()
 
             self.assertEqual(1, len(outputs))

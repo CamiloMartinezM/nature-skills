@@ -129,7 +129,7 @@ class TextHintsTest(unittest.TestCase):
 class MeasuredFontTrustTest(unittest.TestCase):
     def make_item(self, **extra):
         item = {
-            "text": "标题文字测试",
+            "text": "Measured Title Text",
             "font_size": 30.0,
             "width": 3.0,
             "height": 0.6,
@@ -195,7 +195,7 @@ class DeckTextHintsTest(unittest.TestCase):
 
             env = dict(_os.environ)
             env.pop("PADDLE_OCR_TOKEN", None)
-            env["IMAGE2PPT_CONFIG_HOME"] = str(Path(tmp) / "nohome")  # 避免读取本机 token 配置
+            env["IMAGE2PPT_CONFIG_HOME"] = str(Path(tmp) / "nohome")  # avoid reading the machine-local token config
             result = _sub.run([sys.executable, str(RUNTIME_DIR / "deck_text_hints.py"), str(run_dir)],
                               env=env, text=True, capture_output=True)
             self.assertEqual(0, result.returncode, result.stderr)
@@ -216,11 +216,12 @@ class PaddleScaleTest(unittest.TestCase):
         image = Image.new("RGB", IMAGE_SIZE, "white")
         true_box = draw_glyph_block(ImageDraw.Draw(image), 200, 100, glyph_h=24, chars=8)
         gray = np.asarray(image.convert("L"), dtype=np.float32)
-        # OCR 在半分辨率渲染页面：bbox 坐标除以 2，需要 scale 2 映射回 source。
+        # OCR runs on a half-resolution render: bbox coordinates are halved, so
+        # scale 2 maps them back to source resolution.
         half_bbox = [true_box[0] / 2 - 3, true_box[1] / 2 - 3,
                      (true_box[0] + true_box[2]) / 2 + 3, (true_box[1] + true_box[3]) / 2 + 3]
         pruned = {"parsing_res_list": [
-            {"block_label": "text", "block_content": "示例文字", "block_bbox": half_bbox}]}
+            {"block_label": "text", "block_content": "Sample Text", "block_bbox": half_bbox}]}
 
         lines = text_blocks_to_lines(pruned, gray, 6, scale_x=2.0, scale_y=2.0)
 

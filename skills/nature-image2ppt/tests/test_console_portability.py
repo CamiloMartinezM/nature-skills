@@ -14,7 +14,9 @@ from support import SCRIPTS
 class ConsolePortabilityTests(unittest.TestCase):
     def test_page_qa_json_is_ascii_safe_on_legacy_windows_codepage(self) -> None:
         with tempfile.TemporaryDirectory() as name:
-            page = Path(name) / "中文页面"
+            # The directory name must be unencodable in cp1252 so the test proves
+            # the QA report stays ASCII-safe on a legacy Windows console.
+            page = Path(name) / "Кириллица"
             page.mkdir()
             env = os.environ.copy()
             env["PYTHONIOENCODING"] = "cp1252"

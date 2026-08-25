@@ -135,7 +135,7 @@ def connector_manifest(page_dir: Path, connector: str = "straight") -> Path:
     )
 
 
-def filled_arrow_manifest(page_dir: Path, text: str = "下一阶段") -> Path:
+def filled_arrow_manifest(page_dir: Path, text: str = "Next Stage") -> Path:
     return base_manifest(
         page_dir,
         {

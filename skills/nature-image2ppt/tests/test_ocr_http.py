@@ -290,13 +290,13 @@ class PaddleHttpRegressionTests(unittest.TestCase):
                 "width": 320,
                 "height": 180,
                 "parsing_res_list": [
-                    {"block_label": "text", "block_content": "示例文本", "block_bbox": [30, 50, 210, 95]},
+                    {"block_label": "text", "block_content": "Sample Text", "block_bbox": [30, 50, 210, 95]},
                     {"block_label": "image", "block_content": "ignore", "block_bbox": [0, 0, 320, 180]},
                 ],
             }
             hints = paddle_text_hints.build_page_hints(page, pruned)
             self.assertEqual(hints["backend"], "paddleocr-vl")
-            self.assertEqual([line["text"] for line in hints["lines"]], ["示例文本"])
+            self.assertEqual([line["text"] for line in hints["lines"]], ["Sample Text"])
             self.assertIn(hints["lines"][0]["glyph_source"], {"ink-measured", "bbox-estimate"})
             self.assertIn("font_pt", hints["lines"][0])
 
