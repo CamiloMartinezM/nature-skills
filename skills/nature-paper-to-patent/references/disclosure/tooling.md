@@ -1,8 +1,5 @@
 # Tools / Optional Scripts
 
-> Filenames and CLI examples keep the Chinese strings that are real filenames or real
-> deliverable names (`交底书修订对话记录.md`, timestamped case-name examples).
-
 ## Contents
 
 - [CNIPA gazette search (epub.cnipa.gov.cn, preferred for the Step 5 search)](#cnipa-gazette-search-epubcnipagovcn-preferred-for-the-step-5-search)
@@ -110,19 +107,19 @@ PNG means **mmdc + Chrome** work; otherwise install the **`puppeteer` browser** 
 ```bash
 # Write the finalized .md and a matching .docx in the same directory (default);
 # -o must be "case-name_YYYYMMDDHHmmss.md" (see references/disclosure/disclosure_builder.md §7.3 point 5)
-python3 scripts/disclosure/mermaid_render.py -i draft.md -o "一种XXX方法及系统_20260408143025.md"
+python3 scripts/disclosure/mermaid_render.py -i draft.md -o "A method and system for XXX_20260408143025.md"
 
 # Set the .docx path explicitly (the .md main name still needs the timestamp)
-python3 scripts/disclosure/mermaid_render.py -i draft.md -o out/一种XXX方法及系统_20260408143025.md --docx out/一种XXX方法及系统_20260408143025.docx
+python3 scripts/disclosure/mermaid_render.py -i draft.md -o "out/A method and system for XXX_20260408143025.md" --docx "out/A method and system for XXX_20260408143025.docx"
 
 # Markdown only, no Word
-python3 scripts/disclosure/mermaid_render.py -i draft.md -o "一种XXX方法及系统_20260408143025.md" --no-docx
+python3 scripts/disclosure/mermaid_render.py -i draft.md -o "A method and system for XXX_20260408143025.md" --no-docx
 
 # Higher resolution (optional)
 python3 scripts/disclosure/mermaid_render.py -i draft.md -o "…final.md" --mmdc-scale 3 --mmdc-width 1600 --mmdc-height 1200
 
 # Choose the mermaid image subdirectory (relative to the output .md)
-python3 scripts/disclosure/mermaid_render.py -i draft.md -o out/一种XXX方法及系统_20260408143025.md --assets-dir figures/mermaid
+python3 scripts/disclosure/mermaid_render.py -i draft.md -o "out/A method and system for XXX_20260408143025.md" --assets-dir figures/mermaid
 ```
 
 When **Word generation fails** (missing dependency, layout error, …) the script still exits
@@ -209,7 +206,7 @@ The dependency is `python-docx` (see the repository-root `requirements.txt`).
 ### Usage
 
 ```bash
-python3 scripts/disclosure/md_to_docx.py --input path/to/交底书.md --output path/to/交底书.docx
+python3 scripts/disclosure/md_to_docx.py --input path/to/disclosure.md --output path/to/disclosure.docx
 ```
 
 Images `![](relative/path.png)` resolve relative to the **Markdown file's directory** by
@@ -237,7 +234,7 @@ the script directory's absolute path.
 | Element | Behaviour |
 |------|------|
 | `#`–`######` | Word Heading 1–9 |
-| Paragraphs | Body text, supporting `**bold**` and `` `inline code` ``. **Adjacent non-empty lines with no blank line between them each become their own paragraph**, so "（1）…（2）…" renders on separate lines |
+| Paragraphs | Body text, supporting `**bold**` and `` `inline code` ``. **Adjacent non-empty lines with no blank line between them each become their own paragraph**, so "(1)…(2)…" renders on separate lines |
 | `-` / `*` lists | Bulleted list |
 | `1.` lists | Numbered list |
 | ` ``` ` fences | Monospace code block |
@@ -263,7 +260,7 @@ finalizing; if you export PNGs with an external tool instead, write `![](...)` d
 ## iteration_dialog_log.py — revision conversation log (for iterations)
 
 After each **`merger.md` / `correction_handler.md`** delivery, append an entry to
-**`交底书修订对话记录.md`** in the **case directory**: **local time and UTC**, a summary of the
+**`disclosure_revision_log.md`** in the **case directory**: **local time and UTC**, a summary of the
 user's instructions, this round's delivered filenames, and an excerpt of the merge or
 correction summary. The rules are in **`references/disclosure/iteration_context.md`**.
 
@@ -273,12 +270,12 @@ correction summary. The rules are in **`references/disclosure/iteration_context.
 python3 scripts/disclosure/iteration_dialog_log.py --case-dir outputs/some-case --kind merge \
   --user "Added scheduling-apparatus material, merged into chapter three" \
   --summary "Expanded 3.4 and updated the embodiments; protection-point wording unchanged." \
-  --artifacts "一种XXX方法及系统_20260408143025.md,一种XXX方法及系统_20260408143025.docx"
+  --artifacts "A method and system for XXX_20260408143025.md,A method and system for XXX_20260408143025.docx"
 ```
 
 - `--kind`: `merge` or `correct`.
-- `--log-name`: optional, defaults to `交底书修订对话记录.md`; use `disclosure_revision_log.md`
-  in an ASCII-only environment.
+- `--log-name`: optional, defaults to `disclosure_revision_log.md`, which is ASCII-only and
+  so also suits an ASCII-only environment.
 - When the script cannot run, the agent appends an entry by hand in the same structure.
 
 ---

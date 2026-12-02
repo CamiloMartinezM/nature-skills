@@ -1,9 +1,9 @@
 ---
 name: nature-paper-to-patent
-description: "Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专利撰写、现有技术对比 and Chinese DOCX patent packages; not general manuscript writing."
+description: "Turn research papers or inventor materials into evidence-grounded invention patent drafts and technical disclosures. Use for technical disclosure documents, patent drafting, prior-art comparison, and DOCX patent packages; not general manuscript writing."
 ---
 
-# Paper to Chinese Patent
+# Paper to Patent
 
 Use this file as the router for the patent-drafting workflow. Do not draft the
 application directly from the paper abstract or contribution list.
@@ -56,23 +56,23 @@ draft instead of restarting the formal application workflow.
 For a full application, draft claims first, then align the specification,
 figures, embodiments, and abstract to the claim terminology and step order.
 
-## 4. Produce Chinese formal documents
+## 4. Produce formal documents
 
 Agent-facing analysis may use the user's preferred language. Produce formal
-Chinese patent deliverables in Chinese when the task is a formal application
+patent deliverables in English when the task is a formal application
 package:
 
-- Claims (权利要求书);
-- Description (说明书);
-- Abstract (说明书摘要);
-- Abstract drawing (摘要附图);
+- Claims;
+- Specification;
+- Abstract;
+- Abstract drawing;
 - figure labels and descriptions.
 
-The bracketed Chinese names are the section headings CNIPA requires in the filed
-document; keep them verbatim in the deliverable.
+If the user needs a Chinese-language filing for CNIPA, write the same documents
+in Simplified Chinese under CNIPA's Chinese section headings.
 
-For `technical-disclosure` and `disclosure-iteration`, produce the Chinese
-technical disclosure as timestamped Markdown plus matching DOCX,
+For `technical-disclosure` and `disclosure-iteration`, produce the English
+technical disclosure document as timestamped Markdown plus matching DOCX,
 with Mermaid system/process diagrams rendered through `scripts/disclosure/`.
 
 For algorithmic inventions, retain source-supported core formulas, define every

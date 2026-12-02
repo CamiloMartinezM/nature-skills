@@ -18,7 +18,7 @@ class MarkdownSourceOverwriteTests(unittest.TestCase):
     def test_output_cannot_reuse_markdown_input_path(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "disclosure.md"
-            original = "# 技术交底书\n\n原始内容。\n"
+            original = "# Technical Disclosure Document\n\nOriginal content.\n"
             source.write_text(original, encoding="utf-8")
 
             with mock.patch.object(

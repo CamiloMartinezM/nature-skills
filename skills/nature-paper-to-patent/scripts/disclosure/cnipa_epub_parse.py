@@ -3,7 +3,7 @@
 Parse a result-page HTML from http://epub.cnipa.gov.cn/ and extract each gazette entry's
 title, publication number, detail link, and abstract where present.
 
-The CJK literals in the regexes below match the CNIPA page's own text and must stay.
+The Unicode escapes in the regexes below spell the CNIPA page's own Chinese labels and must stay.
 
 Works alongside `cnipa_epub_crawler.py` and **`cnipa_epub_search.py`** (search and parse in
 one step): once the crawler has written HTML to disk this module can re-parse it on its own,
@@ -42,14 +42,16 @@ def _html_fragment_to_plain(html_snippet: str) -> str:
     t = re.sub(r"<style[^>]*>.*?</style>", "", t, flags=re.I | re.DOTALL)
     t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
-    t = re.sub(r"\s*全部\s*$", "", t).strip()
+    # Drop the trailing "\u5168\u90e8" ("all", the page's expand link) left after the abstract text
+    t = re.sub(r"\s*\u5168\u90e8\s*$", "", t).strip()
     return t
 
 
 def _extract_abstract_from_item_html(item_html: str) -> str | None:
     """Extract the full text from the ``dd`` matching the abstract ``dt`` inside one ``div.item`` (collapsed span included)."""
+    # "\u6458\u8981" = "abstract" label; "\uff1a" = full-width colon
     m = re.search(
-        r'<dt[^>]*>\s*摘要\s*[：:]\s*</dt>\s*<dd[^>]*>(.*?)</dd>',
+        r'<dt[^>]*>\s*\u6458\u8981\s*[\uff1a:]\s*</dt>\s*<dd[^>]*>(.*?)</dd>',
         item_html,
         flags=re.IGNORECASE | re.DOTALL,
     )
@@ -158,8 +160,10 @@ def _parse_overview_card_layout(html: str) -> list[EpubSearchHit]:
             flags=re.IGNORECASE,
         )
         link = lm.group(1).strip() if lm else None
+        # Labels "application publication number" (\u7533\u8bf7\u516c\u5e03\u53f7) or
+        # "grant announcement number" (\u6388\u6743\u516c\u544a\u53f7), then a full-width or ASCII colon
         pm = re.search(
-            r"(?:申请公布号|授权公告号)[：:]\s*</dt>\s*<dd>([^<]+?)</dd>",
+            r"(?:\u7533\u8bf7\u516c\u5e03\u53f7|\u6388\u6743\u516c\u544a\u53f7)[\uff1a:]\s*</dt>\s*<dd>([^<]+?)</dd>",
             item_html,
             flags=re.IGNORECASE,
         )

@@ -261,7 +261,8 @@ if __name__ == "__main__":
     if argv and argv[0] in ("--dump-home", "-d"):
         _dump_home_debug()
         sys.exit(0)
-    kw = (argv[0] if argv else "批处理").strip()
+    # Default search term "\u6279\u5904\u7406" ("batch processing"); the gazette expects Chinese terms
+    kw = (argv[0] if argv else "\u6279\u5904\u7406").strip()
     try:
         out_html, hits = search_epub_keyword(kw)
     except Exception as e:

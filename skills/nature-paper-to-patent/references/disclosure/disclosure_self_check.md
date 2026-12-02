@@ -10,7 +10,7 @@ self-check report is emitted**; provide one only if the user asks. The checklist
 - [ ] Are the relations between modules clear, and do upstream and downstream connect?
 - [ ] Do branch samples (boundary samples, low-confidence samples, and so on) have an explicit handling path?
 - [ ] Do dependencies (class centroids, dynamic thresholds, and so on) state where they come from?
-- [ ] Does chapter five's "技术关键点" echo chapter three's "系统流程"? Chapter five is mainly a summary of the arguments; technical detail belongs in chapter three.
+- [ ] Does chapter five's "key technical points" echo chapter three's "system flow"? Chapter five is mainly a summary of the arguments; technical detail belongs in chapter three.
 
 ## 8.2 Formula and parameter consistency
 
@@ -26,8 +26,8 @@ the formulas and their logic for errors and fix what you find. When you find a p
 - [ ] **Dimension subscripts**: does any **superscript** denote a dimension — `^{cpu}`, `^{mem}`, `^{io}`? Convert those to **subscript + `\mathrm{}`** form: `b_{i,\mathrm{cpu}}`, `a_{j,\mathrm{mem}}` (see **`disclosure_builder.md` §7.7**).
 - [ ] **Overloaded letters**: does one letter denote both a task-side and a node-side quantity? Split the symbols (task \(b\), node \(g\)).
 - [ ] **Consistent formula expression**: is the same physical quantity **identical in form and meaning** across formulas and paragraphs (weight formula, adjustment coefficient, match score \(M_{ij}\), and so on)?
-- [ ] **LaTeX conventions**: are inline and display delimiters consistent throughout (`\(...\)`/`\[...\]` or `$`/`$$`, one pair chosen)? Are display formulas on a single line where possible? Are render-fragile constructs such as `\text{且}` avoided?
-- [ ] **3.5 against the symbol table**: is the 3.5 parameter table's "符号" column **character-for-character identical** to 3.4.1?
+- [ ] **LaTeX conventions**: are inline and display delimiters consistent throughout (`\(...\)`/`\[...\]` or `$`/`$$`, one pair chosen)? Are display formulas on a single line where possible? Are render-fragile constructs such as `\text{and}` avoided?
+- [ ] **3.5 against the symbol table**: is the 3.5 parameter table's "Symbol" column **character-for-character identical** to 3.4.1?
 - [ ] **Threshold ranges**: consistent with the body (0.5–1.5, 0.8–1.2, and so on).
 - [ ] **Parameter naming**: consistent throughout; no synonymous-but-differently-named variants.
 - [ ] **Embodiment values**: correspond to the 3.5 key technical parameters without conflict.
@@ -43,12 +43,12 @@ the formulas and their logic for errors and fix what you find. When you find a p
 
 ## 8.3 Formatting and references
 
-- [ ] **Iteration path**: if this round went through `merger.md` or `correction_handler.md`, does the reply contain **`## 合并摘要（留档）`** or **`## 纠正摘要（留档）`**, at the length that prompt requires?
-- [ ] **Revision conversation log**: has an entry been appended to **`交底书修订对话记录.md`** in the case directory (timestamp, summary of the user's instructions, this round's delivered filenames, summary excerpt)? See **`iteration_context.md`**.
+- [ ] **Iteration path**: if this round went through `merger.md` or `correction_handler.md`, does the reply contain **`## Merge summary (for the record)`** or **`## Correction summary (for the record)`**, at the length that prompt requires?
+- [ ] **Revision conversation log**: has an entry been appended to **`disclosure_revision_log.md`** in the case directory (timestamp, summary of the user's instructions, this round's delivered filenames, summary excerpt)? See **`iteration_context.md`**.
 - [ ] **Delivered filenames**: is every disclosure written to disk named **`{case-name}_{YYYYMMDDHHmmss}.md`** with a matching `.docx` (§7.3 point 5, covering **both the first finalization and iterations**), with no gratuitous overwriting of an older draft?
 - [ ] **Block diagrams and flowcharts**: all fenced mermaid, converted to PNG for the finalized version through `mermaid_render.py`, with **no** ASCII flowcharts or block diagrams. The `.md` is delivered and the `.docx` is generated, or completed manually via `md_to_docx.py` as the tool prompts.
 - [ ] Section cross-references: a phrase such as "see 3.4.1" must point at a section that exists.
-- [ ] **1.1 prior art**: does every patent or paper listed under each direction carry a **reachable public URL consistent with its bibliographic data** (not invented)? Is it self-consistent with `prior_art_search.md` and the 1.1 "检索说明"? Does that search note **avoid** internal-process wording such as `cnipa_epub_search.py`, WebSearch, or fallbacks?
+- [ ] **1.1 prior art**: does every patent or paper listed under each direction carry a **reachable public URL consistent with its bibliographic data** (not invented)? Is it self-consistent with `prior_art_search.md` and the 1.1 search description? Does that search description **avoid** internal-process wording such as `cnipa_epub_search.py`, WebSearch, or fallbacks?
 - [ ] **Search abstracts (CNIPA)**: for every entry in **`EPUB_HITS_JSON`** carrying a non-empty **`abstract`**, does 1.1's summary of that item's solution and limitations **reflect an understanding of the abstract** (not just the title, and not contradicting it)? For entries without an `abstract`, was understanding completed from another verifiable source along the search path, per `prior_art_search.md`?
 - [ ] **Clean ending**: the body carries **no** skill repository name, `examples/` path, `disclosure_draft` path, or **meta footers** such as "teaching example", "fictional", or "constitutes no legal commitment" (delete any that appear).
 - [ ] **Claim emphasis (conversation)**: does every reply that **delivers a finalized draft** carry the "optional next step" prompt from **`disclosure_builder.md` §7.6** (**in the conversation only**, never in the body)? Are the contrasting emphases **drawn from this draft and its settled arguments**, with **nothing fabricated**?

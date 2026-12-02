@@ -1,7 +1,8 @@
 # Online Prior-Art Search (Step 5)
 
-> Search terms and the "检索说明" example stay in Chinese: they are query strings sent to
-> a Chinese database, and text that is emitted verbatim into the Chinese deliverable.
+> CNIPA search terms must be Simplified Chinese at run time: they are query strings sent
+> to a Chinese database. The examples below name each term by its English meaning. The 1.1
+> search description is written in English, like the rest of the deliverable.
 
 ## Contents
 
@@ -13,7 +14,7 @@
 ## When it is mandatory
 
 Run it **before or during** generation of the full disclosure. The search conclusions go
-into chapter one **1.1 现有技术** and the **differentiation argument** against this case.
+into chapter one **1.1 Prior art** and the **differentiation argument** against this case.
 
 ## Search channels (**CNIPA gazette first, WebSearch as fallback**)
 
@@ -32,12 +33,13 @@ into chapter one **1.1 现有技术** and the **differentiation argument** again
      distil **2–8 search units** highly relevant to this case from its technical solution,
      patent points, or the user's topic. Separate them with **ASCII spaces only**, then pass
      them to `cnipa_epub_search.py`. Each unit should be a **semantically meaningful block**:
-     a technical term, a noun phrase, a verb-noun compound (「批量调度」, 「异构调度」), or a
-     fixed industry collocation. **Do not** split into over-fine single characters or vague
-     two-character generics (`检索`, `增强`, `系统`, `方法` on their own), and **do not** stitch
+     a technical term, a noun phrase, a verb-noun compound (the Chinese terms for "batch
+     scheduling" or "heterogeneous scheduling"), or a fixed industry collocation. **Do not**
+     split into over-fine single characters or vague two-character generics (the Chinese words
+     for "search", "enhancement", "system", or "method" on their own), and **do not** stitch
      unrelated words into one string.
    - **Never** pass **one long space-free Chinese sentence** as the **only** argument (for
-     example, do not write `".../cnipa_epub_search.py" "知识库检索增强大语言模型"`). In the
+     example, do not write `".../cnipa_epub_search.py" "<the Chinese for 'knowledge-base retrieval-augmented large language model' as one unbroken string>"`). In the
      gazette's single input box a long string is treated as one AND-ed sentence and **very
      often returns zero hits**.
    - **When the agent runs it**: pass **one search unit per `Bash` round** (one term block per
@@ -49,9 +51,9 @@ into chapter one **1.1 现有技术** and the **differentiation argument** again
    - Illustration (substitute this case's terms; **three calls, one term each**):
 
      ```bash
-     python3 …/cnipa_epub_search.py 知识库
-     python3 …/cnipa_epub_search.py 检索增强
-     python3 …/cnipa_epub_search.py 大语言模型
+     python3 …/cnipa_epub_search.py "<the Chinese term for 'knowledge base'>"
+     python3 …/cnipa_epub_search.py "<the Chinese term for 'retrieval augmentation'>"
+     python3 …/cnipa_epub_search.py "<the Chinese term for 'large language model'>"
      ```
 
    - **The script does not** tokenize or split long Chinese automatically. If you genuinely
@@ -63,7 +65,7 @@ into chapter one **1.1 现有技术** and the **differentiation argument** again
    pip install -r scripts/disclosure/requirements-cnipa.txt
    python -m playwright install chromium
    # Agent: run once per search unit from the previous section (first round shown)
-   python3 scripts/disclosure/cnipa_epub_search.py 词甲
+   python3 scripts/disclosure/cnipa_epub_search.py "<term A in Simplified Chinese>"
    ```
 
    - **Merging is the agent's job**: parse the JSON array after the **single**
@@ -123,8 +125,9 @@ Use these when **A is unavailable or its results are insufficient**, consistent 
 1. **Chinese literature and scholarship**: [Google Scholar](https://scholar.google.com) (`scholar.google.com`).
    - Search with **Chinese keywords**, the core terms of the technical solution, and the
      application scenario; 2–3 combined queries are reasonable.
-   - To strengthen the Chinese context you can add `中国`, `site:.cn`, `专利`, or `CN` (kept
-     distinct from a patent number), judged by what actually hits.
+   - To strengthen the Chinese context you can add the Chinese word for "China", `site:.cn`,
+     the Chinese word for "patent", or `CN` (kept distinct from a patent number), judged by
+     what actually hits.
    - Reach Scholar through **WebSearch** or available browser capability; prefer result links
      that **open and match the title and authors**.
 2. **Chinese published patents (supplementary)**: search [Google Patents](https://patents.google.com/)
@@ -170,13 +173,13 @@ two-sentence solution summary **written after digesting the abstract** (where an
 line or in a table column for every entry**. Avoid copying long stretches of claims or pasting
 whole official abstracts.
 
-### How to write the 1.1 "检索说明" (delivered body, mandatory)
+### How to write the 1.1 search description (delivered body, mandatory)
 
-The "检索说明" at the start of disclosure **1.1** addresses the **attorney and examiner**.
+The search description at the start of disclosure **1.1** addresses the **attorney and examiner**.
 It must **not** expose the agent's search workflow or this skill's tooling.
 
 - **Must include**: the **names of the public databases or channels** actually used (for
-  example 「国家知识产权局专利公布公告系统」) and this case's **main search terms** (matching or
+  example "the CNIPA China Patent Publication Gazette") and this case's **main search terms** (matching or
   summarizing the Step 5 terms). If some entries had their bibliographic data re-checked on
   **Google Patents** or similar, one clause covering that is enough.
 - **Must never appear in the 1.1 body**: script or file names (**`cnipa_epub_search.py`**,
@@ -185,7 +188,7 @@ It must **not** expose the agent's search workflow or this skill's tooling.
   repository name, or any other **internal or process metadata**.
 - **Example** (replace the search terms and channels with this case's):
 
-  > 检索说明：在**国家知识产权局专利公布公告系统**及 **Google Patents** 中，以「批任务调度」「异构集群调度」「任务队列重排」「负载感知调度」等为检索词进行检索；部分条目的公开文本与著录项以 Google Patents 页面复核。
+  > Search description: searches were run in the **CNIPA China Patent Publication Gazette** and **Google Patents** with search terms such as "batch task scheduling", "heterogeneous cluster scheduling", "task queue reordering", and "load-aware scheduling"; the published text and bibliographic data of some entries were re-checked on the Google Patents pages.
 
 The search notes (internal to the agent, or logged in the conversation) may still record
 whether the script ran and whether WebSearch was used as a fallback; **none of that may be

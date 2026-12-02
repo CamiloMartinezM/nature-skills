@@ -1,11 +1,11 @@
 # `nature-paper-to-patent` Skill
 
-`nature-paper-to-patent` converts papers, theses, technical reports, source code, figures, or inventor notes into evidence-constrained Chinese invention patent drafts. It also supports patent-point mining and attorney-facing Chinese technical disclosure drafts from project documents and code.
+`nature-paper-to-patent` converts papers, theses, technical reports, source code, figures, or inventor notes into evidence-constrained invention patent drafts. It also supports patent-point mining and attorney-facing English technical disclosure drafts from project documents and code.
 
 ## What To Use It For
 
 - Identify patentable technical contributions from papers or technical materials.
-- Scan project documents, code, Word, and PowerPoint files to mine patent points and merge them into a Chinese technical disclosure.
+- Scan project documents, code, Word, and PowerPoint files to mine patent points and merge them into a technical disclosure.
 - Run prior-art comparison with a CNIPA published-patent search path and public verification links.
 - Generate technical disclosure `.md` and `.docx` files with Mermaid system/process diagrams.
 - Revise an existing disclosure by merging new material, correcting facts, or adjusting protection focus while preserving timestamped versions and revision logs.
@@ -16,7 +16,7 @@
 
 ## Typical Requests
 
-- "Convert this paper into a Chinese invention patent disclosure and claim draft."
+- "Convert this paper into an invention patent disclosure and claim draft."
 - "Scan this project, identify patent points, and draft a technical disclosure."
 - "Merge these new materials into the existing disclosure and save a new Word version."
 - "Extract only the patentable points first; do not write the full specification yet."

@@ -42,7 +42,7 @@ iteration mode first.
    and the 3.5 symbol column all matching in form).
 5. **Write to disk**: write the merged full text to **`{case-name}_{YYYYMMDDHHmmss}.md`**,
    then generate the matching `.docx` through `mermaid_render.py` (§7.3 point 5).
-6. **Conversation log**: append to **`交底书修订对话记录.md`** in the case directory per the
+6. **Conversation log**: append to **`disclosure_revision_log.md`** in the case directory per the
    "revision conversation log" section of **`iteration_context.md`** (prefer
    **`scripts/disclosure/iteration_dialog_log.py --kind merge`**).
 
@@ -51,9 +51,9 @@ iteration mode first.
 After delivering the revised body (or stating the path it was written to), you **must**
 append a separate section in the **same reply**, with the **fixed heading**:
 
-## 合并摘要（留档）
+## Merge summary (for the record)
 
-Under it, give **3–6 complete sentences in Chinese** covering, in order: **which chapters
+Under it, give **3–6 complete sentences in English** covering, in order: **which chapters
 changed**, **why**, **whether the protection points or search conclusions are affected**,
 and **whether the 8.2/8.3 checks were run**.
 Failing to emit this section counts as not completing this prompt.

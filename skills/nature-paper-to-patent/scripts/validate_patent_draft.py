@@ -214,7 +214,7 @@ def validate(data: dict) -> list[Finding]:
                 findings,
                 "ERROR",
                 "DUPLICATE_FIGURE_NODE_ID",
-                f"图{figure.get('number')}的节点ID重复：{node_id!r}。",
+                f"Figure {figure.get('number')} has duplicate node ID: {node_id!r}.",
             )
         if not figure.get("source_ids"):
             add(findings, "WARNING", "FIGURE_SOURCE", f"Figure {figure.get('number')} missing source ID or redrawing basis.")

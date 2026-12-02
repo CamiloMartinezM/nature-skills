@@ -1,6 +1,6 @@
 # Disclosure Iteration
 
-Use this mode when the user continues from an existing Chinese technical
+Use this mode when the user continues from an existing technical
 disclosure or a previous disclosure draft: adding materials, revising a
 chapter, correcting facts, changing formula/parameter wording, or adjusting
 the desired protection focus.

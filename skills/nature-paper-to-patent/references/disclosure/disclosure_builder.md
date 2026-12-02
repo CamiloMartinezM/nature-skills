@@ -1,9 +1,9 @@
 # Technical Disclosure Generation Template (Step 7)
 
-> The disclosure itself is a Chinese CNIPA document. Chinese strings quoted in this
-> file — chapter headings, the header template, and disclaimer text — are the literal
-> content of the deliverable and must be emitted verbatim. The guidance around them
-> is in English.
+> The disclosure itself is an English document. The strings quoted in this file —
+> chapter headings, the header template, and the notes text — are the literal content
+> of the deliverable and must be emitted verbatim. If the user needs a Chinese-language
+> filing for CNIPA, write the same structure in Simplified Chinese.
 
 ## Contents
 
@@ -22,21 +22,21 @@ Detailed chapter examples and **mermaid** diagram templates live in
 ## 7.1 Chapter structure
 
 ```
-1. 注意事项
-2. 一、介绍相关技术背景，描述与本发明技术最相近的现有技术，并说明该现有技术存在的缺点
-   - 1.1 现有技术（按技术方向分类，含专利检索结果）
-   - 1.2 现有技术存在的缺点
-3. 二、针对上述缺点，说明本发明所要解决的技术问题
-4. 三、本发明技术方案的详细阐述
-   - 3.1 背景
-   - 3.2 系统框图（**mermaid**，如 `flowchart` + `subgraph` 分层；交付前经工具转 PNG；**不要** ASCII 文字框图）
-   - 3.3 模块功能说明（聚焦作用与关联关系，非输入输出）
-   - 3.4 系统流程说明（**mermaid 流程图**，交付前经工具转 PNG；**不要** ASCII 文字/箭头流程图）
-   - 3.4.1 符号与公式（出现公式或形式化变量时**须设**；**须**先符号与变量定义、再写公式；体例见 **§7.7** 与 **`template_reference.md` §3.4.1**）
-   - 3.5 关键技术参数（参数表「符号」列与 3.4.1 **同形**）
-5. 四、与现有技术相比，本发明具有哪些优点？
-6. 五、本发明的技术关键点和欲保护点是什么？
-7. 六、其它（实施例、技术效果、参数示例）
+1. Notes
+2. 1. Technical background: the closest prior art and its shortcomings
+   - 1.1 Prior art (grouped by technical direction, including patent search results)
+   - 1.2 Shortcomings of the prior art
+3. 2. The technical problem the invention solves
+4. 3. Detailed description of the technical solution
+   - 3.1 Background
+   - 3.2 System block diagram (**mermaid**, e.g. `flowchart` + `subgraph` layering; converted to PNG by the tool before delivery; **no** ASCII text block diagram)
+   - 3.3 Module functions (focused on roles and relations, not inputs and outputs)
+   - 3.4 System flow (**mermaid flowchart**, converted to PNG by the tool before delivery; **no** ASCII text/arrow flowchart)
+   - 3.4.1 Symbols and formulas (**required** whenever formulas or formal variables appear; symbol and variable definitions **must** come first, then the formulas; conventions in **§7.7** and **`template_reference.md` §3.4.1**)
+   - 3.5 Key technical parameters (the parameter table's "Symbol" column **identical in form** to 3.4.1)
+5. 4. Advantages over the prior art
+6. 5. Key technical points and points to protect
+7. 6. Other (embodiments, technical effects, example parameters)
 ```
 
 **Hard requirement for chapter 1.1**: every prior-art item listed under "grouped by
@@ -62,47 +62,47 @@ technical commitment", no "fictional teaching material", no "see `examples/`". T
 ## 7.2 Document header template
 
 ```markdown
-# 技术交底书
+# Technical Disclosure Document
 
-**案件名称**：[待填写]一种XXX方法及系统
+**Case name**: [To be filled] A method and system for XXX
 
-**技术联系人**：
-- 姓名：[待填写]
-- 电话：[待填写]
-- 邮箱：[待填写]
+**Technical contact**:
+- Name: [To be filled]
+- Phone: [To be filled]
+- Email: [To be filled]
 
-**专利类型**：发明
+**Patent type**: Invention
 
 ---
 
-## 注意事项
+## Notes
 
-（1）交底书应使代理人能看懂，尤其是背景技术和详细技术方案，一定要写得全面、清楚、完整；
-（2）技术的公开程度，应以本领域普通技术人员不需付出创造性劳动即可进行实施为准。
-（3）在与代理人沟通时，对于代理人咨询的技术问题，应给予回答并认真讲解，并且按要求及时正确地补充相应技术材料。
+(1) The disclosure must be understandable to the patent attorney; the background art and the detailed technical solution in particular must be written comprehensively, clearly, and completely;
+(2) The degree of technical disclosure is measured by whether a person of ordinary skill in the art could implement it without creative effort.
+(3) When communicating with the attorney, answer and carefully explain the technical questions the attorney asks, and supplement the corresponding technical material correctly and promptly as requested.
 ```
 
 ## 7.3 Output file naming (user output directory, mandatory)
 
 When writing the disclosure **Markdown / Word** into the user's directory (for example
-`outputs/{case-id}/`), the **main filename must reflect the "案件名称" (case name) in
+`outputs/{case-id}/`), the **main filename must reflect the "Case name" in
 the body**, and **every finalized file delivered to disk must carry a timestamp suffix**
 (point 5 below). Avoid undifferentiated fixed names such as always writing
 `disclosure_draft.md`.
 
-1. **Extract**: take the full invention name from the `**案件名称**：` line; strip
-   placeholders (`[待填写]`, `【待填写】`) and leading/trailing whitespace.
+1. **Extract**: take the full invention name from the `**Case name**:` line; strip
+   placeholders (`[To be filled]`, in square or any other brackets) and leading/trailing whitespace.
 2. **Normalize**: remove or replace the Windows-illegal characters `\ / : * ? " < > |`
-   and any newlines; collapse runs of spaces to one, or drop them (Chinese titles
-   generally need no spaces).
+   and any newlines; collapse runs of spaces to one, or drop them (a title in
+   Simplified Chinese generally needs no spaces).
 3. **Length**: keep the filename (without extension) to **≤ 80 characters**; if it is
    longer, **truncate** to roughly 80 while preserving a complete meaning (cut before a
-   closing phrase such as "方法及系统"). Never substitute a meaningless random string.
+   closing phrase such as "and system"). Never substitute a meaningless random string.
 4. **Finalization command**: `mermaid_render.py`'s `-o` / `--docx` must use the **same
    main filename**, and that name **must satisfy point 5** (case name + `_` + a 14-digit
    timestamp). Example, with the case name already normalized and truncated:
 
-   `python3 scripts/disclosure/mermaid_render.py -i "…draft.md" -o "一种异构计算环境下基于资源画像与限频重排队的批任务调度方法及系统_20260408143025.md"`
+   `python3 scripts/disclosure/mermaid_render.py -i "…draft.md" -o "Batch task scheduling method using resource profiles and rate-limited requeuing_20260408143025.md"`
 
    A matching `.docx` is generated in the same directory by default. Intermediate
    working drafts (for your own use, not delivered) may use any filename, but the
@@ -131,7 +131,7 @@ the user can match the title against the file.
 - Both **system block diagrams and flowcharts** use **fenced mermaid** only (rendered
   locally through `mmdc`, with no dependency on an external PlantUML service). The PNG
   is authoritative in Word; **no** ASCII text diagram is needed alongside it.
-- Keep mermaid node labels short (Chinese text or numbers) and avoid ①②③. You may add a
+- Keep mermaid node labels short (plain text or numbers) and avoid ①②③. You may add a
   short "flow description" paragraph summarizing the steps, but **never** substitute
   ASCII box-and-arrow art for the diagram.
 
@@ -179,14 +179,14 @@ Positive/negative examples and a symbol-table example are in
 - Prefer `\leq` and `\geq` for comparisons (the finalization tool also accepts
   `\le`/`\ge`, but the body should use `\leq`/`\geq`).
 - Keep display formulas **on a single line** where possible. When numbering is needed, use
-  `\tag{1}` or write "式 (1)" in the body — **pick one** and stay consistent.
+  `\tag{1}` or write "Equation (1)" in the body — **pick one** and stay consistent.
 - Put logical connectives ("and", "or") in the **prose outside** the formula. If one must
-  go inside, use `\land`/`\lor` and **avoid** complex text commands such as `\text{且}`,
+  go inside, use `\land`/`\lor` and **avoid** complex text commands such as `\text{and}`,
   which often fail to render at finalization.
 
 ### Cross-section consistency
 
-- The **3.4.1 symbol table**, the first defining equation in the body, the **3.5 "符号"
+- The **3.4.1 symbol table**, the first defining equation in the body, the **3.5 "Symbol"
   column**, and the **chapter six embodiments** must all be **character-for-character identical**.
 - When you change a symbol anywhere, re-check all four places plus the prose in 3.3 and 3.4
   that names the same variable.
@@ -222,11 +222,11 @@ written into the disclosure body, and never appear in the `.md` or `.docx`.
 
 **Make these points clear:**
 
-1. If the user wants **chapter five ("技术关键点和欲保护点")** strengthened toward the
+1. If the user wants **chapter five ("Key technical points and points to protect")** strengthened toward the
    conventions of **claim drafting**, they can **state the emphasis in one sentence**.
 2. How you will follow up: the agent **`Read`s** **`iteration_context.md`**, then merges per
    **`merger.md`** using **the current delivered draft as the baseline**, saves a **new
-   timestamped** **`.md` / `.docx`** (§7.3 point 5), and maintains **`交底书修订对话记录.md`**.
+   timestamped** **`.md` / `.docx`** (§7.3 point 5), and maintains **`disclosure_revision_log.md`**.
 3. **Never invent an emphasis**: the "two contrastable emphases" you offer **must** be
    derivable from the **current finalized draft and the upstream material already used** —
    the Step 2 scanned documents, the Step 3–4 patent points, and the **technical solutions

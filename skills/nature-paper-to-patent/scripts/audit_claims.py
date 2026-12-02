@@ -14,7 +14,7 @@ REFERENCE = re.compile(
     r"|claim\s*(\d+)\s*(?:or|,|and)\s*(\d+)",
     re.IGNORECASE,
 )
-TERM_INTRO = re.compile(r"(?:said|the)\s+([a-zA-Z][a-zA-Z0-9_-]{1,30})", re.IGNORECASE)
+TERM_INTRO = re.compile(r"\b(?:said|the)\s+([a-zA-Z][a-zA-Z0-9_-]{1,30})", re.IGNORECASE)
 PLACEHOLDER = re.compile(r"\[TO CONFIRM[^\]]*\]", re.IGNORECASE)
 
 
@@ -52,18 +52,17 @@ def normalize(text: str) -> str:
 
 
 def term_is_introduced(term: str, basis: str, claim: str) -> bool:
-    """Whether the term (or a 2+ character prefix of it) has an antecedent.
+    """Whether the term has an antecedent.
 
-    TERM_INTRO captures up to 20 characters after 所述/该 with no word boundary,
-    so the captured string is often a noun plus the verb phrase that follows it.
-    An antecedent is the prefix occurring in an earlier claim, or in this claim
-    without a 所述/该 in front of it.
+    TERM_INTRO captures the single word after "said"/"the". An antecedent is the
+    word (singular or with a plural -s/-es) occurring in an earlier claim or a
+    referenced claim, or in this claim without "said"/"the" directly in front of
+    it (for example "an electrode").
     """
-    for end in range(2, len(term) + 1):
-        prefix = term[:end]
-        if prefix in basis or re.search(rf"(?<!所述)(?<!该){re.escape(prefix)}", claim):
-            return True
-    return False
+    word = rf"\b{re.escape(term)}(?:s|es)?\b"
+    if re.search(word, basis, re.IGNORECASE):
+        return True
+    return re.search(rf"(?<!\bsaid\s)(?<!\bthe\s){word}", claim, re.IGNORECASE) is not None
 
 
 def audit(text: str) -> list[Finding]:
@@ -127,10 +126,10 @@ def audit(text: str) -> list[Finding]:
         searchable_basis = previous_text + " ".join(
             claim_map.get(ref, "") for ref in refs
         )
-        # "根据权利要求1所述的装置" captures "的装置"; drop the 的 so the generic head noun is skipped.
-        terms = {found[1:] if found.startswith("的") else found for found in TERM_INTRO.findall(body)}
+        # "The device according to claim 1" captures "device"; generic head nouns are skipped.
+        terms = set(TERM_INTRO.findall(body))
         for term in sorted(terms):
-            if len(term) < 2 or term in {"方法", "装置", "设备", "系统", "步骤", "程序"}:
+            if len(term) < 2 or term.lower() in {"method", "device", "apparatus", "equipment", "system", "step", "program"}:
                 continue
             if not term_is_introduced(term, searchable_basis, compact):
                 findings.append(

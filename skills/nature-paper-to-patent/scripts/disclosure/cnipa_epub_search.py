@@ -5,7 +5,7 @@ CNIPA gazette search and parse in one step: the result-page HTML is held in memo
 
 Internally it calls ``cnipa_epub_crawler.search_epub_keyword`` (equivalent to
 ``fetch_epub_result_html`` followed by
-``parse_search_result_html``）。
+``parse_search_result_html``).
 
 **Output contract** (easy for an agent to consume, and hard to misread as a miss):
 
@@ -99,7 +99,10 @@ def _usage() -> None:
         "whitespace splits to multiple terms; one Playwright run per term; merge by pub_number.",
         file=sys.stderr,
     )
-    print('example: python scripts/disclosure/cnipa_epub_search.py "batch 调度 异构"', file=sys.stderr)
+    print(
+        'example: python scripts/disclosure/cnipa_epub_search.py "batch <Chinese term for scheduling> <Chinese term for heterogeneous>"',
+        file=sys.stderr,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

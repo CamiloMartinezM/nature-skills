@@ -11,7 +11,7 @@ narrowed enough to fit the text block whole).
 
 For **consecutive body lines** (no blank line between them, and not a list or
 heading), **each line** becomes its **own paragraph** in Word, so enumerations
-like "（1）…（2）…" break onto separate lines. To run text together in one
+like "(1)…(2)…" break onto separate lines. To run text together in one
 paragraph, put it on a **single line**, or separate logical paragraphs with a
 Markdown blank line.
 
@@ -39,13 +39,14 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-# Maximum figure size in inches: on A4 with default margins this keeps the whole
-# image visible, scaled proportionally so it is neither too wide nor too tall.
-# Word's East Asian font slot. The disclosure is a Chinese document, so these are the
-# faces Word applies to its CJK runs; both accept these ASCII names.
+# Body and heading faces, set in both Word's Latin and East Asian font slots. They
+# also cover CJK runs, as in a Simplified Chinese disclosure for a CNIPA filing;
+# Word accepts these ASCII names.
 BODY_FONT = 'SimSun'
 HEADING_FONT = 'SimHei'
 
+# Maximum figure size in inches: on A4 with default margins this keeps the whole
+# image visible, scaled proportionally so it is neither too wide nor too tall.
 _DEFAULT_IMAGE_MAX_W_IN = 5.5
 _DEFAULT_IMAGE_MAX_H_IN = 8.2
 # Formula images embed at a uniform fixed height (inches), so a display formula is
@@ -738,7 +739,7 @@ def convert_md_to_docx(
         nonlocal para_buf
         if not para_buf:
             return
-        # Each line becomes its own paragraph, so "（1）…\n（2）…" is not joined by a
+        # Each line becomes its own paragraph, so "(1)…\n(2)…" is not joined by a
         # space into one Word paragraph with no line break
         for p in para_buf:
             t = p.strip()
@@ -999,7 +1000,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     out_path = Path(args.output).resolve()
     if in_path == out_path:
-        print("输出 Word 文件不能覆盖输入 Markdown 原稿。", file=sys.stderr)
+        print("error: the output Word file must not overwrite the input Markdown source.", file=sys.stderr)
         return 1
 
     base = Path(args.base_dir).resolve() if args.base_dir else in_path.parent

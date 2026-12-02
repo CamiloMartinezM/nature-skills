@@ -1,7 +1,5 @@
 # Pre-Generation Summary Preview (Step 6)
 
-> The confirmation prompt is spoken to a Chinese-language user and stays in Chinese.
-
 ## Purpose
 
 Reduce rework before emitting the full long-form document: show a structured summary
@@ -20,7 +18,7 @@ and generate the full text.
 ## Optional confirmation prompt
 
 ```
-以上方向是否确认？确认后将按模版输出完整技术交底书，含 mermaid 系统框图与流程图（定稿时将转为 PNG 并同时交付 .md 与 .docx）。
+Do you confirm the direction above? Once confirmed, I will output the full technical disclosure document from the template, including mermaid system block diagrams and flowcharts (converted to PNG at finalization, with both .md and .docx delivered).
 ```
 
 ## Do not write

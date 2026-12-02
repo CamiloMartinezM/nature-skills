@@ -49,7 +49,7 @@ from pathlib import Path
 
 
 def _local_mmdc() -> list[str] | None:
-    """``scripts/disclosure/npm install`` 后可用 ``node_modules/.bin/mmdc``，避免每次 npx 拉包。"""
+    """After ``npm install`` in ``scripts/disclosure/``, ``node_modules/.bin/mmdc`` is available, avoiding an npx package fetch on every run."""
     here = Path(__file__).resolve().parent
     if sys.platform == "win32":
         cand = here / "node_modules" / ".bin" / "mmdc.cmd"
@@ -62,10 +62,11 @@ def _local_mmdc() -> list[str] | None:
 
 def _find_mmdc_invocation() -> list[str]:
     """
-    返回 argv 前缀。
+    Return the argv prefix.
 
-    始终保留参数列表，交由 subprocess 处理路径引用。Windows 上若把参数
-    拼成 shell 字符串，含空格的项目目录会被 cmd.exe 拆成多个参数。
+    Always keep the arguments as a list and let subprocess handle path quoting. On
+    Windows, joining the arguments into a shell string would make cmd.exe split a
+    project directory containing spaces into several arguments.
     """
     local = _local_mmdc()
     if local:
@@ -75,7 +76,7 @@ def _find_mmdc_invocation() -> list[str]:
         return [mmdc]
     npx = shutil.which("npx")
     if not npx:
-        raise RuntimeError("未找到 mmdc 或 npx，请先安装 Node.js 或 @mermaid-js/mermaid-cli")
+        raise RuntimeError("mmdc or npx not found; install Node.js or @mermaid-js/mermaid-cli first")
     return [npx, "-y", "@mermaid-js/mermaid-cli", "mmdc"]
 
 
@@ -442,7 +443,7 @@ def main(argv: list[str] | None = None) -> int:
     parts = [f"wrote {out_path} (mermaid: {n_ok} converted to PNG"]
     if n_fail:
         parts.append(f", {n_fail} failed to render and kept their fenced source")
-    parts.append("）")
+    parts.append(")")
     print("".join(parts), file=sys.stderr)
     if n_fail:
         print(

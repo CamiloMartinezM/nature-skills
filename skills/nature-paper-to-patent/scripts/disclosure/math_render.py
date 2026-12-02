@@ -385,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     msg = f"wrote {out_path} (formulas: {ok} converted to PNG"
     if failed:
         msg += f", {failed} failed and kept as source"
-    print(msg + "）", file=sys.stderr)
+    print(msg + ")", file=sys.stderr)
     return 0
 
 

@@ -39,7 +39,7 @@ mode first.
    `mermaid_render.py` (§7.3 point 5). **Do not** rewrite unrelated chapters at length
    without cause, and **do not** overwrite the user's previous filename by default.
 4. **Self-check**: run **8.2 and 8.3** from `disclosure_self_check.md`.
-5. **Conversation log**: append to **`交底书修订对话记录.md`** in the case directory per the
+5. **Conversation log**: append to **`disclosure_revision_log.md`** in the case directory per the
    "revision conversation log" section of **`iteration_context.md`** (prefer
    **`scripts/disclosure/iteration_dialog_log.py --kind correct`**).
 
@@ -48,9 +48,9 @@ mode first.
 After delivering the corrected body (or stating the path it was written to), you **must**
 append a separate section in the **same reply**, with the **fixed heading**:
 
-## 纠正摘要（留档）
+## Correction summary (for the record)
 
-Under it, give **2–5 complete sentences in Chinese** covering: **what was changed**, **on
+Under it, give **2–5 complete sentences in English** covering: **what was changed**, **on
 what basis**, and **whether it affects the protection points or the search**.
 Failing to emit this section counts as not completing this prompt.
 

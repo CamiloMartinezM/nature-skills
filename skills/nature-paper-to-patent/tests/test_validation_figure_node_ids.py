@@ -17,7 +17,7 @@ class FigureNodeIdValidationTests(unittest.TestCase):
             for item in findings
             if item.code == "DUPLICATE_FIGURE_NODE_ID"
         ]
-        self.assertEqual(["图1的节点ID重复：'S2'。"], messages)
+        self.assertEqual(["Figure 1 has duplicate node ID: 'S2'."], messages)
 
 
 if __name__ == "__main__":

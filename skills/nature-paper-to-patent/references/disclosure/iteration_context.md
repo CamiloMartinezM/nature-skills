@@ -61,8 +61,9 @@ After each **merge** or **correction** round that writes a new `.md`/`.docx` to 
 maintain **one fixed file** in the **case output directory** (the same directory as this
 round's delivered files, for example `outputs/{case-id}/`):
 
-- **Filename**: `交底书修订对话记录.md` by default. If the environment is sensitive to
-  non-ASCII paths, call the script with `--log-name disclosure_revision_log.md`.
+- **Filename**: `disclosure_revision_log.md` by default. It is ASCII-only, so it also works
+  where the environment is sensitive to non-ASCII paths; call the script with `--log-name`
+  to use another name.
 
 **Every entry must contain**:
 
@@ -73,7 +74,7 @@ round's delivered files, for example `outputs/{case-id}/`):
    @-mentioned filenames).
 4. **Files delivered this round**: the new timestamped `.md` and `.docx` filenames.
 5. **Excerpt of the merge/correction summary**: matching, or abbreviating, the
-   "合并摘要（留档）" or "纠正摘要（留档）" section from this round's reply.
+   "Merge summary (for the record)" or "Correction summary (for the record)" section from this round's reply.
 
 **Recommended**: after writing the delivered file and generating the Word version, run
 **`Bash`**:
@@ -83,7 +84,7 @@ python3 scripts/disclosure/iteration_dialog_log.py --case-dir "{case dir}" --kin
 ```
 
 Use `--kind correct` for a correction. If the script cannot run, **`Read`** the existing
-`交底书修订对话记录.md` (or **`Write`** it if absent), then **`StrReplace`** or equivalent to
+`disclosure_revision_log.md` (or **`Write`** it if absent), then **`StrReplace`** or equivalent to
 **append** an entry at the end with the same structure as the table above (with real
 timestamps).
 
@@ -97,8 +98,8 @@ timestamps).
 2. **`Read`** the baseline draft plus this round's added material.
 3. Do the merge or correction inside the draft (self-check **8.2 and 8.3**; see `disclosure_self_check.md`).
 4. **`Write`** the new timestamped `.md` → run **`mermaid_render.py -o`** to write the final diagrams and the **`.docx`**.
-5. Append to **`交底书修订对话记录.md`** (via **`iteration_dialog_log.py`** or by hand); see "Revision conversation log" above.
-6. State the new file paths in your reply, and emit the **"合并摘要（留档）"** or **"纠正摘要（留档）"** section the template requires.
+5. Append to **`disclosure_revision_log.md`** (via **`iteration_dialog_log.py`** or by hand); see "Revision conversation log" above.
+6. State the new file paths in your reply, and emit the **"Merge summary (for the record)"** or **"Correction summary (for the record)"** section the template requires.
 
 ---
 
