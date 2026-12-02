@@ -36,7 +36,7 @@ Purpose: states how far a proposed evidence route has actually been verified.
 | Status name | Meaning | Next move | Does not mean / disallowed use |
 | --- | --- | --- | --- |
 | NAMED | Only the source's name is known, or someone has mentioned it | — | That content, access, and fit have been confirmed |
-| DOCUMENTED | The relevant content has been confirmed by a catalogue, questionnaire, codebook, archive description, or official page | — | That the student personally can obtain and use it |
+| DOCUMENTED | The relevant content has been confirmed by a catalog, questionnaire, codebook, archive description, or official page | — | That the student personally can obtain and use it |
 | ACCESS-CONFIRMED | Legal access, approval, cost, location, and permission have been confirmed for this student's conditions | — | That material quality, recruitment, or the analysis workflow has been tested |
 | TESTED | A compliant small-scale real trial retrieval, materials check, recruitment test, or workflow test has been completed | — | That the full study is bound to be feasible or will produce the desired results |
 

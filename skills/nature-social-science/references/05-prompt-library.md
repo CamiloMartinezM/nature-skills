@@ -991,7 +991,7 @@ Task:
 1. Run the shortlist eligibility check. Only directions that received SURVIVE or completed REDESIGN in Step 6, received PROCEED TO COMPARISON in Step 7, and have no unresolved hard-threshold FAIL may enter the active shortlist.
 2. Keep at most three directions. Do not add weaker candidates just to fill the numbers; when two are substantively duplicates, keep only one. Record the other directions as REDESIGN / PARK / REJECT, and do not delete the reasons.
 3. Build the Final Topic Comparison Matrix, comparing the directions in short text with the basis for each judgement:
-   - intellectual appeal to me
+   - my intellectual attraction to it
    - importance of the knowledge problem
    - answerability and claim ceiling
    - contribution logic

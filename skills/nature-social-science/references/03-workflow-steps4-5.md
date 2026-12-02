@@ -304,7 +304,7 @@ After the Gate: update Current Research State, then use the Step 4 → Step 5 ha
 
 Only now do we begin writing research questions.
 
-The first four steps have bounded the research space, mapped the structure of the field, identified the knowledge problems that remain unresolved, and checked what can actually be observed in practice. The task of Step 5 is to combine these materials into a set of candidate research questions that can be seriously attacked, rather than letting Codex invent topics out of thin air that merely sound novel.
+The first four steps have bounded the research search space, mapped the structure of the field, identified the knowledge problems that remain unresolved, and checked what can actually be observed in practice. The task of Step 5 is to combine these materials into a set of candidate research questions that can be seriously attacked, rather than letting Codex invent topics out of thin air that merely sound novel.
 
 The candidate pool usually keeps 6–12. With too few, you easily fall in love with the first formulation; with too many, the differences are often just a change of country, population, or method.
 
@@ -344,7 +344,7 @@ Do not paste all the conversation from the first four steps. Provide only the su
 ```
 My entry mode: Mode A / Mode B / Mode C
 
-Tentative research space:
+Tentative research search space:
 
 The 1–3 unresolved research problems I plan to advance:
 
@@ -511,7 +511,7 @@ Next step: Go back to Step 3 or Step 4, depending on the cause of failure. Fix o
 **STOP**
 No candidate can simultaneously connect a consequential knowledge problem with evidence that can actually be observed, or all candidates must depend on evidence routes already ruled out in Step 4.
 
-Next step: Stop this round of generation. Save the candidates and the reason for stopping, and go back to Step 3 to choose another unresolved problem; if necessary, go back to Step 1 to redraw the research space.
+Next step: Stop this round of generation. Save the candidates and the reason for stopping, and go back to Step 3 to choose another unresolved problem; if necessary, go back to Step 1 to redraw the research search space.
 
 Worksheet: Worksheet Appendix — Candidate RQ Card
 After the Gate: update Current Research State, then use the Step 5 → Step 6 handoff.

@@ -94,7 +94,7 @@ access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE
 
 | Current state | Honest wording | Next evidence |
 |---|---|---|
-| NAMED | The source has been identified; content and access have not yet been verified | Official catalogue or source documentation |
+| NAMED | The source has been identified; content and access have not yet been verified | Official catalog or source documentation |
 | DOCUMENTED | Official documents confirm that the relevant materials exist; personal access has not yet been confirmed | Confirmation of eligibility, cost, permission, and timing |
 | ACCESS-CONFIRMED | Legal access has been confirmed for my own conditions | Small-scale real trial retrieval or materials check |
 | TESTED | A compliant minimal reality check has been completed | Update the design and workload based on the results |
