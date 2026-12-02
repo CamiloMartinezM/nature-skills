@@ -6,7 +6,7 @@ word limits, and reporting requirements still take precedence.
 
 This is **writing guidance, not an official Nature Portfolio requirement**.
 Its functional model is informed in part by the author-supplied public article
-[“学术训练 | How to Write the Discussion？”](https://mp.weixin.qq.com/s/exPlMmjkrDPchE6dCfjINw)
+[“Academic Training | How to Write the Discussion?”](https://mp.weixin.qq.com/s/exPlMmjkrDPchE6dCfjINw)
 (22 August 2026), which summarizes material from *Science Research Writing for
 Non-native Speakers of English*. The rules below are a selective,
 accuracy-checked synthesis rather than a transcription of that article or book.

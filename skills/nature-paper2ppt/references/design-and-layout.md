@@ -12,7 +12,7 @@
 - [Visual density rule](#visual-density-rule)
 - [Text-fitting implementation rules](#text-fitting-implementation-rules)
 - [Alignment and spacing rules](#alignment-and-spacing-rules)
-- [Chinese academic expression and de-template rules](#chinese-academic-expression-and-de-template-rules)
+- [Academic expression and de-template rules](#academic-expression-and-de-template-rules)
 - [Style rules](#style-rules)
 
 

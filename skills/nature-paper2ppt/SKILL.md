@@ -1,6 +1,6 @@
 ---
 name: nature-paper2ppt
-description: Create or improve a Chinese academic PPTX from a scientific paper or research reading notes, with source figures and speaker notes. Use for 论文做PPT、文献汇报、组会PPT and paper-based conference or defense presentations.
+description: Create or improve a Chinese academic PPTX from a scientific paper or research reading notes, with source figures and speaker notes. Use for turning a paper into a PPT, literature presentations, group-meeting PPTs and paper-based conference or defense presentations.
 ---
 
 # Paper-to-PPTX — Router

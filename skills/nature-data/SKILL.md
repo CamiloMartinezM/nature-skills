@@ -1,6 +1,6 @@
 ---
 name: nature-data
-description: "Draft or audit manuscript Data/Code Availability statements, dataset access routes, repository plans, and FAIR metadata. Use for 数据可用性声明、数据共享、数据仓库选择 and dataset citations; not general data cleaning or statistical analysis."
+description: "Draft or audit manuscript Data/Code Availability statements, dataset access routes, repository plans, and FAIR metadata. Use for data availability statements, data sharing, data repository selection and dataset citations; not general data cleaning or statistical analysis."
 metadata:
   author: Yuan1z skill, refactored into static/dynamic layers
 ---
@@ -24,7 +24,6 @@ Unlike nature-writing or nature-figure, nature-data has no fragment axis. Its va
 
 - **journal/article type** — if journal-specific instructions conflict with this skill, follow the journal.
 - **access route** — each dataset is classified into one route (public repository, controlled access, within paper, reused public, third-party restricted, justified request, or not applicable).
-- **user language** — if the user writes Chinese or requests Chinese guidance, read `static/core/chinese-mode.md` and add the 中文核对 block unless the user requested statement text only.
 
 ### 3. Run the workflow
 

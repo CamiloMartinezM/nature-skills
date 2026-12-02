@@ -14,7 +14,7 @@ This skill is for papers, preprints, and conference proceedings across disciplin
 
 ## Non-negotiable defaults
 
-When the user requests a reader, `中英文对照`, `原文对照`, `全文翻译`, or invokes `nature-reader` without a narrower deliverable, produce a paragraph-level bilingual reader by default. An explicit question, summary, or excerpt request takes precedence; do not expand it into full-paper processing.
+When the user requests a reader, a Chinese-English side-by-side view, a source-and-translation view, a full-text translation, or invokes `nature-reader` without a narrower deliverable, produce a paragraph-level bilingual reader by default. An explicit question, summary, or excerpt request takes precedence; do not expand it into full-paper processing.
 
 Do not replace the reader with:
 
@@ -47,7 +47,7 @@ Each substantive source block should have a stable anchor and a visible bilingua
 
 **Original:** [source paragraph]
 
-**中文:** [faithful Chinese translation]
+**Chinese:** [faithful Chinese translation]
 ```
 
 ## Copyright caution

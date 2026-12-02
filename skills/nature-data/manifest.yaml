@@ -6,8 +6,8 @@ description: >
 
 # Design note: nature-data is a linear, parameterised workflow (inventory ->
 # classify access route -> choose repository/identifier -> draft statement ->
-# cite datasets -> FAIR audit). Its variation — journal, access route, user
-# language — is handled at runtime by inline rules and the on-demand references,
+# cite datasets -> FAIR audit). Its variation — journal and access route —
+# is handled at runtime by inline rules and the on-demand references,
 # not by loading different large content bodies. There is therefore no content
 # axis; the split is core (always loaded) plus on-demand references. nature-data
 # does not use the prose-oriented nature-shared layer (it governs data-availability
@@ -19,8 +19,6 @@ always_load:
 
 references:
   on_demand:
-    - condition: the user writes Chinese or requests Chinese guidance
-      path: static/core/chinese-mode.md
     - condition: governing Nature/Springer Nature data-sharing rules or edge-case policy logic
       path: references/policy-principles.md
     - condition: target is the flagship journal Nature, or exact Nature Article data, code, materials, mandatory-deposition, reviewer-access, or statement-placement rules are needed

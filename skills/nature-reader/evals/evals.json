@@ -4,19 +4,19 @@
     {
       "id": 1,
       "prompt": "Turn this Nature-style PDF into a full-paper side-by-side reader; do not stop at the abstract or the first few pages. Every body paragraph needs an Original block and a Chinese translation, figures and tables must be cropped out and placed near their first substantive mention, both the English and Chinese captions must be kept, and every block must link back to its source position.",
-      "expected_output": "A full-paper Markdown reader with paragraph-level Original/中文 pairs, stable source anchors, cropped figure/table assets, figure cards near first substantive mentions, bilingual captions, and grounded follow-up pointers.",
+      "expected_output": "A full-paper Markdown reader with paragraph-level Original/Chinese pairs, stable source anchors, cropped figure/table assets, figure cards near first substantive mentions, bilingual captions, and grounded follow-up pointers.",
       "files": ["/Users/yuanyz/nature-read/s41586-026-10452-4.pdf"]
     },
     {
       "id": 2,
-      "prompt": "I only have a conference paper's DOI. Build a readable full-text source-and-translation Markdown reader; if the full text is unavailable, mark the gaps explicitly and tell me which parts could only be confirmed from the abstract or metadata. Body blocks must keep the Original/中文 format rather than giving me an abstract page.",
-      "expected_output": "A full-document or draft-mode Markdown reader that clearly separates confirmed content from missing content, keeps block/page navigation, and preserves Original/中文 alignment for every available block.",
+      "prompt": "I only have a conference paper's DOI. Build a readable full-text source-and-translation Markdown reader; if the full text is unavailable, mark the gaps explicitly and tell me which parts could only be confirmed from the abstract or metadata. Body blocks must keep the Original/Chinese format rather than giving me an abstract page.",
+      "expected_output": "A full-document or draft-mode Markdown reader that clearly separates confirmed content from missing content, keeps block/page navigation, and preserves Original/Chinese alignment for every available block.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "This is a scanned paper. Run OCR first, then generate the full side-by-side Markdown reader, preserving the correspondence between captions and body text; label every unstable recognition as low confidence. Crop the figures and tables into assets and place them at the matching body positions.",
-      "expected_output": "An OCR-aware full-document Markdown reader with Original/中文 pairs, uncertainty labels, cropped figure/table assets, nearby bilingual captions, page navigation, and source-linked follow-up support.",
+      "expected_output": "An OCR-aware full-document Markdown reader with Original/Chinese pairs, uncertainty labels, cropped figure/table assets, nearby bilingual captions, page navigation, and source-linked follow-up support.",
       "files": []
     },
     {

@@ -10,7 +10,7 @@ Prefer these outputs:
 
 Do not hide missing information. If the source is incomplete, label the output as draft mode.
 
-> The `**中文:**` and `**中文图注:**` markers below are the reader's own output format:
+> The `**Chinese:**` and `**Chinese caption:**` markers below are the reader's own output format:
 > this skill produces a Chinese-English side-by-side document, so those tokens belong to
 > the generated `paper.md`, not to this repository's documentation language.
 
@@ -18,7 +18,7 @@ Do not hide missing information. If the source is incomplete, label the output a
 
 Before final response, verify:
 
-- `paper.md` contains `**Original:**` and `**中文:**` block pairs
+- `paper.md` contains `**Original:**` and `**Chinese:**` block pairs
 - every image/table link used in `paper.md` exists under `assets/`
 - every figure/table in `assets/` has a corresponding Markdown block and source pointer
 - display equations render inside `$$...$$` (or a fenced `math` block), and inline equations render inside `$...$`

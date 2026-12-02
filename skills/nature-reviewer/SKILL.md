@@ -1,6 +1,6 @@
 ---
 name: nature-reviewer
-description: "Provide evidence-grounded mock peer review of scientific manuscripts or excerpts, covering significance, validity, and major/minor concerns. Use for 模拟审稿、投稿前自审、审稿人视角评估; not author rebuttal drafting."
+description: "Provide evidence-grounded mock peer review of scientific manuscripts or excerpts, covering significance, validity, and major/minor concerns. Use for mock peer review, pre-submission self-review, and reviewer-perspective evaluation; not author rebuttal drafting."
 ---
 
 # Nature Reviewer Assessment Skill

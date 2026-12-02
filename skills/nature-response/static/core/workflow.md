@@ -17,8 +17,9 @@ Major/Minor package strategy or establish submission readiness.
 2. Normalize informal author wording such as `major review` and `minor review` to `Major Revision`
    and `Minor Revision` when the meaning is unambiguous.
 3. If the requested work depends on the decision and it remains unclear, ask one concise question
-   in the user's language and pause only that work; continue independent inspection:
-   `这是 Major Revision（大修）还是 Minor Revision（小修）？如果决定信没有明确写，请把决定信发给我，我帮你判断。`
+   in the user's language and pause only that work; continue independent inspection.
+   Chinese default: the Chinese equivalent of the English default below, keeping the English terms
+   `Major Revision` and `Minor Revision` and adding the Chinese term for each in parentheses.
    English default: `Is this a Major Revision or a Minor Revision? If the decision letter does
    not state it clearly, please send it and I can help classify the decision.`
 4. Do not infer the decision type from comment count, reviewer tone, requested workload, or the

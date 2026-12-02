@@ -34,7 +34,7 @@ Keep the publisher's printed equation number outside the math delimiters so the 
 
 Do not translate mathematical content. Preserve formulas, symbols, indices, operators, Greek letters, and units exactly as they appear in the verified source. Translate only prose that introduces, defines, or interprets them.
 
-For a display equation, emit one shared `E...` block. Do not repeat or rewrite the equation under `**中文:**`:
+For a display equation, emit one shared `E...` block. Do not repeat or rewrite the equation under `**Chinese:**`:
 
 ```markdown
 **Original:** The peak intensity is
@@ -46,7 +46,7 @@ $$
 I_0=\frac{4E_0}{\pi w_0^2\tau}\sqrt{\frac{\ln(2)}{\pi}}
 $$
 
-**中文:** 峰值强度由上方原式给出。其中 $I_0$ 为峰值强度，$E_0$ 为脉冲能量，$w_0$ 为焦斑半径，$\tau$ 为脉宽。
+**Chinese:** [Chinese text: "The peak intensity is given by the equation above, where $I_0$ is the peak intensity, $E_0$ is the pulse energy, $w_0$ is the focal spot radius, and $\tau$ is the pulse duration."]
 ```
 
 Forbidden forms include `(I_0)`, `(E_0=...)`, `(tau)`, `(Delta T)`, translated variable names, Unicode approximations that change the source notation, and bare LaTeX outside math delimiters. Ordinary parentheses remain valid for prose labels such as `Fig. 2(a)`; they must not be used as a substitute for `$...$`.
@@ -63,7 +63,7 @@ $$
 \mathcal{L}(\theta) = \sum_{i=1}^{n} \log p(y_i \mid x_i, \theta)
 $$
 
-**中文说明：** 该式定义了训练目标；符号和变量名称保持原样。
+**Chinese note:** [Chinese text: "This equation defines the training objective; symbols and variable names are kept as in the source."]
 ```
 
 Translate or explain surrounding prose, but do not translate variable names or alter mathematical meaning. If the source has no printed equation number, omit `Eq. (...)`; never invent one.

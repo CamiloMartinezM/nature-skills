@@ -1,6 +1,6 @@
 ---
 name: nature-citation
-description: "Find and verify Nature/CNS-family literature supporting manuscript claims, with claim-to-source mapping and reference-manager export. Use for Nature系列引用、CNS支撑文献、分段补引用 when this journal scope is requested; use broader literature search for unrestricted sources."
+description: "Find and verify Nature/CNS-family literature supporting manuscript claims, with claim-to-source mapping and reference-manager export. Use for Nature-series citations, CNS supporting literature, and segment-by-segment citation filling when this journal scope is requested; use broader literature search for unrestricted sources."
 metadata:
   author: Yuan1z skill, refactored into static/dynamic layers
 ---
@@ -22,8 +22,7 @@ Read [manifest.yaml](manifest.yaml). Then read every file listed under `always_l
 
 Unlike the other nature-* skills, nature-citation has no fragment axis. Its variation is runtime parameters, not different content bodies:
 
-- **journal scope** — `Nature系列` / `CNS` / `CNS及子刊` / flagship-only. Read it from the user's wording (see `core/principles.md`) and pass it to the script as `--scope`.
-- **user language** — if the user writes Chinese or requests Chinese guidance, read `static/core/chinese-mode.md` (Chinese notes, English search queries).
+- **journal scope** — Nature-series / CNS / CNS-and-subjournals / flagship-only. Read it from the user's wording (see `core/principles.md`) and pass it to the script as `--scope`.
 - **input length** — if there are more than ~10 segments, switch to the batched long-article strategy in `references/script-usage.md`.
 
 State the detected scope and date limits in one short line before searching.

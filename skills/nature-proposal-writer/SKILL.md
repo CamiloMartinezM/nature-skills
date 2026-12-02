@@ -1,6 +1,6 @@
 ---
 name: researchwrite
-description: "Compose, revise, or audit research proposals, opening reports, and research plans from supporting evidence. Use for 研究计划、开题报告、科研项目申请书. Invoked as researchwrite for compatibility; use nature-writing for general manuscript sections."
+description: "Compose, revise, or audit research proposals, opening reports, and research plans from supporting evidence. Use for research plans, opening reports, and research project applications. Invoked as researchwrite for compatibility; use nature-writing for general manuscript sections."
 license: MIT
 metadata:
   hermes:
