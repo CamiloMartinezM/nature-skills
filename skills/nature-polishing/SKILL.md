@@ -21,7 +21,7 @@ For each axis in the manifest, decide the value using the manifest's `detect:` h
 
 - `paper_type` — research / methods / hypothesis / algorithmic / review. Default: research.
 - `section` — abstract / intro / results / discussion / conclusion / title / methods. May be multiple. Ask the user if it is ambiguous and matters for the polish.
-- `language` — en or zh-to-en. Detect from the draft itself.
+- `language` — en. All drafting and polishing output is English.
 - `journal` — nature / nat-comms / nat-mach-intell / generic. Default:
   generic. Use `nature` only for flagship Nature, `nat-comms` for Nature
   Communications and `nat-mach-intell` for Nature Machine Intelligence (NMI).
@@ -87,7 +87,7 @@ revision, load
 
 For a whole-manuscript consistency audit or evidence of drift across passages, load `../nature-shared/core/consistency-sweep.md`. Local follow-up edits require checking the affected terms, numbers, and claims, not restarting a full audit solely because this is another editing round. After corrections, recheck affected occurrences and dependent claims; broaden the sweep when new discrepancies warrant it.
 
-**Layout/typesetting (排版) requests are different.** If the user asks to fix
+**Layout and typesetting requests are different.** If the user asks to fix
 *placement* rather than wording — loose/sparse pages, stranded headings, figures
 that don't fill the page or split across pages, "Float too large", multi-panel
 arrangement, sparse Supplementary Information — skip the prose axes (paper_type,

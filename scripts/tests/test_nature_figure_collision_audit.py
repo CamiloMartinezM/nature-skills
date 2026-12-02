@@ -195,15 +195,13 @@ class CollisionWorkflowIntegrationTests(unittest.TestCase):
     def test_dependency_docs_eval_and_release_version_are_connected(self) -> None:
         manifest = read("skills/nature-figure/manifest.yaml")
         requirements = read("skills/nature-figure/requirements.txt")
-        readme_zh = read("skills/nature-figure/README.md")
-        readme_en = read("skills/nature-figure/README_EN.md")
+        readme = read("skills/nature-figure/README.md")
         evals = json.loads(read("skills/nature-figure/evals/evals.json"))
         installer = read("scripts/update-codex-skills.sh")
 
         self.assertIn("version: 2.8.0", manifest)
         self.assertIn("PyMuPDF", requirements)
-        for text in (readme_zh, readme_en):
-            self.assertIn("audit_figure_collisions.py", text)
+        self.assertIn("audit_figure_collisions.py", readme)
         self.assertIn("nature-figure/requirements.txt", installer)
         ids = {case["id"] for case in evals["evals"]}
         self.assertIn("rendered-collision-audit-is-mandatory", ids)

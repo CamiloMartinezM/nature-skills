@@ -1,62 +1,60 @@
-# `nature-proposal-writer` 技能
+# `nature-proposal-writer` Skill
 
-[English](README_EN.md)
+`nature-proposal-writer` is a proposal-first research-writing workflow for turning topics, ideas, drafts, or sections into academic text with argument structure, evidence boundaries, and quality gates.
 
-`nature-proposal-writer` 是 proposal-first 的科研写作工作流，用于把题目、想法、草稿或章节扩展为有论证结构、证据边界和质量闸门的科研文本。
+## What To Use It For
 
-## 适合用它做什么
+- Build a research canon, problem chain, and section contracts from a rough research direction.
+- Revise existing paragraphs so argument order, contribution boundaries, and evidence support are clearer.
+- Expand existing drafts into proposals, manuscript sections, review frameworks, or project narratives.
+- Run content, language, citation, and formatting QA after drafting.
 
-- 从模糊研究方向搭建 research canon、问题链和章节契约。
-- 修改已有段落，使论证顺序、贡献边界和证据支撑更清楚。
-- 将已有草稿扩写为 proposal、论文章节、综述框架或项目说明。
-- 在写作后执行内容、语言、引用和格式层面的 QA。
+## Three Modes
 
-## 三种模式
+| Mode | Input | Best For |
+|------|-------|----------|
+| `compose` | Topic, direction, rough idea | Build argument and sections from scratch |
+| `revise` | Existing paragraph or section | Gap analysis, reordering, and polishing |
+| `hybrid` | Draft plus expansion target | Preserve existing text while filling structure |
 
-| 模式 | 输入 | 适合场景 |
-|------|------|----------|
-| `compose` | 题目、方向、粗略想法 | 从零建立论证和章节 |
-| `revise` | 已有段落或章节 | 做差距分析、重排和润色 |
-| `hybrid` | 草稿加扩写目标 | 保留已有文本，同时补足结构 |
+## Typical Requests
 
-## 典型请求
+- "I have a grant title; first break down the scientific questions and research content, do not write prose yet."
+- "This introduction is scattered; rebuild it with the proposal-first workflow."
+- "Expand this draft into a proposal framework and mark evidence gaps."
 
-- “我有一个基金题目，帮我先拆科学问题和研究内容，不要直接写正文。”
-- “这段 introduction 太散，按 proposal-first 的方式重构。”
-- “把这份草稿扩成 proposal 框架，并标出证据缺口。”
+## What You Need To Provide
 
-## 你需要提供
+- Research topic, target reader, submission/application type, and available materials.
+- Confirmed facts, data, figures, references, or wording that must not change.
+- Desired length, language, and file format.
 
-- 研究主题、目标读者、拟投稿/申报类型和已有材料。
-- 已确认的事实、数据、图表、参考文献或不能改动的表述。
-- 希望输出的长度、语言和文件格式。
+## Outputs
 
-## 产出
+- Argument architecture, section contracts, and writing order.
+- Ready-to-paste draft text or revised text.
+- QA results: content gaps, language risks, citation/numbering issues, and facts that need author confirmation.
 
-- 论证架构、章节契约和写作顺序。
-- 可粘贴的正文草稿或修订版。
-- QA 结果：内容缺口、语言风险、引用/编号问题和需要作者确认的事实。
+## Boundaries
 
-## 边界
+- The skill does not invent experimental results, references, collaboration basis, or feasibility evidence.
+- Missing facts are marked as `AUTHOR_INPUT_NEEDED` rather than hidden under fluent prose.
+- For sentence-level English polishing only, use `nature-polishing`.
 
-- 不会替作者虚构实验结果、参考文献、合作基础或可行性证据。
-- 对缺失事实会标记 `AUTHOR_INPUT_NEEDED`，而不是用流畅文字掩盖。
-- 如果只是句子级英文润色，优先使用 `nature-polishing`。
+## Complete Reference Set
 
-## 完整参考资料
+The skill includes 20 references that are loaded on demand, covering:
 
-技能随附 20 个按需加载的 reference 文件，覆盖：
+- the complete `compose`, `revise`, and `hybrid` workflows;
+- foundation files, project state, scope control, and writing within an approved proposal;
+- dynamic expert dispatch, scoring, stopping rules, and automated validation;
+- Chinese research-writing cleanup, review architecture, and critical synthesis;
+- citation renumbering, revision handoffs, export and archival workflows, and a completed example.
 
-- `compose`、`revise`、`hybrid` 三种模式的完整流程；
-- foundation 文件、项目状态、章节范围和已批准框架内写作；
-- 动态专家分派、评分、停止规则和自动校验；
-- 中文科研写作清理、综述结构与批判性方法；
-- 引用编号级联、修订交接、导出归档和完整填写示例。
+See the [reference index and loading conditions](SKILL.md#reference-file-index) in `SKILL.md`. Load only the references required by the current task rather than injecting the entire set into context.
 
-完整文件索引和加载条件见 [`SKILL.md`](SKILL.md#reference-文件索引)。reference 应按当前任务选择性加载，避免把整套资料一次性注入上下文。
+## Related Skills
 
-## 相关技能
-
-- `nature-writing`：Nature 风格手稿章节起草。
-- `nature-polishing`：英文稿件润色、重构和翻译。
-- `nsfc-proposal`：国家自然科学基金申请书的专项写作。
+- `nature-writing`: Nature-style manuscript-section drafting.
+- `nature-polishing`: English manuscript polishing, restructuring, and translation.
+- `nsfc-proposal`: dedicated National Natural Science Foundation of China proposal writing.

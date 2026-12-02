@@ -6,7 +6,7 @@
 // existing authenticated Chrome session via CDP — never reads credentials.
 //
 // Strategy priority (ordered by success rate):
-//   1. Simple click challenges  ("Continue" / "Verify" / 确认  buttons)
+//   1. Simple click challenges ("Continue" / "Verify" buttons, in any page language)
 //   2. ScienceDirect robot check (checkbox-style verification)
 //   3. Cloudflare Turnstile      (managed-mode checkbox)
 //   4. Slider / drag CAPTCHAs    (CNKI Geetest-style, generic drag-to-end)
@@ -107,7 +107,7 @@ function rankStrategies(snap, wallInfo) {
   if (/cloudflare|ray id|checking your browser/i.test(text)) {
     all.find(s => s.name === "cloudflare_turnstile").priority = 0;
   }
-  // Boost slider when we see slider/滑块 keywords
+  // Boost slider when we see slider keywords in either language
   if (/滑块|滑动验证|drag|slide|拼图|puzzle/i.test(text)) {
     all.find(s => s.name === "cnki_slider").priority = 0;
     all.find(s => s.name === "slider_captcha").priority = 1;

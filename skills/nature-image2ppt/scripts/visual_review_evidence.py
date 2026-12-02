@@ -28,10 +28,11 @@ GENERIC_OBSERVATIONS = {
     "reviewed",
     "checked",
     "fine",
-    "没问题",
-    "看起来不错",
-    "通过",
-    "已检查",
+    "no problem",
+    "no issues",
+    "looks right",
+    "all good",
+    "verified",
 }
 
 

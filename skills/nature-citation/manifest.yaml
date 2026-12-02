@@ -6,7 +6,7 @@ description: >
 
 # Design note: nature-citation is a linear, parameterised workflow (segment ->
 # parse -> search -> evaluate -> export -> report). Its variation — journal
-# scope, user language, input length — is handled at runtime by inline rules and
+# scope and input length — is handled at runtime by inline rules and
 # by the nature_citation.py flags (--scope, --batch-size, ...), not by loading
 # different large content fragments. There is therefore no content axis; the
 # split is core (always loaded) plus on-demand references. Heavy, only-sometimes-

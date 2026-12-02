@@ -11,21 +11,21 @@ This skill routes literature through lawful open-access, publisher-API, CNKI ins
 
 Verified routes are examples, not defaults. Every institution should start from the user's actual library resource URL, because resource portals, CAS callbacks, EZproxy, WebVPN, IP-authenticated database pages, and database detail pages reveal the live authorization path more reliably than a school name.
 
-> **SI confirmation gate — do this first.** Before downloading any PDF, CAJ, HTML, XML, archive, or attachment, ask whether the user wants Supporting Information. An explicit request for SI counts as yes; an explicit request for正文 only counts as no. Otherwise ask once for the whole batch. Run the downloader with exactly one of `--si` or `--no-si`. Without either flag the script returns `si_confirmation_required` and does not create the output directory.
+> **SI confirmation gate — do this first.** Before downloading any PDF, CAJ, HTML, XML, archive, or attachment, ask whether the user wants Supporting Information. An explicit request for SI counts as yes; an explicit request for the main text only counts as no. Otherwise ask once for the whole batch. Run the downloader with exactly one of `--si` or `--no-si`. Without either flag the script returns `si_confirmation_required` and does not create the output directory.
 
 > **Main workflow.** Normalize the DOI/title and identify language and publisher before routing. Chinese literature always uses CNKI. For English Elsevier, Springer Nature, and IEEE articles with usable provider credentials, try the publisher API first and do not require an OA determination after a successful API download. If that API attempt fails, automatically check legitimate OA sources. Other English publishers check OA first, then use the institutional Web Access route when OA is unavailable.
 
 ```text
-规范化 DOI/题名并识别语言、出版商
-├─ 中文文献：直接走 CNKI
-└─ 英文文献
-   ├─ Elsevier / Springer Nature / IEEE，且已配置有效 Key
-   │  ├─ 优先通过出版商 API 下载
-   │  ├─ API 下载成功：结束，不强制判断 OA
-   │  └─ API 下载失败：检查文章级 OA，再走 PMC / Unpaywall / 合法仓储
-   └─ 其他出版商
-      ├─ 检查文章级 OA
-      └─ OA 不可用：走 Web Access 机构授权
+Normalize the DOI/title, then identify language and publisher
+├─ Chinese-language literature: go straight to CNKI
+└─ English-language literature
+   ├─ Elsevier / Springer Nature / IEEE with a valid key configured
+   │  ├─ Try the publisher API first
+   │  ├─ API download succeeds: done, no OA determination required
+   │  └─ API download fails: check article-level OA, then PMC / Unpaywall / legitimate repositories
+   └─ Other publishers
+      ├─ Check article-level OA
+      └─ OA unavailable: use the institutional Web Access route
 ```
 
 > **Chinese literature is CNKI-only.** A Chinese title, `zh` metadata language, explicit CNKI source URL, or `--route cnki` must use CNKI even if another OA copy appears to exist. Reuse the user's current Chrome library/CNKI login state and prefer configured `discovery.cnki_url`. Never export cookies or collect the institutional password.
@@ -41,7 +41,7 @@ Verified routes are examples, not defaults. Every institution should start from 
 For every download request, first establish the paper list and ask:
 
 ```text
-是否同时下载这些文献的 Supporting Information（SI，补充材料）？
+Should the Supporting Information (SI) be downloaded alongside these papers?
 ```
 
 Do metadata lookup before this question only when needed to identify the requested papers. Do not download files until the answer is known. Configure a library only when the selected route is CNKI or Web Access. Configure a publisher API only when the selected English article belongs to Elsevier, Springer Nature, or IEEE; an OA determination is not required before trying a configured provider API.
@@ -51,9 +51,10 @@ Do metadata lookup before this question only when needed to identify the request
 Ask for the library resource URL the user actually uses:
 
 ```text
-请发你平时进入图书馆电子资源/数据库的平台链接。
-可以是资源门户、数据库列表、Web of Science 入口、某个数据库详情页，
-或跳转到统一身份认证的登录链接。
+Please send the link you normally use to reach your library's electronic
+resources or databases. It can be a resource portal, a database list, a Web of
+Science entry point, a specific database detail page, or the link that redirects
+to your single sign-on login.
 ```
 
 Then infer the authorization route from the URL before saving config:
@@ -81,7 +82,7 @@ LIT_DL_CONFIG_DIR=/path/to/configdir
 
 The downloader reads this config automatically. If `discovery.web_of_science_url` is present, `scripts/batch_download.mjs` uses it as the Web of Science entry; otherwise it falls back to `https://www.webofscience.com/wos/woscc/basic-search`.
 
-For Chinese literature, the downloader also reads `discovery.cnki_url` when present. If absent, `scripts/batch_download.mjs --title "<中文题名>"` falls back to `https://kns.cnki.net/kns8s/defaultresult/index`.
+For Chinese literature, the downloader also reads `discovery.cnki_url` when present. If absent, `scripts/batch_download.mjs --title "<Chinese title>"` falls back to `https://kns.cnki.net/kns8s/defaultresult/index`.
 
 ### API-First and Open-Access Fallback
 
@@ -325,11 +326,11 @@ node scripts/batch_download.mjs --dois "10.1007/s00122-021-03957-1,10.1111/pbi.1
 # by exact open-access title (arXiv fallback, useful for DOI-less papers):
 node scripts/batch_download.mjs --title "Attention Is All You Need" --open-access --no-si --out "<project>"
 # by Chinese exact title (default CNKI route):
-node scripts/batch_download.mjs --title "乡村振兴背景下数字治理研究" --no-si --out "<project>"
+node scripts/batch_download.mjs --title "<Chinese title>" --no-si --out "<project>"
 # by Chinese exact title, PDF only:
-node scripts/batch_download.mjs --title "乡村振兴背景下数字治理研究" --cnki-format pdf --no-si --out "<project>"
+node scripts/batch_download.mjs --title "<Chinese title>" --cnki-format pdf --no-si --out "<project>"
 # by Chinese exact title with a library-provided CNKI entry:
-node scripts/batch_download.mjs --title "乡村振兴背景下数字治理研究" --cnki-url "https://kns.cnki.net/kns8s/defaultresult/index" --no-si --out "<project>"
+node scripts/batch_download.mjs --title "<Chinese title>" --cnki-url "https://kns.cnki.net/kns8s/defaultresult/index" --no-si --out "<project>"
 # by known PDF URL:
 node scripts/batch_download.mjs --pdf-url "https://arxiv.org/pdf/1706.03762" --title "Attention Is All You Need" --no-si --out "<project>"
 # replace --no-si with --si only after the user explicitly requests SI

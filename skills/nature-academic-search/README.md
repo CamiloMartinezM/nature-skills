@@ -1,54 +1,54 @@
-# `nature-academic-search` 技能
+# `nature-academic-search` Skill
 
-[English](README_EN.md)
+[中文说明](README.md)
 
-`nature-academic-search` 用于多源学术检索、文献元数据核查、引用格式生成、严格他引审计和高影响力引用者分析。
+`nature-academic-search` supports multi-source scholarly search, bibliographic metadata checks, citation formatting, strict external-citation audits, and influential-citer analysis.
 
-## 适合用它做什么
+## What To Use It For
 
-- 在 CrossRef、PubMed、arXiv、Scopus、ScienceDirect 等来源中检索论文。
-- 根据 DOI、PMID 或 arXiv ID 获取结构化文献信息。
-- 生成 Nature、APA、IEEE、Vancouver 等引用格式。
-- 构建 MeSH 检索式，辅助医学和生命科学主题检索。
-- 审计目标论文的严格他引，排除自引、团队引和明显合作网络引用。
-- 识别院士、Fellow、高被引学者、院校领导或领域专家如何引用目标论文。
+- Search papers across CrossRef, PubMed, arXiv, Scopus, ScienceDirect, and related scholarly sources.
+- Retrieve structured paper details by DOI, PMID, or arXiv ID.
+- Generate Nature, APA, IEEE, Vancouver, and other citation styles.
+- Build MeSH-assisted PubMed search strategies for biomedical topics.
+- Audit strict external citations for a target paper while excluding self-citations, team citations, and obvious collaboration-network citations.
+- Identify how academy members, Fellows, highly cited scholars, institutional leaders, or field experts cited a target paper.
 
-## 典型请求
+## Typical Requests
 
-- “帮我查这篇论文的严格他引，并列出高影响力引用者。”
-- “按这个主题找 20 篇近五年的 Nature/Science/Cell 相关论文。”
-- “把这些 DOI 转成 Nature 格式引用，并导出 RIS。”
-- “为 PubMed 检索式补 MeSH 词和同义词。”
+- "Check the strict external citations for this paper and list influential citers."
+- "Find 20 recent Nature/Science/Cell-related papers on this topic."
+- "Convert these DOIs into Nature-style references and export RIS."
+- "Add MeSH terms and synonyms to this PubMed query."
 
-## 你需要提供
+## What You Need To Provide
 
-- 检索主题、关键词、时间范围、期刊范围或目标文献 DOI。
-- 是否允许使用 Scopus / ScienceDirect 等需要本机配置的来源。
-- 严格他引的排除口径，例如是否排除同机构、共同作者或课题组网络。
+- Search topic, keywords, time range, journal scope, or target DOI.
+- Whether Scopus / ScienceDirect or other locally configured sources may be used.
+- The exclusion rule for strict external citations, such as whether to exclude same-institution, coauthor, or lab-network citations.
 
-## 产出
+## Outputs
 
-- 去重后的文献表，包含标题、作者、年份、期刊、DOI 和来源。
-- 引用格式文本或 `.ris`、`.bib`、`.nbib`、`.enw` 等文献管理文件。
-- 严格他引统计表和引用上下文摘要。
-- 查询策略、数据源说明和无法验证的条目列表。
+- Deduplicated paper table with title, authors, year, journal, DOI, and source.
+- Formatted citation text or `.ris`, `.bib`, `.nbib`, `.enw` reference-management files.
+- Strict external-citation table and citation-context summary.
+- Search strategy, source notes, and records that could not be verified.
 
-## 运行和依赖
+## Runtime and Dependencies
 
-- PubMed 检索需要配置 `PUBMED_EMAIL` 或 `mcp-server/config.toml`。
-- Scopus / ScienceDirect 依赖本机 `pybliometrics` 配置，默认读取 `~/.config/pybliometrics.cfg`。
-- 不要把 Elsevier API key 写入仓库文件；只在本机安全配置中保存。
-- 可选：设置 `FIRECRAWL_API_KEY` 后，当内置抓取工具拿不到正文时，可用 [Firecrawl](https://www.firecrawl.dev/?utm_source=nature-skills&utm_medium=integration) 把需要 JavaScript 渲染的出版社页面和开放获取 PDF 读成 Markdown。
-- 可选：设置 `SPECSTREAM_API_KEY` 后，也可用 [SpecStream Extract](https://specstream.ai/extract-api?utm_source=nature-skills&utm_medium=integration) 读取出版社页面、开放获取 PDF 以及补充材料中的 Word 和 Excel 文件，每 1,000 页 0.80 美元，未读到正文的页面不计费。
+- PubMed search needs `PUBMED_EMAIL` or `mcp-server/config.toml`.
+- Scopus / ScienceDirect depend on local `pybliometrics` configuration, normally read from `~/.config/pybliometrics.cfg`.
+- Do not write Elsevier API keys into repository files; keep them in local secure configuration.
+- Optional: with `FIRECRAWL_API_KEY` set, [Firecrawl](https://www.firecrawl.dev/?utm_source=nature-skills&utm_medium=integration) can read publisher pages that need JavaScript and open-access PDFs as Markdown when the built-in fetch tools return no article text.
+- Optional: with `SPECSTREAM_API_KEY` set, [SpecStream Extract](https://specstream.ai/extract-api?utm_source=nature-skills&utm_medium=integration) can read publisher pages, open-access PDFs and the Word and Excel files of supplementary materials, at $0.80 per 1,000 pages; a page that gives no text is not charged.
 
-## 边界
+## Boundaries
 
-- 二级学术索引只能作为发现线索，关键字段应回到 DOI、PubMed、出版社页面或数据库记录核实。
-- 严格他引判断需要明确排除规则；没有作者/机构信息时会标注不确定。
-- 无权限数据库不会被绕过，只会报告缺失来源或需要用户登录。
+- Secondary scholarly indexes are discovery aids; key fields should be verified through DOI records, PubMed, publisher pages, or authoritative databases.
+- Strict external-citation analysis needs a clear exclusion rule; missing author or affiliation metadata is marked as uncertain.
+- Restricted databases are not bypassed; the skill reports missing sources or asks for user login when needed.
 
-## 相关技能
+## Related Skills
 
-- `nature-citation`：为手稿 claim 匹配 Nature/CNS/Cell 支撑文献。
-- `nature-literature-pipeline`：把一次性检索升级为持续文献监测。
-- `nature-ref-verifier`：逐条核查参考文献字段。
+- `nature-citation`: match Nature/CNS/Cell supporting citations for manuscript claims.
+- `nature-literature-pipeline`: turn one-off search into ongoing literature monitoring.
+- `nature-ref-verifier`: verify reference-list metadata field by field.

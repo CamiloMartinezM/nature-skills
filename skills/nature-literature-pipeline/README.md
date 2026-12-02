@@ -1,46 +1,44 @@
-# `nature-literature-pipeline` 技能
+# `nature-literature-pipeline` Skill
 
-[English](README_EN.md)
+`nature-literature-pipeline` builds a recurring literature-discovery pipeline: multi-source retrieval, six-dimension scoring, deep-reading summaries, delivery, and archiving.
 
-`nature-literature-pipeline` 用于搭建持续运行的文献发现管线：多源检索、六维评分、精读摘要、推送和归档，适合每天或每周跟踪一个研究方向。
+## What To Use It For
 
-## 适合用它做什么
+- Set up automated literature monitoring for a fixed research topic.
+- Collect candidate papers from arXiv, OpenAlex, Crossref, Semantic Scholar, and related sources.
+- Score candidates by topic match, methodological value, journal quality, network relation, engineering value, and archive value.
+- Turn top papers into Chinese or English deep-reading digests for delivery.
+- Maintain DOI, arXiv ID, topic tags, and read status to reduce duplicate reading.
 
-- 为固定主题建立自动化文献监测。
-- 从 arXiv、OpenAlex、Crossref、Semantic Scholar 等来源收集候选论文。
-- 对候选文献按方向匹配、方法价值、期刊质量、网络关联、工程价值和归档价值打分。
-- 把 Top 文献整理成可推送的中文/英文精读摘要。
-- 维护 DOI、arXiv ID、主题标签和已读状态，减少重复阅读。
+## Relationship With `nature-academic-search`
 
-## 与 `nature-academic-search` 的关系
+`nature-academic-search` is for one-off search and citation checks; `nature-literature-pipeline` is for continuous subscription and periodic delivery. The former answers "find papers now"; the latter answers "keep watching this area."
 
-`nature-academic-search` 适合一次性检索和引用核查；`nature-literature-pipeline` 适合持续订阅和周期性推送。前者回答“现在帮我找”，后者回答“持续帮我盯”。
+## Typical Requests
 
-## 典型请求
+- "Track new papers on marine concrete chloride diffusion and machine learning every morning."
+- "Create a weekly literature pipeline for this keyword set."
+- "Score papers from the last seven days, keep the Top 5, and archive them."
 
-- “每天早上帮我跟踪海洋混凝土氯离子扩散和机器学习方向的新论文。”
-- “为这个关键词组建一条每周推送的文献管线。”
-- “把过去 7 天候选论文按六维评分筛到 Top 5，并归档。”
+## What You Need To Provide
 
-## 你需要提供
+- Research topic, keywords, exclusion terms, priority journals, or priority authors.
+- Delivery frequency, number of candidates per run, and number of deep-read papers.
+- Output target, such as Markdown directory, Feishu/Telegram interface, or local archive folder.
 
-- 研究主题、关键词、排除词、重点期刊或重点作者。
-- 推送频率、每次候选数量和最终精读数量。
-- 输出位置，例如 Markdown 目录、飞书/Telegram 接口或本地归档文件夹。
+## Outputs
 
-## 产出
+- Candidate-paper table and deduplicated Top list.
+- Deep-reading card for each key paper: problem, method, key data, limitations, and relation to your project.
+- Reusable pipeline configuration, archive index, and failure/degradation notes.
 
-- 候选文献表和去重后的 Top 列表。
-- 每篇重点论文的精读卡片：问题、方法、关键数据、局限和与你课题的关系。
-- 可复用的管线配置、归档索引和失败/降级说明。
+## Boundaries
 
-## 边界
+- Automatic delivery depends on local cron, messaging interfaces, or the user's configured scheduler.
+- When full text is unavailable, the output is marked as `Abstract only` or `Metadata only`.
+- Scores are not final judgments of paper quality; high-scoring candidates still need human reading.
 
-- 自动推送依赖本机 cron、消息接口或用户配置的调度器。
-- 无法访问全文时，会明确标注 `Abstract only` 或 `Metadata only`。
-- 不会把评分当作论文质量的最终判断；高分候选仍需要人工阅读确认。
+## Related Skills
 
-## 相关技能
-
-- `nature-academic-search`：一次性多源检索、引用指标和严格他引审计。
-- `nature-reader`：把候选论文做成全文中英对照阅读材料。
+- `nature-academic-search`: one-off multi-source search, citation metrics, and strict external-citation audit.
+- `nature-reader`: turn candidate papers into full Chinese-English reading materials.

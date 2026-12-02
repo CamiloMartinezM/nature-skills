@@ -209,15 +209,15 @@ class QualityContractTest(unittest.TestCase):
     def test_structured_text_inventory_flattens_to_required_strings(self):
         required = required_texts_from_manifest(
             {
-                "required_text": ["市场概览"],
+                "required_text": ["Market Overview"],
                 "text_inventory": [
-                    {"id": "metric", "text": "4280 万", "decision": "native-text"},
-                    {"id": "insights", "required_text": ["扩张", "续约"]},
+                    {"id": "metric", "text": "42.8 M", "decision": "native-text"},
+                    {"id": "insights", "required_text": ["Expansion", "Renewal"]},
                     {"id": "note", "description": "not an exact text requirement"},
                 ],
             }
         )
-        self.assertEqual(["市场概览", "4280 万", "扩张", "续约"], required)
+        self.assertEqual(["Market Overview", "42.8 M", "Expansion", "Renewal"], required)
 
     def test_invalid_text_alignment_is_a_contract_violation(self):
         manifest = base_manifest()

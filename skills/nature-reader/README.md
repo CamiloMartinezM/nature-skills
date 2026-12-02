@@ -1,47 +1,45 @@
-# `nature-reader` 技能
+# `nature-reader` Skill
 
-[English](README_EN.md)
+`nature-reader` converts paper PDFs, DOIs, arXiv links, publisher HTML, or pasted text into traceable full-paper Markdown readers with Chinese-English text, figure/table placement, rendered equations, and a source map.
 
-`nature-reader` 用于把论文 PDF、DOI、arXiv、出版社 HTML 或粘贴文本转换为可回溯的全文 Markdown 阅读材料，包含中英对照、图表定位、可直接阅读的公式和 source map。
+## What To Use It For
 
-## 适合用它做什么
+- Create full-paper Chinese-English Markdown readers.
+- Insert figures, tables, and translated legends near the first substantive discussion.
+- Build page and source anchors for every paragraph, figure, and table.
+- Render equations as Markdown math and assign a stable `E...` anchor to every display equation.
+- Preserve original equation crops when a scanned or image-only expression cannot be transcribed reliably.
+- Extract reviewable reading materials from PDFs, HTML, or preprint text.
+- Produce reading notes that can support later writing, presentations, or citation checks.
 
-- 制作论文全文中英对照 Markdown。
-- 在首次实质性讨论处插入对应图表和图注翻译。
-- 为每段文本、图、表建立页码和来源锚点。
-- 将公式渲染为 Markdown 数学块，并为每个独立公式建立 `E...` 锚点。
-- 扫描件或无法可靠转写的公式会保留原图裁剪，不会用猜测出的 LaTeX 替代原式。
-- 从 PDF、HTML 或预印本文本中提取可复核阅读材料。
-- 生成适合后续写作、汇报或引用核查的阅读底稿。
+## Typical Requests
 
-## 典型请求
+- "Turn this PDF into a full Chinese-English Markdown reader."
+- "Translate and explain this paper, placing figures near the relevant text."
+- "Use this DOI to get the paper content and generate a reader with a source map."
 
-- “把这篇 PDF 做成中英对照全文 Markdown。”
-- “翻译并解读这篇论文，图表要放在对应正文附近。”
-- “根据 DOI 获取论文内容，生成带 source map 的阅读材料。”
+## What You Need To Provide
 
-## 你需要提供
+- PDF, DOI, arXiv link, publisher HTML, title, or pasted text.
+- Output directory and whether image cropping is needed.
+- Whether to keep English original text, Chinese translation, figures, tables, and translation notes.
 
-- PDF、DOI、arXiv 链接、出版社 HTML、题名或粘贴文本。
-- 输出目录和是否需要图片裁剪。
-- 是否保留英文原文、中文翻译、图表、表格和翻译备注。
+## Outputs
 
-## 产出
+- `paper.md`: full reading material.
+- `source_map.json`: mapping for pages, text blocks, and figures/tables.
+- `translation_notes.md`: terminology, uncertain content, and translation notes.
+- `assets/`: figures, cropped images, and required attachments.
+- `assets/equations/`: original crops for low-confidence or image-only equations when needed.
 
-- `paper.md`：全文阅读材料。
-- `source_map.json`：页码、文本块和图表来源映射。
-- `translation_notes.md`：术语、无法确认内容和翻译说明。
-- `assets/`：图表、裁剪图片和必要附件。
-- `assets/equations/`：低置信度或图片化公式的原始裁剪（按需生成）。
+## Boundaries
 
-## 边界
+- The default output is Markdown-centered; it does not generate an interactive Q&A panel by default.
+- Scanned PDFs, two-column ordering, or copyright-restricted full text may need additional human checking; image-only equations retain an original crop and an explicit transcription confidence.
+- If full text cannot be legally obtained, the skill states the limitation and works from available abstract/metadata.
 
-- 默认以 Markdown 为中心，不默认生成交互式问答面板。
-- 扫描 PDF、双栏错序或版权受限全文可能需要额外人工校对；图片化公式会优先显示原图并标记转写置信度。
-- 无法合法获取全文时，会基于可用摘要/元数据说明限制。
+## Related Skills
 
-## 相关技能
-
-- `nature-downloader`：先合法获取 PDF 或 HTML 全文。
-- `nature-paper2ppt`：把阅读材料转成中文汇报 PPT。
-- `nature-citation`：从阅读材料中抽取需要引用支撑的 claim。
+- `nature-downloader`: legally obtain PDF or HTML full text first.
+- `nature-paper2ppt`: turn reading materials into Chinese presentation slides.
+- `nature-citation`: extract claims that need citation support.

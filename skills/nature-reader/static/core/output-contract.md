@@ -10,6 +10,10 @@ Prefer these outputs:
 
 Do not hide missing information. If the source is incomplete, label the output as draft mode.
 
+> The `**中文:**` and `**中文图注:**` markers below are the reader's own output format:
+> this skill produces a Chinese-English side-by-side document, so those tokens belong to
+> the generated `paper.md`, not to this repository's documentation language.
+
 ## Pre-response verification
 
 Before final response, verify:

@@ -1,35 +1,41 @@
-# 边界与输入录入（Step 1）
+# Scope and Input Intake (Step 1)
 
-## 用途
+> Prompts quoted in fenced blocks are spoken to a Chinese-language user and stay in
+> Chinese; the guidance around them is in English.
 
-在开始专利挖掘与交底书撰写前，用**少量问题**收敛案件边界。信息不全时可跳过，由 Agent 后续推断并**注明假设**。
+## Purpose
 
-## 可选开场
+Narrow the case boundary with **a small number of questions** before starting patent
+mining and disclosure drafting. Skip this when information is incomplete: the agent can
+infer the rest later and **state its assumptions**.
+
+## Optional opener
 
 ```
 为便于挖掘专利点与组织交底书，先确认几项边界；可跳过，将按已有材料推断。
 ```
 
-## 问题序列
+## Question sequence
 
-### Q1：技术主题或产品模块
+### Q1: Technical topic or product module
 
 ```
 请用一句话描述本方案所属技术主题或产品模块，例如「多模态检索排序」「工业质检缺陷分级」。
 ```
 
-### Q2：专利类型倾向
+### Q2: Preferred claim type
 
 ```
 是否已有倾向的权利要求类型？方法 / 系统 / 装置 / 暂不确定
 ```
 
-### Q3：文头联系人
+### Q3: Header contact
 
 ```
 交底书文头的技术联系人是否需要占位？需要则提供姓名/电话/邮箱；不需要则全部写「待填写」。
 ```
 
-## 汇总
+## Summary
 
-将已确认项用 3–6 行 bullet 复述给用户，再进入 `project_scan.md` 对应的扫描阶段。
+Read the confirmed items back to the user as 3–6 bullets, then move to the scanning stage
+in `project_scan.md`.

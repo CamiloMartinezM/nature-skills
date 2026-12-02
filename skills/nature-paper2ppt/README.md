@@ -1,44 +1,42 @@
-# `nature-paper2ppt` 技能
+# `nature-paper2ppt` Skill
 
-[English](README_EN.md)
+`nature-paper2ppt` converts scientific papers, preprints, PDFs, figure legends, or reading notes into Chinese PowerPoint decks for group meetings, journal clubs, paper sharing, and pre-defense preparation.
 
-`nature-paper2ppt` 用于把科研论文、预印本、PDF、图注或阅读笔记转换为中文 PowerPoint，适合组会、文献汇报、论文分享和答辩前讲稿准备。
+## What To Use It For
 
-## 适合用它做什么
+- Reorganize a paper into a 10-16 slide Chinese presentation instead of copying the article structure.
+- Extract the research question, key claims, core evidence, limitations, and reusable value.
+- Select figures and tables that support the narrative, cropping or splitting dense plates when needed.
+- Generate editable `.pptx`, speaker notes, and lightweight QA reports.
+- Translate Nature-style evidence narrative into short slide text and live-presentation structure.
 
-- 将论文重组为 10-16 页中文汇报，而不是照搬原文章节。
-- 提取研究问题、关键 claim、核心证据、局限和可复用价值。
-- 选择支撑叙事的关键图表，并对密集图版进行裁剪或拆分。
-- 生成可编辑 `.pptx`、speaker notes 和轻量 QA 报告。
-- 将 Nature 风格证据叙事转化为现场报告的短句和页面结构。
+## Typical Requests
 
-## 典型请求
+- "Turn this Nature Communications paper into a 12-slide Chinese group-meeting PPT."
+- "Use the abstract and figure legends to make a first paper-presentation draft; keep it concise."
+- "Make this machine-learning paper into a deck with clear method, results, and limitations."
 
-- “把这篇 Nature Communications 论文做成 12 页中文组会 PPT。”
-- “根据摘要和图注先做一版文献汇报，不要太密。”
-- “把这篇机器学习论文做成方法、结果、局限都清楚的 PPT。”
+## What You Need To Provide
 
-## 你需要提供
+- Paper PDF, DOI, arXiv link, publisher page, abstract plus figure legends, or reading notes.
+- Presentation duration, audience background, slide-count range, and whether speaker notes are needed.
+- Whether original figures must be preserved and whether cropping or redrawing schematics is allowed.
 
-- 论文 PDF、DOI、arXiv 链接、出版社页面、摘要加图注或阅读笔记。
-- 报告时长、听众背景、页数范围和是否需要 speaker notes。
-- 是否必须保留原图、是否允许裁剪或重画示意图。
+## Outputs
 
-## 产出
+- Editable PowerPoint file.
+- Figure-asset manifest and crop/source notes.
+- Slide titles, bullets, takeaways, and speaker notes.
+- Package checks for embedded media, slide count, notes, and layout risks.
 
-- 可编辑 PowerPoint 文件。
-- 图表资产清单和裁剪/引用说明。
-- 每页标题、要点、takeaway 和 speaker notes。
-- 包体检查结果，例如媒体嵌入、页数、备注和布局风险。
+## Boundaries
 
-## 边界
+- The skill does not turn paper content into generic, untraceable summaries.
+- If image quality is poor, the PDF is scanned, or figures cannot be extracted, the limitation and alternative are stated.
+- For full translation or paragraph-level reading, use `nature-reader` first.
 
-- 不会把论文内容改写成无法回溯来源的泛泛介绍。
-- 图像质量不足、PDF 扫描质量差或原图无法提取时，会说明替代方案。
-- 如果任务是全文翻译或逐段阅读，优先使用 `nature-reader`。
+## Related Skills
 
-## 相关技能
-
-- `nature-reader`：先建立全文中英对照和图表 source map。
-- `nature-figure`：重画汇报中的机制图或方法图。
-- `presentations`：对生成的 PPTX 做进一步版式编辑。
+- `nature-reader`: build full Chinese-English reading material and a figure source map first.
+- `nature-figure`: redraw mechanism or method diagrams for the deck.
+- `presentations`: further edit the generated PPTX layout.

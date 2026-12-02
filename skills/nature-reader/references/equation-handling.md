@@ -7,7 +7,7 @@
 - [Display-equation block](#display-equation-block)
 - [Confidence ladder and visual fallback](#confidence-ladder-and-visual-fallback)
 - [Equation index](#equation-index)
-- [公式索引](#公式索引)
+- [Equation Index](#equation-index)
 - [Source-map contract](#source-map-contract)
 - [Compatibility fallback](#compatibility-fallback)
 
@@ -74,7 +74,7 @@ Use the highest trustworthy representation:
 
 1. **High confidence:** publisher MathML/LaTeX or source TeX verified against the rendered page. Emit the rendered math block.
 2. **Medium confidence:** reconstructed from a selectable PDF and visually checked. Emit the math block and record `confidence: "medium"`.
-3. **Low confidence or image-only:** crop the original equation into `assets/equations/E001.png` (or `.svg`), show the crop first, and add best-effort LaTeX only when it is useful. Label it `低置信度转写 / Low-confidence transcription`.
+3. **Low confidence or image-only:** crop the original equation into `assets/equations/E001.png` (or `.svg`), show the crop first, and add best-effort LaTeX only when it is useful. Label it `Low-confidence transcription`.
 
 Example fallback:
 
@@ -84,7 +84,7 @@ Example fallback:
 
 ![Original equation E001](assets/equations/E001.png)
 
-**低置信度转写（请以原图为准）：**
+**Low-confidence transcription (the original image governs):**
 
 $$
 \widetilde{f}(x) \approx \sum_k a_k \phi_k(x)
@@ -98,10 +98,10 @@ Never infer an unreadable symbol from context. When a useful transcription canno
 When the reader contains three or more display equations, add a compact index near the page/section index:
 
 ```markdown
-## 公式索引
+## Equation Index
 
-- [E001 · Eq. (1)](#E001) — p.3，损失函数
-- [E002 · Eq. (2)](#E002) — p.4，更新规则
+- [E001 · Eq. (1)](#E001) — p.3, loss function
+- [E002 · Eq. (2)](#E002) — p.4, update rule
 ```
 
 The label may add a short reader-facing description, but it must not replace the source equation number.

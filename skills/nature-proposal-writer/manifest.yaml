@@ -41,10 +41,10 @@ references:
       path: references/hybrid-mode.md
     - condition: scoring a draft or proposal with the 8-dimension rubric
       path: references/evaluation-rubric.md
-    - condition: removing generic, inflated, or template-like language from a Chinese proposal
+    - condition: removing generic, inflated, or template-like language from a proposal
       path: references/research-anti-slop.md
-    - condition: drafting or revising a Chinese review article with scientific section titles and evidence-led synthesis
-      path: references/chinese-review-writing-style.md
+    - condition: drafting or revising a review article with scientific section titles and evidence-led synthesis
+      path: references/review-writing-style.md
     - condition: deciding whether to continue, stop, split scope, or request more evidence
       path: references/stopping-rules.md
     - condition: dispatching one or more dynamic specialists for scientific content review
@@ -72,7 +72,7 @@ references:
     - condition: consulting a completed materials-science example for the expected depth of foundation files
       path: references/worked-example-quaternary-proposal.md
     - condition: evidence is insufficient for a high-commitment proposal and claims must be deliberately narrowed
-      path: references/降承诺提案模式.md
+      path: references/de-commit-pattern.md
 
 scripts:
   on_demand:

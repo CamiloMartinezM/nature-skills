@@ -34,19 +34,19 @@ Revise mode starts from existing text. It does not build foundation files from s
 
 | Classification | What it covers |
 |---|---|
-| `background` | 研究背景与意义 |
-| `literature_review` | 国内外研究现状 |
-| `research_question` | 科学问题与研究目标 |
-| `objectives` | 研究目标 |
-| `methodology` | 实验设计与方法 |
-| `innovation` | 创新点 |
-| `feasibility` | 可行性分析 |
-| `schedule` | 研究计划与时间安排 |
-| `expected_outcomes` | 预期结果 |
-| `full_proposal` | 完整 proposal（多个上述章节） |
+| `background` | Background and significance |
+| `literature_review` | State of the art |
+| `research_question` | Scientific questions and objectives |
+| `objectives` | Objectives |
+| `methodology` | Experimental design and methods |
+| `innovation` | Novelty |
+| `feasibility` | Feasibility analysis |
+| `schedule` | Research plan and schedule |
+| `expected_outcomes` | Expected outcomes |
+| `full_proposal` | A complete proposal (several of the sections above) |
 
 **Pitfalls**:
-- Don't classify by section heading alone. A section titled "研究背景" that mostly discusses literature is `literature_review`, not `background`.
+- Do not classify by section heading alone. A section titled "Background" that mostly discusses literature is `literature_review`, not `background`.
 - If the user provides a single section from a larger document, ask only whether to review it locally or against the full proposal when that choice changes the diagnosis.
 - For `full_proposal`, load `references/partial-proposal-scope.md` if the document is intentionally partial-stage (e.g., Part 1 only). Don't flag missing later-stage content as a defect.
 
@@ -78,12 +78,12 @@ Evidence cited: [what the text cites, or "none"]
 
 | Claim | Canon match? | Evidence table match? | Issue |
 |---|---|---|---|
-| "液相线约为 198 °C" | Canon says: "~200 °C (model estimate)" | Not in evidence table | Precision overstated; needs model→estimate downgrade |
-| "处理 A 可降低失效速率" | Canon says: "Study 2 reports a reduction under matched conditions" | evidence-backed | OK — claim is supported and within scope |
+| "The liquidus is about 198 °C" | Canon says: "~200 °C (model estimate)" | Not in evidence table | Precision overstated; needs model→estimate downgrade |
+| "Treatment A can lower the failure rate" | Canon says: "Study 2 reports a reduction under matched conditions" | evidence-backed | OK — claim is supported and within scope |
 
 **Pitfalls**:
 - Don't flag a claim as unsupported just because it's not in the evidence table. If the claim is backed by a cited source in the text, it's supported — check whether the source actually says what the claim asserts.
-- Claims that cross the scope boundary are not "wrong" — they are "out of scope." If the document is Part 1, a claim about three-electrode electrochemistry belongs in "后续研究方向," not "当前研究内容." Flag these as scope violations, not factual errors.
+- Claims that cross the scope boundary are not "wrong" — they are "out of scope." If the document is Part 1, a claim about three-electrode electrochemistry belongs in "Future research directions", not "Current research content". Flag these as scope violations, not factual errors.
 
 ### Step 4: Diagnose structure
 
@@ -112,7 +112,7 @@ Evidence cited: [what the text cites, or "none"]
 **Skip professor if**:
 - The text has only language-level issues (anti-slop, long sentences).
 - The structural diagnosis found no content-level problems.
-- The user explicitly says "只看语言."
+- The user explicitly asks for a language-only pass.
 
 ### Step 6: Anti-slop scan
 
@@ -124,8 +124,8 @@ Evidence cited: [what the text cites, or "none"]
 - Suggested fix
 
 **Pitfalls**:
-- Anti-slop fixes must not change scientific meaning. "显著降低腐蚀速率" cannot become "可能降低腐蚀速率" if the source paper reports statistical significance. When in doubt, preserve the original claim strength.
-- Don't flag formulaic connectors that serve a genuine logical function. "首先…其次…" in a methods section describing a procedure sequence is fine. The same pattern in a background section is likely scaffolding.
+- Anti-slop fixes must not change scientific meaning. "significantly reduces the corrosion rate" cannot become "may reduce the corrosion rate" if the source paper reports statistical significance. When in doubt, preserve the original claim strength.
+- Do not flag formulaic connectors that serve a genuine logical function. "First … then …" in a methods section describing a procedure sequence is fine. The same pattern in a background section is likely scaffolding.
 
 ### Step 7: Generate revision brief
 
@@ -142,7 +142,7 @@ Evidence cited: [what the text cites, or "none"]
 
 **Pitfalls**:
 - Don't generate a revision brief that says "rewrite everything." If the text is fundamentally broken, say so and recommend compose mode instead.
-- Every P0 item must cite a specific paragraph or claim. "改进实验设计" is not actionable. "§3.3.4 纯化后取样环节未说明气氛控制" is.
+- Every P0 item must cite a specific paragraph or claim. "Improve the experimental design" is not actionable. "§3.3.4 does not state the atmosphere control for post-purification sampling" is.
 - Include "what NOT to change" even for weak texts. Preserving what works builds trust and prevents revision fatigue.
 
 ### Step 8: Revise

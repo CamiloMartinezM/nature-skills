@@ -1,2 +1,3 @@
-# 国知局公布公告站检索（scripts/disclosure/cnipa_epub_search.py / cnipa_epub_crawler.py）依赖；与仓库根目录 requirements.txt 独立
+# Dependencies for CNIPA publication-gazette search (scripts/disclosure/cnipa_epub_search.py
+# and cnipa_epub_crawler.py); kept independent of the repository-root requirements.txt
 playwright>=1.40.0

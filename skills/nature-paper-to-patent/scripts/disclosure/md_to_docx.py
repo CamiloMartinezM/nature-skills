@@ -1,22 +1,30 @@
 #!/usr/bin/env python3
 """
-将 Markdown 转为 Word（.docx），按标题层级映射为 Word 内置「标题 1–9」样式，
-便于交底书交付代理人或所内流程。
+Convert Markdown to Word (.docx), mapping heading levels onto Word's built-in
+Heading 1-9 styles, ready to hand a technical disclosure to a patent attorney.
 
-支持：ATX 标题 (#–######)、段落、**粗体**、行内 `代码`、无序/有序列表、
-围栏代码块、简单 GFM 表格、引用块（>）、水平线（---）、行内图片 ``![](path.png)``
-（在最大宽、最大高约束下**等比缩放**，竖图自动缩小宽度以整图落入版面）。
+Supported: ATX headings (#-######), paragraphs, **bold**, inline `code`,
+unordered and ordered lists, fenced code blocks, simple GFM tables, block quotes
+(>), horizontal rules (---), and inline images ``![](path.png)`` (scaled
+proportionally within the max-width and max-height bounds, so a tall image is
+narrowed enough to fit the text block whole).
 
-**连续多行正文**（中间无空行、且非列表/标题等）时，**每一行**输出为 Word 中**独立一段**，
-以便「（1）…（2）…」等分条换行；若须在同一段内接排，请写**同一行**内或用 Markdown 空行分隔逻辑段。
+For **consecutive body lines** (no blank line between them, and not a list or
+heading), **each line** becomes its **own paragraph** in Word, so enumerations
+like "（1）…（2）…" break onto separate lines. To run text together in one
+paragraph, put it on a **single line**, or separate logical paragraphs with a
+Markdown blank line.
 
-定稿宜先用同目录 **`mermaid_render.py`** 将 **mermaid** 转为 PNG；**LaTeX 公式**（``$...$`` / ``$$...$$``）由 **`math_render.py`**（或 ``md_to_docx`` 自动调用）转为 PNG；失败时保留原文写入 Word。
+Before finalizing, run **`mermaid_render.py`** from this directory to convert
+**mermaid** to PNG. **LaTeX formulas** (``$...$`` / ``$$...$$``) are converted to
+PNG by **`math_render.py`** (or by ``md_to_docx`` automatically); on failure the
+source text is written into Word instead.
 
-用法：
+Usage:
   python md_to_docx.py --input disclosure.md --output disclosure.docx
-  python md_to_docx.py -i a.md -o b.docx --base-dir .   # 解析图片相对路径
+  python md_to_docx.py -i a.md -o b.docx --base-dir .   # resolve relative image paths
 
-依赖：python-docx
+Dependency: python-docx
 """
 
 from __future__ import annotations
@@ -31,14 +39,21 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-# 插图最大尺寸（英寸）：在常见 A4、默认边距下保证整图可见、按比例缩放（不过宽也不过高）。
+# Maximum figure size in inches: on A4 with default margins this keeps the whole
+# image visible, scaled proportionally so it is neither too wide nor too tall.
+# Word's East Asian font slot. The disclosure is a Chinese document, so these are the
+# faces Word applies to its CJK runs; both accept these ASCII names.
+BODY_FONT = 'SimSun'
+HEADING_FONT = 'SimHei'
+
 _DEFAULT_IMAGE_MAX_W_IN = 5.5
 _DEFAULT_IMAGE_MAX_H_IN = 8.2
-# 公式图在 Word 中统一按固定高度嵌入（英寸），避免块级式随 PNG 像素被放大、行内式过小
+# Formula images embed at a uniform fixed height (inches), so a display formula is
+# not blown up by its PNG pixel size and an inline one is not shrunk out of view.
 _FORMULA_DISPLAY_MAX_H_IN = 0.17
-# 兼容旧名
+# Legacy alias
 _FORMULA_INLINE_MAX_H_IN = _FORMULA_DISPLAY_MAX_H_IN
-_FORMULA_BLOCK_MAX_W_IN = 4.0  # 仅作块级超宽时的宽度上限（通常由固定高度约束）
+_FORMULA_BLOCK_MAX_W_IN = 4.0  # width cap for an over-wide display formula (the fixed height usually binds first)
 _FORMULA_BLOCK_MAX_H_IN = _FORMULA_DISPLAY_MAX_H_IN
 
 _MD_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -88,7 +103,7 @@ def _try_embed_hidden_comment_line(
 
 
 def _image_pixel_size(path: Path) -> tuple[int, int] | None:
-    """读取常见位图宽高（像素），失败返回 None。不依赖 Pillow。"""
+    """Read a common bitmap's pixel width and height; None on failure. No Pillow needed."""
     try:
         raw = path.read_bytes()
     except OSError:
@@ -145,7 +160,7 @@ def _fit_image_display_inches(
     max_w_in: float,
     max_h_in: float,
 ) -> tuple[Inches, Inches]:
-    """在不超过 max_w / max_h 的前提下等比缩放，使整图落入版面。"""
+    """Scale proportionally within max_w / max_h so the whole image fits the text block."""
     if px_w <= 0 or px_h <= 0:
         return Inches(max_w_in), Inches(max_h_in * 0.5)
     aw = max_w_in
@@ -157,23 +172,23 @@ def _fit_image_display_inches(
 
 
 def _formula_image_kind(alt: str, src: str) -> str | None:
-    """返回 ``block`` / ``inline`` 表示公式图，否则 None（含注释内引用）。"""
+    """Return ``block`` / ``inline`` for a formula image, else None (comment refs included)."""
     a = alt or ""
     s = src.replace("\\", "/")
-    if "math_figures" not in s and "公式" not in a:
+    if "math_figures" not in s and "formula" not in a:
         return None
-    if "行内" in a:
+    if "inline" in a:
         return "inline"
     return "block"
 
 
 def _is_diagram_image(alt: str, src: str) -> bool:
-    """mermaid 系统框图 / 流程图等（非公式，用全幅插图尺寸）。"""
+    """A mermaid block diagram or flowchart (not a formula; uses full figure size)."""
     a = alt or ""
     s = src.replace("\\", "/")
     if "mermaid_figures" in s:
         return True
-    if a.startswith("图示") or a.startswith("图 "):
+    if a.startswith("diagram"):
         return True
     return False
 
@@ -192,9 +207,9 @@ def _embed_from_image_ref(
     image_max_w_in: float = _DEFAULT_IMAGE_MAX_W_IN,
     image_max_h_in: float = _DEFAULT_IMAGE_MAX_H_IN,
 ) -> None:
-    """按公式 / 框图 / 普通图规则嵌入 PNG（仅公式用小尺寸）。"""
+    """Embed a PNG by the formula / diagram / plain-image rules (only formulas use the small size)."""
     ipath = _resolve_image_path(src, base_dir) if base_dir else None
-    missing = f"[图片缺失: {alt or src}]"
+    missing = f"[image missing: {alt or src}]"
     if not ipath:
         if paragraph is not None:
             paragraph.add_run(missing)
@@ -241,14 +256,14 @@ def _embed_from_image_ref(
 
 
 def _maybe_render_math_md(md_text: str, base_dir: Path) -> str:
-    """若含 LaTeX 公式则尝试调用 ``math_render``（已注释的 PNG 引用会跳过）。"""
+    """Call ``math_render`` when LaTeX formulas are present (commented PNG refs are skipped)."""
     if not re.search(r"\$\$|\\\[|\\\(|(?<!\$)\$(?!\$)", md_text):
         return md_text
     try:
         from math_render import render_markdown_math
     except ImportError:
         print(
-            "[md_to_docx] 未安装 matplotlib，公式将按原文写入 Word",
+            "[md_to_docx] matplotlib is not installed; formulas will be written into Word as source text",
             file=sys.stderr,
         )
         return md_text
@@ -260,14 +275,14 @@ def _maybe_render_math_md(md_text: str, base_dir: Path) -> str:
     )
     if ok or failed:
         print(
-            f"[md_to_docx] 公式渲染：{ok} 成功，{failed} 保留原文",
+            f"[md_to_docx] formula rendering: {ok} succeeded, {failed} kept as source",
             file=sys.stderr,
         )
     return new_md
 
 
 def _add_math_fallback_block(doc: Document, lines: list[str]) -> None:
-    """未渲染成功的 ``$$ ... $$`` 以等宽原文写入 Word。"""
+    """Write an unrendered ``$$ ... $$`` block into Word as monospace source text."""
     body = [ln.rstrip("\n") for ln in lines]
     _add_code_block(doc, ["$$", *body, "$$"])
 
@@ -301,7 +316,7 @@ def _embed_picture(
             run.font.bold = False
             run.add_picture(str(path.resolve()), width=Inches(max_w_in))
     except Exception:
-        p.add_run(f"[图片无法嵌入: {alt or src} — {path}]")
+        p.add_run(f"[image could not be embedded: {alt or src} - {path}]")
 
 
 def _embed_picture_inline(
@@ -326,7 +341,7 @@ def _embed_picture_inline(
         else:
             run.add_picture(str(path.resolve()), height=Inches(max_h_in))
     except Exception:
-        paragraph.add_run(f"[行内公式图缺失: {path}]")
+        paragraph.add_run(f"[inline formula image missing: {path}]")
 
 
 def _add_rich_content_to_paragraph(
@@ -339,7 +354,7 @@ def _add_rich_content_to_paragraph(
     image_max_h_in: float = _DEFAULT_IMAGE_MAX_H_IN,
     mono: bool = False,
 ) -> None:
-    """同一段内混排文字（**粗体**/`代码`）与公式/插图（含 HTML 注释隐藏引用）。"""
+    """Mix text (**bold** / `code`) with formulas and figures in one paragraph, including hidden HTML-comment refs."""
     taken: list[tuple[int, int]] = []
     tokens: list[tuple[int, int, str, tuple]] = []
 
@@ -381,7 +396,7 @@ def _add_rich_content_to_paragraph(
             token = payload[0]
             if token.startswith("**"):
                 run = paragraph.add_run(token[2:-2])
-                _set_run_font(run, "宋体", 10.5, bold=True)
+                _set_run_font(run, BODY_FONT, 10.5, bold=True)
             else:
                 run = paragraph.add_run(token[1:-1])
                 _set_run_font(run, "Consolas", 9)
@@ -401,7 +416,7 @@ def _add_rich_content_to_paragraph(
         _add_inline_to_paragraph(paragraph, text[pos:], mono=mono)
 
 
-def _set_run_font(run, name: str = "宋体", size_pt: float | None = None, bold: bool | None = None):
+def _set_run_font(run, name: str = BODY_FONT, size_pt: float | None = None, bold: bool | None = None):
     run.font.name = name
     run._element.rPr.rFonts.set(qn("w:eastAsia"), name)
     if size_pt is not None:
@@ -411,20 +426,20 @@ def _set_run_font(run, name: str = "宋体", size_pt: float | None = None, bold:
 
 
 def _add_inline_to_paragraph(paragraph, text: str, *, mono: bool = False):
-    """解析 **粗体**、`行内代码` 与普通文本，写入同一段落。"""
+    """Parse **bold**, `inline code`, and plain text into one paragraph."""
     if not text:
         return
-    # 拆分为：粗体、行内代码、普通
+    # Split into: bold, inline code, plain
     pattern = re.compile(r"(\*\*[^*]+?\*\*|`[^`]+?`)")
     pos = 0
     for m in pattern.finditer(text):
         if m.start() > pos:
             run = paragraph.add_run(text[pos : m.start()])
-            _set_run_font(run, "Consolas" if mono else "宋体", 10.5 if not mono else 9)
+            _set_run_font(run, "Consolas" if mono else BODY_FONT, 10.5 if not mono else 9)
         token = m.group(1)
         if token.startswith("**"):
             run = paragraph.add_run(token[2:-2])
-            _set_run_font(run, "宋体", 10.5, bold=True)
+            _set_run_font(run, BODY_FONT, 10.5, bold=True)
         else:  # `code`
             run = paragraph.add_run(token[1:-1])
             _set_run_font(run, "Consolas", 9)
@@ -432,16 +447,16 @@ def _add_inline_to_paragraph(paragraph, text: str, *, mono: bool = False):
         pos = m.end()
     if pos < len(text):
         run = paragraph.add_run(text[pos:])
-        _set_run_font(run, "Consolas" if mono else "宋体", 10.5 if not mono else 9)
+        _set_run_font(run, "Consolas" if mono else BODY_FONT, 10.5 if not mono else 9)
 
 
 def _add_heading(doc: Document, level: int, text: str):
-    """level 1–9 对应 Word 标题 1–标题 9；去除行内标记时保留可读文本。"""
+    """Levels 1-9 map to Word Heading 1-9; inline markers are stripped, keeping readable text."""
     plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
     plain = re.sub(r"`([^`]+)`", r"\1", plain)
     h = doc.add_heading(plain, level=min(max(level, 1), 9))
     for run in h.runs:
-        _set_run_font(run, "黑体" if level <= 2 else "宋体")
+        _set_run_font(run, HEADING_FONT if level <= 2 else BODY_FONT)
 
 
 def _add_body_paragraph(
@@ -471,7 +486,7 @@ def _add_body_paragraph(
         _add_inline_to_paragraph(p, text)
     for run in p.runs:
         if run.font.name in (None, ""):
-            _set_run_font(run, "宋体", 10.5)
+            _set_run_font(run, BODY_FONT, 10.5)
 
 
 def _add_code_block(doc: Document, lines: list[str]):
@@ -516,7 +531,7 @@ def _add_list_item(
     else:
         _add_inline_to_paragraph(p, text)
     for run in p.runs:
-        _set_run_font(run, "宋体", 10.5)
+        _set_run_font(run, BODY_FONT, 10.5)
 
 
 def _is_table_row(line: str) -> bool:
@@ -525,7 +540,7 @@ def _is_table_row(line: str) -> bool:
 
 
 def _split_table_cells(line: str) -> list[str]:
-    """按列分隔符 ``|`` 拆分表格行，忽略 ``\\(...\\)``、``$...$``、``<!-- -->`` 与 ``\\|`` 内的竖线。"""
+    """Split a table row on ``|``, ignoring pipes inside ``\\(...\\)``, ``$...$``, ``<!-- -->``, and ``\\|``."""
     s = line.strip()
     if s.startswith("|"):
         s = s[1:]
@@ -622,7 +637,7 @@ def _add_table(doc: Document, rows: list[list[str]], base_dir: Path | None = Non
             else:
                 _add_inline_to_paragraph(p, cell_text)
             for run in p.runs:
-                _set_run_font(run, "宋体", 10)
+                _set_run_font(run, BODY_FONT, 10)
 
 
 def _add_horizontal_rule(doc: Document):
@@ -630,7 +645,7 @@ def _add_horizontal_rule(doc: Document):
     p.paragraph_format.space_after = Pt(8)
     p.paragraph_format.space_before = Pt(8)
     run = p.add_run("─" * 32)
-    _set_run_font(run, "宋体", 8)
+    _set_run_font(run, BODY_FONT, 8)
     run.font.color.rgb = RGBColor(0xAA, 0xAA, 0xAA)
 
 
@@ -681,7 +696,7 @@ def _add_paragraph_with_inline_images(
     max_w_in: float = _DEFAULT_IMAGE_MAX_W_IN,
     max_h_in: float = _DEFAULT_IMAGE_MAX_H_IN,
 ) -> None:
-    """段落内混排文字与公式/插图（含 HTML 注释隐藏引用）。"""
+    """Mix text with formulas and figures in one paragraph, including hidden HTML-comment refs."""
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.line_spacing = 1.15
@@ -694,7 +709,7 @@ def _add_paragraph_with_inline_images(
     )
     for run in p.runs:
         if run.font.name in (None, ""):
-            _set_run_font(run, "宋体", 10.5)
+            _set_run_font(run, BODY_FONT, 10.5)
 
 
 def convert_md_to_docx(
@@ -705,12 +720,12 @@ def convert_md_to_docx(
     image_max_h_in: float = _DEFAULT_IMAGE_MAX_H_IN,
 ) -> Document:
     doc = Document()
-    # 默认正文样式
+    # Default body style
     try:
         style = doc.styles["Normal"]
-        style.font.name = "宋体"
+        style.font.name = BODY_FONT
         if style._element.rPr is not None:
-            style._element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
+            style._element.rPr.rFonts.set(qn("w:eastAsia"), BODY_FONT)
         style.font.size = Pt(10.5)
     except (AttributeError, KeyError):
         pass
@@ -723,7 +738,8 @@ def convert_md_to_docx(
         nonlocal para_buf
         if not para_buf:
             return
-        # 每行独立成段，避免「（1）…\n（2）…」被空格拼成一段（Word 内不换行）
+        # Each line becomes its own paragraph, so "（1）…\n（2）…" is not joined by a
+        # space into one Word paragraph with no line break
         for p in para_buf:
             t = p.strip()
             if t:
@@ -744,7 +760,7 @@ def convert_md_to_docx(
             i += 1
             continue
 
-        # 围栏代码块
+        # Fenced code block
         if line.strip().startswith("```"):
             flush_paragraph()
             fence_lang = line.strip()[3:].strip()
@@ -755,7 +771,8 @@ def convert_md_to_docx(
                 i += 1
             if i < len(lines):
                 i += 1
-            # 定稿 MD 保留 mermaid 源码 + 图示注释：Word 只嵌 PNG，不写源码块
+            # The finalized MD keeps the mermaid source plus a diagram comment;
+            # Word embeds only the PNG and never the source block
             if fence_lang.lower() == "mermaid":
                 j = i
                 while j < len(lines) and lines[j].strip() == "":
@@ -767,7 +784,7 @@ def convert_md_to_docx(
             _add_code_block(doc, code_lines)
             continue
 
-        # 块级公式：\[ ... \] + 可选 HTML 注释
+        # Display formula: \[ ... \] plus an optional HTML comment
         if line.strip() == "\\[":
             flush_paragraph()
             i += 1
@@ -798,7 +815,8 @@ def convert_md_to_docx(
             _add_math_fallback_block(doc, ["\\[", *math_lines, "\\]"])
             continue
 
-        # 块级公式：$$ ... $$ + 可选 HTML 注释（Word 嵌 PNG；预览见 LaTeX 原文）
+        # Display formula: $$ ... $$ plus an optional HTML comment (Word embeds the
+        # PNG; Markdown preview shows the LaTeX source)
         if line.strip() == "$$":
             flush_paragraph()
             i += 1
@@ -829,7 +847,7 @@ def convert_md_to_docx(
             _add_math_fallback_block(doc, math_lines)
             continue
 
-        # 独立 HTML 注释行（公式图 / mermaid 框图引用）
+        # A standalone HTML comment line (a formula or mermaid diagram reference)
         if _HIDDEN_MD_IMAGE_COMMENT_RE.fullmatch(line.strip()):
             flush_paragraph()
             _try_embed_hidden_comment_line(
@@ -842,7 +860,7 @@ def convert_md_to_docx(
             i += 1
             continue
 
-        # 图片行或含行内公式/注释的段落
+        # An image line, or a paragraph containing inline formulas or comments
         if _line_has_embeddable_images(line):
             flush_paragraph()
             stripped = line.strip()
@@ -867,14 +885,14 @@ def convert_md_to_docx(
             i += 1
             continue
 
-        # 水平线
+        # Horizontal rule
         if re.match(r"^[\s\-*_]{3,}\s*$", line) and set(line.strip()) <= {"-", "*", "_", " "}:
             flush_paragraph()
             _add_horizontal_rule(doc)
             i += 1
             continue
 
-        # 标题
+        # Heading
         m = re.match(r"^(#{1,6})\s+(.+)$", line)
         if m:
             flush_paragraph()
@@ -885,7 +903,7 @@ def convert_md_to_docx(
             i += 1
             continue
 
-        # 引用
+        # Block quote
         if line.lstrip().startswith("> "):
             flush_paragraph()
             quote = line.lstrip()[2:].strip()
@@ -894,11 +912,11 @@ def convert_md_to_docx(
             p.paragraph_format.space_after = Pt(4)
             _add_inline_to_paragraph(p, quote)
             for run in p.runs:
-                _set_run_font(run, "宋体", 10.5)
+                _set_run_font(run, BODY_FONT, 10.5)
             i += 1
             continue
 
-        # 表格块
+        # Table block
         if _is_table_row(line):
             flush_paragraph()
             table_rows: list[list[str]] = []
@@ -910,7 +928,7 @@ def convert_md_to_docx(
             _add_table(doc, table_rows, base_dir)
             continue
 
-        # 无序列表
+        # Unordered list
         um = re.match(r"^(\s*)[-*+]\s+(.+)$", line)
         if um:
             flush_paragraph()
@@ -924,7 +942,7 @@ def convert_md_to_docx(
             i += 1
             continue
 
-        # 有序列表
+        # Ordered list
         om = re.match(r"^(\s*)\d+\.\s+(.+)$", line)
         if om:
             flush_paragraph()
@@ -946,38 +964,38 @@ def convert_md_to_docx(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Markdown → Word（标题样式映射）")
-    p.add_argument("-i", "--input", required=True, help="输入 .md 路径")
-    p.add_argument("-o", "--output", required=True, help="输出 .docx 路径")
+    p = argparse.ArgumentParser(description="Markdown -> Word (heading style mapping)")
+    p.add_argument("-i", "--input", required=True, help="input .md path")
+    p.add_argument("-o", "--output", required=True, help="output .docx path")
     p.add_argument(
         "--base-dir",
         default=None,
-        help="解析 ![](/相对路径) 图片时的根目录（默认使用 .md 所在目录）",
+        help="root directory for resolving relative image paths (defaults to the .md file's directory)",
     )
     p.add_argument(
         "--image-max-width-inches",
         type=float,
         default=_DEFAULT_IMAGE_MAX_W_IN,
         metavar="IN",
-        help=f"插图最大宽度（英寸，默认 {_DEFAULT_IMAGE_MAX_W_IN}），与高度共同约束等比缩放",
+        help=f"max figure width in inches (default {_DEFAULT_IMAGE_MAX_W_IN}); bounds proportional scaling together with the height",
     )
     p.add_argument(
         "--image-max-height-inches",
         type=float,
         default=_DEFAULT_IMAGE_MAX_H_IN,
         metavar="IN",
-        help=f"插图最大高度（英寸，默认 {_DEFAULT_IMAGE_MAX_H_IN}），避免竖图仅按宽度缩放后超出单页可视区域",
+        help=f"max figure height in inches (default {_DEFAULT_IMAGE_MAX_H_IN}); stops a tall figure scaled on width alone from overflowing the page",
     )
     p.add_argument(
         "--no-math-render",
         action="store_true",
-        help="不自动调用 math_render（默认会先渲染 $ / $$ 公式为 PNG）",
+        help="do not call math_render automatically (by default $ and $$ formulas are rendered to PNG first)",
     )
     args = p.parse_args(argv)
 
     in_path = Path(args.input).resolve()
     if not in_path.is_file():
-        print(f"错误：找不到输入文件 {in_path}", file=sys.stderr)
+        print(f"error: input file not found: {in_path}", file=sys.stderr)
         return 1
     out_path = Path(args.output).resolve()
     if in_path == out_path:
@@ -989,7 +1007,7 @@ def main(argv: list[str] | None = None) -> int:
         md_text = in_path.read_text(encoding="utf-8")
     except UnicodeDecodeError:
         md_text = in_path.read_text(encoding="utf-8", errors="replace")
-        print("警告：输入文件含非 UTF-8 字节，已使用替换字符解码后继续转换。", file=sys.stderr)
+        print("warning: input file contains non-UTF-8 bytes; decoded with replacement characters and continuing.", file=sys.stderr)
 
     if not args.no_math_render:
         md_text = _maybe_render_math_md(md_text, base)
@@ -1002,7 +1020,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
-    print(f"已写入: {out_path}")
+    print(f"wrote: {out_path}")
     return 0
 
 

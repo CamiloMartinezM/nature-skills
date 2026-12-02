@@ -60,7 +60,7 @@ def cmd_infer(args: argparse.Namespace) -> int:
 def cmd_show(_: argparse.Namespace) -> int:
     cfg = load_config()
     if cfg is None:
-        print(f"尚未配置，配置文件路径：{CONFIG_FILE}")
+        print(f"Not configured yet. Config file path: {CONFIG_FILE}")
         return 2
     errors = validate(cfg)
     print(json.dumps({"ok": not errors, "path": str(CONFIG_FILE), "errors": errors, "config": cfg}, ensure_ascii=False, indent=2))
@@ -70,7 +70,7 @@ def cmd_show(_: argparse.Namespace) -> int:
 def cmd_cnki_url(args: argparse.Namespace) -> int:
     cfg = load_config()
     if cfg is None:
-        print(f"尚未配置，配置文件路径：{CONFIG_FILE}")
+        print(f"Not configured yet. Config file path: {CONFIG_FILE}")
         return 2
     cfg.setdefault("discovery", {})["cnki_url"] = args.url
     path = save_config(cfg)

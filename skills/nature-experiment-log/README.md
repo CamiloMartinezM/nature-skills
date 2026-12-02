@@ -1,48 +1,46 @@
-# `nature-experiment-log` 技能
+# `nature-experiment-log` Skill
 
-[English](README_EN.md)
+`nature-experiment-log` turns experiment images, voice notes, text, and scattered observations into traceable structured experiment logs for Obsidian or plain Markdown workflows.
 
-`nature-experiment-log` 用于把实验图片、语音、文字和零散观察整理成可追溯的结构化实验日志，并写入 Obsidian 或普通 Markdown 工作流。
+## Ways To Use It
 
-## 使用方式
+- Upload images, audio, voice transcripts, or text directly in the current session.
+- Provide a local file or folder path for the agent to read and organize.
+- Optionally use `feishu-cli-integration` to retrieve messages and attachments from a Feishu group.
+- Save the output to a normal local folder or an Obsidian vault; when no target directory is provided, return save-ready Markdown first.
 
-- 在当前会话直接上传图片、音频、语音转录或文字。
-- 提供本地文件或文件夹路径，由 agent 读取并整理。
-- 可选使用 `feishu-cli-integration` 从飞书群获取消息和附件。
-- 输出可以保存到普通本地文件夹，也可以写入 Obsidian vault；未指定目录时，先返回可保存的 Markdown。
+## What To Use It For
 
-## 适合用它做什么
+- Turn a day's experiment record into a standard log with YAML frontmatter.
+- Extract experiment elements from photos, microscopy images, weighing notes, instrument screenshots, or voice transcripts.
+- Link samples, conditions, observations, anomalies, next actions, and raw attachments.
+- Archive raw materials from Feishu, chat records, or CLI input into the same experiment-log format.
 
-- 将当天实验记录整理成带 YAML frontmatter 的标准日志。
-- 从照片、显微图、称量记录、仪器截图或语音转写中提取实验要素。
-- 为样品、条件、观察、异常、下一步动作和原始附件建立稳定链接。
-- 把飞书、聊天记录或 CLI 输入中的原始材料归档为同一套实验记录格式。
+## Typical Requests
 
-## 典型请求
+- "Record an experiment: 316L chloride-salt corrosion at 500°C for 300 h in Ar, mass loss 0.0032 g."
+- "Turn these experiment photos into today's Obsidian lab log."
+- "Use this voice transcript to create a standard experiment record and list missing information."
 
-- “记录一个实验：316L 在 500°C 氯盐腐蚀 300 h，Ar 气氛，失重 0.0032 g。”
-- “把这几张实验照片整理成今天的 Obsidian 实验日志。”
-- “根据这段语音转写补一条标准实验记录，并列出缺失信息。”
+## What You Need To Provide
 
-## 你需要提供
+- Experiment date, sample, conditions, steps, observations, or raw attachments.
+- Target vault / output directory; if not specified, the skill generates Markdown that can be saved.
+- Required naming rules, project IDs, or sample IDs.
 
-- 实验日期、样品、条件、处理步骤、观察结果或原始附件。
-- 目标 vault / 输出目录；如果没有指定，技能会先生成可保存的 Markdown。
-- 需要固定的命名规则、项目编号或样品编号。
+## Outputs
 
-## 产出
+- Experiment log with YAML frontmatter.
+- Attachment index for source images, audio, tables, or chat records.
+- Missing-field checklist and suggested next experiment actions.
 
-- 一条带 YAML frontmatter 的实验日志。
-- 对原始图片、音频、表格或聊天记录的附件索引。
-- 缺失字段清单和后续实验动作建议。
+## Boundaries
 
-## 边界
+- The skill does not invent temperature, duration, recipe, device model, or results.
+- Unconfirmed information is preserved as `AUTHOR_INPUT_NEEDED` or Chinese confirmation items.
+- The core workflow does not require Feishu or Obsidian. Their CLI, bot permissions, or vault access are needed only when those optional integrations are used.
 
-- 不会替作者编造温度、时间、配比、设备型号或实验结果。
-- 对无法从材料中确认的信息，会保留 `AUTHOR_INPUT_NEEDED` 或中文确认项。
-- 核心流程不依赖飞书或 Obsidian；只有使用相应集成时，才需要本机 CLI、bot 权限或 vault 目录权限。
+## Related Skills
 
-## 相关技能
-
-- `nature-data`：把实验数据整理成投稿用 Data Availability 与 FAIR 清单。
-- `nature-figure`：把实验数据或图像进一步做成投稿级图件。
+- `nature-data`: turn experiment data into Data Availability and FAIR checklists.
+- `nature-figure`: turn experiment data or images into submission-grade figures.

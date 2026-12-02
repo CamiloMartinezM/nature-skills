@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 r"""
-将 Markdown 中的 LaTeX 公式渲染为 PNG（matplotlib mathtext），**保留 `$...$` / `\(...\)` / `$$...$$` / `\[...\]` 原文**，
-图片引用写入 HTML 注释 ``<!-- ![...](path) -->``（预览不显示图，Word 仍嵌入）。
+Render LaTeX formulas in Markdown to PNG with matplotlib mathtext, **keeping the
+`$...$` / `\(...\)` / `$$...$$` / `\[...\]` source text**. Image references are written
+into an HTML comment ``<!-- ![...](path) -->``, so Markdown preview hides the image while
+Word still embeds it.
 
-支持（失败时**保留原文**，不中断）：
+Supported (a failure **keeps the source** and does not abort):
 
-- **块级**：``$$ ... $$``（可跨行）、单行 ``$$...$$``、``\\[ ... \\]``
-- **行内**：``$...$``、``\(...\)``（渲染失败则保留原文）
+- **Display**: ``$$ ... $$`` (may span lines), single-line ``$$...$$``, ``\\[ ... \\]``
+- **Inline**: ``$...$``, ``\(...\)`` (source kept when rendering fails)
 
-用法：
+Usage:
 
   python scripts/disclosure/math_render.py -i draft.md -o draft_with_math.md
   python scripts/disclosure/math_render.py -i draft.md -o out.md --assets-dir math_figures
 
-依赖：``pip install matplotlib``（见仓库根 ``requirements.txt``）。
+Dependency: ``pip install matplotlib`` (see the repository-root ``requirements.txt``).
 """
 from __future__ import annotations
 
@@ -32,7 +34,8 @@ _HIDDEN_IMG_COMMENT_RE = re.compile(
     r"<!--\s*!\[[^\]]*\]\([^)]+\)\s*-->"
 )
 
-# matplotlib mathtext 不识别部分 LaTeX 简写；按「长命令优先」映射为 mathtext 符号
+# matplotlib mathtext does not know some LaTeX shorthands; map them to mathtext
+# symbols, longest command first
 _LATEX_CMD_ALIASES: tuple[tuple[str, str], ...] = (
     ("geqslant", "geq"),
     ("leqslant", "leq"),
@@ -51,19 +54,20 @@ _LATEX_CMD_ALIASES: tuple[tuple[str, str], ...] = (
 
 
 def normalize_latex_for_mathtext(body: str) -> str:
-    """将常见 LaTeX 命令转为 matplotlib mathtext 可解析形式。"""
+    """Convert common LaTeX commands into a form matplotlib mathtext can parse."""
     out = body
     for short, repl in _LATEX_CMD_ALIASES:
         if short == repl:
             continue
         out = re.sub(rf"\\{short}(?![A-Za-z])", rf"\\{repl}", out)
-    # 交底书 Word 正文为常规宋体，公式图不做数学粗体
+    # The disclosure's Word body is regular weight, so formula images use no math bold
     for cmd in ("mathbf", "bm", "boldsymbol", "textbf"):
         prev = None
         while prev != out:
             prev = out
             out = re.sub(rf"\\{cmd}\{{([^{{}}]+)\}}", r"\1", out)
-    # mathtext 不支持 amsmath 编号/标签；块级公式内换行也会解析失败
+    # mathtext does not support amsmath numbering or labels, and a line break inside a
+    # display formula also fails to parse
     out = re.sub(r"\\label\s*\{[^{}]*\}", "", out)
     out = re.sub(r"\\tag\s*\{([^{}]*)\}", r"\\quad (\1)", out)
     out = re.sub(r"\\notag\b", "", out)
@@ -78,7 +82,7 @@ def render_latex_to_png(
     dpi: int = 200,
     fontsize: float = 14.0,
 ) -> None:
-    """用 matplotlib mathtext 将 LaTeX 片段写入 PNG（无坐标轴/网格）。"""
+    """Write a LaTeX snippet to PNG with matplotlib mathtext (no axes, no grid)."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -123,7 +127,7 @@ def _try_render(
         return png_path.is_file() and png_path.stat().st_size > 0
     except Exception as e:
         snippet = latex.strip().replace("\n", " ")[:120]
-        print(f"[math_render] 渲染失败（将保留原文）：{snippet}", file=sys.stderr)
+        print(f"[math_render] rendering failed (keeping the source): {snippet}", file=sys.stderr)
         print(f"  {e}", file=sys.stderr)
         return False
 
@@ -147,7 +151,7 @@ def _replace_inline_math(
         if _try_render(inner, png_path, dpi=dpi, fontsize=fontsize):
             ok += 1
             rel = f"{assets_rel.strip('/')}/{fname}".replace("\\", "/")
-            return f"{wrapper}<!-- ![公式·行内]({rel}) -->"
+            return f"{wrapper}<!-- ![formula-inline]({rel}) -->"
         failed += 1
         return wrapper
 
@@ -174,8 +178,8 @@ def render_markdown_math(
     inline_fontsize: float = 10.5,
 ) -> tuple[str, int, int]:
     """
-    返回 (新 markdown, 成功渲染数, 失败保留原文数)。
-    PNG 目录：``out_md_path.parent / assets_rel``。
+    Returns (new markdown, number rendered, number kept as source).
+    PNG directory: ``out_md_path.parent / assets_rel``.
     """
     assets_dir = out_md_path.parent / assets_rel.strip("/\\")
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -190,7 +194,7 @@ def render_markdown_math(
     while i < len(lines):
         stripped = lines[i].strip()
 
-        # 块级 $$ ... $$
+        # Display $$ ... $$
         if stripped == "$$":
             i += 1
             body_lines: list[str] = []
@@ -223,7 +227,7 @@ def render_markdown_math(
                 out.append("$$\n")
                 out.extend(body_lines)
                 out.append("$$\n")
-                out.append(f"<!-- ![公式]({rel}) -->\n")
+                out.append(f"<!-- ![formula]({rel}) -->\n")
             else:
                 failed += 1
                 out.append("$$\n")
@@ -233,7 +237,7 @@ def render_markdown_math(
                 out.append("$$\n")
             continue
 
-        # 单行 $$...$$
+        # Single-line $$...$$
         if (
             stripped.startswith("$$")
             and stripped.endswith("$$")
@@ -246,14 +250,14 @@ def render_markdown_math(
                 ok += 1
                 rel = f"{assets_rel.strip('/')}/{fname}".replace("\\", "/")
                 out.append(f"$${latex}$$\n")
-                out.append(f"<!-- ![公式]({rel}) -->\n")
+                out.append(f"<!-- ![formula]({rel}) -->\n")
             else:
                 failed += 1
                 out.append(lines[i])
             i += 1
             continue
 
-        # 块级 \[ ... \]
+        # Display \[ ... \]
         if stripped.startswith("\\["):
             if stripped.endswith("\\]") and len(stripped) > 4:
                 latex = stripped[2:-2].strip()
@@ -263,7 +267,7 @@ def render_markdown_math(
                     ok += 1
                     rel = f"{assets_rel.strip('/')}/{fname}".replace("\\", "/")
                     out.append(f"\\[{latex}\\]\n")
-                    out.append(f"<!-- ![公式]({rel}) -->\n")
+                    out.append(f"<!-- ![formula]({rel}) -->\n")
                 else:
                     failed += 1
                     out.append(lines[i])
@@ -294,7 +298,7 @@ def render_markdown_math(
                 out.append("\\[\n")
                 out.extend(body_lines)
                 out.append(tail if tail.endswith("\n") else tail + "\n")
-                out.append(f"<!-- ![公式]({rel}) -->\n")
+                out.append(f"<!-- ![formula]({rel}) -->\n")
             else:
                 failed += 1
                 out.append("\\[\n")
@@ -302,7 +306,7 @@ def render_markdown_math(
                 out.append(tail if tail.endswith("\n") else tail + "\n")
             continue
 
-        # 围栏代码 / mermaid：不处理行内 $
+        # Fenced code and mermaid: leave inline $ alone
         if stripped.startswith("```"):
             out.append(lines[i])
             i += 1
@@ -314,7 +318,7 @@ def render_markdown_math(
                 i += 1
             continue
 
-        # 标题、图片行、空行：原样（图片行不跑行内替换）
+        # Headings, image lines, blank lines: passed through (no inline substitution on image lines)
         if (
             not stripped
             or stripped.startswith("#")
@@ -341,13 +345,13 @@ def render_markdown_math(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Markdown LaTeX 公式 → PNG")
+    p = argparse.ArgumentParser(description="Markdown LaTeX formulas -> PNG")
     p.add_argument("-i", "--input", required=True, type=Path)
     p.add_argument("-o", "--output", required=True, type=Path)
     p.add_argument(
         "--assets-dir",
         default=_DEFAULT_ASSETS,
-        help=f"PNG 相对输出 .md 的子目录（默认 {_DEFAULT_ASSETS}）",
+        help=f"PNG subdirectory relative to the output .md (default {_DEFAULT_ASSETS})",
     )
     p.add_argument("--dpi", type=int, default=200)
     p.add_argument("--block-fontsize", type=float, default=10.5)
@@ -356,13 +360,13 @@ def main(argv: list[str] | None = None) -> int:
 
     in_path = args.input.resolve()
     if not in_path.is_file():
-        print(f"错误：找不到输入 {in_path}", file=sys.stderr)
+        print(f"error: input not found: {in_path}", file=sys.stderr)
         return 1
 
     try:
         import matplotlib  # noqa: F401
     except ImportError:
-        print("请先安装: pip install matplotlib", file=sys.stderr)
+        print("install it first: pip install matplotlib", file=sys.stderr)
         return 1
 
     out_path = args.output.resolve()
@@ -378,9 +382,9 @@ def main(argv: list[str] | None = None) -> int:
         inline_fontsize=args.inline_fontsize,
     )
     out_path.write_text(new_md, encoding="utf-8")
-    msg = f"已写入 {out_path}（公式：{ok} 处已转为 PNG"
+    msg = f"wrote {out_path} (formulas: {ok} converted to PNG"
     if failed:
-        msg += f"，{failed} 处失败已保留原文"
+        msg += f", {failed} failed and kept as source"
     print(msg + "）", file=sys.stderr)
     return 0
 

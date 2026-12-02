@@ -1,28 +1,40 @@
 #!/usr/bin/env python3
 """
-将 Markdown 中的 **mermaid** 围栏与（默认）**LaTeX 公式** 转为 PNG，再写定稿 `.md` 并默认生成 Word。
+Convert **mermaid** fences and (by default) **LaTeX formulas** in Markdown to PNG, write
+the finalized `.md`, and generate Word by default.
 
-**公式**：默认先调用同目录 **`math_render.py`**（``matplotlib``；``--no-math`` 可跳过）。**Mermaid** 围栏块逐块渲染为 PNG，**保留** `` ```mermaid`` … `` ``` `` 源码，并在其后追加 HTML 注释
-``<!-- ![图示](相对路径) -->``（预览不显示图），便于 ``md_to_docx.py`` 将图嵌入 Word（Word **仅**嵌 PNG，不写 mermaid 代码块）。
+**Formulas**: by default it first calls **`math_render.py`** from this directory
+(``matplotlib``; ``--no-math`` skips it). **Mermaid** fences render to PNG block by block,
+**keeping** the `` ```mermaid `` … `` ``` `` source and appending an HTML comment
+``<!-- ![diagram](relative-path) -->`` (hidden in preview) so ``md_to_docx.py`` can embed
+the image in Word (Word embeds **only** the PNG, never the mermaid code block).
 
-**Mermaid 渲染后端（``mmdc``）**检测顺序见 ``_find_mmdc_invocation``：
-1. ``scripts/disclosure/node_modules``（``npm install`` 官方 ``@mermaid-js/mermaid-cli``）；
-2. **PATH 上的 ``mmdc``**（通常为 ``npm install -g @mermaid-js/mermaid-cli``）；
-3. **Node.js + npx** 临时拉取 ``@mermaid-js/mermaid-cli``（无本地安装时）。
+The **mermaid rendering backend (``mmdc``)** is detected in this order; see ``_find_mmdc_invocation``:
+1. ``scripts/disclosure/node_modules`` (``npm install`` of the official ``@mermaid-js/mermaid-cli``);
+2. **``mmdc`` on PATH** (usually from ``npm install -g @mermaid-js/mermaid-cli``);
+3. **Node.js + npx** fetching ``@mermaid-js/mermaid-cli`` on the fly (when nothing is installed locally).
 
-交底书 **3.2 系统框图**与 **3.4 流程图**均使用 fenced mermaid；**不要** ASCII「文字箭头」流程图或框图。
+The disclosure's **3.2 block diagram** and **3.4 flowchart** both use fenced mermaid;
+**never** ASCII text-and-arrow flowcharts or block diagrams.
 
-**降级**：某一围栏 ``mmdc`` 生图失败时**不中断**：该处**保留原** `` ```mermaid`` … `` ``` `` 围栏；其余块照常渲染。仍写出 .md 并**照常尝试** ``md_to_docx.py``（Word 中失败块以代码块形式出现）。
+**Fallback**: when ``mmdc`` fails on one fence it **does not abort** — that block **keeps**
+its original `` ```mermaid `` … `` ``` `` fence while the rest render normally. The .md is
+still written and ``md_to_docx.py`` is **still attempted** (a failed block appears in Word
+as a code block).
 
-**清晰度**：默认对 ``mmdc`` 传入较大视口（``-w`` / ``-H``）与 ``-s 2``（Puppeteer 像素密度），PNG 在 Word 中按约 5.5 英寸宽嵌入时更锐利。可用 ``--mmdc-scale 3`` 等进一步提高（文件更大）。
+**Sharpness**: by default it passes ``mmdc`` a large viewport (``-w`` / ``-H``) and ``-s 2``
+(Puppeteer pixel density), so the PNG stays crisp when embedded at about 5.5 inches wide in
+Word. Push it further with ``--mmdc-scale 3`` and similar (larger files).
 
-用法：
+Usage:
   python scripts/disclosure/mermaid_render.py -i draft.md -o disclosure.md
-  # 默认在同目录生成 disclosure.docx；失败时 stderr 会给出可复制的 md_to_docx 命令
+  # Generates disclosure.docx in the same directory by default; on failure stderr prints
+  # a copyable md_to_docx command
   python scripts/disclosure/mermaid_render.py -i draft.md -o out/disclosure.md --docx out/custom.docx
-  python scripts/disclosure/mermaid_render.py -i draft.md -o disclosure.md --no-docx   # 仅 Markdown
+  python scripts/disclosure/mermaid_render.py -i draft.md -o disclosure.md --no-docx   # Markdown only
 
-写出 .md 后**默认**调用 ``md_to_docx.py``；Word 失败不导致进程失败（退出码 0），并提示手动转换。
+After writing the .md it calls ``md_to_docx.py`` **by default**. A Word failure does not
+fail the process (exit code 0); it prints the manual conversion command instead.
 """
 from __future__ import annotations
 
@@ -73,7 +85,7 @@ def _mmdc_extra_args(
     width: int,
     height: int,
 ) -> list[str]:
-    """传给 mmdc 的分辨率相关参数（-s 为 Puppeteer deviceScaleFactor，显著影响 PNG 清晰度）。"""
+    """Resolution arguments for mmdc (-s is the Puppeteer deviceScaleFactor, which dominates PNG sharpness)."""
     return [
         "-s",
         str(scale),
@@ -122,7 +134,7 @@ def _render_one_mermaid(
         )
         if r.returncode != 0:
             err = (r.stderr or r.stdout or "").strip()
-            raise RuntimeError(f"mmdc 失败 (exit {r.returncode}): {err[:2000]}")
+            raise RuntimeError(f"mmdc failed (exit {r.returncode}): {err[:2000]}")
     finally:
         try:
             tmp_path.unlink(missing_ok=True)
@@ -142,7 +154,7 @@ def _is_mermaid_figure_comment(alt: str, src: str) -> bool:
     if "mermaid_figures" in s:
         return True
     a = alt.strip()
-    return a.startswith("图示") or a.startswith("图 ")
+    return a.startswith("diagram")
 
 
 def render_markdown_mermaid(
@@ -155,11 +167,13 @@ def render_markdown_mermaid(
     mmdc_height: int = 1050,
 ) -> tuple[str, int, int]:
     """
-    返回 (新 markdown 全文, 成功转为 PNG 的块数, 生图失败而保留围栏的块数)。
-    资源目录为 out_md_path.parent / assets_rel。
-    失败的块原样写回 `` ```mermaid`` … `` ``` ``，不抛错。
-    成功的块写回围栏源码 + 紧随其后的 ``<!-- ![图示](…) -->``（与 ``math_render`` 保留 LaTeX 原文同理）。
-    若围栏后已有 mermaid 图示注释，则视为已处理，原样跳过（可重复跑脚本）。
+    Returns (new markdown, blocks converted to PNG, blocks that failed and kept their fence).
+    Assets go to out_md_path.parent / assets_rel.
+    A failed block is written back unchanged as `` ```mermaid `` … `` ``` `` without raising.
+    A successful block is written back as its fenced source followed by
+    ``<!-- ![diagram](…) -->`` (the same way ``math_render`` keeps the LaTeX source).
+    A fence already followed by a diagram comment counts as processed and is skipped, so the
+    script is safe to re-run.
     """
     lines = md_text.splitlines(keepends=True)
     out: list[str] = []
@@ -183,7 +197,7 @@ def render_markdown_mermaid(
             if i < len(lines):
                 i += 1
 
-            # 已定稿：围栏 + 图示注释，不重复渲染
+            # Already finalized: fence plus diagram comment, so do not re-render
             j = i
             while j < len(lines) and lines[j].strip() == "":
                 j += 1
@@ -218,7 +232,7 @@ def render_markdown_mermaid(
             except Exception as e:
                 failed += 1
                 print(
-                    f"[mermaid_render] 第 {block_idx} 个 mermaid 围栏生图失败（已保留源码）：{e}",
+                    f"[mermaid_render] mermaid fence {block_idx} failed to render (source kept): {e}",
                     file=sys.stderr,
                 )
                 out.append(fence_open)
@@ -234,7 +248,7 @@ def render_markdown_mermaid(
             if not closing.endswith("\n"):
                 closing = closing + "\n"
             out.append(closing)
-            out.append(f"<!-- ![图示 {ok}]({rel}) -->\n")
+            out.append(f"<!-- ![diagram {ok}]({rel}) -->\n")
             continue
         out.append(line)
         i += 1
@@ -244,7 +258,7 @@ def render_markdown_mermaid(
 
 def _print_manual_docx_hint(out_md: Path, docx_out: Path, base_dir: Path, md_script: Path) -> None:
     print(
-        "提示：可手动将上述 Markdown 转为 Word（需已 pip install -r requirements.txt）：",
+        "tip: convert the Markdown above to Word manually (needs pip install -r requirements.txt):",
         file=sys.stderr,
     )
     if md_script.is_file():
@@ -261,14 +275,15 @@ def _print_manual_docx_hint(out_md: Path, docx_out: Path, base_dir: Path, md_scr
         print("  " + " ".join(shlex.quote(p) for p in parts), file=sys.stderr)
     else:
         print(
-            "  python scripts/disclosure/md_to_docx.py -i <上述.md> -o <输出.docx> --base-dir <.md 所在目录>",
+            "  python scripts/disclosure/md_to_docx.py -i <the .md above> -o <output.docx> --base-dir <the .md directory>",
             file=sys.stderr,
         )
 
 
 def try_write_docx(out_md: Path, docx_out: Path) -> bool:
     """
-    调用同目录下的 md_to_docx.py。成功返回 True；失败打印警告与手动命令，返回 False。
+    Call md_to_docx.py from this directory. Returns True on success; on failure it prints a
+    warning plus the manual command and returns False.
     """
     tools_dir = Path(__file__).resolve().parent
     md_script = tools_dir / "md_to_docx.py"
@@ -276,7 +291,7 @@ def try_write_docx(out_md: Path, docx_out: Path) -> bool:
     docx_out.parent.mkdir(parents=True, exist_ok=True)
 
     if not md_script.is_file():
-        print("警告：未找到 md_to_docx.py，跳过 Word。", file=sys.stderr)
+        print("warning: md_to_docx.py not found; skipping Word.", file=sys.stderr)
         _print_manual_docx_hint(out_md, docx_out, base_dir, md_script)
         return False
 
@@ -298,91 +313,91 @@ def try_write_docx(out_md: Path, docx_out: Path) -> bool:
             timeout=300,
         )
     except subprocess.TimeoutExpired:
-        print("警告：生成 Word 超时（300s）。", file=sys.stderr)
+        print("warning: Word generation timed out (300s).", file=sys.stderr)
         _print_manual_docx_hint(out_md, docx_out, base_dir, md_script)
         return False
     except OSError as e:
-        print(f"警告：无法启动 md_to_docx：{e}", file=sys.stderr)
+        print(f"warning: could not start md_to_docx: {e}", file=sys.stderr)
         _print_manual_docx_hint(out_md, docx_out, base_dir, md_script)
         return False
 
     if r.returncode != 0:
-        print(f"警告：md_to_docx 失败（退出码 {r.returncode}）。", file=sys.stderr)
+        print(f"warning: md_to_docx failed (exit code {r.returncode}).", file=sys.stderr)
         err = (r.stderr or r.stdout or "").strip()
         if err:
             print(err[:2000], file=sys.stderr)
         _print_manual_docx_hint(out_md, docx_out, base_dir, md_script)
         return False
 
-    print(f"已写入 Word: {docx_out}", file=sys.stderr)
+    print(f"wrote Word: {docx_out}", file=sys.stderr)
     return True
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        description="Markdown 内 mermaid 围栏 → PNG，默认再生成同名 Word"
+        description="mermaid fences in Markdown -> PNG, then a matching Word file by default"
     )
-    p.add_argument("-i", "--input", required=True, type=Path, help="含 mermaid 围栏的 .md")
-    p.add_argument("-o", "--output", required=True, type=Path, help="输出 .md（图片引用）")
+    p.add_argument("-i", "--input", required=True, type=Path, help="input .md containing mermaid fences")
+    p.add_argument("-o", "--output", required=True, type=Path, help="output .md (with image references)")
     p.add_argument(
         "--assets-dir",
         default="mermaid_figures",
-        help="mermaid 生成 PNG 的相对子目录（默认 mermaid_figures）",
+        help="subdirectory for the generated mermaid PNGs (default mermaid_figures)",
     )
     p.add_argument(
         "--docx",
         type=Path,
         default=None,
         metavar="PATH",
-        help="输出 .docx 路径（默认与 -o 同主文件名、扩展名 .docx）",
+        help="output .docx path (defaults to the -o main filename with a .docx extension)",
     )
     p.add_argument(
         "--no-docx",
         action="store_true",
-        help="不生成 Word，仅输出替换图片后的 Markdown",
+        help="skip Word and emit only the Markdown with image references",
     )
     p.add_argument(
         "--no-math",
         action="store_true",
-        help="不渲染 LaTeX 公式（默认先 math_render 再 mermaid）",
+        help="do not render LaTeX formulas (by default math_render runs before mermaid)",
     )
     p.add_argument(
         "--math-assets-dir",
         default="math_figures",
-        help="公式 PNG 相对 -o 输出 .md 的子目录（默认 math_figures）",
+        help="subdirectory for formula PNGs, relative to the -o output .md (default math_figures)",
     )
     p.add_argument(
         "--mmdc-scale",
         type=float,
         default=2.0,
         metavar="N",
-        help="mmdc -s：Puppeteer 缩放（默认 2，约 2 倍像素密度；越大越清晰但文件更大）",
+        help="mmdc -s: Puppeteer scale (default 2, about 2x pixel density; higher is sharper but larger)",
     )
     p.add_argument(
         "--mmdc-width",
         type=int,
         default=1400,
         metavar="PX",
-        help="mmdc -w：渲染视口宽度像素（默认 1400，复杂 flowchart 不易裁切）",
+        help="mmdc -w: render viewport width in pixels (default 1400, so a complex flowchart is not clipped)",
     )
     p.add_argument(
         "--mmdc-height",
         type=int,
         default=1050,
         metavar="PX",
-        help="mmdc -H：渲染视口高度像素（默认 1050）",
+        help="mmdc -H: render viewport height in pixels (default 1050)",
     )
     args = p.parse_args(argv)
     if args.mmdc_scale <= 0:
-        print("错误：--mmdc-scale 须为正数", file=sys.stderr)
+        print("error: --mmdc-scale must be positive", file=sys.stderr)
         return 1
     if args.mmdc_width < 400 or args.mmdc_height < 400:
-        print("错误：--mmdc-width / --mmdc-height 建议不小于 400", file=sys.stderr)
+        print("error: --mmdc-width / --mmdc-height should be at least 400", file=sys.stderr)
         return 1
 
     in_path = args.input.resolve()
     if not in_path.is_file():
-        print(f"错误：找不到输入 {in_path}", file=sys.stderr)
+        print(f"error: input not found: {in_path}", file=sys.stderr)
         return 1
 
     out_path = args.output.resolve()
@@ -404,13 +419,13 @@ def main(argv: list[str] | None = None) -> int:
                 assets_rel=getattr(args, "math_assets_dir", "math_figures"),
             )
             if math_ok or math_fail:
-                parts_m = [f"公式：{math_ok} 处已转为 PNG"]
+                parts_m = [f"formulas: {math_ok} converted to PNG"]
                 if math_fail:
-                    parts_m.append(f"，{math_fail} 处失败已保留原文")
+                    parts_m.append(f", {math_fail} failed and kept as source")
                 print("[mermaid_render] " + "".join(parts_m), file=sys.stderr)
         except ImportError:
             print(
-                "[mermaid_render] 未安装 matplotlib，跳过公式渲染（pip install matplotlib）",
+                "[mermaid_render] matplotlib is not installed; skipping formula rendering (pip install matplotlib)",
                 file=sys.stderr,
             )
 
@@ -424,16 +439,16 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     out_path.write_text(new_md, encoding="utf-8")
-    parts = [f"已写入 {out_path}（mermaid：{n_ok} 处已转为 PNG"]
+    parts = [f"wrote {out_path} (mermaid: {n_ok} converted to PNG"]
     if n_fail:
-        parts.append(f"，{n_fail} 处生图失败已保留 fenced 源码")
+        parts.append(f", {n_fail} failed to render and kept their fenced source")
     parts.append("）")
     print("".join(parts), file=sys.stderr)
     if n_fail:
         print(
-            "[mermaid_render] 已继续生成 Markdown"
-            + (" 并将尝试 Word" if not args.no_docx else "")
-            + "；请检查 Node/mmdc 或修正语法后重跑本脚本。",
+            "[mermaid_render] continued and generated the Markdown"
+            + (" and will attempt Word" if not args.no_docx else "")
+            + "; check Node/mmdc or fix the syntax and re-run this script.",
             file=sys.stderr,
         )
 

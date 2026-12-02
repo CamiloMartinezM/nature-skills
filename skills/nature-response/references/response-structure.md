@@ -28,7 +28,6 @@ Return the response in this order unless the user asks for another format:
 6. LaTeX deliverables when requested.
 7. Manuscript change checklist.
 8. Missing information / risk flags.
-9. Chinese confirmation notes when the user writes in Chinese.
 
 Reviewer reports are mutually blind by default. The master summary and tracker may contain all
 reviewers for author/editor coordination, but they must never be passed off as reviewer-facing

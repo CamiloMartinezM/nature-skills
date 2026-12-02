@@ -75,22 +75,22 @@ Generate review artifacts (HTML/TSV/JSON/report) for long or ambiguous runs — 
 Unless the user asks for a different format, return:
 
 ```text
-交互式引用浏览器
-- [absolute path to citation_visualization.html]  ← 在浏览器中打开此文件，可筛选/选择/下载引用
+Interactive citation browser
+- [absolute path to citation_visualization.html]  ← open this file in a browser to filter, select, and download citations
 
-检索范围
+Search scope
 - [Nature Portfolio / Science family / Cell Press / flagship only, plus date limits]
 
-分段引用对应关系
+Segment-to-citation mapping
 S001: [source segment]
   - [Author, year, title, journal, DOI]
-  - 支撑等级: [strong/partial/background/limiting/metadata-only]
-  - 插入建议: [e.g. after sentence / after clause]
+  - support level: [strong/partial/background/limiting/metadata-only]
+  - insertion suggestion: [e.g. after sentence / after clause]
 
-导出文件
+Exported files
 - [absolute path to references.ris / references.enw / references.rdf]
 
-风险和缺口
+Risks and gaps
 - [missing full-text check, contradictory evidence, no direct CNS literature, etc.]
 ```
 

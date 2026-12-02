@@ -1,121 +1,141 @@
-# 手工综述编译工作流
+# Manual Review Compilation Workflow
 
 ## Contents
 
-- [阶段1: 盘点存量](#阶段1-盘点存量)
-- [阶段2: 空白填补](#阶段2-空白填补)
-- [阶段3: 观众过滤](#阶段3-观众过滤)
-- [阶段4: 架构设计](#阶段4-架构设计)
-- [阶段5: 图表规划](#阶段5-图表规划)
-- [阶段6: BibTeX导出](#阶段6-bibtex导出)
-- [附: 硝酸盐氧化膜综述实例数据](#附-硝酸盐氧化膜综述实例数据)
+- [Stage 1: Inventory what you have](#stage-1-inventory-what-you-have)
+- [Stage 2: Fill the gaps](#stage-2-fill-the-gaps)
+- [Stage 3: Audience filtering](#stage-3-audience-filtering)
+- [Stage 4: Architecture design](#stage-4-architecture-design)
+- [Stage 5: Figure planning](#stage-5-figure-planning)
+- [Stage 6: BibTeX export](#stage-6-bibtex-export)
+- [Appendix: worked example data](#appendix-worked-example-data)
 
+The complete review-writing flow from an empty library to submission, for the literature
+consolidation stage once the topic direction is settled. It complements the daily automated
+pipeline: the pipeline handles ongoing discovery, this file handles concentrated compilation.
 
-从"零库存→投稿"的完整综述写作流程，适用于已确定主题方向后的文献整合阶段。与每日自动化pipeline互补——pipeline管日常发现，本文件管集中编撰。
+## Stage 1: Inventory what you have
 
-## 阶段1: 盘点存量
+### 1.1 Extract from the vault
 
-### 1.1 从Vault提取
-- 用 `gbrain_query` 搜主题关键词（中英文各一次）
-- 用 `gbrain_search` 搜最宽泛关键词（如 `corrosion`）捕捉漏网
-- 精读核心页面（如综述章节草稿），提取引用列表
+- Search topic keywords with `gbrain_query`.
+- Search the broadest keyword with `gbrain_search` (for example `corrosion`) to catch strays.
+- Read the core pages closely (a draft review chapter, say) and extract the citation list.
 
-### 1.2 从Zotero提取
-- `zotero_search_items` 搜主题关键词，`qmode=everything`
-- 去重（与vault内容交叉核对）
-- 按相关性分级（A=直接相关/B=部分相关/C=背景）
+### 1.2 Extract from Zotero
 
-### 1.3 汇总评估
-- 生成文献数量估计，判断是否需要补搜
-- 对照综述框架，识别薄弱子方向
+- Search topic keywords with `zotero_search_items`, `qmode=everything`.
+- Deduplicate against the vault contents.
+- Grade by relevance (A = directly relevant, B = partly relevant, C = background).
 
-## 阶段2: 空白填补
+### 1.3 Assess the total
 
-### 2.1 识别空白
-常见空白类型：
-- 特定盐体系（如NaNO₂含量影响）文献不足
-- 特定机理角度（如定量剥落判据）数据稀缺
-- 特定时间尺度（>10000h）系统空白——标注为领域gap而非继续检索
-- 特定研究团队的工作遗漏
+- Estimate the reference count and decide whether a supplementary search is needed.
+- Compare against the review framework and identify weak subtopics.
 
-### 2.2 定向搜索
-- `web_search` 英文+中文各搜一次，覆盖不同关键词组合
-- 追踪关键论文的引用链（谁引用了领域奠基论文？）
-- 中国团队的CNKI/中文期刊论文——对国内合作者信息增量高
+## Stage 2: Fill the gaps
 
-### 2.3 提取与筛选
-- `web_extract` 拉取关键论文全文/摘要
-- 按空白→文献映射记录
-- 再次评估文献总量是否达标（综述目标期刊通常80-150条引用）
+### 2.1 Identify the gaps
 
-## 阶段3: 观众过滤
+Common gap types:
 
-对于合作者审阅版，应用观众相关过滤原则：
+- Too little literature on a specific system (the effect of NaNO₂ content, say).
+- Sparse data on a specific mechanistic angle (a quantitative spallation criterion, say).
+- A systematic gap at a specific timescale (>10000 h) — mark it as a field-level gap rather
+  than searching on.
+- Missed work from a specific research group.
 
-| 原则 | 操作 |
+### 2.2 Targeted search
+
+- Run `web_search` across different keyword combinations.
+- Follow the citation chains of key papers (who cited the foundational work in the field?).
+- Papers in regional or non-English journals often add real information about domestic
+  collaborators.
+
+### 2.3 Extract and screen
+
+- Pull full text or abstracts of key papers with `web_extract`.
+- Record the gap → literature mapping.
+- Re-assess whether the total is sufficient (a target review journal usually expects
+  80–150 references).
+
+## Stage 3: Audience filtering
+
+For a version a collaborator will review, apply audience-relevance filtering:
+
+| Principle | Action |
 |------|------|
-| Audience's domain | Remove papers the audience already knows well |
-| 对方不熟悉的领域 | 保留该方向的定量数据论文——是信息增量 |
-| 偏离主线太远 | 砍纯方法学/涂覆/缓蚀/碳钢论文 |
-| 低信息增量 | 砍中文中文期刊论文（对国外合作者） |
-| 保留对方团队工作 | 同一机构的相关论文应保留（如给某作者保留其机构系列工作） |
+| Areas the reader knows well | Cut what they already know; keep only what is genuinely new |
+| Areas the reader is unfamiliar with | Keep the quantitative-data papers in that direction — that is the information gain |
+| Too far from the mainline | Cut pure methodology, coating, inhibitor, and carbon-steel papers |
+| Low information gain | Cut papers in a language the reader cannot read |
+| Keep the reader's own group's work | Keep relevant papers from the same institution (for a given author, keep their institution's series) |
 
-典型砍留比：90→50篇。
+A typical cut ratio: 90 papers down to 50.
 
-## 阶段4: 架构设计
+## Stage 4: Architecture design
 
-### 4.1 总体叙事
-- 一条因果链贯穿：环境化学→结构形成→失效模式→工程控制
-- 避免材料A→B→C的目录式罗列
-- 核心章节（失效模式）占全文~30%篇幅
+### 4.1 Overall narrative
 
-### 4.2 典型7节结构
+- One causal chain runs through it: environment chemistry → structure formation → failure
+  mode → engineering control.
+- Avoid a catalogue-style material A → B → C listing.
+- The core chapter (failure modes) takes about 30% of the length.
+
+### 4.2 A typical seven-section structure
+
 ```
-§1 Introduction         (~8% 字数, 低引用密度)
-§2 化学环境             (~13%, 中)
-§3 形成/结构/动力学      (~17%, 中高)
-§4 失效模式 ★核心        (~27%, 高)
-§5 调控因素             (~13%, 中高)
-§6 方法学               (~10%, 中)
-§7 工程启示+展望         (~10%, 低)
+§1 Introduction               (~8% of words, low citation density)
+§2 Chemical environment       (~13%, medium)
+§3 Formation/structure/kinetics (~17%, medium-high)
+§4 Failure modes ★core         (~27%, high)
+§5 Controlling factors        (~13%, medium-high)
+§6 Methodology                (~10%, medium)
+§7 Engineering implications + outlook (~10%, low)
 ```
 
-引用分布：核心章节约占50条中的16条。
+Citation distribution: the core chapter takes roughly 16 of 50 references.
 
-## 阶段5: 图表规划
+## Stage 5: Figure planning
 
-### 5.1 A类图（自绘）
-不需要原始数据，用concept-diagrams skill绘制：
-- 结构示意图（如氧化膜双层）
-- 因果流程图（如material chemistry → failure chain）
-- 机理对比图（如四种失效模式）
-- 概念相图（如T-pO²⁻稳定性分区）
-- 方法论对比表
+### 5.1 Type A figures (drawn yourself)
 
-典型数量：8-10张。
+No raw data needed; draw them with the concept-diagrams skill:
 
-### 5.2 B类图（引用）
-需要从已发表论文截取，注明"adapted from"：
-- SEM截面（氧化膜实证图像）
-- 定量关系曲线（如O²⁻-腐蚀速率）
-- 对比柱状图（如等温/热循环/热冲击）
+- Structure schematics (a two-layer oxide film, say)
+- Causal flow diagrams (material chemistry → failure chain)
+- Mechanism comparison figures (four failure modes side by side)
+- Conceptual phase diagrams (a T–pO²⁻ stability map)
+- Methodology comparison tables
 
-优先从领域标杆论文选取：领域奠基系列、代表性综述、最新突破。
+Typical count: 8–10.
 
-## 阶段6: BibTeX导出
+### 5.2 Type B figures (reproduced)
 
-- 在 `outputs/literature/` 下创建 `.bib` 文件
-- 每条包含：title, author, journal, volume, pages, year, doi, abstract（简短标注）
-- 用 `%` 注释分行分组
-- 用户拖入Zotero后统一打标签
+Taken from published papers, marked "adapted from":
 
-## 附: 硝酸盐氧化膜综述实例数据
+- SEM cross-sections (empirical oxide-film images)
+- Quantitative relationship curves (O²⁻ vs. corrosion rate)
+- Comparison bar charts (isothermal / thermal cycling / thermal shock)
 
-本文件基于2026-06-23的会话总结，以下为该综述的具体参数供参考：
+Prefer landmark papers in the field: the foundational series, representative reviews, and
+the most recent breakthroughs.
 
-- 主题：material oxidation and failure in high-temperature environments
-- 文献总量：90→50篇（针对受众精简版）
-- A类图：8张（fig1-fig8，见 `outputs/figures/`）
-- B类图需求：3-4张（SEM截面/定量曲线/Au示踪）
-- 篇幅：~30,000中文字 → 排版后~36-40页
-- 目标期刊候选：《中国腐蚀与防护学报》《储能科学与技术》
+## Stage 6: BibTeX export
+
+- Create the `.bib` file under `outputs/literature/`.
+- Each entry carries title, author, journal, volume, pages, year, doi, and a short abstract note.
+- Group entries with `%` comment lines.
+- The user drags it into Zotero and tags everything in one pass.
+
+## Appendix: worked example data
+
+Based on a session summary from 2026-06-23. These are that review's concrete parameters,
+given for reference:
+
+- Topic: material oxidation and failure in high-temperature environments
+- Total references: 90 → 50 (audience-trimmed version)
+- Type A figures: 8 (fig1–fig8, see `outputs/figures/`)
+- Type B figures needed: 3–4 (SEM cross-section / quantitative curve / Au tracer)
+- Length: ~30,000 words → ~36–40 typeset pages
+- Candidate target journals: regional corrosion-protection and energy-storage journals

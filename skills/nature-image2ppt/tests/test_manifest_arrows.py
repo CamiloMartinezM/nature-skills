@@ -52,14 +52,14 @@ class ManifestArrowTests(unittest.TestCase):
             obj = report["arrows"][0]["pptx_object"]
             self.assertEqual(obj["kind"], "sp")
             self.assertEqual(obj["preset"], "rightArrow")
-            self.assertEqual(obj["text"], "下一阶段")
+            self.assertEqual(obj["text"], "Next Stage")
 
     def test_final_postprocess_preserves_speaker_notes_parts(self) -> None:
         with tempfile.TemporaryDirectory() as name:
             run = Path(name)
             page = run / "pages" / "page_001"
             manifest = filled_arrow_manifest(page)
-            note = "保留的演讲者备注"
+            note = "Preserved speaker note"
             notes = run / "notes_manifest.json"
             write_json(
                 notes,

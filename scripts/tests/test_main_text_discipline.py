@@ -106,19 +106,13 @@ class MainTextDisciplineTests(unittest.TestCase):
 
         for relative in (
             "skills/nature-shared/README.md",
-            "skills/nature-shared/README_EN.md",
             "skills/nature-writing/README.md",
-            "skills/nature-writing/README_EN.md",
             "skills/nature-polishing/README.md",
-            "skills/nature-polishing/README_EN.md",
             "skills/nature-response/README.md",
-            "skills/nature-response/README_EN.md",
         ):
             text = read(relative)
             self.assertTrue(
-                "main-text-discipline.md" in text
-                or "主文" in text
-                or "main text" in text,
+                "main-text-discipline.md" in text or "main text" in text,
                 relative,
             )
 

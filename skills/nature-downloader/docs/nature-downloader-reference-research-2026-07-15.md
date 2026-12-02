@@ -1,218 +1,218 @@
-# Nature Downloader 重构参考源码研究
+# Nature Downloader Refactor: Reference Source Research
 
-日期：2026-07-15
+Date: 2026-07-15
 
-## 研究范围与版本
+## Scope and versions
 
-本笔记只研究用户指定的两个一手源码仓库，不讨论 Nature Downloader 当前实现，也不修改现有代码。
+This note studies only the two primary source repositories the user specified. It does not discuss the current Nature Downloader implementation and does not modify existing code.
 
-- `ShZhao27208/Aut_Sci_Download`：研究提交 [`5e0de4c`](https://github.com/ShZhao27208/Aut_Sci_Download/tree/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2)（该提交日期 2026-06-29），重点为 CNKI/FSSO/WebVPN 路线。仓库采用 MIT License。[项目清单](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/pyproject.toml#L1-L12) [License](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/LICENSE#L1-L20)
-- `kermitt2/article_dataset_builder`：研究提交 [`920fe29`](https://github.com/kermitt2/article_dataset_builder/tree/920fe298a81061e8a26d55d13829ccb6deb6501c)（该提交日期 2023-10-03），重点为 OA 发现、下载瀑布、恢复与输出。仓库采用 Apache-2.0 License，包版本为 0.2.6。[setup.py](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/setup.py#L3-L28) [License](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/LICENSE#L1-L12)
+- `ShZhao27208/Aut_Sci_Download`: studied at commit [`5e0de4c`](https://github.com/ShZhao27208/Aut_Sci_Download/tree/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2) (commit dated 2026-06-29), focusing on the CNKI/FSSO/WebVPN route. The repository is MIT licensed. [Project manifest](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/pyproject.toml#L1-L12) [License](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/LICENSE#L1-L20)
+- `kermitt2/article_dataset_builder`: studied at commit [`920fe29`](https://github.com/kermitt2/article_dataset_builder/tree/920fe298a81061e8a26d55d13829ccb6deb6501c) (commit dated 2023-10-03), focusing on OA discovery, the download waterfall, recovery, and output. The repository is Apache-2.0 licensed; package version 0.2.6. [setup.py](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/setup.py#L3-L28) [License](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/LICENSE#L1-L12)
 
-结论先行：前者适合参考“机构授权会话适配器”的边界；后者适合参考“OA 候选发现 + 强标识符归一化 + 状态持久化 + 多下载器回退”的管线思想。两者都不适合整段照搬。
+Conclusion first: the former is a useful reference for the boundaries of an "institutional authorization session adapter"; the latter for a pipeline of "OA candidate discovery + strong-identifier normalization + state persistence + multi-downloader fallback". Neither should be copied wholesale.
 
-## 一、Aut_Sci_Download 的 CNKI 路线
+## 1. The CNKI route in Aut_Sci_Download
 
-### 1. 认证与入口
+### 1.1 Authentication and entry points
 
-仓库把 CNKI 机构访问抽象成两个模式：
+The repository abstracts CNKI institutional access into two modes:
 
-1. `fsso`：用户先在 `https://fsso.cnki.net` 通过高校 SSO/CARSI 登录，再把浏览器 cookies 导出到本地 JSON；请求仍直连 `kns.cnki.net`。
-2. `webvpn`：用户先登录学校 WebVPN，导出 cookies；之后将 CNKI URL 转换为学校 WebVPN 代理 URL。
+1. `fsso`: the user first signs in at `https://fsso.cnki.net` through university SSO/CARSI, then exports browser cookies to a local JSON file; requests still go directly to `kns.cnki.net`.
+2. `webvpn`: the user signs in to the university WebVPN and exports cookies; CNKI URLs are then rewritten into university WebVPN proxy URLs.
 
-README 明确要求用户自行登录并导出 cookies，cookie 文件默认位于 `~/.aut-sci-download/fsso_cookies.json` 或 `webvpn_cookies.json`。[认证说明](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/README.md#L135-L142) 运行时创建 `requests.Session`，设置浏览器 User-Agent、语言、可选代理，并把 JSON 中的 cookie name/value/domain/path 填入会话。[会话构造](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L70-L102)
+The README requires the user to sign in and export cookies themselves; the cookie file defaults to `~/.aut-sci-download/fsso_cookies.json` or `webvpn_cookies.json`. [Authentication notes](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/README.md#L135-L142) At runtime it creates a `requests.Session`, sets a browser User-Agent, language, and optional proxy, and loads cookie name/value/domain/path from the JSON into the session. [Session construction](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L70-L102)
 
-WebVPN 不是浏览器自动化，而是把原 URL 的 hostname 用 AES-128-CFB 加密，再拼成学校代理 URL；学校 host、key、iv 来自配置/学校表。[URL 转换](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/webvpn_crypto.py#L14-L58) 两种模式共用后续搜索和下载逻辑，仅在 `_resolve_url` 这一层改变 URL。[模式适配](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L105-L116)
+WebVPN is not browser automation: it encrypts the original hostname with AES-128-CFB and splices it into the university proxy URL; host, key, and iv come from configuration or the institution table. [URL conversion](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/webvpn_crypto.py#L14-L58) Both modes share the downstream search and download logic; only `_resolve_url` changes the URL. [Mode adapter](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L105-L116)
 
-可借鉴：
+Worth borrowing:
 
-- 将“用户完成机构登录”与“技能复用授权会话”分开；技能不收集用户名/密码。
-- 用统一 `InstitutionSession`/`AccessTransport` 接口隔离 FSSO 直连和 WebVPN 改写，避免下载流程感知学校差异。
-- 提供显式 `status/check`，在搜索/下载前给出 cookie 缺失、过期、WebVPN 未配置等可操作错误。
+- Separate "the user completes institutional login" from "the skill reuses the authorized session"; the skill never collects a username or password.
+- Use one `InstitutionSession`/`AccessTransport` interface to isolate direct FSSO access from WebVPN rewriting, so the download flow never sees institution-specific differences.
+- Provide an explicit `status`/`check` command that reports actionable errors — missing cookies, expired cookies, unconfigured WebVPN — before searching or downloading.
 
-不能直接照搬：
+Not directly reusable:
 
-- cookie 明文 JSON 与 WebVPN key/iv 明文配置没有权限收紧、系统钥匙串集成或自动轮换；重构时至少应限制本地文件权限，并明确 cookie 属于敏感凭据。
-- `check_session` 只凭 HTTP 200 且正文包含 `cnki` 判为有效，可能把匿名页面、错误页误判成已获机构授权；登录重定向判断也只检查 URL 中少数字符串。[会话检查](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L119-L142)
-- AES WebVPN URL 方案依赖具体厂商/学校实现，默认 `wrdvpnisthebest!` 不是通用协议；必须按学校能力探测或配置，不能声称覆盖所有高校。
+- Plaintext cookie JSON and plaintext WebVPN key/iv configuration have no permission hardening, keychain integration, or automatic rotation. A refactor should at minimum restrict local file permissions and treat cookies explicitly as sensitive credentials.
+- `check_session` treats any HTTP 200 whose body contains `cnki` as valid, so anonymous pages and error pages can be mistaken for authorized institutional access; the login-redirect check also inspects only a few URL substrings. [Session check](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L119-L142)
+- The AES WebVPN URL scheme depends on a specific vendor or university implementation; the default `wrdvpnisthebest!` is not a general protocol. It must be probed or configured per institution and cannot be claimed to cover every university.
 
-### 2. 元数据识别与搜索入口
+### 1.2 Metadata identification and the search entry point
 
-搜索流程先 GET CNKI 搜索页以建立/补充会话 cookie，然后向 `/kns8s/brief/grid` POST 一个 `QueryJson`，检索字段固定为主题 `SU`，语言为中文，页大小最多 50。[搜索请求](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L145-L222)
+The search flow first GETs the CNKI search page to establish or supplement session cookies, then POSTs a `QueryJson` to `/kns8s/brief/grid` with the search field fixed to subject `SU`, language Chinese, and a page size of at most 50. [Search request](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L145-L222)
 
-返回 HTML 后，主解析器从结果表抽取：题名、作者、来源、年份、详情 URL，并从 URL 查询参数中提取 `filename` 与 `dbcode`。结构化 CSS 选择器失败时，再用正则匹配旧/新详情链接，但回退结果会丢失作者、来源和年份。[结果解析](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L245-L335)
+From the returned HTML the primary parser extracts title, authors, source, year, and detail URL from the result table, plus `filename` and `dbcode` from the URL query parameters. When the structured CSS selectors fail it falls back to regex matching of old and new detail links, but the fallback result loses authors, source, and year. [Result parsing](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L245-L335)
 
-可借鉴：
+Worth borrowing:
 
-- 不要只靠题名决定下载对象；保留 CNKI 自身的 `filename + dbcode + detail_url` 作为强定位信息。
-- 搜索结果解析应有主解析器与兼容旧页面的回退解析器，并对“回退后字段不完整”显式打标。
+- Do not decide the download target from the title alone; keep CNKI's own `filename + dbcode + detail_url` as strong locating information.
+- Result parsing should have a primary parser plus a fallback parser for older pages, and should explicitly flag "fields incomplete after fallback".
 
-不能直接照搬：
+Not directly reusable:
 
-- `KuaKuCode`、`productStr`、CSS 选择器和 URL 格式都是页面内部细节，容易随 CNKI 改版失效，应该封装在可测试的 provider adapter 中，不应泄漏到总路由。
-- 该实现没有 DOI、题名、作者、年份的消歧评分，也没有对多个同名结果进行确认；Nature Downloader 需要独立的规范化文献实体与置信度。
-- `_extract_filename` 在没有 `filename` 时把 `v` 参数当 filename，这个假设未被验证，不宜作为可靠强标识符。[提取逻辑](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L317-L335)
+- `KuaKuCode`, `productStr`, CSS selectors, and URL formats are page internals that break whenever CNKI changes its markup. They belong inside a testable provider adapter and must not leak into the top-level router.
+- The implementation has no disambiguation scoring over DOI, title, author, and year, and never confirms among several same-titled results. Nature Downloader needs its own normalized literature entity with a confidence score.
+- When `filename` is absent, `_extract_filename` treats the `v` parameter as the filename. That assumption is unverified and should not be relied on as a strong identifier. [Extraction logic](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L317-L335)
 
-### 3. 下载决策与失败回退
+### 1.3 Download decisions and failure fallback
 
-单篇下载先检查本地 `cnki_<id>.pdf` 是否存在且至少 10 KB；命中则直接返回缓存。否则访问新版 `kcms2` 详情页，若 HTTP 404 再试旧版 `kcms/detail/detail.aspx`。[详情页与缓存](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L338-L403)
+A single download first checks whether a local `cnki_<id>.pdf` exists and is at least 10 KB, returning the cache on a hit. Otherwise it visits the newer `kcms2` detail page, falling back to the older `kcms/detail/detail.aspx` on HTTP 404. [Detail page and cache](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L338-L403)
 
-下载链接按下列优先级从详情 HTML 中寻找：当前 `bar.cnki.net` PDF、经典 PDF 按钮、操作区 PDF、`bar.cnki.net` CAJ、经典 CAJ、任意 `bar.cnki.net order` 链接。[链接优先级](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L406-L459)
+Download links are searched in the detail HTML in this priority order: current `bar.cnki.net` PDF, classic PDF button, action-area PDF, `bar.cnki.net` CAJ, classic CAJ, and any `bar.cnki.net order` link. [Link priority](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L406-L459)
 
-最终 GET 下载链接，检查状态码、文件头（PDF/CAJ）、疑似登录页和最小体积；CAJ 会改扩展名，成功结果返回文件路径、大小和格式。[文件下载](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L462-L501)
+Finally it GETs the download link and checks status code, file header (PDF/CAJ), suspected login pages, and a minimum size; CAJ changes the extension, and a successful result returns file path, size, and format. [File download](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/cnki_download.py#L462-L501)
 
-可借鉴：
+Worth borrowing:
 
-- 详情页新旧入口回退、PDF 优先/CAJ 次选、登录页检测、魔数校验、体积下限、幂等缓存，都是合理的 provider 内部策略。
-- 下载结果应返回结构化 provenance：provider、访问模式、格式、字节数、最终文件路径、错误类型。
+- New/old detail-page fallback, PDF-first with CAJ second, login-page detection, magic-number validation, a size floor, and an idempotent cache are all sound provider-internal strategies.
+- A download result should return structured provenance: provider, access mode, format, byte count, final file path, and error type.
 
-不能直接照搬：
+Not directly reusable:
 
-- 当前校验存在明显漏洞：若内容既不是 PDF 也不是 CAJ，但大于 10 KB，代码仍会写成 `.pdf` 并标记成功；Nature Downloader 必须将“HTTP 成功”与“文件有效”严格分开。
-- 缓存只按路径和 10 KB 判定，不重新验证 magic/header，也没有元数据 sidecar；可能把旧错误页永久当缓存。
-- 链接提取依赖具体 DOM 文本和内部域名，没有处理 JavaScript 生成链接、验证码、下载额度、并发限制、授权范围不足等状态。
-- 全量 `resp.content` 一次读入内存，不适合大文件；应流式写临时文件，校验后原子改名。
+- The current validation has a clear hole: content that is neither PDF nor CAJ but larger than 10 KB is still written as `.pdf` and marked successful. Nature Downloader must keep "HTTP succeeded" and "file is valid" strictly separate.
+- The cache is decided by path and a 10 KB threshold alone, never revalidating the magic header and carrying no metadata sidecar, so a stale error page can be cached permanently.
+- Link extraction depends on specific DOM text and internal domains, and handles none of: JavaScript-generated links, CAPTCHAs, download quotas, concurrency limits, or insufficient entitlement scope.
+- Reading the whole `resp.content` into memory does not suit large files; stream to a temporary file, validate, then rename atomically.
 
-### 4. 输出与依赖
+### 1.4 Output and dependencies
 
-默认输出目录为 `~/papers`，配置目录为 `~/.aut-sci-download`；项目只声明 `requests`、`pycryptodome`、`beautifulsoup4` 三个核心依赖。[配置默认值](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/config.py#L16-L18) [依赖](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/pyproject.toml#L7-L12)
+The default output directory is `~/papers` and the config directory is `~/.aut-sci-download`; the project declares only three core dependencies: `requests`, `pycryptodome`, and `beautifulsoup4`. [Config defaults](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/config.py#L16-L18) [Dependencies](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/pyproject.toml#L7-L12)
 
-其配置层把 API key 放 `.env`，普通配置放 `config.json`，这是“敏感配置与普通配置分离”的可借鉴雏形；但文件仍是普通明文文件，没有权限或密钥存储机制。[配置写入](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/config.py#L85-L143)
+Its config layer puts API keys in `.env` and ordinary settings in `config.json` — a workable seed of the "separate sensitive from ordinary configuration" idea — but both remain plain files with no permission or key-storage mechanism. [Config writes](https://github.com/ShZhao27208/Aut_Sci_Download/blob/5e0de4cf68ab48dce8763fe7ca76a6f29874afc2/scripts/config.py#L85-L143)
 
-## 二、article_dataset_builder 的 OA 路线
+## 2. The OA route in article_dataset_builder
 
-### 1. 定位、入口与认证
+### 2.1 Purpose, entry points, and authentication
 
-该项目不是面向一次对话下载一篇论文的工具，而是面向 DOI/PMID/PMCID/CORD-19 清单的批量 OA 数据集采集器；它同时做元数据聚合、PDF 获取、可选 TEI 转换、缩略图和 S3 输出。[项目定位](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L4-L38)
+This project is not a tool for downloading one paper per conversation; it is a bulk OA dataset harvester driven by DOI/PMID/PMCID/CORD-19 lists, and it also does metadata aggregation, PDF retrieval, optional TEI conversion, thumbnails, and S3 output. [Project purpose](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L4-L38)
 
-入口是本地文件清单：每行一个 DOI、PMID 或 PMCID，或 CORD-19 CSV；不是自然语言、题名搜索或浏览器会话。[输入类型](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L8-L13) 外部服务认证主要是 Unpaywall/Crossref 的联系邮箱，以及可选 S3 凭据；OA 发现本身不使用出版商订阅凭据。[配置样例](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/config.json)
+The entry point is a local list file — one DOI, PMID, or PMCID per line, or a CORD-19 CSV — not natural language, title search, or a browser session. [Input types](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L8-L13) External-service authentication is mostly the Unpaywall/Crossref contact email plus optional S3 credentials; OA discovery itself uses no publisher subscription credentials. [Config sample](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/config.json)
 
-对 Nature Downloader 的意义：只应借鉴 OA 子系统，不应把整个数据集构建器嵌入交互式 skill，也不能用它替代非 OA 出版商 API 或用户机构授权。
+What this means for Nature Downloader: borrow only the OA subsystem. Do not embed a whole dataset builder into an interactive skill, and do not let it stand in for non-OA publisher APIs or the user's institutional authorization.
 
-### 2. 元数据识别与归一化
+### 2.2 Metadata identification and normalization
 
-DOI 会去除两种常见 DOI URL 前缀、去空白并转小写。[DOI 清洗](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1368-L1373) 元数据先请求 biblio-glutton；若 DOI 查询失败，再请求 Crossref，并删除体积很大的参考文献列表。[元数据查找](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L286-L336)
+DOIs are stripped of two common DOI URL prefixes, trimmed, and lowercased. [DOI cleaning](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1368-L1373) Metadata is requested from biblio-glutton first; if the DOI lookup fails it falls back to Crossref and drops the very large reference list. [Metadata lookup](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L286-L336)
 
-每个条目获得内部 UUID，并在 LMDB 中建立 DOI/PMID/PMCID/内部 ID 到同一条目的映射；元数据记录同时保存阶段状态，如 `has_valid_oa_url`、`has_valid_pdf`、`has_valid_tei`。[标识符映射](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L737-L804) [状态字段](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1441-L1453)
+Each entry gets an internal UUID, and LMDB maps DOI/PMID/PMCID/internal ID to the same entry; the metadata record also stores stage state such as `has_valid_oa_url`, `has_valid_pdf`, and `has_valid_tei`. [Identifier mapping](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L737-L804) [State fields](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1441-L1453)
 
-可借鉴：
+Worth borrowing:
 
-- 先建立统一文献实体，再运行下载；输入标识符、规范 DOI、PMID/PMCID、出版商标识符都映射到同一内部记录。
-- 将“识别到 OA URL”“下载到有效 PDF”“补充材料已下载”等阶段拆成独立状态，支持幂等恢复。
-- 元数据源与全文源解耦：Crossref/聚合器回答“它是谁”，Unpaywall/PMC 回答“OA 文件在哪”。
+- Build one unified literature entity before downloading; input identifiers, canonical DOI, PMID/PMCID, and publisher identifiers all map to the same internal record.
+- Split stages such as "OA URL identified", "valid PDF downloaded", and "supplementary material downloaded" into independent states so recovery is idempotent.
+- Decouple metadata sources from full-text sources: Crossref and aggregators answer "what is this paper", Unpaywall and PMC answer "where is the OA file".
 
-不能直接照搬：
+Not directly reusable:
 
-- biblio-glutton 默认公共实例的可靠性连 README 自己也提示不足；它不是 Nature Downloader 必需依赖。[服务说明](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L94-L108)
-- README 称 biblio-glutton 未配置时只用 Crossref，但代码在配置为空时立即返回 `None`，与说明不一致；需自行实现并测试元数据回退。
-- `getUUIDByStrongIdentifier` 返回 LMDB 原始 bytes，而调用方后续把它当字符串 `.encode()`，现有“恢复已处理条目”路径存在类型风险。[查重调用](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L558-L567) [返回实现](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1133-L1140)
+- The README itself flags the default public biblio-glutton instance as unreliable; it is not a required Nature Downloader dependency. [Service notes](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L94-L108)
+- The README says Crossref alone is used when biblio-glutton is unconfigured, but the code returns `None` immediately on empty configuration. The metadata fallback must be implemented and tested independently.
+- `getUUIDByStrongIdentifier` returns raw LMDB bytes while the caller later treats it as a string and calls `.encode()`, so the existing "resume processed entries" path carries a type risk. [Dedup call](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L558-L567) [Return implementation](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1133-L1140)
 
-### 3. OA 下载决策
+### 2.3 OA download decisions
 
-项目实际采用的是候选瀑布，而不是简单“调用 Unpaywall 即结束”：
+The project actually uses a candidate waterfall rather than simply "call Unpaywall and stop":
 
-1. 特定 Elsevier COVID OA 本地镜像映射（DOI/PII）。
-2. 旧数据目录中已存在的有效 PDF。
-3. 若有 PMCID，优先查 PMC OA 文件清单并使用 NIH FTP archive。
-4. 若有 DOI，实时调用 Unpaywall；优先 `best_oa_location.url_for_pdf`，再尝试 PMC 特例与其他 `oa_locations`。
-5. 若仍无结果，使用元数据聚合记录中已有的 `oaLink`。
+1. A specific Elsevier COVID OA local mirror mapping (DOI/PII).
+2. A valid PDF already present in an older data directory.
+3. When a PMCID exists, check the PMC OA file list first and use the NIH FTP archive.
+4. When a DOI exists, call Unpaywall live: prefer `best_oa_location.url_for_pdf`, then try the PMC special case and other `oa_locations`.
+5. If still nothing, use the `oaLink` already present in the aggregated metadata record.
 
-主决策链见 [`processTask`](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L889-L945)，Unpaywall 候选选择见 [`unpaywalling_doi`](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L207-L234)。PMC 官方 OA file list 会在首次运行时下载并建立本地 LMDB 索引，后续 PMCID 可直接映射到 archive URL。[PMC 索引](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L157-L205)
+The main decision chain is in [`processTask`](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L889-L945); Unpaywall candidate selection is in [`unpaywalling_doi`](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L207-L234). The official PMC OA file list is downloaded on first run and indexed into a local LMDB, after which any PMCID maps directly to an archive URL. [PMC index](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L157-L205)
 
-可借鉴：
+Worth borrowing:
 
-- OA 判断不应由 DOI 前缀或出版商名称推断，而应基于实时 OA location 数据与可信仓储映射。
-- 同一论文可有多个合法 OA 候选，应保留候选列表、host/repository、版本、license、是否直链 PDF 等信息，再评分选择。
-- 对 PMCID 优先 PMC archive 很有价值，因为 archive 可能同时含 PDF 与 JATS/NXML；这也为补充材料/结构化全文提供清晰扩展点。
+- OA status must not be inferred from a DOI prefix or a publisher name; base it on live OA location data and trusted repository mappings.
+- One paper can have several legitimate OA candidates. Keep the candidate list along with host/repository, version, license, and whether the link is a direct PDF, then score and choose.
+- Preferring the PMC archive for a PMCID is valuable because the archive may contain both PDF and JATS/NXML, which also gives a clean extension point for supplementary material and structured full text.
 
-不能直接照搬：
+Not directly reusable:
 
-- 代码只返回第一个满足启发式的 URL，没有保留所有候选、版本（published/accepted/submitted）、host 类型、license 或选择原因。
-- `best_oa_location` 可能为空，但后续 `elif` 仍直接访问它；调用者用裸 `except` 吞掉异常，诊断信息会丢失。
-- 项目声称 fair-use 覆盖不可再分发文章，但“可下载”不等于“允许再分发”；Nature Downloader 必须把个人获取、OA 状态与再分发许可分开记录，不能沿用模糊语义。[项目声明](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L15-L15)
+- The code returns only the first URL matching its heuristic, keeping no record of all candidates, version (published/accepted/submitted), host type, license, or the reason for the choice.
+- `best_oa_location` can be empty, yet a later `elif` dereferences it directly; the caller swallows the exception with a bare `except`, losing the diagnostic.
+- The project claims fair use covers non-redistributable articles, but "downloadable" does not mean "redistributable". Nature Downloader must record personal access, OA status, and redistribution licence separately rather than inheriting that ambiguity. [Project statement](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L15-L15)
 
-### 4. 下载器回退与有效性验证
+### 2.4 Downloader fallback and validity checks
 
-对一个已选 URL，项目依次尝试：FTP 时先 `wget`、再 urllib FTP；然后 `cloudscraper`、`requests`，最后非 FTP 再 `wget`。[下载瀑布](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1468-L1492) 下载后用 `python-magic` 检查 MIME 是否为 `application/pdf`，不只看扩展名。[有效性检查](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1425-L1439) 对 PMC `.tar.gz` 会提取第一个 PDF 与 NXML，并清理 archive。[PMC archive](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1617-L1675)
+For a chosen URL the project tries, in order: `wget` then urllib FTP for FTP URLs; then `cloudscraper`, then `requests`, and finally `wget` again for non-FTP. [Download waterfall](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1468-L1492) After downloading it uses `python-magic` to check whether the MIME type is `application/pdf` rather than trusting the extension. [Validity check](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1425-L1439) For a PMC `.tar.gz` it extracts the first PDF and NXML and then cleans up the archive. [PMC archive](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1617-L1675)
 
-可借鉴：
+Worth borrowing:
 
-- 将“候选 URL 选择”和“传输实现回退”拆成两层；同一 OA URL 可按普通 HTTP、特殊站点适配器、浏览器访问等方式尝试。
-- 每次传输必须落临时文件，使用内容/MIME 校验，失败时清理；PMC archive 单独作为资源包类型处理。
-- 失败状态持久化后可显式重试，而不是每次从头重复元数据解析和所有候选。[失败重跑](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1328-L1359)
+- Split "candidate URL selection" from "transport implementation fallback" into two layers; the same OA URL can be attempted over plain HTTP, a site-specific adapter, or browser access.
+- Every transfer must land in a temporary file, be validated by content and MIME type, and be cleaned up on failure; treat a PMC archive as its own bundle type.
+- Persisting failure state allows an explicit retry instead of repeating metadata parsing and every candidate from scratch each time. [Failure rerun](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1328-L1359)
 
-不能直接照搬：
+Not directly reusable:
 
-- 大量请求使用 `verify=False`，不应复制。
-- `wget` 通过字符串拼接 URL 并 `shell=True` 执行，存在命令注入面；重构应使用参数数组或纯库调用。[wget 实现](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1530-L1583)
-- cloudscraper 的重定向递归调用漏传 `filename`，该回退分支本身有缺陷。[cloudscraper 实现](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1494-L1528)
-- Cloudflare 绕过、随机 User-Agent 与无差别重试不是通用 OA 策略；应遵守站点条款、限速和 robots/API 规范，并把需要真实用户会话的情况交给受控 web access。
+- Many requests use `verify=False`; do not copy that.
+- `wget` is invoked by string-concatenating the URL and running with `shell=True`, which is a command-injection surface; a refactor should use an argument array or a pure library call. [wget implementation](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1530-L1583)
+- cloudscraper's recursive redirect call omits `filename`, so that fallback branch is itself defective. [cloudscraper implementation](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1494-L1528)
+- Cloudflare bypass, randomized User-Agents, and indiscriminate retries are not a general OA strategy. Respect site terms, rate limits, and robots/API conventions, and hand cases that need a real user session to controlled web access.
 
-### 5. 状态、输出与依赖
+### 2.5 State, output, and dependencies
 
-项目用两套 LMDB 保存条目和标识符映射，以 `batch_size` 控制线程池批次；README 警告并发过高可能导致 OA 站点封锁。[批处理](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L530-L575) [并发说明](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L110-L110)
+The project keeps entries and identifier mappings in two LMDB stores and controls thread-pool batches with `batch_size`; the README warns that excessive concurrency can get you blocked by OA sites. [Batching](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L530-L575) [Concurrency notes](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L110-L110)
 
-每条记录生成 UUID 命名的 PDF、JSON，可选 NXML、TEI、缩略图和标注；本地存储按 UUID 分层目录，也可上传 S3。另可输出逐行 JSON 元数据 dump 和 `map.json` catalogue。[单条输出](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1024-L1038) [文件管理](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1041-L1131) [catalogue](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L396-L437)
+Each record produces UUID-named PDF and JSON files, plus optional NXML, TEI, thumbnails, and annotations; local storage is a UUID-sharded directory tree that can also be uploaded to S3. A line-delimited JSON metadata dump and a `map.json` catalogue can be emitted too. [Per-record output](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1024-L1038) [File management](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L1041-L1131) [catalogue](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/article_dataset_builder/harvest.py#L396-L437)
 
-核心 Python 依赖为 boto3、python-magic、lmdb、tqdm、requests、cloudscraper、BeautifulSoup；可选处理还依赖系统 `wget`、ImageMagick、GROBID、Pub2TEI。[依赖](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/setup.py#L14-L28) [系统依赖](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L40-L57)
+Core Python dependencies are boto3, python-magic, lmdb, tqdm, requests, cloudscraper, and BeautifulSoup; optional processing also needs system `wget`, ImageMagick, GROBID, and Pub2TEI. [Dependencies](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/setup.py#L14-L28) [System dependencies](https://github.com/kermitt2/article_dataset_builder/blob/920fe298a81061e8a26d55d13829ccb6deb6501c/Readme.md#L40-L57)
 
-对于交互式 Nature Downloader，应借鉴状态模型和 provenance sidecar，而不是引入整套 LMDB/S3/GROBID 数据集设施。单篇下载可用轻量 manifest；批量模式再考虑 SQLite/队列。
+For an interactive Nature Downloader, borrow the state model and the provenance sidecar rather than importing a whole LMDB/S3/GROBID dataset stack. A single download can use a lightweight manifest; consider SQLite or a queue only for batch mode.
 
-## 三、建议提炼出的统一设计原则
+## 3. Unified design principles distilled from both
 
-### 1. 路由与 provider 分层
+### 3.1 Routing and provider layering
 
-建议总路由只做分类，不包含站点细节：
+The top-level router should only classify, and hold no site-specific detail:
 
 ```text
-规范化请求
-  -> 识别中文/英文与强标识符
-  -> 中文：CNKI institution provider
-  -> 英文：OA resolver
-       -> 确认 OA：OA candidate pipeline
-       -> 非 OA：publisher credential provider / web access
-  -> 用户明确要求 SI：supplementary-material pipeline
+Normalize the request
+  -> Identify language (Chinese/English) and strong identifiers
+  -> Chinese: CNKI institution provider
+  -> English: OA resolver
+       -> Confirmed OA: OA candidate pipeline
+       -> Not OA: publisher credential provider / web access
+  -> User explicitly asked for SI: supplementary-material pipeline
 ```
 
-CNKI 的 URL 加密、DOM 选择器，OA 的 Unpaywall/PMC 特例，都应留在各自 provider 内部。
+CNKI's URL encryption and DOM selectors, and the OA route's Unpaywall/PMC special cases, all stay inside their own provider.
 
-### 2. 统一下载记录
+### 3.2 A unified download record
 
-两仓库共同暴露出“只返回文件路径不够”的问题。建议每篇论文生成一个 manifest，至少包括：
+Both repositories expose the same problem: returning only a file path is not enough. Emit a manifest per paper containing at least:
 
-- 原始请求、规范 DOI/PMID/PMCID/CNKI filename/dbcode；
-- 语言、OA 判断结论与证据时间；
-- 选中的 provider、候选 URL、最终 URL、访问模式（公开 OA/机构授权/API/web access）；
-- 文件 SHA-256、MIME、字节数、PDF/CAJ/资源包类型；
-- license/版本信息（若来源提供）；
-- SI 是否由用户明确请求、发现了哪些附件、下载了哪些；
-- 每次失败的 typed error 与下一可执行动作。
+- the original request, and canonical DOI/PMID/PMCID/CNKI filename/dbcode;
+- language, the OA determination, and when the evidence was gathered;
+- the chosen provider, candidate URLs, final URL, and access mode (public OA / institutional authorization / API / web access);
+- file SHA-256, MIME type, byte count, and whether it is a PDF, CAJ, or bundle;
+- licence and version information, when the source provides it;
+- whether SI was explicitly requested, which attachments were found, and which were downloaded;
+- a typed error for each failure, plus the next actionable step.
 
-### 3. 应保留的失败类别
+### 3.3 Failure categories worth keeping
 
-- `credentials_missing`：需要 API key/token 或机构 cookie；
-- `session_expired`：机构会话失效；
-- `not_entitled`：登录有效但机构无该资源权限；
-- `oa_not_found`：未找到公开 OA 候选，不等于论文不存在；
-- `metadata_ambiguous`：题名/作者匹配不唯一；
-- `download_link_changed`：页面存在但解析器找不到链接；
-- `challenge_required`：验证码/交互式挑战，转 web access；
-- `invalid_content`：HTTP 200 但内容不是目标文件；
-- `rate_limited`：需要退避，而不是立刻切换随机 User-Agent；
-- `si_not_requested`：发现 SI 但根据产品规则不下载。
+- `credentials_missing`: an API key/token or institutional cookie is required;
+- `session_expired`: the institutional session is no longer valid;
+- `not_entitled`: login works but the institution has no entitlement to that resource;
+- `oa_not_found`: no public OA candidate was found, which does not mean the paper does not exist;
+- `metadata_ambiguous`: the title/author match is not unique;
+- `download_link_changed`: the page exists but the parser cannot find the link;
+- `challenge_required`: a CAPTCHA or interactive challenge; hand off to web access;
+- `invalid_content`: HTTP 200 but the content is not the target file;
+- `rate_limited`: back off rather than immediately switching to a random User-Agent;
+- `si_not_requested`: SI was found but product rules say not to download it.
 
-## 四、最终取舍
+## 4. Final trade-offs
 
-| 机制 | 借鉴程度 | 理由 |
+| Mechanism | How much to borrow | Rationale |
 |---|---:|---|
-| CNKI FSSO/WebVPN 统一 transport seam | 高 | 将机构授权差异隔离于下载流程之外 |
-| 用户自行登录、技能复用 cookie | 中高 | 不接触密码；但必须加强凭据存储与会话验证 |
-| CNKI 新旧详情页与 PDF/CAJ 优先级 | 中 | 可作为 provider 内部初版，需持续测试与更严格校验 |
-| 通过中文关键词直接认定目标文献 | 低 | 缺少消歧与强标识符确认 |
-| Unpaywall + PMC +其他 OA location 候选瀑布 | 高 | 是 OA 发现的正确基本方向 |
-| LMDB 强标识符映射和阶段状态 | 中高 | 思想好；交互式 skill 可先用更轻的 manifest/SQLite |
-| 多 transport 回退 + MIME 验证 | 高 | 但实现应重写，不能复制 `verify=False`、shell wget 等细节 |
-| 整套 article_dataset_builder 作为依赖 | 低 | 过重、较旧、面向数据集构建，且存在已识别实现缺陷 |
-| 默认下载/处理 SI | 不采用 | 新产品规则是只有用户明确要求时才进入 SI pipeline |
+| A unified CNKI FSSO/WebVPN transport seam | High | Isolates institutional-authorization differences from the download flow |
+| User signs in, skill reuses the cookie | Medium-high | Never touches passwords, but credential storage and session validation must be strengthened |
+| CNKI old/new detail pages with PDF/CAJ priority | Medium | Workable as a first provider-internal version, but needs ongoing testing and stricter validation |
+| Identifying the target paper from Chinese keywords alone | Low | No disambiguation and no strong-identifier confirmation |
+| Unpaywall + PMC + other OA location candidate waterfall | High | The right basic direction for OA discovery |
+| LMDB strong-identifier mapping and stage state | Medium-high | Good idea; an interactive skill can start with a lighter manifest or SQLite |
+| Multi-transport fallback + MIME validation | High | But rewrite the implementation; do not copy `verify=False`, shell wget, and similar details |
+| Taking all of article_dataset_builder as a dependency | Low | Too heavy, dated, dataset-oriented, and carrying the implementation defects identified above |
+| Downloading or processing SI by default | Reject | The product rule is that the SI pipeline runs only on an explicit user request |
 
-最重要的边界是：`article_dataset_builder` 提供的是 OA 采集思想，不提供“非 OA 出版商 API 下载”能力；`Aut_Sci_Download` 的 CNKI 路线提供的是会话复用范例，不证明其对所有学校、所有 CNKI 页面或所有授权状态都可靠。
+The most important boundary: `article_dataset_builder` supplies OA-harvesting ideas, not a "non-OA publisher API download" capability; the CNKI route in `Aut_Sci_Download` supplies a session-reuse example, and is no evidence of reliability across every institution, every CNKI page, or every entitlement state.

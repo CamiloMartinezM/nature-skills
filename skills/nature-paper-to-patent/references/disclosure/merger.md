@@ -1,38 +1,71 @@
-# 迭代模式：增量合并（修订与补充）
+# Iteration Mode: Incremental Merge (Revisions and Additions)
 
-## 执行门禁（优先执行，不可跳过）
+## Execution gate (do this first; never skip)
 
-1. **`Read`** **`references/disclosure/iteration_context.md`**（迭代时读用户意图 + 已有稿路径，**不要**跳过合并去跑专利点分析）。
-2. **`Read`** 用户给出的**当前定稿** `.md`（及本轮 @ 的补充材料）。
-3. **落盘**：合并结果须写入**新文件**，文件名为 **`{案件名}_{YYYYMMDDHHmmss}.md`**，并经 `mermaid_render.py`（或等价流程）生成**同名** `.docx`，规则见 **`disclosure_builder.md` §7.3 第 5 点**。**禁止覆盖**上一轮交付文件（除非用户明确要求覆盖）。
+1. **`Read`** **`references/disclosure/iteration_context.md`** (on an iteration, read the
+   user's intent plus the path of the existing draft; **do not** skip the merge and run a
+   patent-point analysis instead).
+2. **`Read`** the **current finalized draft** `.md` the user gave you, plus any material
+   attached this round.
+3. **Write to disk**: the merged result goes into a **new file** named
+   **`{case-name}_{YYYYMMDDHHmmss}.md`**, with a **matching** `.docx` produced through
+   `mermaid_render.py` or an equivalent flow. See **`disclosure_builder.md` §7.3 point 5**.
+   **Never overwrite** the previous delivery unless the user explicitly asks for it.
 
-**禁止**：在已判定为「在已有稿上迭代」时，去跑 Step 3–4 专利点全文分析、或仅泛泛「更新专利分析」而**未**把合并结果写入用户案件目录下的**新带时间戳文件**。**除非**用户明确要求重新挖掘/重写专利点。
+**Forbidden**: once the task is judged to be "iterating on an existing draft", running the
+full Step 3–4 patent-point analysis, or vaguely "updating the patent analysis" **without**
+writing the merged result to a **new timestamped file** in the user's case directory —
+**unless** the user explicitly asks to re-mine or rewrite the patent points.
 
-## 何时启用
+## When it applies
 
-由 Agent 根据用户**意图**判断：**在已有交底书或上一轮输出上补充新材料**（新文档、新代码说明、粘贴片段、扩展章节等），且以**合并进现有结构**为主时，**应**执行本流程；用户按 **`disclosure_builder.md` §7.6** 仅要求**第五章权利要求书式强化**、已说明侧重点者，同样走本流程（合并范围以第五章为主）。**不要求**用户说出「迭代」等固定词；也**不必**先询问是否进入迭代模式。
+The agent decides from the user's **intent**. When new material is added on top of an
+existing disclosure or the previous round's output (new documents, new code notes, pasted
+fragments, extended chapters) and the work is mainly **merging into the existing
+structure**, **run this flow**. A user who asks per **`disclosure_builder.md` §7.6** only
+for **chapter-five claim-form strengthening**, having stated the emphasis, also comes
+through here (with the merge scoped mainly to chapter five). The user does **not** have to
+say "iterate" or any other fixed word, and you do **not** need to ask whether to enter
+iteration mode first.
 
-## 流程
+## Flow
 
-1. **识别增量**：新内容主要影响哪些章节：背景、1.1 现有技术、3.4 流程、实施例等。
-2. **非破坏性合并**：以**追加或局部重写**为主，不推翻未涉及且用户未要求修改的章节。
-3. **查新联动**：若增量改变了技术实质，判断是否需要**补充检索**并更新 1.1 / 区别论述。
-4. **一致性**：合并后执行 `disclosure_self_check.md` 中的 **8.2、8.3** 快速检查；若涉及 **3.4.1 公式/3.5 参数**，须同步核对 **`disclosure_builder.md` §7.7**（符号表、维度下标、3.5 符号列同形）。
-5. **落盘**：将合并后的全文写入 **`{案件名}_{YYYYMMDDHHmmss}.md`**，再经 `mermaid_render.py` 生成同名 `.docx`（§7.3 第 5 点）。
-6. **对话记录**：按 **`iteration_context.md`**「修订对话记录」在案件目录追加 **`交底书修订对话记录.md`**（优先 **`scripts/disclosure/iteration_dialog_log.py --kind merge`**）。
+1. **Identify the increment**: which chapters the new content mainly affects — background,
+   1.1 prior art, 3.4 flow, embodiments, and so on.
+2. **Non-destructive merge**: prefer **appending or locally rewriting**; do not overturn
+   chapters the increment does not touch and the user did not ask to change.
+3. **Search linkage**: if the increment changes the technical substance, decide whether a
+   **supplementary search** is needed and update 1.1 and the differentiation argument.
+4. **Consistency**: after merging, run the quick **8.2 and 8.3** checks from
+   `disclosure_self_check.md`. When **3.4.1 formulas or 3.5 parameters** are involved,
+   re-verify against **`disclosure_builder.md` §7.7** (symbol table, dimension subscripts,
+   and the 3.5 symbol column all matching in form).
+5. **Write to disk**: write the merged full text to **`{case-name}_{YYYYMMDDHHmmss}.md`**,
+   then generate the matching `.docx` through `mermaid_render.py` (§7.3 point 5).
+6. **Conversation log**: append to **`交底书修订对话记录.md`** in the case directory per the
+   "revision conversation log" section of **`iteration_context.md`** (prefer
+   **`scripts/disclosure/iteration_dialog_log.py --kind merge`**).
 
-## 输出（强制，不可省略）
+## Output (mandatory, never omit)
 
-在交付修改后的正文（或说明已写入路径）之后，**必须在同一条回复中**追加独立小节，**标题固定为**：
+After delivering the revised body (or stating the path it was written to), you **must**
+append a separate section in the **same reply**, with the **fixed heading**:
 
 ## 合并摘要（留档）
 
-其下用 **3–6 句完整中文**，依次说明：**改了哪些章节**、**原因**、**是否影响保护点或检索结论**、**是否已做 8.2/8.3 核对**。
-若未输出本节，视为未完成本 prompt。
+Under it, give **3–6 complete sentences in Chinese** covering, in order: **which chapters
+changed**, **why**, **whether the protection points or search conclusions are affected**,
+and **whether the 8.2/8.3 checks were run**.
+Failing to emit this section counts as not completing this prompt.
 
-**定稿延续**：若本轮合并结果作为**向用户交付的定稿**，在**同一条回复**中于上文之后，**还须**按 **`disclosure_builder.md` §7.6** 补充「权利要求偏向点」建议交互（可缩写），**不得**写入交底书正文；交互中的对举选项**须**来自本稿已有论述，**禁止捏造**（见 §7.6 第 3 点）。
+**Continuing to a finalized draft**: if this merge is **delivered to the user as a
+finalized draft**, the **same reply** must **also** carry the "claim emphasis" prompt from
+**`disclosure_builder.md` §7.6** after the section above (a short form is fine). It must
+**not** go into the disclosure body, and the contrasting options offered **must** come from
+arguments already in this draft — **never fabricated** (see §7.6 point 3).
 
-## 与「纠正」的区别
+## How this differs from correction
 
-- **merger**：侧重新材料、新功能的**扩展**。
-- **correction_handler**：侧重用户指出**错误、风格或与事实不符**的修正。
+- **merger**: focused on **extending** with new material and new functionality.
+- **correction_handler**: focused on fixing **errors, style problems, or mismatches with
+  the facts** that the user points out.

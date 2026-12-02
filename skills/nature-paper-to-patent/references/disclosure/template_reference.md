@@ -1,25 +1,28 @@
-# 专利交底书模版参考（脱敏版）
+# Patent Disclosure Template Reference (de-identified)
+
+> This is a template for a Chinese CNIPA document. The chapter headings, the header
+> block, and the fenced template snippets are the **literal content of the deliverable**
+> and stay in Chinese; the guidance around them is in English.
 
 ## Contents
 
-- [文档头部](#文档头部)
-- [注意事项](#注意事项)
-- [一、技术背景与现有技术](#一技术背景与现有技术)
-- [二、本发明所要解决的技术问题](#二本发明所要解决的技术问题)
-- [三、技术方案详细阐述](#三技术方案详细阐述)
-- [四、与现有技术相比的优点](#四与现有技术相比的优点)
-- [五、技术关键点和欲保护点](#五技术关键点和欲保护点)
-- [六、其它](#六其它)
-- [脱敏检查表](#脱敏检查表)
-- [交付正文禁忌（勿写入交底书）](#交付正文禁忌勿写入交底书)
-- [公式与参数一致性检查](#公式与参数一致性检查)
+- [Document header](#document-header)
+- [Chapter 一: technical background and prior art](#chapter-一-technical-background-and-prior-art)
+- [Chapter 二: the technical problem to be solved](#chapter-二-the-technical-problem-to-be-solved)
+- [Chapter 三: detailed technical solution](#chapter-三-detailed-technical-solution)
+- [Chapter 四: advantages over the prior art](#chapter-四-advantages-over-the-prior-art)
+- [Chapter 五: key technical points and points to protect](#chapter-五-key-technical-points-and-points-to-protect)
+- [Chapter 六: other](#chapter-六-other)
+- [De-identification checklist](#de-identification-checklist)
+- [What must never enter the delivered body](#what-must-never-enter-the-delivered-body)
+- [Formula and parameter consistency checks](#formula-and-parameter-consistency-checks)
 
-
-本文档为技术交底书格式与章节要点参考，内容已脱敏，适用于多领域专利撰写。由 `disclosure_builder.md` 引用。
+This document is a reference for the disclosure's format and chapter content. It is
+de-identified and applies across technical fields. Referenced by `disclosure_builder.md`.
 
 ---
 
-## 文档头部
+## Document header
 
 ```markdown
 # 技术交底书
@@ -42,52 +45,79 @@
 （3）在与代理人沟通时，对于代理人咨询的技术问题，应给予回答并认真讲解，并且按要求及时正确地补充相应技术材料。
 ```
 
-在用户产出目录保存时，**`.md` / `.docx` 主文件名**应为 **`{案件名称规范化}_{YYYYMMDDHHmmss}`**（占位去掉、非法字符、过长截断及时间戳规则见 `disclosure_builder.md` **§7.3**，**凡交付均须时间戳**），避免与标题无关的固定名。
+When saving into the user's output directory, the **`.md` / `.docx` main filename** must be
+**`{normalized case name}_{YYYYMMDDHHmmss}`** (placeholder removal, illegal characters,
+truncation, and the timestamp rule are in `disclosure_builder.md` **§7.3**; **every delivery
+carries a timestamp**). Avoid a fixed name unrelated to the title.
 
 ---
 
-## 一、技术背景与现有技术
+## Chapter 一: technical background and prior art
+
+Heading in the deliverable: `一、介绍相关技术背景，描述与本发明技术最相近的现有技术，并说明该现有技术存在的缺点`
 
 ### 1.1 现有技术
 
-- 检索渠道、链接格式与禁止事项以 Step 5 **`prior_art_search.md`** 为准（不在此重复）。
-- **检索说明**（建议置于 1.1 开头）：写**公开数据库名称**与**检索词**；**勿**写 `cnipa_epub_search.py` 等脚本名或「查新降级」等流程用语（见 **`prior_art_search.md`「1.1 检索说明写法」**）
-- 按**技术方向**分类列举（如：单标签方法、多标签方法、聚类策略等）
-- 每条现有技术需包含：专利号 / 文献标识、申请方（或来源机构）、技术方案、应用场景、**局限性**、**公开源 URL（必填）**
-  - **国知局 `abstract`**：若 Step 5 JSON 含 **`abstract`**，该条「技术方案」等叙述**必须先充分理解摘要后**再概括（见 **`prior_art_search.md`**）；交底书正文勿大段粘贴官方摘要全文。
-  - **URL 要求**：与 `prior_art_search.md` 一致——每条**至少一个**可公开访问链接，**写入前验证**有效且与著录项一致；**禁止虚构链接**。
-  - **正文呈现建议**：在每条方向下可用「**来源链接**：…」单独一行，或表格增列「链接」。
-- 结尾总结：检索总结、**本发明与现有技术的本质区别**
+- Search channels, link formats, and prohibitions are governed by Step 5
+  **`prior_art_search.md`** (not repeated here).
+- **检索说明** (put it at the start of 1.1): name the **public databases** and the **search
+  terms**. **Do not** write script names such as `cnipa_epub_search.py` or process wording
+  such as "search fallback" (see **"How to write the 1.1 检索说明"** in `prior_art_search.md`).
+- List entries grouped by **technical direction** (single-label methods, multi-label
+  methods, clustering strategies, and so on).
+- Each prior-art entry needs: patent number / document identifier, applicant (or source
+  institution), technical solution, application scenario, **limitations**, and a
+  **public source URL (required)**.
+  - **CNIPA `abstract`**: when the Step 5 JSON carries an **`abstract`**, that entry's
+    "technical solution" narrative must be written **only after fully understanding the
+    abstract** (see **`prior_art_search.md`**). Never paste long stretches of the official
+    abstract into the disclosure body.
+  - **URL requirement**: as in `prior_art_search.md` — **at least one** publicly reachable
+    link per entry, **verified before writing** as live and matching the bibliographic data.
+    **Never invent a link.**
+  - **Presentation suggestion**: under each direction, give a dedicated line
+    「**来源链接**：…」, or add a "链接" column to the table.
+- Close with a search summary and the **essential differences between this invention and
+  the prior art**.
 
 ### 1.2 现有技术存在的缺点
 
-- 分点列举，与 1.1 的局限性呼应
-- 突出**核心缺陷**：现有技术无法解决的问题
+- List them point by point, echoing the limitations in 1.1.
+- Foreground the **core deficiency**: the problem the prior art cannot solve.
 
 ---
 
-## 二、本发明所要解决的技术问题
+## Chapter 二: the technical problem to be solved
 
-- 对应一中的缺点，逐条说明本发明的解决思路
-- 简明扼要，为第三章详细方案做铺垫
+Heading in the deliverable: `二、针对上述缺点，说明本发明所要解决的技术问题`
+
+- Match the shortcomings from chapter one and explain the invention's approach for each.
+- Keep it concise; it sets up the detailed solution in chapter three.
 
 ---
 
-## 三、技术方案详细阐述
+## Chapter 三: detailed technical solution
+
+Heading in the deliverable: `三、本发明技术方案的详细阐述`
 
 ### 3.1 背景
 
-- 应用场景的通用描述（脱敏：用分类A/B/C、场景X等）
-- 本发明针对的问题与核心创新点概述
-- 若有人工环节，说明前提条件（如：样本需具有可区分显著特征）
+- A generic description of the application scenario (de-identified: class A/B/C, scenario X).
+- An overview of the problem addressed and the core innovation.
+- If a manual step is involved, state its precondition (for example, samples must have
+  distinguishable salient features).
 
 ### 3.2 系统框图
 
-- 使用 **fenced mermaid**（推荐 `flowchart TB` / `LR` + `subgraph` 分层）；模块名抽象通用，避免业务术语
-- 定稿交付前经 **`scripts/disclosure/mermaid_render.py`** 转为 PNG 并**默认**生成 Word；**不需要**再附 ASCII 文字框图（Word 中以图为准）
-- 布局宜层次清晰；复杂时可拆多张 mermaid 图
+- Use **fenced mermaid** (`flowchart TB` / `LR` plus `subgraph` layering is recommended);
+  keep module names abstract and generic, avoiding business-specific terms.
+- Before final delivery, convert to PNG with **`scripts/disclosure/mermaid_render.py`**,
+  which also generates Word **by default**. **No** ASCII text diagram is needed — in Word
+  the image is authoritative.
+- Keep the layout clearly layered; split into several mermaid diagrams when it gets complex.
 
-**mermaid 系统框图模版**（替换标题与模块名、连线；与 3.4 相同为 `` ```mermaid`` 围栏）：
+**mermaid block-diagram template** (replace the title, module names, and edges; the same
+`` ```mermaid `` fence as in 3.4):
 
 ```mermaid
 flowchart TB
@@ -118,28 +148,35 @@ flowchart TB
 
 ### 3.3 模块功能说明
 
-**重点**：各模块的**作用**和**模块间关联关系**，专利不强调输入输出。
+**Focus**: each module's **role** and the **relations between modules**. A patent does not
+emphasize inputs and outputs.
 
-- 作用：该模块在整体方案中的角色
-- 关联关系：上下游依赖、数据流/控制流、闭环关系
+- Role: what the module does within the overall solution.
+- Relations: upstream and downstream dependencies, data and control flow, feedback loops.
 
 ### 3.4 系统流程说明
 
-#### 流程图
+#### Flowchart
 
-- 使用 **fenced mermaid** 代码块；**不要** ASCII 文字/箭头流程图。
-- 定稿交付前用仓库 **`scripts/disclosure/mermaid_render.py`**（本地 `mmdc`）转为 PNG 并**默认**生成 Word；失败时按终端提示用 **`md_to_docx.py`** 手动转换。
+- Use a **fenced mermaid** block; **never** an ASCII text-and-arrow flowchart.
+- Before final delivery, convert to PNG with the repository's
+  **`scripts/disclosure/mermaid_render.py`** (local `mmdc`), which also generates Word
+  **by default**. On failure, convert manually with **`md_to_docx.py`** as the terminal instructs.
 
-#### 流程说明
+#### Flow description
 
-- 用文字简要说明各步骤或与图中节点的对应关系（**不替代**流程图图示）
-- 流程涉及算法、评分、约束或形式化变量时，在 **3.4.1** 集中给出符号定义与主公式；须遵守 **`disclosure_builder.md` §7.7**
+- Describe the steps briefly in prose, or map them onto the diagram's nodes. This **does not
+  replace** the diagram.
+- When the flow involves algorithms, scoring, constraints, or formal variables, put the
+  symbol definitions and main formulas together in **3.4.1**, following
+  **`disclosure_builder.md` §7.7**.
 
 ### 3.4.1 符号与公式
 
-**撰写顺序**：先 **符号与变量定义** → 再 **核心公式**（含式 (1)）→ 再文字解释与流程衔接。
+**Writing order**: **symbol and variable definitions** → **core formulas** (including
+equation (1)) → prose explanation and the link back to the flow.
 
-#### 符号表示例（Markdown 正文可直接采用）
+#### Symbol table example (usable directly in the body)
 
 ```markdown
 #### （1）任务侧符号
@@ -158,78 +195,96 @@ flowchart TB
 | \(a_{j,\mathrm{cpu}}\) | 节点 \(j\) 的 CPU 资源饱和度 | 无量纲，\(a_{j,\mathrm{cpu}}\le 0\) 表示有余量 |
 ```
 
-#### 公式正/反例（体例必遵）
+#### Formula do's and don'ts (mandatory conventions)
 
-| 场景 | ✅ 推荐 | ❌ 避免 |
+| Case | ✅ Recommended | ❌ Avoid |
 |------|---------|---------|
-| CPU 维度权重 | \(b_{i,\mathrm{cpu}}\) | \(b_i^{cpu}\)（上标易被读作幂次） |
-| 节点饱和度 | \(a_{j,\mathrm{cpu}} \le 0\) | \(a_j^{cpu} \le 0\) |
-| 多维度并列 | \(b_{i,\mathrm{cpu}},\, b_{i,\mathrm{mem}}\) | \(b_i^{cpu}, b_i^{mem}\) |
-| 块级主公式 | `\[ M_{ij} = \alpha b_{i,\mathrm{cpu}} + \beta a_{j,\mathrm{cpu}} \tag{1} \]` 单行 | 块内多行 `\\` 换行堆叠（渲染易失败） |
-| 逻辑连接 | 公式外写「且 \(a_{j,\mathrm{mem}}\le 0\)」 | 公式内 `\text{且}` |
+| CPU-dimension weight | \(b_{i,\mathrm{cpu}}\) | \(b_i^{cpu}\) (a superscript reads as an exponent) |
+| Node saturation | \(a_{j,\mathrm{cpu}} \le 0\) | \(a_j^{cpu} \le 0\) |
+| Several dimensions side by side | \(b_{i,\mathrm{cpu}},\, b_{i,\mathrm{mem}}\) | \(b_i^{cpu}, b_i^{mem}\) |
+| Display main formula | `\[ M_{ij} = \alpha b_{i,\mathrm{cpu}} + \beta a_{j,\mathrm{cpu}} \tag{1} \]` on one line | Stacking multiple `\\`-broken lines inside the block (renders unreliably) |
+| Logical connectives | Write 「且 \(a_{j,\mathrm{mem}}\le 0\)」 outside the formula | `\text{且}` inside the formula |
 
-**行内/块级分隔符**：全文统一 `\(...\)` / `\[...\]` **或** `$...$` / `$$...$$` 二选一；与 **`disclosure_builder.md` §7.7** 一致。
+**Inline vs display delimiters**: choose `\(...\)` / `\[...\]` **or** `$...$` / `$$...$$`
+for the whole document, consistent with **`disclosure_builder.md` §7.7**.
 
 ### 3.5 关键技术参数
 
-- 置信度/阈值类：含义、取值范围
-- 算法参数：公式、约束条件
-- 参数表须设 **「符号」列**，与 **3.4.1 符号表逐字同形**（勿在 3.5 改用 `^{cpu}` 而上文用下标）
-- 确保与正文公式、实施例数值一致
+- Confidence and threshold values: meaning and range.
+- Algorithm parameters: formulas and constraints.
+- The parameter table must have a **「符号」column** that is **character-for-character
+  identical to the 3.4.1 symbol table** (do not switch to `^{cpu}` in 3.5 when the body uses
+  subscripts).
+- Keep it consistent with the body's formulas and the embodiment values.
 
 ---
 
-## 四、与现有技术相比的优点
+## Chapter 四: advantages over the prior art
 
-- 先概括性观点，再分点详述
-- 与第二章解决的问题、第五章保护点呼应
-- 技术细节以第三章为准，本章以论点为主
+Heading in the deliverable: `四、与现有技术相比，本发明具有哪些优点？`
 
----
-
-## 五、技术关键点和欲保护点
-
-- 列出核心创新点，每点简明定义
-- 详细技术方案引用第三章（如「具体实现见 3.4.1」）
-- 避免与第三章重复大段技术细节
+- Give the summary argument first, then the detailed points.
+- Echo the problems solved in chapter two and the protection points in chapter five.
+- Technical detail lives in chapter three; this chapter is mainly argument.
 
 ---
 
-## 六、其它
+## Chapter 五: key technical points and points to protect
 
-### 实施例
+Heading in the deliverable: `五、本发明的技术关键点和欲保护点是什么？`
 
-- 应用场景（脱敏）
-- 已知类别、无标签数据规模（脱敏）
-- 系统流程简述
-- **技术效果**：量化或定性说明
-- **参数设置示例**：注明「不作为权利要求限制」
+- List the core innovations, each defined concisely.
+- Refer to chapter three for the detailed solution (「具体实现见 3.4.1」).
+- Avoid repeating long stretches of chapter three's technical detail.
 
 ---
 
-## 脱敏检查表
+## Chapter 六: other
 
-| 检查项 | 脱敏方式 |
+Heading in the deliverable: `六、其它（实施例、技术效果、参数示例）`
+
+### Embodiments
+
+- Application scenario (de-identified).
+- Known classes and unlabelled data scale (de-identified).
+- A brief description of the system flow.
+- **Technical effect**: quantitative or qualitative.
+- **Example parameter settings**: annotate them as 「不作为权利要求限制」.
+
+---
+
+## De-identification checklist
+
+| Check | How to de-identify |
 |--------|----------|
-| 业务/行业名称 | 抽象为通用描述 |
-| 具体分类标签 | 分类A、分类B、分类C 等 |
-| 具体数值 | 用「一定规模」「预设值」等 |
-| 公司/产品名 | 删除或「某系统」 |
+| Business or industry name | Abstract to a generic description |
+| Specific class labels | 分类A, 分类B, 分类C, and so on |
+| Specific values | 「一定规模」, 「预设值」, and similar |
+| Company or product name | Delete, or write 「某系统」 |
 
 ---
 
-## 交付正文禁忌（勿写入交底书）
+## What must never enter the delivered body
 
-- **禁止**在全文任意位置（尤其**文末**）加入技能仓库、示例仓库、`patent-disclosure-skill`、`examples/` 路径、「教学/虚构示例」「不构成法律或技术承诺」等**元脚注**；交付物视为正式技术交底书文稿，**止于业务章节**。
+- **Never** add a **meta footer** anywhere in the document — least of all at the **end** —
+  naming the skill repository, an example repository, `patent-disclosure-skill`, an
+  `examples/` path, or text such as "teaching/fictional example" or "constitutes no legal or
+  technical commitment". The deliverable is a formal technical disclosure and **ends with its
+  substantive chapters**.
 
-## 公式与参数一致性检查
+## Formula and parameter consistency checks
 
-- 全文公式表述统一（如：置信度权重、密度调整系数）
-- **符号体例**：资源维度用下标 `_{\mathrm{cpu}}` 等，**无** `^{cpu}`/`^{mem}` 类上标维度写法
-- **符号表完整**：3.4.1 已定义符号；式 (1) 及后文每个符号均在表中出现；**无**同一字母多义
-- **公式正确性与逻辑**：各式无笔误；不等式方向与文字一致；公式与 3.4 流程/3.3 模块可互推；边界情形不矛盾
-- **跨节同形**：3.4.1、3.5「符号」列、第六章实施例与正文公式 **逐字一致**
-- 阈值范围一致（如 0.5–1.5、0.8–1.2）
-- 参数命名统一（避免同义不同名混用）
-- LaTeX 分隔符全文统一（`\(...\)`/`\[...\]` 或 `$`/`$$` 二选一）
-- 实施例数值与 3.5 节对应
+- Formula expression is uniform throughout (confidence weight, density adjustment coefficient, …).
+- **Symbol conventions**: resource dimensions use subscripts such as `_{\mathrm{cpu}}`, with
+  **no** `^{cpu}` or `^{mem}` superscript-dimension forms.
+- **Symbol table complete**: 3.4.1 defines the symbols; every symbol in equation (1) and after
+  appears in the table; **no** letter carries two meanings.
+- **Formula correctness and logic**: no slips in any equation; inequality directions match the
+  prose; formulas and the 3.4 flow / 3.3 modules are mutually derivable; boundary cases do not
+  contradict.
+- **Cross-section identity**: 3.4.1, the 3.5 「符号」column, the chapter six embodiments, and
+  the body's formulas are **character-for-character consistent**.
+- Threshold ranges consistent (0.5–1.5, 0.8–1.2).
+- Parameter naming uniform (no synonymous-but-differently-named variants).
+- LaTeX delimiters uniform throughout (`\(...\)`/`\[...\]` or `$`/`$$`, one pair chosen).
+- Embodiment values correspond to section 3.5.

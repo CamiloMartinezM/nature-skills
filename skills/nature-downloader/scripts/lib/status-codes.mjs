@@ -66,6 +66,9 @@ const INSTITUTIONAL_HOST_RE =
 const ROBOT_CHECK_RE =
   /captcha|are you a robot|cloudflare|verify you are human|unusual traffic|bot verification|challenge/i;
 
+// CJK literals below are page-text matchers for CNKI and Chinese institutional
+// portals. They match remote pages, not repository text, and must stay.
+
 // Slider/drag CAPTCHA signals — auto-attemptable, return regular verification status.
 const SLIDER_CAPTCHA_RE =
   /滑块验证|滑动验证|拖动滑块|拼图验证|请按住滑块|请拖动|请滑动|drag the slider|slide to verify|slide to unlock|slider verification/i;

@@ -90,15 +90,12 @@ class NatureFigureMultipanelEvidenceTests(unittest.TestCase):
             (ROOT / "skills/nature-shared/core/nature-results-discussion.md").is_file()
         )
 
-    def test_bilingual_docs_and_eval_expose_the_workflow(self) -> None:
-        readme_zh = read("skills/nature-figure/README.md")
-        readme_en = read("skills/nature-figure/README_EN.md")
+    def test_docs_and_eval_expose_the_workflow(self) -> None:
+        readme = read("skills/nature-figure/README.md")
         evals = json.loads(read("skills/nature-figure/evals/evals.json"))
 
-        self.assertIn("一张 Figure 回答一个 Results 级科学问题", readme_zh)
-        self.assertIn("one figure answers one Results-level scientific question", readme_en)
-        for text in (readme_zh, readme_en):
-            self.assertIn("multipanel-evidence-architecture.md", text)
+        self.assertIn("one figure answers one Results-level scientific question", readme)
+        self.assertIn("multipanel-evidence-architecture.md", readme)
 
         ids = {case["id"] for case in evals["evals"]}
         self.assertIn("multipanel-figure-level-claim-and-role-diversity", ids)

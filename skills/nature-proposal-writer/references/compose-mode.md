@@ -28,14 +28,14 @@ Drafting begins only after foundation review passes the stage threshold (foundat
 
 Default: one question at a time. Switch to grouped questions (3-5 at once) only if the user asks to move faster. Do not ask questions whose answers are already present in the supplied materials or the current session.
 
-### 本子-based intake (special pattern)
+### Approved-grant intake (special pattern)
 
-When the user is working from an existing 本子 (approved project blueprint) rather than composing from scratch, the intake phase is dominated by the user sharing structured pieces of the 本子 (abstract, research content, methods, innovations, targets). The agent should:
+When the user is working from an existing approved grant rather than composing from scratch, the intake phase is dominated by the user sharing structured pieces of that grant (abstract, research content, methods, novelty, targets). The agent should:
 
-1. **Collect all before building**. If the user says "不要急着开始，先接收信息", do not jump to foundation files while information is still arriving.
-2. **Let the user control the sequence**. They know the 本子 structure; they'll share what's relevant in their order.
+1. **Collect all before building**. If the user says to slow down and take in the material first, do not jump to foundation files while information is still arriving.
+2. **Let the user control the sequence**. They know the grant's structure; they will share what is relevant in their own order.
 3. **Acknowledge each piece concisely** — confirm receipt and key implications — but don't synthesize prematurely.
-4. **Ask what's still missing** only after the user signals the flow is complete ("还有吗").
+4. **Ask what is still missing** only after the user signals the flow is complete.
 5. **Only then** proceed to scope → canon → evidence → argument map.
 
 **Intake checklist by priority:**
@@ -54,8 +54,8 @@ When the user is working from an existing 本子 (approved project blueprint) ra
 
 ### Step 1: Intake Q&A → `00_scope.md`
 
-- **Match proposal depth to project timeline**: A proposal for work starting 1+ years out should be direction-level (框架对、逻辑通), not execution-level (操作级细节). Detailed methods belong in pre-experiment planning, not the proposal.
-- **When user says "只是写一个大致的proposal，并不是具体的执行书"** — lock scope to direction-level. Avoid over-specifying equipment, SOPs, or safety protocols that belong in lab manuals.
+- **Match proposal depth to project timeline**: A proposal for work starting a year or more out should be direction-level — the frame is right and the logic holds — not execution-level operational detail. Detailed methods belong in pre-experiment planning, not the proposal.
+- **When the user says they want a rough proposal rather than a detailed execution document** — lock scope to direction-level. Avoid over-specifying equipment, SOPs, or safety protocols that belong in lab manuals.
 
 **Input**: the user's topic or idea, plus relevant supplied materials and current-session context.
 
@@ -64,7 +64,7 @@ When the user is working from an existing 本子 (approved project blueprint) ra
 **Pitfalls**:
 - Don't ask P2 questions during intake unless the user brings them up. Scope first, details later.
 - Don't treat intake as a questionnaire. One clarifying question that narrows a real ambiguity is worth ten checklist items.
-- If the user says "先不管这些，直接开始写", lock scope with reasonable defaults from the available context and move to Step 2.
+- If the user says to skip the questions and start writing, lock scope with reasonable defaults from the available context and move to Step 2.
 
 ### Step 2: Build `01_research_canon.md`
 
@@ -145,18 +145,18 @@ Status: same as strength, but updated as drafting progresses.
 
 **Default proposal sections** (adjustable to supervisor/school requirements):
 
-1. 研究背景与意义
-2. 国内外研究现状
-3. 科学问题与研究目标
-4. 研究内容
-5. 技术路线与实验方法
-6. 创新点
-7. 可行性分析
-8. 研究计划与预期成果
+1. Background and significance
+2. State of the art
+3. Scientific questions and objectives
+4. Research content
+5. Technical route and experimental methods
+6. Novelty
+7. Feasibility analysis
+8. Research plan and expected outcomes
 
 **Pitfalls**:
-- Don't let "研究背景" contract allow claims that belong in "研究现状". Background = why this domain matters; literature review = what others did and what gap remains.
-- Innovation section contract must forbid: "本研究具有重要的理论和工程意义". Allowed: specific, testable contribution statements.
+- Do not let the "Background" contract allow claims that belong in "State of the art". Background = why this domain matters; literature review = what others did and what gap remains.
+- The novelty section contract must forbid boilerplate such as "this work is of major theoretical and engineering significance". Allowed: specific, testable contribution statements.
 - If the proposal is partial-stage (e.g., Part 1 only), load `references/partial-proposal-scope.md` and add a scope-boundary constraint to every section contract.
 
 ### Step 6: Foundation review
@@ -182,7 +182,7 @@ Status: same as strength, but updated as drafting progresses.
 
 **Pitfalls**:
 - First draft aims for forward progress, not perfection. A 6.5 section is keepable; don't polish to 9.0 before writing the next section.
-- Don't cross-contaminate sections. If "研究内容" starts describing background, stop and check the section contract.
+- Do not cross-contaminate sections. If "Research content" starts describing background, stop and check the section contract.
 - Evidence that appears in the draft but not in the evidence table must be added to the evidence table. Don't let draft text become an ungoverned source of claims.
 
 ### Step 8: Full proposal QA

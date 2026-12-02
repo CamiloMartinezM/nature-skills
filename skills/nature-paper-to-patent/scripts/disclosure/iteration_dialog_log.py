@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """
-在案件目录追加「交底书修订对话记录.md」一条：含记录时间（本地 + UTC）、用户说明摘要、交付文件名、合并/纠正摘要摘录。
+Append one entry to the revision conversation log in the case directory: timestamp (local +
+UTC), a summary of the user's instructions, the delivered filenames, and an excerpt of the
+merge or correction summary.
+
+The log file and its section labels stay in Chinese: the log lives next to the Chinese
+disclosure it documents.
 """
 from __future__ import annotations
 
@@ -26,39 +31,39 @@ def main() -> int:
         "--case-dir",
         type=Path,
         required=True,
-        help="案件产出目录（与交底书 .md 同级或为其父目录，须已存在）",
+        help="case output directory (beside the disclosure .md or its parent; must already exist)",
     )
     parser.add_argument(
         "--kind",
         choices=("merge", "correct"),
         required=True,
-        help="merge=合并迭代；correct=纠正迭代",
+        help="merge = merge iteration; correct = correction iteration",
     )
     parser.add_argument(
         "--user",
         default="",
-        help="用户本轮说明摘要（建议 1–8 句）",
+        help="summary of the user's instructions this round (1-8 sentences suggested)",
     )
     parser.add_argument(
         "--summary",
         default="",
-        help="合并摘要 / 纠正摘要的简短摘录（可与对话中留档段落一致）",
+        help="short excerpt of the merge or correction summary (may match the logged section in the reply)",
     )
     parser.add_argument(
         "--artifacts",
         default="",
-        help="本轮交付文件名，多个用英文逗号分隔，如：一种XX_20260408143025.md,一种XX_20260408143025.docx",
+        help="filenames delivered this round, comma-separated, e.g. 一种XX_20260408143025.md,一种XX_20260408143025.docx",
     )
     parser.add_argument(
         "--log-name",
         default=DEFAULT_LOG,
-        help=f"日志文件名（默认：{DEFAULT_LOG}）",
+        help=f"log filename (default: {DEFAULT_LOG})",
     )
     args = parser.parse_args()
 
     case_dir = args.case_dir.expanduser().resolve()
     if not case_dir.is_dir():
-        print(f"ERROR: 目录不存在或不是目录: {case_dir}", file=sys.stderr)
+        print(f"ERROR: not a directory, or does not exist: {case_dir}", file=sys.stderr)
         return 2
 
     log_path = case_dir / args.log_name

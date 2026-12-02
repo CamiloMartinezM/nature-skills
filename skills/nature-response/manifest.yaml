@@ -38,8 +38,6 @@ references:
       path: references/action-mapping.md
     - condition: recommended language, forbidden phrasing, disagreement tone, or a reviewer missed material already present in the manuscript
       path: references/tone-and-stance.md
-    - condition: the user writes in Chinese or provides Chinese author notes
-      path: references/chinese-author-alignment.md
     - condition: impossible experiments, factual errors, conflicting or repeated reviewer requests, reviewer-visibility isolation, citations, statistics, compliance, transfer, or appeal-like cases
       path: references/difficult-cases.md
     - condition: before finalizing an output or auditing a draft response

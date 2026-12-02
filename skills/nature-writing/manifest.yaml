@@ -65,12 +65,9 @@ axes:
 
   language:
     detect: |
-      Detect the source language of the user's notes. Use zh-to-en when the
-      input is Chinese, mixed Chinese-English, or organized as Chinese lab
-      notes. Otherwise use en.
+      All drafting is done in English.
     values:
       en:             static/fragments/language/en.md
-      zh-to-en:       static/fragments/language/zh-to-en.md
     default: en
     multi: false
 
@@ -133,7 +130,5 @@ references:
       path: ../nature-shared/journal-formats/nature-machine-intelligence.md
     - condition: human or animal ethics, clinical research, reporting summaries, image integrity, structures, chemistry, taxonomy, geological, archaeological, or palaeontological compliance is involved
       path: ../nature-shared/core/research-compliance.md
-    - condition: deeper Chinese-author repair patterns beyond the language fragment
-      path: references/chinese-author-workflow.md
     - condition: user wants concrete abstract/introduction/method examples
       path: references/examples/index.md

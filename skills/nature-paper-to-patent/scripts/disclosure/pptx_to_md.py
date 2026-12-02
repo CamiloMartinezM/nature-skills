@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-将 PowerPoint（.pptx）按页导出为 Markdown，并抽取幻灯片中的嵌入图片，便于 Step 2 扫描与 Agent Read。
+Export PowerPoint (.pptx) to Markdown slide by slide and extract the embedded images, so
+Step 2 can scan them and the agent can Read them.
 
-依赖 python-pptx（见仓库根目录 requirements.txt）。
+Depends on python-pptx (see the repository-root requirements.txt).
 
-用法:
+Usage:
   python pptx_to_md.py --input review.pptx --output outputs/case/review.md
   python pptx_to_md.py -i a.pptx -o b/out.md --media-dir b/slide_images
 
-默认图片目录：与输出 .md 同级的「{md 文件名}_media/」。
+Default image directory: "{md basename}_media/" beside the output .md.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ def _require_pptx():
         from pptx.enum.shapes import MSO_SHAPE_TYPE
     except ImportError:
         print(
-            "缺少依赖 python-pptx。请在技能根目录执行: pip install -r requirements.txt",
+            "missing dependency python-pptx; run from the skill root: pip install -r requirements.txt",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -66,11 +67,11 @@ def _run(input_pptx: Path, output_md: Path, media_dir: Path | None) -> int:
     Presentation, MSO_SHAPE_TYPE = _require_pptx()
 
     if not input_pptx.is_file():
-        print(f"输入文件不存在: {input_pptx}", file=sys.stderr)
+        print(f"input file does not exist: {input_pptx}", file=sys.stderr)
         return 2
     suf = input_pptx.suffix.lower()
     if suf not in (".pptx", ".ppsx"):
-        print("警告: 期望 .pptx / .ppsx（OOXML）；旧版 .ppt 不支持。", file=sys.stderr)
+        print("warning: expected .pptx / .ppsx (OOXML); legacy .ppt is not supported.", file=sys.stderr)
 
     output_md = output_md.resolve()
     output_md.parent.mkdir(parents=True, exist_ok=True)
@@ -84,16 +85,16 @@ def _run(input_pptx: Path, output_md: Path, media_dir: Path | None) -> int:
     try:
         prs = Presentation(str(input_pptx))
     except Exception as e:
-        print(f"无法打开演示文稿: {e}", file=sys.stderr)
+        print(f"could not open the presentation: {e}", file=sys.stderr)
         return 3
 
     lines: list[str] = [
-        f"<!-- 由 pptx_to_md.py 自 {input_pptx.name} 转换，勿手改本行元信息 -->\n"
+        f"<!-- converted from {input_pptx.name} by pptx_to_md.py; do not edit this metadata line -->\n"
     ]
     img_counter = [0]
 
     for sn, slide in enumerate(prs.slides, start=1):
-        lines.append(f"\n## 第 {sn} 页\n")
+        lines.append(f"\n## Slide {sn}\n")
 
         for shape in _walk_shapes(slide.shapes, MSO_SHAPE_TYPE):
             if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
@@ -109,7 +110,7 @@ def _run(input_pptx: Path, output_md: Path, media_dir: Path | None) -> int:
                     rel = _rel_media_path(output_md, out_img)
                     lines.append(f"\n![]({rel})\n")
                 except Exception as e:
-                    print(f"警告: 第 {sn} 页抽取图片失败: {e}", file=sys.stderr)
+                    print(f"warning: image extraction failed on slide {sn}: {e}", file=sys.stderr)
                 continue
 
             block = _shape_text(shape)
@@ -121,7 +122,7 @@ def _run(input_pptx: Path, output_md: Path, media_dir: Path | None) -> int:
             nf = slide.notes_slide.notes_text_frame
             note_txt = (nf.text or "").strip() if nf is not None else ""
             if note_txt:
-                lines.append("\n**备注**：\n\n")
+                lines.append("\n**Notes**:\n\n")
                 lines.append(note_txt)
                 lines.append("\n\n")
         except (AttributeError, ValueError):
@@ -130,20 +131,20 @@ def _run(input_pptx: Path, output_md: Path, media_dir: Path | None) -> int:
     body = "".join(lines).rstrip() + "\n"
     output_md.write_text(body, encoding="utf-8")
 
-    print(f"已写入: {output_md}")
-    print(f"图片目录: {media_dir}")
+    print(f"wrote: {output_md}")
+    print(f"image directory: {media_dir}")
     return 0
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="PowerPoint (.pptx) → Markdown + 抽取图片")
-    p.add_argument("-i", "--input", required=True, type=Path, help="输入 .pptx / .ppsx 路径")
-    p.add_argument("-o", "--output", required=True, type=Path, help="输出 .md 路径")
+    p = argparse.ArgumentParser(description="PowerPoint (.pptx) -> Markdown + extracted images")
+    p.add_argument("-i", "--input", required=True, type=Path, help="input .pptx / .ppsx path")
+    p.add_argument("-o", "--output", required=True, type=Path, help="output .md path")
     p.add_argument(
         "--media-dir",
         type=Path,
         default=None,
-        help="图片输出目录（默认：与 .md 同级的 {md 主名}_media）",
+        help="image output directory (default: {md basename}_media beside the .md)",
     )
     args = p.parse_args()
     return _run(args.input, args.output, args.media_dir)

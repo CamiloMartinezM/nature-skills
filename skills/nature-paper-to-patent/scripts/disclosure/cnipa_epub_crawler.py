@@ -1,42 +1,71 @@
 # -*- coding: utf-8 -*-
 """
-中国专利公布公告网站点：http://epub.cnipa.gov.cn/ —— **首页「公布公告查询」** 检索（#indexForm / #searchStr）。
+CNIPA China Patent Publication Gazette site: http://epub.cnipa.gov.cn/ — searches the
+**home page gazette query** form (#indexForm / #searchStr).
 
-须安装 **Playwright + Chromium**。若只需内存中解析、不落盘 HTML，优先用同目录 **`cnipa_epub_search.py`**；
-本文件侧重 **写出结果页 HTML** 与可插拔的 ``fetch_epub_result_html`` API。
-
--------------------------------------------------------------------------------
-一、整体流程（单次检索）
--------------------------------------------------------------------------------
-1. 启动 Chromium（默认无头；可用环境变量改为有界面）。
-2. 新建浏览器上下文：设定 **桌面 Chrome UA**、**zh-CN**、固定 **视口**（见 ``_new_context``），使请求形态接近普通用户浏览器。
-3. ``page.goto`` 站点首页，**wait_until="load"**。
-4. **等待首页可检索**：首页在访客到达后会先经 **前端脚本/WAF 一类逻辑**，未通过前 **不会出现** 检索输入框 ``#searchStr``。本实现通过 **周期性轮询 DOM**（每 3 秒一次，总时长见 ``EPUB_WAF_MAX_WAIT_SEC``，默认 180s）直到 ``#searchStr`` 出现；**不是**用 requests 直接 POST 能等价替代的步骤。
-5. ``page.fill`` 将关键词写入 ``#searchStr``，对 ``#indexForm`` 执行 **submit**（而非单独点按钮），并 ``expect_navigation`` 等待结果页 **load**。
-6. 结果页 **安定等待**：依次尝试 **load / networkidle**（超时则忽略），再 **固定短时 sleep**，减轻列表/统计脚本未跑完就取 HTML 导致的空壳或半截 DOM。
-7. ``page.content()`` 取全页 HTML；若处于导航中抛错则 **重试退避**（``_safe_page_content``），避免竞态。
-8. 后续解析由 **`cnipa_epub_parse.py`** 完成（本文件 ``search_epub_keyword`` 内会调用）。
+Requires **Playwright + Chromium**. To parse in memory without writing HTML to disk, prefer
+**`cnipa_epub_search.py`** in this directory; this file focuses on **writing the result-page
+HTML** and on the pluggable ``fetch_epub_result_html`` API.
 
 -------------------------------------------------------------------------------
-二、策略摘要：在解决什么、用了哪些手段
+1. Overall flow (one search)
 -------------------------------------------------------------------------------
-- **为何用 Playwright**：站点依赖 **浏览器内 JavaScript** 渲染与风控后再开放检索框；**纯 HTTP 抓取**往往拿不到含 ``#searchStr`` 的可用首页或拿不到真实结果 DOM。
-- **所谓「绕过」**：指 **技术层面** 与无头自动化、静态抓取之间的 gap——通过 **真实 Chromium 内核 + 等待 JS 完成 + 常见浏览器指纹**（UA、语言、viewport）降低「一进来就_submit」的失败率；**不**表示规避法律法规或站点服务条款，用途应限合法检索与交底书查新辅助。
-- **反自动化/特征**：启动参数 ``--disable-blink-features=AutomationControlled`` 用于减弱 Chromium 的 **webdriver 自动化开关** 暴露（效果因站点升级而变，非保证）。
-- **不覆盖的场景**：图形/滑块验证码、短信验证、强制登录等——若站点突然启用，本脚本**无**专门破解逻辑；可尝试 ``PLAYWRIGHT_HEADED=1`` 人工辅助或改用 **WebSearch**（见 ``references/disclosure/prior_art_search.md``）。
+1. Launch Chromium (headless by default; an environment variable switches to headed).
+2. Create a browser context with a **desktop Chrome UA**, **zh-CN** locale, and a fixed
+   **viewport** (see ``_new_context``), so requests look like an ordinary user's browser.
+3. ``page.goto`` the site home page with **wait_until="load"**.
+4. **Wait until the home page is searchable**: on arrival the page runs front-end script and
+   WAF-style logic, and the ``#searchStr`` input **does not appear** until that clears. This
+   implementation **polls the DOM** (every 3 seconds, total governed by
+   ``EPUB_WAF_MAX_WAIT_SEC``, default 180s) until ``#searchStr`` exists. A direct requests POST
+   is **not** an equivalent substitute for this step.
+5. ``page.fill`` writes the keyword into ``#searchStr``, **submits** ``#indexForm`` (rather than
+   clicking the button alone), and ``expect_navigation`` waits for the result page to **load**.
+6. **Settle** on the result page: try **load** then **networkidle** (ignoring timeouts), then a
+   short **fixed sleep**, so the HTML is not grabbed while the list and statistics scripts are
+   still running and the DOM is empty or half-built.
+7. ``page.content()`` takes the whole page HTML; if it raises mid-navigation, **retry with
+   backoff** (``_safe_page_content``) to avoid the race.
+8. Parsing is done by **`cnipa_epub_parse.py`** (called from ``search_epub_keyword`` here).
 
 -------------------------------------------------------------------------------
-三、检索关键词建议
+2. Strategy: what it solves and how
 -------------------------------------------------------------------------------
-- 公布站首页检索框对 **多个词** 通常按 **同时包含（AND）** 理解，**词多且专**时极易 **0 条**；**建议每次尽量使用单个词或极短短语** 做一次检索，需要宽召回时可用 **`cnipa_epub_search.py`**（按空白拆成多词、多次检索再合并），或分多次手动换关键词。
-- 本脚本命令行默认仍接受一个参数字符串（可含空格）；含空格时与浏览器内一次提交一致，语义上仍是 **整句 AND**，不等同于拆词多查。
+- **Why Playwright**: the site renders and risk-checks with **in-browser JavaScript** before it
+  exposes the search box; **plain HTTP fetching** usually cannot get a usable home page
+  containing ``#searchStr``, or the real result DOM.
+- **What "getting through" means here**: purely the **technical** gap between headless
+  automation or static scraping and a real visit. Using a **real Chromium engine, waiting for
+  JS to finish, and ordinary browser characteristics** (UA, language, viewport) reduces the
+  failure rate of submitting immediately on arrival. It does **not** mean circumventing law or
+  the site's terms of service; use is limited to lawful searching in support of a disclosure
+  prior-art check.
+- **Automation signals**: the launch flag ``--disable-blink-features=AutomationControlled``
+  reduces how plainly Chromium advertises its **webdriver automation switch** (its effect
+  varies as the site changes, and is not guaranteed).
+- **Not covered**: image or slider CAPTCHAs, SMS verification, forced login. If the site turns
+  any of these on, this script has **no** special handling; try ``PLAYWRIGHT_HEADED=1`` and
+  complete it by hand, or switch to **WebSearch** (see
+  ``references/disclosure/prior_art_search.md``).
 
 -------------------------------------------------------------------------------
-环境变量
+3. Keyword advice
 -------------------------------------------------------------------------------
-  EPUB_WAF_MAX_WAIT_SEC  轮询等待 #searchStr 的最长时间，默认 180
-  PLAYWRIGHT_HEADED        设为 1 时使用有界面 Chromium
-  EPUB_RESULT_HTML         结果页 HTML 完整路径；不设则 scripts/disclosure/_last_result_YYYYMMDDHHmmss.html
+- The gazette home-page search box normally reads **several words** as **all-must-appear
+  (AND)**, so many specific words very easily return **zero hits**. **Prefer one word or a very
+  short phrase per search**; for broader recall use **`cnipa_epub_search.py`** (which splits on
+  whitespace, searches several times, and merges), or change keywords manually across runs.
+- This script's command line still takes a single argument string, which may contain spaces.
+  With spaces it behaves like one browser submission — semantically still a **whole-sentence
+  AND** — which is not the same as splitting into several searches.
+
+-------------------------------------------------------------------------------
+Environment variables
+-------------------------------------------------------------------------------
+  EPUB_WAF_MAX_WAIT_SEC  max seconds to poll for #searchStr, default 180
+  PLAYWRIGHT_HEADED        set to 1 to run headed Chromium
+  EPUB_RESULT_HTML         full path for the result-page HTML; defaults to
+                           scripts/disclosure/_last_result_YYYYMMDDHHmmss.html
 """
 from __future__ import annotations
 
@@ -58,7 +87,7 @@ from cnipa_epub_parse import EpubSearchHit, hits_to_jsonable, parse_search_resul
 
 
 def _ensure_utf8_stdio() -> None:
-    """减轻 Windows 终端下 JSON 中文乱码（与 cnipa_epub_search.py 一致）。"""
+    """Avoid mangled CJK JSON in a Windows terminal (same as cnipa_epub_search.py)."""
     for stream in (sys.stdout, sys.stderr):
         try:
             if hasattr(stream, "reconfigure"):
@@ -98,7 +127,7 @@ def wait_for_epub_home_ready(page: Page, *, max_wait_sec: float | None = None) -
         if page.query_selector("#searchStr"):
             return
     raise TimeoutError(
-        f"{limit}s 内未出现检索框 #searchStr；可增大 EPUB_WAF_MAX_WAIT_SEC 或设置 PLAYWRIGHT_HEADED=1"
+        f"search box #searchStr did not appear within {limit}s; raise EPUB_WAF_MAX_WAIT_SEC or set PLAYWRIGHT_HEADED=1"
     )
 
 
@@ -131,7 +160,7 @@ def _safe_page_content(page: Page, *, max_attempts: int = 10) -> str:
             page.wait_for_timeout(400 + 200 * i)
     if last_err:
         raise last_err
-    raise RuntimeError("_safe_page_content: 未返回内容")
+    raise RuntimeError("_safe_page_content: no content returned")
 
 
 def submit_index_search(page: Page, keyword: str) -> None:
@@ -156,8 +185,8 @@ def fetch_epub_result_html(
     playwright_factory: Callable[[], Playwright] | None = None,
 ) -> str:
     """
-    只拉取检索结果页 HTML，不在此函数内做正文解析。
-    解析请使用 ``cnipa_epub_parse.parse_search_result_html(html)``。
+    Fetch the search-result page HTML only; this function does no parsing.
+    Parse with ``cnipa_epub_parse.parse_search_result_html(html)``.
     """
     pw_gen = playwright_factory or sync_playwright
     with pw_gen() as p:
@@ -211,7 +240,7 @@ def _new_context(browser: Browser) -> BrowserContext:
 
 
 def _dump_home_debug() -> None:
-    """调试：仅拉取首页并保存 WAF 通过后 HTML。"""
+    """Debug helper: fetch the home page only and save the HTML once it is searchable."""
     out = Path(__file__).resolve().parent / "_last_home.html"
     with sync_playwright() as p:
         browser = _launch_browser(p)
@@ -220,7 +249,7 @@ def _dump_home_debug() -> None:
         try:
             wait_for_epub_home_ready(page)
             out.write_text(page.content(), encoding="utf-8")
-            print("已保存:", out)
+            print("saved:", out)
         finally:
             context.close()
             browser.close()
@@ -244,14 +273,14 @@ if __name__ == "__main__":
     out_path = out_path.expanduser().resolve()
     out_path.write_text(out_html, encoding="utf-8")
     print(
-        "结果页长度",
+        "result page length",
         len(out_html),
-        "解析条目数",
+        "parsed entries",
         len(hits),
         file=sys.stderr,
         flush=True,
     )
-    print("结果页 HTML 已保存:", out_path, file=sys.stderr, flush=True)
+    print("result page HTML saved:", out_path, file=sys.stderr, flush=True)
     print(
         "EPUB_HITS_JSON:",
         json.dumps(hits_to_jsonable(hits), ensure_ascii=False),

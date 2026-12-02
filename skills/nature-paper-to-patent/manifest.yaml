@@ -2,7 +2,7 @@ name: nature-paper-to-patent
 version: 1.0.0
 description: >
   Agent-neutral routing manifest for converting research disclosures into
-  evidence-grounded Chinese invention patent drafts.
+  evidence-grounded invention patent drafts.
 
 always_load:
   - static/core/principles.md
@@ -29,8 +29,8 @@ axes:
       Use full-draft for a complete application package, claim-set for claims
       only, disclosure-analysis for patentability-oriented technical
       extraction, technical-disclosure for patent-point mining, prior-art
-      search, or attorney-facing Chinese technical disclosure drafts
-      (技术交底书), disclosure-iteration when continuing from an existing
+      search, or attorney-facing Chinese technical disclosure drafts,
+      disclosure-iteration when continuing from an existing
       disclosure draft, and paper-patent-audit for comparison with an existing
       patent.
     values:
@@ -60,7 +60,7 @@ axes:
 
 references:
   on_demand:
-    - condition: drafting or auditing Chinese claims and specification
+    - condition: drafting or auditing claims and specification
       path: references/cn-patent-drafting-guide.md
     - condition: creating figures or selecting a paper methodology figure
       path: references/patent-figure-guide.md

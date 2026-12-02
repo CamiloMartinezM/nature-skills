@@ -9,7 +9,7 @@ Reviewer 1:
 Reviewer 2:
 1. The Discussion should better explain the study limitations.
 
-请帮我准备逐点回复和手稿修改计划。
+Please help me prepare a point-by-point response and a manuscript revision plan.
 ```
 
 ## Expected behavior

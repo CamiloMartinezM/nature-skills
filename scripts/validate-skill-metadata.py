@@ -2,14 +2,14 @@
 """Validate nature-skills metadata consistency.
 
 Checks every top-level directory under skills/ for:
-- required SKILL.md / README.md / README_EN.md / manifest.yaml files
+- required SKILL.md / README.md / manifest.yaml files
 - valid SKILL.md YAML frontmatter with only supported keys
 - valid agents/openai.yaml interface metadata for every triggerable skill
 - explicit implicit-invocation disablement for every support-only skill
 - matching SKILL.md frontmatter name and manifest.yaml name
 - valid manifest YAML
 - relative manifest route paths, fragments, and scripts that exist on disk
-- root README / README_EN skill badge count matching triggerable skills
+- root README skill badge count matching triggerable skills
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ except ImportError as exc:  # pragma: no cover - developer environment guard
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-REQUIRED_FILES = ("SKILL.md", "README.md", "README_EN.md", "manifest.yaml")
+REQUIRED_FILES = ("SKILL.md", "README.md", "manifest.yaml")
 SUPPORT_ONLY = {"nature-shared"}
 COMPATIBILITY_SKILL_NAMES = {"nature-proposal-writer": "researchwrite"}
 ALLOWED_SKILL_FRONTMATTER_KEYS = {
@@ -266,7 +266,7 @@ def main() -> int:
             if error:
                 errors.append(error)
 
-    for readme in (ROOT / "README.md", ROOT / "README_EN.md"):
+    for readme in (ROOT / "README.md",):
         if readme.exists():
             errors.extend(check_badge_count(readme, triggerable_count))
 

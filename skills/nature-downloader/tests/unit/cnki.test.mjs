@@ -11,6 +11,8 @@ import {
   safeCnkiFileName,
 } from "../../scripts/lib/cnki.mjs";
 
+// The CJK strings here are fixtures for CNKI language detection and filename
+// sanitization. Replacing them with ASCII would void what these tests check.
 describe("CNKI helpers", () => {
   test("detects Chinese titles", () => {
     assert.equal(looksChinese("乡村振兴背景下数字治理研究"), true);

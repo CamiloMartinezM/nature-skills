@@ -1,32 +1,61 @@
-# 迭代模式：对话纠正
+# Iteration Mode: Conversational Correction
 
-## 执行门禁
+## Execution gate
 
-与 `merger.md` 相同：先 **`Read`** **`references/disclosure/iteration_context.md`**，再 **Read** 当前定稿与纠正意图；纠正结果须**另存为** **`{案件名}_{YYYYMMDDHHmmss}.md`** 及同名 `.docx`（§7.3 第 5 点），**禁止**默认覆盖旧稿。**禁止**在迭代意图下无合并/纠正落盘却回到 Step 3–4 全文专利点分析（除非用户明确要求重做专利点）。
+Same as `merger.md`: **`Read`** **`references/disclosure/iteration_context.md`** first, then
+**Read** the current finalized draft and the correction intent. The corrected result must be
+**saved as a new file** — **`{case-name}_{YYYYMMDDHHmmss}.md`** plus the matching `.docx`
+(§7.3 point 5). **Never** overwrite the previous draft by default. **Never** fall back to a
+full Step 3–4 patent-point analysis under an iteration intent without having merged or
+corrected and written to disk, unless the user explicitly asks to redo the patent points.
 
-## 何时启用
+## When it applies
 
-由 Agent 根据用户**意图**判断：用户针对**已有交底书**指出**错误、与事实或参数不符、表述问题、保护点调整**等（例如「这里不对」「和 3.5 不一致」「保护点应强调 XXX」）时，**应**执行本流程。**不要求**用户说出「迭代」等固定词；也**不必**先询问是否进入迭代模式。
+The agent decides from the user's **intent**. When the user points at an **existing
+disclosure** and reports an **error, a mismatch with the facts or parameters, a wording
+problem, or a change of protection focus** ("this is wrong", "it does not match 3.5", "the
+protection point should stress XXX"), **run this flow**. The user does **not** have to say
+"iterate" or any other fixed word, and you do **not** need to ask whether to enter iteration
+mode first.
 
-## 步骤
+## Steps
 
-1. **提取纠正点**：具体章节、原问题、用户期望，可摘要用户原话。
-2. **分类**：
-   - **事实与技术**：流程、参数、模块关系 → 改第三章及相关实施例、3.5。
-   - **符号与公式体例**：上标维度（如 `^{cpu}`）、符号多义、LaTeX 分隔符混用、3.5 与 3.4.1 不同形 → 改 **3.4.1 符号表**、相关公式、**3.5 符号列**及第六章实施例；遵循 **`disclosure_builder.md` §7.7** 与 **`template_reference.md` §3.4.1** 正/反例。
-   - **查新与区别**：现有技术或区别论述不准 → 改第一章，必要时再检索。
-   - **保护点与表述**：第四章、第五章论点 → 与第三章对齐，避免矛盾。
-3. **落地修改**：形成纠正后全文，**写入新文件** **`{案件名}_{YYYYMMDDHHmmss}.md`** 并经 `mermaid_render.py` 生成同名 `.docx`（§7.3 第 5 点）；**禁止**无必要大段重写无关章节；**勿默认覆盖**用户上一版文件名。
-4. **自检**：执行 `disclosure_self_check.md` 的 **8.2、8.3**。
-5. **对话记录**：按 **`iteration_context.md`**「修订对话记录」在案件目录追加 **`交底书修订对话记录.md`**（优先 **`scripts/disclosure/iteration_dialog_log.py --kind correct`**）。
+1. **Extract the corrections**: the specific chapter, the original problem, and what the user
+   expects; quoting the user is fine.
+2. **Classify**:
+   - **Facts and technology**: flow, parameters, module relations → edit chapter three plus
+     the related embodiments and 3.5.
+   - **Symbol and formula conventions**: dimensions in superscripts (`^{cpu}`), overloaded
+     symbols, mixed LaTeX delimiters, 3.5 not matching 3.4.1 → edit the **3.4.1 symbol
+     table**, the affected formulas, the **3.5 symbol column**, and the chapter six
+     embodiments, following **`disclosure_builder.md` §7.7** and the positive/negative
+     examples in **`template_reference.md` §3.4.1**.
+   - **Search and differentiation**: inaccurate prior-art or difference statements → edit
+     chapter one, searching again if needed.
+   - **Protection points and wording**: chapter four and five arguments → align with chapter
+     three and remove contradictions.
+3. **Apply the change**: produce the corrected full text, **write it to a new file**
+   **`{case-name}_{YYYYMMDDHHmmss}.md`**, and generate the matching `.docx` through
+   `mermaid_render.py` (§7.3 point 5). **Do not** rewrite unrelated chapters at length
+   without cause, and **do not** overwrite the user's previous filename by default.
+4. **Self-check**: run **8.2 and 8.3** from `disclosure_self_check.md`.
+5. **Conversation log**: append to **`交底书修订对话记录.md`** in the case directory per the
+   "revision conversation log" section of **`iteration_context.md`** (prefer
+   **`scripts/disclosure/iteration_dialog_log.py --kind correct`**).
 
-## 输出（强制，不可省略）
+## Output (mandatory, never omit)
 
-在交付修改后的正文（或说明已写入路径）之后，**必须在同一条回复中**追加独立小节，**标题固定为**：
+After delivering the corrected body (or stating the path it was written to), you **must**
+append a separate section in the **same reply**, with the **fixed heading**:
 
 ## 纠正摘要（留档）
 
-其下用 **2–5 句完整中文**，说明：**修改位置**、**依据**、**是否影响保护点或检索**。
-若未输出本节，视为未完成本 prompt。
+Under it, give **2–5 complete sentences in Chinese** covering: **what was changed**, **on
+what basis**, and **whether it affects the protection points or the search**.
+Failing to emit this section counts as not completing this prompt.
 
-**定稿延续**：若本轮纠正结果作为**向用户交付的定稿**，在**同一条回复**中于上文之后，**还须**按 **`disclosure_builder.md` §7.6** 补充「权利要求偏向点」建议交互（可 1～2 句缩写版），**不得**写入 `.md`/`.docx` 正文；**禁止**编造与定稿不符的「偏向」选项（见 §7.6 第 3 点）。
+**Continuing to a finalized draft**: if this correction is **delivered to the user as a
+finalized draft**, the **same reply** must **also** carry the "claim emphasis" prompt from
+**`disclosure_builder.md` §7.6** after the section above (a one- or two-sentence short form is
+fine). It must **not** go into the `.md` or `.docx` body, and you must **not** invent
+"emphases" the finalized draft does not support (see §7.6 point 3).

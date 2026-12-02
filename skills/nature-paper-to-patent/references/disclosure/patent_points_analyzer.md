@@ -1,30 +1,34 @@
-# 专利点挖掘与融合（Step 3–4）
+# Patent-Point Mining and Consolidation (Steps 3–4)
 
-## Step 3：候选专利点
+## Step 3: Candidate patent points
 
-- 列出 **3–5 个**候选专利点。
-- 每个专利点需说明：
-  - 技术背景
-  - 创新点
-  - 与现有技术区别（可先基于材料推断，查新后在第一章收紧）
-  - 可实施性
-- 可基于已有事实**适度推演**，但须有技术合理性支撑。
+- List **3–5** candidate patent points.
+- Each point must state:
+  - technical background
+  - the innovation
+  - how it differs from prior art (infer from the material first; tighten in chapter one
+    after the search)
+  - implementability
+- **Reasonable extrapolation** from established facts is allowed, but it must be
+  technically defensible.
 
-## Step 4：融合与选定
+## Step 4: Consolidation and selection
 
-- 检查多个专利点是否可合并创新要素。
-- 将相关技术点融合为**方法+系统**类专利（如适用）。
-- 突出「组合创新」：若干要素有机结合形成的独创性方案。
+- Check whether several patent points share innovative elements that can be merged.
+- Fuse related technical points into a **method + system** patent where that fits.
+- Foreground **combination innovation**: an original solution formed by organically
+  combining several elements.
 
-### 输出策略
+### Output strategy
 
-**默认**：最终优先产出**最有价值的一篇**交底书。
+**Default**: produce **the single most valuable** disclosure.
 
-若用户明确要求多篇：先列多篇大纲（标题 + 核心区别），再与用户约定撰写顺序。
+If the user explicitly asks for several, first list the outlines (title + core
+difference), then agree the drafting order with them.
 
-### 选定依据
+### Selection criteria
 
-- 创新性、可授权性
-- 与查新结果的差异化（查新完成后复核）
-- 技术方案完整、可实施
-- 保护范围合理
+- Novelty and likelihood of grant
+- Differentiation against the search results (re-check once the search is done)
+- A complete, implementable technical solution
+- A reasonable scope of protection
