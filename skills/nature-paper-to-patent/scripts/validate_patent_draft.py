@@ -9,8 +9,14 @@ from pathlib import Path
 
 
 SOURCE_ID = re.compile(r"^[PEFC]\d{3,}$")
-PLACEHOLDER = re.compile(r"\[TO CONFIRM[^\]]*\]", re.IGNORECASE)
-VAGUE_RESULT = re.compile(r"\b(technical result|processing result|final result)\b", re.IGNORECASE)
+# The escapes match the Chinese "to confirm" placeholder and the Chinese forms of the three
+# vague result terms, for a Simplified Chinese (CNIPA) draft
+PLACEHOLDER = re.compile(r"\[(?:TO CONFIRM|\u5f85\u786e\u8ba4)[^\]]*\]", re.IGNORECASE)
+VAGUE_RESULT = re.compile(
+    r"\b(?:technical result|processing result|final result)\b"
+    r"|\u6280\u672f\u7ed3\u679c|\u5904\u7406\u7ed3\u679c|\u6700\u7ec8\u7ed3\u679c",
+    re.IGNORECASE,
+)
 QUALITY_THRESHOLDS = {
     "evidence_support": 4,
     "claim_architecture": 4,
@@ -250,7 +256,7 @@ def validate(data: dict) -> list[Finding]:
     if not abstract:
         add(findings, "ERROR", "EMPTY_ABSTRACT", "Specification abstract is empty.")
     elif len(abstract) > 300:
-        add(findings, "WARNING", "ABSTRACT_LENGTH", f"Abstract is approximately {len(abstract)} words; suggest manual review of length.")
+        add(findings, "WARNING", "ABSTRACT_LENGTH", f"Abstract is about {len(abstract)} characters (whitespace excluded); review its length manually.")
 
     quality = data.get("quality_assessment", {})
     if quality.get("status") not in {"review-draft", "incomplete-draft"}:

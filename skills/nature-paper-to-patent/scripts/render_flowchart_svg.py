@@ -11,7 +11,12 @@ from pathlib import Path
 
 STEP_PATTERN = re.compile(r"\bS\s*(\d+)\b", re.IGNORECASE)
 ASCII_ID = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
-VAGUE_FINAL_RESULT = re.compile(r"\b(technical result|processing result|final result)\b", re.IGNORECASE)
+# The escapes are the same three vague terms in Chinese, for a Simplified Chinese (CNIPA) draft
+VAGUE_FINAL_RESULT = re.compile(
+    r"\b(?:technical result|processing result|final result)\b"
+    r"|\u6280\u672f\u7ed3\u679c|\u5904\u7406\u7ed3\u679c|\u6700\u7ec8\u7ed3\u679c",
+    re.IGNORECASE,
+)
 
 
 def normalize_step(value: str) -> str:

@@ -155,7 +155,8 @@ def _is_mermaid_figure_comment(alt: str, src: str) -> bool:
     if "mermaid_figures" in s:
         return True
     a = alt.strip()
-    return a.startswith("diagram")
+    # Also accept the Chinese "diagram" / "figure " alt prefixes of earlier versions
+    return a.startswith(("diagram", "\u56fe\u793a", "\u56fe "))
 
 
 def render_markdown_mermaid(

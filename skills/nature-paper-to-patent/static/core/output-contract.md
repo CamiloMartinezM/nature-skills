@@ -7,8 +7,8 @@ A full-draft job must produce:
 - `claims.docx`;
 - `specification.docx`;
 - `abstract.docx`;
-- `abstract-drawings.docx`;
-- `complete-review.docx`;
+- `abstract-figure.docx`;
+- `complete-draft.docx`;
 - `structured-draft.json`;
 - `claim-audit.txt`;
 - `validation-report.txt`;
@@ -32,7 +32,7 @@ The structured draft is the source of truth. DOCX files are rendered outputs.
 - Do not place source IDs, support labels, drafting notes, or quality scores in
   formal claims.
 - Render formal equations as editable Office Math.
-- Use a concrete final method output; do not use vague phrases like "technical result", "processing result", or "final output".
+- Use a concrete final method output; do not use vague phrases like "technical result", "processing result", or "final result".
 - Keep the abstract concise and free of promotional or unsupported promises.
 
 ## Quality thresholds

@@ -54,6 +54,7 @@ nature-rockmech/
 └── references/
     ├── terminology-baseline.md          # measured, per-journal evidence
     ├── topic-borehole-relief-rockburst.md
+    ├── nature-tier-contrast.md          # not loaded by default
     └── evidence-matrix.md               # 36-slot table, rule provenance
 ```
 
@@ -302,7 +303,9 @@ pressure-relief sample (N05, N07), missing numerical-led sample (N06, N10),
 missing high-tier numerical sample (N10, Nature Communications), missing
 rockburst-numerical sample (N08, N09). One inherited rule was **falsified**:
 Nature-family writing does *not* use `for the first time` (0 hits in all ten,
-0 in all 35 engineering papers). See `references/evidence-matrix.md` Section 6.
+0 in all 35 engineering papers). The real tier markers are first-person density,
+whether `here we` appears, and the ratio of main figures to Extended Data. See
+`references/evidence-matrix.md` Section 6.
 
 Closing the remaining gaps requires 2–3 more SciRep-tier papers (other Nature
 Portfolio sub-journals) plus one round of real submission.

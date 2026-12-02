@@ -44,7 +44,7 @@ data sources" table in `SKILL.md`.
 
 Renders each fenced **mermaid** block (`` ```mermaid ``) to PNG through **`mmdc`**. The
 output `.md` **keeps** the mermaid fenced source and appends
-`` <!-- ![diagram n](mermaid_figures/…) --> `` so **`md_to_docx.py`** can embed it in Word
+``<!-- ![diagram n](mermaid_figures/…) -->`` so **`md_to_docx.py`** can embed it in Word
 (Word embeds **only** the PNG, never the mermaid code block). Both the **3.2 system block
 diagram** and the **3.4 flowchart** use mermaid (`flowchart`, `subgraph`, and so on); the
 disclosure body **no longer** needs a separate text diagram or PlantUML.
@@ -144,11 +144,11 @@ On Windows with Node installed but no `npm install`, the script calls
 
 Renders **LaTeX formulas** in Markdown (`` $...$ `` / `` \(...\) `` inline; `` $$...$$ `` /
 `` \[...\] `` display) to PNG with **matplotlib mathtext**. It **keeps the LaTeX source**
-and writes image references into an HTML comment `` <!-- ![...](math_figures/...) --> `` (so
+and writes image references into an HTML comment ``<!-- ![...](math_figures/...) -->`` (so
 Markdown preview does not show the image) for **`md_to_docx.py`** to embed in Word.
 
 **Mermaid diagrams**: `mermaid_render.py` **keeps** the `` ```mermaid `` source and appends
-`` <!-- ![diagram n](mermaid_figures/...) --> `` (the reference is hidden in preview; Word
+``<!-- ![diagram n](mermaid_figures/...) -->`` (the reference is hidden in preview; Word
 still embeds a full-size image).
 
 **mathtext compatibility**: before rendering it maps common LaTeX shorthands to mathtext
@@ -187,7 +187,7 @@ attempts formula rendering** (disable with `--no-math-render`).
 ## md_to_docx.py — Markdown → Word
 
 Converts the disclosure Markdown to `.docx`, mapping **`#`–`######` onto Word's built-in
-Heading 1–9**, with body text at 10.5pt (SimSun East Asian fallback) and code blocks in
+Heading 1–9**, with body text in SimSun 10.5pt and code blocks in
 Consolas, ready to hand to an attorney or revise in Word.
 
 **Diagrams**: the finalized document should use **`mermaid_render.py`** to convert mermaid to

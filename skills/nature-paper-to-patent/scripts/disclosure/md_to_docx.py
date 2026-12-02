@@ -176,9 +176,11 @@ def _formula_image_kind(alt: str, src: str) -> str | None:
     """Return ``block`` / ``inline`` for a formula image, else None (comment refs included)."""
     a = alt or ""
     s = src.replace("\\", "/")
-    if "math_figures" not in s and "formula" not in a:
+    # The escapes are the Chinese alt labels ("formula", "inline") written by earlier
+    # versions of math_render.py, so disclosures generated before still convert.
+    if "math_figures" not in s and "formula" not in a and "\u516c\u5f0f" not in a:
         return None
-    if "inline" in a:
+    if "inline" in a or "\u884c\u5185" in a:
         return "inline"
     return "block"
 
@@ -189,7 +191,8 @@ def _is_diagram_image(alt: str, src: str) -> bool:
     s = src.replace("\\", "/")
     if "mermaid_figures" in s:
         return True
-    if a.startswith("diagram"):
+    # Also accept the Chinese "diagram" / "figure " alt prefixes of earlier versions
+    if a.startswith(("diagram", "\u56fe\u793a", "\u56fe ")):
         return True
     return False
 
