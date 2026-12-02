@@ -1,68 +1,66 @@
-# `nature-paper2word` 技能
+# `nature-paper2word` Skill
 
-[English](README_EN.md)
+Compile an academic manuscript or research report from Markdown into journal- or school-compliant Word (`.docx`): declared typography, native editable equations, three-line tables, equation numbering and cross-references, and the common citation styles — with a check before export and a reconciliation pass after it.
 
-把学术论文或科研报告的 Markdown 稿件编译成符合期刊或学校规范的 Word（`.docx`）：声明式格式要求、Word 原生可编辑公式、三线表、公式编号与交叉引用、常用引文样式，导出前后各有一道检查。
+## What To Use It For
 
-## 适合用它做什么
+- Turning a Markdown draft written with `nature-writing` and its siblings into a submission-ready Word file.
+- Typesetting to a school or journal specification: fonts, sizes, line spacing, margins, heading levels, three-line tables, page numbers, headers, table of contents.
+- Exporting one manuscript in several layouts (thesis version, journal version).
+- Extracting styles from actual paragraphs in a formatted reference paper, applying them by role to a manuscript, and checking the result.
+- Papers whose equations must stay editable and numbered, rather than images or plain text.
 
-- 把 `nature-writing` 等技能写出的 Markdown 稿子变成可直接提交的 Word。
-- 按学校或期刊给出的规范排版：字号、行距、页边距、标题层级、三线表、页码页眉、目录。
-- 同一份稿件导出多种版式（学位论文版、期刊投稿版）。
-- 从已排版参考论文的实际段落提取样式，再按角色应用于待排版稿件并检查。
-- 需要公式可继续编辑、编号自动对齐的论文，而不是公式截图或纯文本。
+## Typical Requests
 
-## 典型请求
+- "Export this manuscript as the Word file our graduate school requires."
+- "Typeset it to this journal template, number equations per chapter, GB/T 7714 references."
+- "Give me a general version first, then the school version of the same paper."
+- "Equations and tables must stay editable in Word, not images."
+- "Format A.docx like B.docx and check headings, body text, captions and equations."
+- "Format this manuscript using the journal's PDF, Word file, screenshots or pasted instructions; automatically recognize image-based requirements and check each rule."
 
-- 「把这篇稿子导出成我们学校研究生院要求的 Word。」
-- 「按这份期刊模板排版，公式按章编号，参考文献用 GB/T 7714。」
-- 「同一份稿子，先按通用格式导一版，再按学院格式导一版。」
-- 「公式和表格要能在 Word 里直接改，不要图片。」
-- 「按 B.docx 的版式整理 A.docx，检查标题、正文、题注和公式。」
-- 「按期刊提供的 PDF、Word、截图或下面粘贴的排版要求整理稿件，自动识别图片中的要求并逐项检查。」
+## What You Need To Provide
 
-## 你需要提供
+- **The manuscript**: a Markdown file. If it is plain text, a PDF or an old `.docx`, this skill normalizes it to Markdown first and leaves the original untouched.
+- **Format requirements** (optional): journal or school instructions as PDF, Word, images, screenshots, scans, text files or pasted text. The host reads the text, automatically recognizes image/scanned instructions, checks values and units, and prepares the engine settings without requiring a hand-written configuration. Without specific requirements, a built-in preset follows the manuscript's language. See [reading formatting requirements](references/format-requirements.md).
+- **Reference paper** (for reference-based formatting): a formatted `.docx`. The host identifies paragraph roles; the helper extracts direct and inherited formatting from selected paragraphs and runs.
+- **Material purpose**: distinguish written instructions from an example paper's appearance; combine text, table and image reading within mixed documents. Read or recognize PDF/image examples first; the paragraph-sample helper accepts DOCX only.
+- **References** (optional): `.bib` entries. Without them no bibliography is generated; citations can be inserted with a reference manager after export.
+- **Context**: Chinese or English, thesis or journal submission, the target journal or school.
 
-- **稿件**：Markdown 文件。若手上是文字稿、PDF 或旧 `.docx`，先交给本技能整理成 Markdown，不改动原件。
-- **格式要求**（可选）：期刊或学校提供的 PDF、Word、图片、截图、扫描件、文本文件或粘贴文字。宿主读取文字，自动识别图片和扫描页中的要求，核对数值与单位后整理为引擎配置，无须预先手写配置。未提供具体要求时按稿件语种使用内置预设，流程见[格式要求读取](references/format-requirements.md)。
-- **参考论文**（按参考排版时）：已排版的 `.docx`。宿主识别实际段落角色，工具提取所选段落及文字的直接格式和继承样式。
-- **材料用途**：规范文件中的文字要求与示例论文的外观分别处理；同一文件含文字、表格和图片时结合读取。PDF 或图片示例先识别页面，段落样式提取工具仅接受 DOCX。
-- **文献**（可选）：`.bib` 文献条目。没有则文末不生成文献表，可在导出后用文献管理器插入。
-- **场景信息**：中文还是英文，学位论文还是期刊投稿，目标期刊或学校名称。
+## Outputs
 
-## 产出
+- One `.docx`: equations as native Word objects; three-line tables, captions, page numbers, headers, table of contents and the bibliography produced from the requirements file.
+- A pre-export check that reports contract violations by line number with the fix, plus numeric-integrity and style reconciliation results after export.
+- Several layouts on request, all from the same manuscript.
+- Reference-based formatting also supplies the requirements and a role-coverage check, identifying reference samples and unresolved items. See the [reference-paper workflow](references/reference-layout.md).
 
-- 一个 `.docx`：公式为 Word 原生对象，三线表、题注、页码页眉、目录、文献表按格式要求生成。
-- 导出前的检查结果：不符合稿件契约的地方带行号与改法；导出后的数值完整性与样式对账结果。
-- 按需给出多个版式，同一份稿件共用一套内容。
-- 按参考排版时附格式要求文件和角色覆盖检查，说明每项格式的参考位置及未解决项，流程见[参考论文排版](references/reference-layout.md)。
+## Boundaries
 
-## 边界
+- No custom cover pages, merged cells, multi-column text or text-wrapped figures; complete those in Word after export.
+- Only equation cross-references are supported; figure and table numbers are typed into the caption.
+- TOC page numbers and chapter headers are Word fields; Word asks once whether to update them.
+- No PDF, HTML or LaTeX output; no slide decks or grant application forms.
+- Existing DOCX files are normalized to Markdown and exported again; compare content and objects before and after conversion. Native-object preservation is not guaranteed. Export checks do not establish complete reference extraction; actual pages need separate inspection.
 
-- 不做自定义封面、合并单元格、多栏排版、文字环绕图片；这些导出后在 Word 中补。
-- 只支持公式的交叉引用；图与表的编号写在题注里。
-- 目录页码与随章变化的页眉是 Word 域，打开时 Word 会询问是否更新。
-- 不做 PDF、HTML、LaTeX 输出；不做幻灯片与基金申请书。
-- 旧 DOCX 先转为 Markdown 再导出，需要核对转换前后的内容与对象；不保证原生对象保留。导出检查通过不代表参考格式已完整提取，实际页面另需查看。
+## Runtime and Dependencies
 
-## 运行和依赖
-
-导出引擎是 PyPI 上的 `md-to-word-docx`；技能内的参考样式提取脚本复用该包，读取实际段落。使用前先确认命令可用：
+The export engine is the PyPI package `md-to-word-docx`. The skill's reference-layout helper reuses that package to read actual paragraphs. Confirm the command is available before use:
 
 ```bash
 md-to-word --version
 ```
 
-没有输出就安装 `pip install md-to-word-docx` 后重新检查。完整词表、契约细则与能力边界在包内手册，`md-to-word --contract` 会打印它的绝对路径。
+If nothing is printed, run `pip install md-to-word-docx` and check again. The full vocabulary, contract details and limits are in the manual shipped inside the package; `md-to-word --contract` prints its absolute path.
 
-## 相关技能
+## Related Skills
 
-- `nature-writing`：起草论文初稿与章节论证（上游输入）
-- `nature-polishing`：英文润色与学术表达收束（上游输入）
-- `nature-citation`：检索并导出文献条目（RIS / ENW / Zotero RDF）
-- `nature-ref-verifier`：交叉核验参考文献元数据
-- `nature-paper2ppt`：把同一篇论文转成组会或答辩用的演示文稿
+- `nature-writing`: drafting the manuscript and its section-level argument (input to this one)
+- `nature-polishing`: language polishing and academic phrasing (input to this one)
+- `nature-citation`: searching for and exporting reference entries (RIS / ENW / Zotero RDF)
+- `nature-ref-verifier`: cross-checking reference metadata
+- `nature-paper2ppt`: turning the same paper into a presentation deck
 
-## 上游与许可
+## Upstream and Licence
 
-排版引擎与本文档来自开源项目 [md-to-word](https://github.com/ls-open/md-to-word)（MIT）。包内 CSL 引文样式来自 [Citation Style Language](https://github.com/citation-style-language/styles)，按 CC BY-SA 3.0 使用。
+The engine and this documentation come from the open-source project [md-to-word](https://github.com/ls-open/md-to-word) (MIT). Bundled CSL styles come from [Citation Style Language](https://github.com/citation-style-language/styles), under CC BY-SA 3.0.

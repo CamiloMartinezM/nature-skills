@@ -1,58 +1,56 @@
-# `nature-paper-xray` 技能
+# `nature-paper-xray` Skill
 
-[English](README_EN.md)
+`nature-paper-xray` reads one supplied paper closely enough to retell the authors' reasoning: where they got stuck, what they bet on, which design carries the result, what each formula looks like on concrete numbers, and how far the evidence actually reaches. It is not a summary, not a translation, and not a peer review.
 
-`nature-paper-xray` 把一篇给定论文读到能复述作者的推理：他当初卡在哪、押了什么、哪个设计是承重的、公式在一组具体数字上长什么样、证据到底够到哪儿。它不是摘要，不是翻译，也不是审稿。
+## What To Use It For
 
-## 适合用它做什么
+- Understand a paper well enough to present it at a group meeting, journal club, or defense.
+- Work out what a paper actually did and what gap it left, before building on it.
+- Get to grips with the formulas in a methods paper, including the shape and meaning of every symbol and a hand-computable example.
+- Read a paper with impressive-looking results and see its control conditions, ablations, and scope before deciding how much to trust it.
+- Prepare for reviewing or writing related work by pinning down the mechanism and the evidence boundary first.
 
-- 组会、读书会或答辩前，把一篇论文真正读懂并讲得出来。
-- 要在别人的工作上继续做，先弄清它到底做了什么、留下什么缺口。
-- 吃透一篇方法论文的公式，包括每个符号的形状含义和一个能手算的小例子。
-- 读一篇结果很漂亮的论文，先看清它的对照条件、消融和适用范围再决定信多少。
-- 审稿或写相关工作之前的准备：把论文的机制和证据边界先理清楚。
+## Typical Requests
 
-## 典型请求
+- "Read this paper closely for me — I want to know how the authors actually arrived at this design."
+- "What does each term in this formula mean? Give me an example I can work through myself."
+- "What does the first figure want me to believe, and does it hold up?"
+- "Is the baseline comparison fair? Were hyperparameters picked on the test set?"
+- "Which design choices carry the result, and which ones could be removed without changing the conclusion?"
 
-- “帮我精读这篇论文，我想知道作者当初是怎么想到这个设计的。”
-- “这个公式每一项是什么意思？给我一个能自己算一遍的例子。”
-- “这篇论文的第一张图想让我相信什么？站得住吗？”
-- “它的基线对比公平吗？有没有只在测试集上挑超参？”
-- “论文里哪些设计是承重的，哪些拿掉也不影响结论？”
+## What You Need To Provide
 
-## 你需要提供
+- The paper itself: a PDF, an arXiv identifier or link, a publisher HTML page, or pasted text.
+- The appendix and supplementary material if you have them — appendices carry the ablations and real search ranges the body leaves out.
+- Your purpose: understanding it, writing related work, reviewing it, or presenting it. This sets the depth.
+- Optional: the paper's official code repository. Code exposes normalization, warmup, and data filtering the paper never mentions, and the performance sometimes comes from exactly there.
 
-- 论文本体：PDF、arXiv 编号或链接、出版社 HTML 页，或者直接粘贴正文。
-- 附录和补充材料（有就一起给，附录里常有正文不放的消融和真实搜索范围）。
-- 你的目的：只是读懂、要写相关工作、要审稿、还是要在组会上讲——这决定详细程度。
-- 可选：论文的官方代码仓库。代码会暴露论文没写的归一化、预热、数据过滤，有时性能恰恰来自那里。
+## Outputs
 
-## 产出
+One Markdown long-read, in this order:
 
-一份 Markdown 长文，按这个顺序：
+1. What the paper actually claims, without its own promotional framing.
+2. The reconstructed research path: the failure, the bet, the evidence for the bet.
+3. The load-bearing judgment, component by component, with the evidence that supports it.
+4. Worked micro-examples for the key formulas.
+5. The evidence boundary: what the results do and do not establish.
+6. What a reader should carry away, and which questions remain open.
 
-1. 论文真正主张什么（撇开它自己的宣传措辞）。
-2. 还原出来的研究路径：卡在哪、押了什么、证据是什么。
-3. 承重判定：逐个组件说明拿掉会不会塌，以及支撑这个判断的证据。
-4. 关键公式的可算例子。
-5. 证据边界：结果建立了什么、没建立什么。
-6. 读完能带走什么、还有哪些问题开着。
+## Boundaries
 
-## 边界
+- **It reads, it does not judge.** It reports what the paper does and how far its evidence reaches. It does not score, rank, or assess acceptance readiness, novelty, or significance — that is `nature-reviewer`.
+- It does not extract reusable writing patterns or prose templates.
+- It does not translate papers or produce a bilingual reading edition.
+- It does not search the literature, verify citations, or supply references on the paper's behalf.
+- It does not draft manuscript prose. Hand the reading to `nature-writing` when positioning or writing related work.
+- Where the paper does not report something, it says so. It never substitutes a plausible number.
 
-- **只读不判。** 它报告论文做了什么、证据够到哪儿，不评分、不排名、不判录用成熟度或新颖性——那是 `nature-reviewer`。
-- 它不提炼写作范式，不产出可复用的行文模板。
-- 它不做全文翻译或中英对照阅读。
-- 它不检索文献、不核验引用、不替论文补引用。
-- 它不代写正文。要写相关工作或做定位时，把读出来的东西交给 `nature-writing`。
-- 论文没报告的事就写“论文没有报告”，不用常识补一个看着合理的数字。
+## Related Skills
 
-## 相关技能
-
-| 技能 | 分工 |
+| Skill | Division of labor |
 |------|------|
-| `nature-reviewer` | 从审稿人视角给出评审结论、分级意见和评分；本技能只提供输入 |
-| `nature-reader` | 全文翻译与中英对照阅读稿；本技能不翻译 |
-| `nature-writing` | 起草与重构手稿章节；本技能不写正文 |
-| `nature-academic-search` | 检索相关工作与文献；本技能不联网找文献 |
-| `nature-ref-verifier` | 核验引用是否存在、元数据是否正确 |
+| `nature-reviewer` | Produces the reviewer verdict, graded comments, and scores; this skill only supplies the input |
+| `nature-reader` | Full translation and bilingual reading editions; this skill does not translate |
+| `nature-writing` | Drafts and restructures manuscript sections; this skill does not write prose |
+| `nature-academic-search` | Searches for related work and literature; this skill does not go looking |
+| `nature-ref-verifier` | Checks whether citations exist and whether their metadata is correct |

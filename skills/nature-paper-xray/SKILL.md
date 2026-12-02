@@ -2,8 +2,9 @@
 name: nature-paper-xray
 description: >-
   Read one supplied paper closely enough to reconstruct how its authors actually got there, rather
-  than restating what the abstract claims. Use for 精读论文, 讲透这篇论文, 把这篇读懂, 作者为什么这么设计,
-  这个公式怎么推出来的, paper x-ray, and deep single-paper comprehension before building on,
+  than restating what the abstract claims. Use for close paper reading, explaining a paper thoroughly,
+  making sense of a paper, why the authors chose this design, how a formula was derived, paper x-ray,
+  and deep single-paper comprehension before building on,
   reviewing, presenting, or citing that paper. Recovers the real starting point and the bet the
   authors placed, separates load-bearing design from decoration, grounds each key formula in a
   worked micro-example with concrete numbers, and checks how far the evidence actually reaches,

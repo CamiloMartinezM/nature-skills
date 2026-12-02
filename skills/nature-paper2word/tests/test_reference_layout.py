@@ -36,13 +36,16 @@ class ReferenceLayoutTests(unittest.TestCase):
             draft = reference_layout.build_reference(
                 path, {"Body Text": {"paragraph": 0, "run": 0}}
             )
-        return next(line.split("：", 1)[1] for line in draft.splitlines()
-                    if line.startswith("正文："))
+        # The engine writes the requirements in Chinese: the role name for body text
+        # followed by a full-width colon, then the clauses.
+        return next(line.split("\uff1a", 1)[1] for line in draft.splitlines()
+                    if line.startswith("\u6b63\u6587\uff1a"))
 
     def assert_emphasis(self, bold, italic):
         clauses = self.extract_body().split()
-        self.assertIn("加粗" if bold else "不加粗", clauses)
-        self.assertIn("倾斜" if italic else "不倾斜", clauses)
+        # Chinese clauses: bold / not bold, italic / not italic.
+        self.assertIn("\u52a0\u7c97" if bold else "\u4e0d\u52a0\u7c97", clauses)
+        self.assertIn("\u503e\u659c" if italic else "\u4e0d\u503e\u659c", clauses)
 
     def test_parent_child_style_toggles(self):
         self.parent.font.bold = self.parent.font.italic = True
@@ -99,7 +102,8 @@ class ReferenceLayoutTests(unittest.TestCase):
         self.run.style = character
         self.run.font.size = Pt(10.5)
         clauses = self.extract_body().split()
-        for value in ["Arial", "10.5pt", "加粗", "不倾斜", "行距1.5倍", "段前2磅", "段后3磅"]:
+        # Chinese clauses: bold, not italic, line spacing 1.5x, 2 pt before, 3 pt after.
+        for value in ["Arial", "10.5pt", "\u52a0\u7c97", "\u4e0d\u503e\u659c", "\u884c\u8ddd1.5\u500d", "\u6bb5\u524d2\u78c5", "\u6bb5\u540e3\u78c5"]:
             self.assertIn(value, clauses)
 
 

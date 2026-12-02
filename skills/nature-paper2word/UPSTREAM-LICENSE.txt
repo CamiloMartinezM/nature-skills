@@ -1,4 +1,4 @@
-The skill documentation in this directory (SKILL.md, README.md, README_EN.md) is
+The skill documentation in this directory (SKILL.md, README.md) is
 derived from md-to-word (https://github.com/ls-open/md-to-word), which is
 distributed under the MIT License reproduced below. The engine itself is
 installed from PyPI rather than vendored here.

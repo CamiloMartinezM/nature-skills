@@ -157,17 +157,19 @@ def build_reference(source, mapping):
     lines, additions, doubts = draft.splitlines(), [], []
     for role, pi, ri, _, _, clauses, notes in selected:
         aliases = {name for name, word in STYLE_MAP.items() if word == STYLE_MAP[role]}
+        # The requirements file separates a role name from its clauses with a
+        # full-width colon (U+FF1A), written as an escape.
         lines = [line for line in lines
-                 if line.split("：", 1)[0] not in aliases
-                 and not any(line.startswith(f"# {name}：") for name in aliases)]
-        additions += [f"# {role} 来源: {source.name}; paragraph={pi}; run={ri}",
-                      f"{role}：" + " ".join(clauses)]
-        doubts += [f"# {role}：{note}" for note in notes]
+                 if line.split("\uff1a", 1)[0] not in aliases
+                 and not any(line.startswith(f"# {name}\uff1a") for name in aliases)]
+        additions += [f"# {role} source: {source.name}; paragraph={pi}; run={ri}",
+                      f"{role}\uff1a" + " ".join(clauses)]
+        doubts += [f"# {role}\uff1a{note}" for note in notes]
     # Mapped rules precede the remaining engine-generated review notes.
     split = next((i for i, line in enumerate(lines) if line.startswith("# ──")), len(lines))
     lines[split:split] = additions + [""]
     if doubts:
-        lines += ["", "# ── 映射样本需确认 ──"] + doubts
+        lines += ["", "# ── Mapped samples to confirm ──"] + doubts
     return "\n".join(lines) + "\n"
 
 

@@ -1,6 +1,6 @@
 ---
 name: nature-paper2word
-description: "Compile an academic Markdown manuscript into a journal- or school-compliant Word (.docx): declared typography, native OMML equations, three-line tables, cross-references, per-section page numbers, CSL bibliographies (GB/T 7714, APA, Nature, IEEE), and pre/post-export quality gates. 把学术论文的 Markdown 稿件导出为符合期刊或学位论文规范的 Word：摘要、公式编号、三线表、题注、交叉引用、目录域、参考文献。Use when the user wants a submission-ready .docx — 论文转 Word、学位论文排版、期刊投稿排版、prepare submission docx — or a readable copy of a manuscript. Not for PDF, HTML or LaTeX output, and not for slide decks or grant forms. Also use for reference-paper reformatting and format requirements supplied as PDF, Word, images or pasted text, with automatic image-text recognition. 参考论文样式提取、按参考文档重排版、期刊排版要求、图片与扫描件识别。"
+description: "Compile an academic Markdown manuscript into a journal- or school-compliant Word (.docx): declared typography, native OMML equations, three-line tables, cross-references, per-section page numbers, CSL bibliographies (GB/T 7714, APA, Nature, IEEE), and pre/post-export quality gates. Export an academic paper's Markdown manuscript to Word that complies with journal or thesis conventions: abstract, equation numbering, three-line tables, captions, cross-references, TOC fields, references. Use when the user wants a submission-ready .docx — paper-to-Word conversion, thesis typesetting, journal submission typesetting, prepare submission docx — or a readable copy of a manuscript. Not for PDF, HTML or LaTeX output, and not for slide decks or grant forms. Also use for reference-paper reformatting and format requirements supplied as PDF, Word, images or pasted text, with automatic image-text recognition. Reference-paper style extraction, reformatting to match a reference document, journal formatting requirements, image and scanned-document recognition."
 license: MIT
 ---
 
@@ -73,20 +73,20 @@ objects are reconstructed by export; check their content rather than assuming na
 - **YAML holds only position-independent configuration**: `bibliography:`, `csl:`, `crossref:`,
   `link-citations:`.
 - **Equations**: `$$...$$ {#eq-name}` on its own line, referenced as `@eq-name`. Chinese manuscripts
-  get 「式/图/表」 prefixes and （1）numbering, English ones get Equation/Figure/Table and (1). Add
+  get the Chinese-language equation/figure/table prefixes and full-width-parenthesis numbering, English ones get Equation/Figure/Table and (1). Add
   `crossref: chapters: true` for per-chapter numbering. `\tag{}` is blocked.
 - **Citations**: `[@key]` parenthetical, `@key` narrative, from `bibliography:` + `csl:`. A `.bib` is
   mandatory once the manuscript cites: handwritten reference lists are not supported, and `[@key]`
   without `bibliography:` would be printed literally.
 - **Figures and tables**: `![](path/img.png){width=13cm}` with the caption in its own
-  `%% Image Caption` / `%% 图片题注` paragraph; table caption above, note below. Do not put
+  `%% Image Caption` paragraph (or its Chinese-language style name); table caption above, note below. Do not put
   `{#fig-...}` labels on images. Column widths follow the separator row's dash lengths.
 - **Block markers** (three, each on its own line with blank lines around): `{{< pagebreak >}}`,
-  `{{< toc >}}`, `{{< section page_number=lowerRoman start=1 >}}` (Chinese parameters `页码=` `起始=`
-  also work). The section marker closes *the section above it*; never add a page break next to it.
+  `{{< toc >}}`, `{{< section page_number=lowerRoman start=1 >}}` (the Chinese-language
+  names for the page-number and start parameters also work). The section marker closes *the section above it*; never add a page break next to it.
 - **Unsupported Markdown is blocked with a replacement**, never printed literally: HTML tags, `---`
   rules, `====` headings, definition lists, `- [ ]` boxes, tables without outer pipes, nested block
-  quotes, full-width `％％`, four-space code blocks, a second paragraph inside a
+  quotes, `%%` typed with full-width percent signs (U+FF05), four-space code blocks, a second paragraph inside a
   list item, `==highlight==`, `[text]{.class}` (except `.underline`), `\(...\)` inline math, and a
   percentage image width (`{width=60%}` — write an absolute length).
 
