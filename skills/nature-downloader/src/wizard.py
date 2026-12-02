@@ -262,7 +262,8 @@ class Wizard:
     def handle_step2b(self, user_input: str) -> dict[str, Any]:
         """Handle the CARSI entry URL input."""
         url = user_input.strip()
-        if url in ("skip", ""):
+        # the escape is the Chinese answer for "skip", still accepted
+        if url in ("\u8df3\u8fc7", "skip", ""):
             self.data["carsi_entry"] = ""
             self.state = "step3"
             return {
@@ -339,7 +340,8 @@ class Wizard:
     # ===== Step 4: database multi-select =====
     def handle_step4(self, user_input: str) -> dict[str, Any]:
         """Handle the database selection."""
-        if user_input.strip().lower() in ("confirm", "1", "ok", "yes"):
+        # the escapes are the Chinese answers for "confirm" and "fine", still accepted
+        if user_input.strip().lower() in ("\u786e\u8ba4", "confirm", "1", "ok", "yes", "\u597d"):
             # confirmation path for a matched preset
             if not self.data.get("libraries"):
                 return {"next": "retry", "prompt": "Enter the database names:"}
@@ -366,7 +368,8 @@ class Wizard:
     def handle_step5(self, user_input: str) -> dict[str, Any]:
         """Handle the EZproxy address input."""
         url = user_input.strip()
-        if url in ("skip", ""):
+        # the escape is the Chinese answer for "skip", still accepted
+        if url in ("\u8df3\u8fc7", "skip", ""):
             self.data["ezproxy_url"] = None
             self.state = "step4"
             return {
@@ -441,7 +444,8 @@ class Wizard:
     def handle_step7(self, user_input: str) -> dict[str, Any]:
         """Handle the final save confirmation."""
         choice = user_input.strip()
-        if choice.lower() in ("2", "reconfigure", "redo"):
+        # the escapes are the Chinese answers for "reconfigure" and "redo", still accepted
+        if choice.lower() in ("2", "\u91cd\u65b0\u914d\u7f6e", "\u91cd\u65b0", "reconfigure", "redo"):
             delete_config()
             self.__init__()
             return {"next": "step1", "prompt": self.start()}

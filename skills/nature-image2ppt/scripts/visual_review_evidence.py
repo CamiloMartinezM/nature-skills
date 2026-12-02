@@ -28,6 +28,11 @@ GENERIC_OBSERVATIONS = {
     "reviewed",
     "checked",
     "fine",
+    # Chinese: "no problem", "looks good", "passed", "checked"
+    "\u6ca1\u95ee\u9898",
+    "\u770b\u8d77\u6765\u4e0d\u9519",
+    "\u901a\u8fc7",
+    "\u5df2\u68c0\u67e5",
     "no problem",
     "no issues",
     "looks right",

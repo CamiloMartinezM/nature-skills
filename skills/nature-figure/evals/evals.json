@@ -219,7 +219,7 @@
     },
     {
       "id": "trigger-publication-figure-chinese",
-      "prompt": "Make a grouped violin plot from my experimental data for a paper; I need an editable PDF and a 600 dpi TIFF.",
+      "prompt": "\u7528\u6211\u7684\u5b9e\u9a8c\u6570\u636e\u505a\u4e00\u5f20\u8bba\u6587\u7528\u7684\u5206\u7ec4\u5c0f\u63d0\u7434\u56fe\uff0c\u8981\u6c42\u53ef\u7f16\u8f91 PDF \u548c 600 dpi TIFF\u3002",
       "expected_output": "The nature-figure skill should trigger, establish or reuse the Python/R backend preference, define the figure contract, preserve all requested data, and produce the selected-backend plotting and QA workflow.",
       "assertions": [
         {

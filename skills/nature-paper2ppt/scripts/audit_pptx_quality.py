@@ -36,6 +36,21 @@ NS = {
 }
 
 AI_PATTERNS = [
+    # Chinese template phrases (decks can be Chinese): "one-sentence summary", "most valuable
+    # future direction", "not ... but ...", "not only ... but also ...", "it is worth noting
+    # that", "overall", "in a sense", "provides a new perspective", "of great significance",
+    # "can be further explored in the future".
+    ("\u4e00\u53e5\u8bdd\u603b\u7ed3", re.compile(r"\u4e00\u53e5\u8bdd\u603b\u7ed3")),
+    ("\u6700\u6709\u4ef7\u503c\u7684\u540e\u7eed\u65b9\u5411", re.compile(r"\u6700\u6709\u4ef7\u503c\u7684\u540e\u7eed\u65b9\u5411")),
+    ("\u4e0d\u662f\u2026\u2026\u800c\u662f\u2026\u2026", re.compile(r"\u4e0d\u662f.{0,18}\u800c\u662f")),
+    ("\u4e0d\u53ea\u662f\u2026\u2026\u66f4\u662f\u2026\u2026", re.compile(r"\u4e0d\u53ea\u662f.{0,18}\u66f4\u662f")),
+    ("\u503c\u5f97\u6ce8\u610f\u7684\u662f", re.compile(r"\u503c\u5f97\u6ce8\u610f\u7684\u662f")),
+    ("\u603b\u7684\u6765\u8bf4", re.compile(r"\u603b\u7684\u6765\u8bf4")),
+    ("\u4ece\u67d0\u79cd\u610f\u4e49\u4e0a", re.compile(r"\u4ece\u67d0\u79cd\u610f\u4e49\u4e0a")),
+    ("\u63d0\u4f9b\u4e86\u65b0\u7684\u89c6\u89d2", re.compile(r"\u63d0\u4f9b.{0,8}\u65b0\u7684\u89c6\u89d2")),
+    ("\u5177\u6709\u91cd\u8981\u610f\u4e49", re.compile(r"\u5177\u6709\u91cd\u8981\u610f\u4e49")),
+    ("\u672a\u6765\u53ef\u4ee5\u8fdb\u4e00\u6b65\u63a2\u7d22", re.compile(r"\u672a\u6765\u53ef\u4ee5\u8fdb\u4e00\u6b65\u63a2\u7d22")),
+    # English template phrases
     ("In summary", re.compile(r"\bIn summary\b", re.IGNORECASE)),
     ("Most valuable future direction", re.compile(r"\bMost valuable future direction\b", re.IGNORECASE)),
     ("Not just X, but Y", re.compile(r"\bNot just .* but also\b", re.IGNORECASE)),

@@ -83,8 +83,12 @@ def validate_carsi_entry(url: str, timeout: float = 8.0) -> tuple[bool, str]:
             if status >= 400:
                 return False, f"CARSI entry returned HTTP {status}"
 
-            # content marker check
-            keywords = ["carsi", "shibboleth", "idp", "sso", "login", "sign in", "single sign"]
+            # content marker check; the escapes are the Chinese words for "log in" and
+            # "unified identity" that CARSI login pages show
+            keywords = [
+                "carsi", "shibboleth", "idp", "sso", "login", "\u767b\u5f55", "\u7edf\u4e00\u8eab\u4efd",
+                "sign in", "single sign",
+            ]
             matched = [k for k in keywords if k in body]
             if matched:
                 return True, f"CARSI entry reachable; markers found: {', '.join(matched[:3])}"
@@ -129,7 +133,8 @@ def validate_ezproxy_url(url: str, timeout: float = 8.0) -> tuple[bool, str]:
             if status >= 400:
                 return False, f"EZproxy returned HTTP {status}"
 
-            if "password" in body:
+            # the escape is the Chinese word for "password"
+            if "password" in body or "\u5bc6\u7801" in body:
                 return True, "EZproxy login page reachable; password input detected"
 
             return True, f"EZproxy page reachable (HTTP {status}), but no login form detected"
