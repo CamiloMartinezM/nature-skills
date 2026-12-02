@@ -56,4 +56,4 @@ See [SKILL.md](SKILL.md) for execution rules and the [shared prompt](references/
 ## Related Skills
 
 - [nature-reader](../nature-reader/README.md): for full-paper Markdown, bilingual comparison, and source anchors.
-- [nature-paper2ppt](../nature-paper2ppt/README.md): for Chinese paper-presentation PPTX decks.
+- [nature-paper2ppt](../nature-paper2ppt/README.md): for paper-presentation PPTX decks.

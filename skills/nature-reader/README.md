@@ -41,5 +41,5 @@
 ## Related Skills
 
 - `nature-downloader`: legally obtain PDF or HTML full text first.
-- `nature-paper2ppt`: turn reading materials into Chinese presentation slides.
+- `nature-paper2ppt`: turn reading materials into presentation slides.
 - `nature-citation`: extract claims that need citation support.

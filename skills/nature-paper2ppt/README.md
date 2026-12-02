@@ -1,10 +1,10 @@
 # `nature-paper2ppt` Skill
 
-`nature-paper2ppt` converts scientific papers, preprints, PDFs, figure legends, or reading notes into Chinese PowerPoint decks for group meetings, journal clubs, paper sharing, and pre-defense preparation.
+`nature-paper2ppt` converts scientific papers, preprints, PDFs, figure legends, or reading notes into PowerPoint decks for group meetings, journal clubs, paper sharing, and pre-defense preparation.
 
 ## What To Use It For
 
-- Reorganize a paper into a 10-16 slide Chinese presentation instead of copying the article structure.
+- Reorganize a paper into a 10-16 slide presentation instead of copying the article structure.
 - Extract the research question, key claims, core evidence, limitations, and reusable value.
 - Select figures and tables that support the narrative, cropping or splitting dense plates when needed.
 - Generate editable `.pptx`, speaker notes, and lightweight QA reports.
@@ -12,7 +12,7 @@
 
 ## Typical Requests
 
-- "Turn this Nature Communications paper into a 12-slide Chinese group-meeting PPT."
+- "Turn this Nature Communications paper into a 12-slide group-meeting PPT."
 - "Use the abstract and figure legends to make a first paper-presentation draft; keep it concise."
 - "Make this machine-learning paper into a deck with clear method, results, and limitations."
 
