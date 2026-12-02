@@ -12,7 +12,7 @@ Use this reference to design a review or survey paper from a research topic. It 
 - [Phase 6: Section contracts](#phase-6-section-contracts)
 - [Phase 7: Default structure](#phase-7-default-structure)
 - [Phase 8: Figure strategy](#phase-8-figure-strategy)
-- [Phase 9: Chinese review style](#phase-9-chinese-review-style)
+- [Phase 9: Review writing style](#phase-9-review-writing-style)
 - [Phase 10: Table-as-figure substitution](#phase-10-table-as-figure-substitution)
 - [Pitfalls](#pitfalls)
 
