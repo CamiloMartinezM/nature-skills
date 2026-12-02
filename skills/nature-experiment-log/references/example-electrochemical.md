@@ -68,5 +68,5 @@ None.
 Raw image and audio records are archived at:
 `raw/experiments/2026.06.15_A1_Electrochemical_Window_Test_OX-E-260615-001/`
 
-- `Images/IMG_6151.jpg` — Three-electrode test setup layout
-- `Images/IMG_6152.jpg` — CV curve screenshot
+- `images/IMG_6151.jpg` — Three-electrode test setup layout
+- `images/IMG_6152.jpg` — CV curve screenshot

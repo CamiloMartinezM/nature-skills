@@ -51,7 +51,7 @@ All papers, identifiers, dates, and numerical results in this example are synthe
 ━━━━━━━━━━━━━━━━━━━━
 
 🏅 #1 | Electrochemical monitoring of impurity X in compound A-B-C system via advanced voltammetry
-Electrochimica Acta, 2026 | Zhang, Li, Wang et al. | CAS Institute | ⭐ 9.2/10 | Tier: A_core-mainline
+Electrochimica Acta, 2026 | Zhang, Li, Wang et al. | CAS Institute | ⭐ 9.2/10 | Tier: A_Core_Thread
 DOI: <DOI> | arXiv: <ARXIV_ID>
 
 💡 One line: First application of method X to system Y for impurity quantification; detection limit improved ~5x over prior art.

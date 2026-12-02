@@ -8,12 +8,12 @@
 
 | Dimension | Score | Notes |
 |---|---:|---|
-| Research Question Clarity |  |  |
+| Research-Question Clarity |  |  |
 | Scientific Tension |  |  |
 | Evidence Alignment |  |  |
-| Logical Chain |  |  |
+| Logic Chain |  |  |
 | Method Feasibility |  |  |
-| Innovation |  |  |
+| Novelty |  |  |
 | Risk Boundaries |  |  |
 | Language Quality |  |  |
 

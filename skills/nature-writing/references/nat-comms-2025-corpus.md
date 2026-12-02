@@ -89,7 +89,7 @@ Pattern markers: gap *"However, DE can be inefficient when mutations exhibit …
 ## 8. Key Drafting Takeaways
 
 - Maintain a rigorous information chain: `observation (present tense) → however/remains/unclear → here we show X → hard quantitative result → significance`.
-- Match title structure to genre: noun phrases for method papers, declarative statements for empirical advances, `System: Function` for tools, or questions for perspectives; **avoid putting numbers or overbroad conclusions in titles**.
+- Match title structure to genre: noun phrases for method papers, declarative statements for empirical advances, `System: Function` for tools, or questions for perspectives; **keep numbers and conclusions out of titles**.
 - Use explicit signal words for gaps (however/unfortunately/remains a challenge/underexplored); quantify scarcity with exact numbers where possible.
 - Ensure contribution statements explicitly state the rationale for choosing the specific system or problem.
-- Limit hedging words (may/suggest/likely) to interpretation and implication sentences. Avoid overusing subjective intensifiers like `significantly` without statistical rigor; prefer objective descriptors like `notably`, `substantially`, or `considerably`.
+- Limit hedging words (may/suggest/likely) to interpretation and implication sentences. Avoid overusing subjective intensifiers like `significantly` (0 occurrences in this corpus) without statistical rigor; prefer objective descriptors like `notably`, `substantially`, or `considerably`.

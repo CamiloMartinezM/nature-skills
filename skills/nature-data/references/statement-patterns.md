@@ -155,7 +155,7 @@ This work is theoretical and does not generate or analyse empirical datasets.
 | Weak wording | Why it fails | Stronger move |
 |---|---|---|
 | Data are available upon request. | No reason, route, eligibility, or durability. | Add restriction reason, responsible access body, conditions, and metadata. |
-| Data are available from the corresponding author on reasonable request. | Often too vague and informal; not durable or specific enough. | Use an institutional/repository access route and define review conditions. |
+| Data are available from the corresponding author on reasonable request. | Often a literal translation of the stock Chinese phrase for "available from the corresponding author on reasonable request"; not durable or specific enough. | Use an institutional/repository access route and define review conditions. |
 | Data will be uploaded after acceptance. | No current repository or durable identifier. | Deposit before submission or provide a private reviewer link. |
 | All data are in the manuscript. | Often false for figures/statistics. | Name exact source data, supplementary files, and omitted raw data. |
 | Data are proprietary. | Does not say who controls access. | Name owner/provider and access route. |

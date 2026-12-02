@@ -4,12 +4,12 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 
 ## Contents
 
-- [Dimensions 1-4: Problem, tension, evidence, and logic](#1-problem-clarity--does-the-text-clearly-state-the-problem)
+- [Dimensions 1-4: Problem, tension, evidence, and logic](#1-research-question-clarity--does-the-text-clearly-state-the-problem)
 - [Dimensions 5-8: Feasibility, novelty, risk, and language](#5-method-feasibility--concrete-enough-to-reproduce-or-challenge)
 - [Scoring procedure](#scoring-procedure)
 - [Thresholds](#thresholds)
 
-## 1. Problem clarity — Does the text clearly state the problem?
+## 1. Research-question clarity — Does the text clearly state the problem?
 
 | Score | Anchor |
 |---|---|
@@ -29,7 +29,7 @@ Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in m
 | 7 | Gap clearly stated with partial motivation; the consequence of filling the gap is implied but not explicit. |
 | 9 | Gap is a genuine contradiction or engineering constraint (e.g., improving one target property invalidates the established control route). Reader can see why the tension matters. |
 
-## 3. Evidence match — Claims backed, hypotheses flagged
+## 3. Evidence alignment — Claims backed, hypotheses flagged
 
 | Score | Anchor |
 |---|---|

@@ -8,7 +8,7 @@
 - [Stage 4: Architecture design](#stage-4-architecture-design)
 - [Stage 5: Figure planning](#stage-5-figure-planning)
 - [Stage 6: BibTeX export](#stage-6-bibtex-export)
-- [Appendix: worked example data](#appendix-worked-example-data)
+- [Appendix: worked example data from a nitrate oxide-film review](#appendix-worked-example-data-from-a-nitrate-oxide-film-review)
 
 The complete review-writing flow from an empty library to submission, for the literature
 consolidation stage once the topic direction is settled. It complements the daily automated
@@ -18,7 +18,7 @@ pipeline: the pipeline handles ongoing discovery, this file handles concentrated
 
 ### 1.1 Extract from the vault
 
-- Search topic keywords with `gbrain_query`.
+- Search topic keywords with `gbrain_query` (once in English, once in Chinese).
 - Search the broadest keyword with `gbrain_search` (for example `corrosion`) to catch strays.
 - Read the core pages closely (a draft review chapter, say) and extract the citation list.
 
@@ -47,10 +47,10 @@ Common gap types:
 
 ### 2.2 Targeted search
 
-- Run `web_search` across different keyword combinations.
+- Run `web_search` once in English and once in Chinese, covering different keyword combinations.
 - Follow the citation chains of key papers (who cited the foundational work in the field?).
-- Papers in regional or non-English journals often add real information about domestic
-  collaborators.
+- CNKI and Chinese-journal papers from Chinese groups add a lot of information for domestic
+  (Chinese) collaborators.
 
 ### 2.3 Extract and screen
 
@@ -68,7 +68,7 @@ For a version a collaborator will review, apply audience-relevance filtering:
 | Areas the reader knows well | Cut what they already know; keep only what is genuinely new |
 | Areas the reader is unfamiliar with | Keep the quantitative-data papers in that direction — that is the information gain |
 | Too far from the mainline | Cut pure methodology, coating, inhibitor, and carbon-steel papers |
-| Low information gain | Cut papers in a language the reader cannot read |
+| Low information gain | Cut Chinese-language journal papers (for international collaborators) |
 | Keep the reader's own group's work | Keep relevant papers from the same institution (for a given author, keep their institution's series) |
 
 A typical cut ratio: 90 papers down to 50.
@@ -128,7 +128,7 @@ the most recent breakthroughs.
 - Group entries with `%` comment lines.
 - The user drags it into Zotero and tags everything in one pass.
 
-## Appendix: worked example data
+## Appendix: worked example data from a nitrate oxide-film review
 
 Based on a session summary from 2026-06-23. These are that review's concrete parameters,
 given for reference:
@@ -137,5 +137,5 @@ given for reference:
 - Total references: 90 → 50 (audience-trimmed version)
 - Type A figures: 8 (fig1–fig8, see `outputs/figures/`)
 - Type B figures needed: 3–4 (SEM cross-section / quantitative curve / Au tracer)
-- Length: ~30,000 words → ~36–40 typeset pages
-- Candidate target journals: regional corrosion-protection and energy-storage journals
+- Length: ~30,000 Chinese characters → ~36–40 typeset pages
+- Candidate target journals: *Journal of Chinese Society for Corrosion and Protection*, *Energy Storage Science and Technology*

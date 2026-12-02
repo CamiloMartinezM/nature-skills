@@ -75,6 +75,6 @@ None.
 Raw image and audio records are archived at:
 `raw/experiments/2026.05.29_Q1_Corrosion_Verification_316L_CL-M-260529-001/`
 
-- `Images/IMG_5291.jpg` — Pre-corrosion sample surface
-- `Images/IMG_5292.jpg` — Post-corrosion sample surface
-- `Images/IMG_5293.jpg` — Crucible interior after salt cooling
+- `images/IMG_5291.jpg` — Pre-corrosion sample surface
+- `images/IMG_5292.jpg` — Post-corrosion sample surface
+- `images/IMG_5293.jpg` — Crucible interior after salt cooling

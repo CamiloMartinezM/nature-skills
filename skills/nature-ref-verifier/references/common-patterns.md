@@ -28,10 +28,10 @@ When exporting from databases or manually compiling, non-first authors may mista
 
 **Detection Method:** Verify against the author order on the official journal publication page.
 
-### 2.3 Author Name Typo / Character Confusion
+### 2.3 Look-Alike Characters in Chinese Author Names
 
-- Visually similar letters or characters may be miswritten during manual data entry
-- Verify against the publisher's official record
+- Visually similar Chinese characters in author names are easily miswritten (for example the characters romanized as ting/yan, jian/jian, or hao/hao)
+- Verify against the official CNKI/Wanfang record
 
 ### 2.4 Spanish / Portuguese Dual Surnames
 
@@ -40,7 +40,7 @@ Dual surnames (paternal + maternal) have multiple acceptable abbreviation styles
 
 ### 2.5 "et al." vs. Full Author List
 
-Using "et al." in citations is acceptable where formatting guidelines permit. If listing all authors (recommended for 3–5 authors), ensure the order matches the original publication exactly.
+In Chinese-language citations, the Chinese equivalent of "et al." is acceptable. If listing all authors (recommended for 3–5 authors), ensure the order matches the original publication exactly.
 
 ## 3. Page Number Errors
 
@@ -64,9 +64,9 @@ The DOI format is valid but points to a completely different paper—typically d
 
 For IEEE papers published before 2000, CrossRef queries often return 404, but they are searchable on IEEE Xplore. **Do not mark these as errors**.
 
-### 4.3 Regional DOIs Missing in CrossRef
+### 4.3 Chinese DOIs Missing in CrossRef
 
-Certain regional journals register DOIs in local or national systems rather than CrossRef, so CrossRef API queries return empty. Verify via the journal's official database or web search.
+Chinese journals register their DOIs in the CNKI system rather than CrossRef, so CrossRef API queries always return empty. Verify via CNKI/Wanfang.
 
 ### 4.4 Multiple DOIs for the Same Paper
 
@@ -81,9 +81,9 @@ Preprint, official publication, and OA versions may have different DOIs. Priorit
 ## 6. Theses and Dissertations
 
 - Many theses published before the 2000s are not digitized
-- Standard thesis citation format: `Author. Title [D]. Institution, Year.`
+- Citation format for Chinese master's theses: `Author. Title[D]. University, Year.`
 - Page numbers may be omitted
-- Specialized thesis databases often provide better coverage than general search engines
+- Wanfang's thesis coverage is usually higher than CNKI's
 
 ## 7. Product Manuals / Technical Reports
 

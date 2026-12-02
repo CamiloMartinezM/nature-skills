@@ -351,7 +351,7 @@ substring classification. In legacy manifests:
 
 - An item whose description names a foreground object (icon, photo, logo, screenshot, badge, ...) must state its separation method in its text — include a term like "asset-sheet separated" or "image edit" — unless the text marks it as background, formula, or native structure. Matching is substring-level, so words like "benchmark" or "trademark" also trigger the foreground check ("mark"); give native structural items an explicit "native structural" marker in their description to exempt them.
 - Terms naming forbidden fallbacks — "crop", "approximation", "fallback", "emoji", and similar — fail validation wherever they appear in these texts, even inside negations such as "no crop". Describe what was done ("asset-sheet separated from source"), not what was avoided.
-- Every vocabulary above also carries the equivalent CJK terms, so decks whose manifests are described in Chinese are classified the same way. Write manifest prose in English; the CJK synonyms exist only so source decks in other languages still validate.
+- Each vocabulary above also includes the equivalent Chinese terms (for example the Chinese words for icon, photo, separated, structural, crop, approximation, and fallback), so manifests described in Chinese are classified the same way.
 
 `roundRect` shapes must record `source_corner_radius_px`; they may also record `corner_reason`. If the source is a straight-corner rectangle, use `rect`.
 

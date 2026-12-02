@@ -1,6 +1,20 @@
 # `nature-downloader` Skill
 
-`nature-downloader` obtains paper full text, PDFs, HTML/XML full text, or auditable download status through publisher APIs, lawful open-access routes, CNKI, or the user's own institution-authorized access.
+<p align="center">
+  <img src="assets/banner.jpg" alt="nature-downloader — lawful OA, publisher-API, and institution-authorized full-text downloads" width="100%">
+</p>
+
+`nature-downloader` obtains paper full text, PDFs, HTML/XML full text, or auditable download status through publisher APIs, lawful open-access routes, CNKI, or the user's own institution-authorized access. It picks the lawful route from the paper's language, its publisher, and the available credentials:
+
+```text
+Confirm whether to download SI
+→ Chinese-language papers: CNKI institutional access only
+→ English-language papers
+   ├─ Elsevier / Springer Nature / IEEE with a usable key
+   │  ├─ Publisher API succeeds: done, no OA determination required
+   │  └─ API fails: PMC → Unpaywall → publisher OA / lawful repositories
+   └─ Other publishers: check OA first; when OA is unavailable, use institution-authorized Web Access
+```
 
 ## Workflow
 
@@ -54,13 +68,15 @@ python3 scripts/configure_credentials.py validate elsevier
 python3 scripts/configure_credentials.py delete elsevier
 ```
 
-When the user has already provided a publisher API key in the conversation, the agent should save it through standard input without echoing it in commands, replies, or manifests:
+When the user has already provided a publisher API key in the conversation, the agent should save it through standard input, without asking the user to regenerate it and without echoing it in commands, replies, or manifests:
 
 ```bash
 python3 scripts/configure_credentials.py set elsevier --stdin
 ```
 
-Otherwise prefer local hidden input. Institutional passwords, OTP codes, cookies, and session tokens are not handled by this rule. Secrets are stored in `~/.config/lit-dl/credentials.json` with owner-only permissions and are displayed only by their last four characters.
+Otherwise prefer local hidden input. Institutional passwords, OTP codes, cookies, and session tokens are not handled by this rule.
+
+When Elsevier issues an institutional token, also pass `--insttoken` or `--authtoken`. An ordinary IEEE Metadata API key does not grant paid full-text access; configure the IEEE-issued endpoint template only after obtaining the Full-Text Access API product. Secrets are stored in `~/.config/lit-dl/credentials.json` with file permissions `0600` and are displayed only by their last four characters.
 
 Unpaywall needs a compliant contact email:
 
@@ -122,6 +138,8 @@ node scripts/batch_download.mjs \
 
 Use `--language zh|en` or `--route cnki|open_access|elsevier|springer_nature|ieee|web_access` to override ambiguous metadata. A `--source-url` pointing to CNKI forces the Chinese CNKI route.
 
+CNKI downloads prefer PDF and accept CAJ by default; add `--cnki-format pdf` to accept PDF only. Add `--cnki-url URL` when the institution provides a dedicated CNKI entry point.
+
 ## API Failure and Web Access Fallback
 
 When Elsevier, Springer Nature, or IEEE APIs return no entitlement or no full text, the downloader tries PMC, Unpaywall, publisher OA, and lawful repositories first. Only when API and OA routes fail does it return `api_fallback_confirmation_required`; after confirmation, rerun with the publisher-specific choice:
@@ -132,6 +150,8 @@ When Elsevier, Springer Nature, or IEEE APIs return no entitlement or no full te
 ```
 
 For the whole batch, use `--api-fallback-web` or `--no-api-fallback-web`. Web Access reuses the user's logged-in Chrome institutional session; login, QR approval, OTP, and complex verification remain user actions.
+
+If OA checks such as PMC or Unpaywall cannot confirm the article's status, the manifest records the OA assessment as `unknown` rather than mislabelling the paper as non-OA; institutional Web Access can still be used afterwards to find authorized full text.
 
 ## Typical Requests
 
@@ -148,9 +168,27 @@ For the whole batch, use `--api-fallback-web` or `--no-api-fallback-web`. Web Ac
 
 ## Outputs
 
-- Local PDF, HTML, or text file.
-- Access path, OA/API fallback history, save path, integrity hash, and failure reason for each paper in `manifest.json`.
+- Local PDF, HTML, or text file, or a native CNKI full-text file.
+- Access path, OA/API fallback history, save path, integrity hash, SI choice, and failure reason for each paper in `manifest.json`.
 - Reusable school-entry configuration, usually at `~/.config/lit-dl/school.json`.
+
+```text
+literature-downloads/
+  PDFs/
+  FullText/
+  CNKI/
+  SupportingInformation/
+  manifest.json
+```
+
+`manifest.json` records the canonical DOI, language, publisher, route, OA evidence, access mode, main-text format, MIME type, size, SHA-256, SI choice, and failure reason, and recursively strips secret fields such as API keys, tokens, and cookies.
+
+Successful main-text formats include:
+
+- PDF: `downloaded` / `open_access_downloaded`
+- CNKI CAJ, Springer JATS/XML: `native_fulltext_downloaded`
+- Readable HTML full text: `full_text_html_available`
+- Main text plus SI: `downloaded_with_si`
 
 ## Runtime and Dependencies
 
@@ -170,3 +208,12 @@ For the whole batch, use `--api-fallback-web` or `--no-api-fallback-web`. Web Ac
 
 - `nature-reader`: turn obtained PDF/HTML into a full-paper reader.
 - `nature-academic-search`: find target papers from title, DOI, or topic.
+
+## Verification
+
+```bash
+python3 -m unittest discover -s tests/python
+node --test tests/unit/*.test.mjs
+node --check scripts/batch_download.mjs
+node --check scripts/browser_pdf_downloader.mjs
+```

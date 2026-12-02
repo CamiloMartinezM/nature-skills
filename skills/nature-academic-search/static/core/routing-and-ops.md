@@ -13,7 +13,7 @@ Quick guide:
 | Preprints / CS / physics | arXiv | bioRxiv / medRxiv | — |
 | Exhaustive review | PubMed + CrossRef + arXiv | Semantic Scholar + bioRxiv/medRxiv | WoS / Scopus |
 | Citation count sensitive | Semantic Scholar | CrossRef | — |
-| Regional literature | — | — | Local repositories (manual) |
+| Chinese literature | — | — | CNKI / Wanfang (manual) |
 
 ## Environment setup
 
@@ -104,5 +104,5 @@ The URLs are sent to the SpecStream API. A page read costs $0.0008 ($0.80 per 1,
 ## Limitations
 
 - Google Scholar and Semantic Scholar are scraped (not API-backed) — results may vary.
-- Regional literature (CNKI / Wanfang) not indexed by CrossRef or PubMed.
+- Chinese literature (CNKI / Wanfang) not indexed by CrossRef or PubMed.
 - Citation counts may be delayed (CrossRef updates monthly).

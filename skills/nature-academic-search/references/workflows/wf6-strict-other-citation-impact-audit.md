@@ -16,7 +16,7 @@ discuss the target paper.
 
 **Use when the user asks:** `strict independent citation`, `independent citation audit`, `self-citation exclusion`,
 `who cited my paper`, `high-profile citers`, `academy member citations`,
-`talent awardee citations`, `institutional leader citations`, `Fellow citation`, `influential citer`,
+`Distinguished Young Scholar citations`, `Changjiang Scholar citations`, `Fellow citation`, `influential citer`,
 `citation context`, `article citation table`, `article citation count`, `strict independent citation count`,
 `compile into table`, or similar citation-impact questions.
 
@@ -97,7 +97,7 @@ definition, state the changed rule explicitly.
         support.
    - Recognized profile signals include academy member, university
      president or vice president, dean or department chair, national talent
-     awards (such as national distinguished young scholars), society fellow status such as IEEE
+     awards such as Distinguished Young Scholars / Changjiang Scholars / Excellent Young Scientists, society fellow status such as IEEE
      Fellow / AAAS Fellow / RSC Fellow / ASCE Fellow, highly cited researcher
      status, major editor roles, or clearly field-leading citation/profile
      evidence.
@@ -168,6 +168,8 @@ for a different schema:
 |  |  |  |  |  |  |  |  |
 ```
 
+For Chinese outputs, use the same eight columns with their Chinese headers.
+
 Always include a short source note after the table:
 
 ```text
@@ -224,8 +226,8 @@ Evidence gaps / next checks
 
 ## Red Lines
 
-- Do not call someone an academy member, fellow, dean, president, or distinguished scholar
-  without evidence for the same person.
+- Do not call someone an academy member, fellow, dean, president, Distinguished Young Scholar,
+  Changjiang Scholar, or similar without evidence for the same person.
 - Do not treat same-name matches as identity matches without affiliation or
   author-ID support.
 - Do not treat citation count or h-index alone as proof that the citer is a

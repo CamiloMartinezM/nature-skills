@@ -38,15 +38,21 @@ Automated checklist to run after the research text is drafted. Every item must p
 
 ### Formatting
 - [ ] Reference formatting is consistent
-- [ ] Number/unit formats are uniform (e.g., °C vs deg C)
+- [ ] Number/unit formats are uniform (e.g., °C vs ℃ vs deg C)
 - [ ] Chemical formulas have correct subscripts/superscripts (e.g., MgCl₂ not MgCl2)
-
-### Language & Grammar
-- [ ] Spelling and grammar checked
-- [ ] Tense consistency (past tense for Methods and Results; present/mixed for Discussion)
 
 ## Evaluation Methodology
 
-- All items pass = ✅
+- Each item that passes = ✅
 - Missing but quickly fixable = ⚠️ + note missing items
 - Structural missing items = ❌ → Fail, targeted rollback
+
+## Chinese vs. English differences
+
+Additional checks for English papers:
+- [ ] Spelling and grammar
+- [ ] Tense consistency (Methods in past tense, Results in past tense, Discussion may mix)
+
+Additional checks for Chinese papers:
+- [ ] Redundant possessive particles (several consecutive "de" particles)
+- [ ] Europeanized sentence structure (overlong attributive clauses)

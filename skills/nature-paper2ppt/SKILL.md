@@ -42,7 +42,7 @@ Read the file mapped for the detected `paper_type`. It gives the presentation ar
 
 Apply the loaded fragments in this priority order:
 
-1. Core principles (`core/principles.md`) — the argument is the spine; lean operating mode; accepted inputs; English language rule.
+1. Core principles (`core/principles.md`) — the argument is the spine; lean operating mode; accepted inputs; Chinese-by-default language rule.
 2. Toolchain policy and fast path (`core/toolchain.md`) — cross-platform Python-first stack, default fast path.
 3. Paper-type arc (the loaded `paper_type` fragment) — narrative order and slide structure for this paper.
 4. Workflow (`core/workflow.md`) — run the 9 steps end to end.
