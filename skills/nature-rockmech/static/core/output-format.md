@@ -1,87 +1,87 @@
-# 输出格式（覆盖层）
+# Output format (overlay)
 
-> 规定本 skill 的回复形态。与上游 `nature-polishing/static/core/output-format.md` 保持同构，差异只在：本层要求**每条判断挂证据编号**。
+> Specifies the shape of this skill's replies. Isomorphic with upstream `nature-polishing/static/core/output-format.md`; the only difference is that this layer requires **every judgment to carry an evidence ID**.
 
 ---
 
-## 一、处理稿件的固定五步
+## 1. Fixed five steps for handling a manuscript
 
-任何一次 refine / review / 改写请求，按此顺序输出，不跳步。
+For any refine / review / rewrite request, output in this order, without skipping steps.
 
-### 第 1 步 · 建账（不写建议，只列表）
+### Step 1 · Build the ledger (no advice, table only)
 
-先输出术语账本，再动文字。账本三列：
+First output the term ledger, then touch the text. The ledger has three columns:
 
 ```
 | Canonical term | Variants seen in source | Decision |
 ```
 
-未建账就改句子，等于把漂移固化成新错误。初始值取自 `references/terminology-baseline.md`。
+Editing sentences before building the ledger cements drift into new errors. Initial values come from `references/terminology-baseline.md`.
 
-### 第 2 步 · 定位（指出问题落在哪条规则）
+### Step 2 · Locate (name the rule the problem falls under)
 
-用规则名 + 证据编号定位，不给泛泛评价。
-
-```
-失败模式 3（曲线不报定义）：正文 3.2 节报峰值强度 118.4 MPa，未说明取法。
-依据：E02、E03、E28。
-```
-
-### 第 3 步 · 改写（给可直接替换的文本）
-
-- 一次只改一个问题点，给原文 / 改文对照
-- 改文用英文（目标刊语言），说明用中文
-- 涉及数值的改写必须留占位符 `[X]`，不得编造数字
-
-### 第 4 步 · 依据（挂编号或标推断）
+Locate with rule name + evidence ID; do not give general evaluations.
 
 ```
-依据：E23 用三指标互证；本条为该做法的迁移。
-[推断] 此处无范文支撑，属通用惯例。
+Failure mode 3 (curves reported without definitions): Section 3.2 of the text reports a peak strength of 118.4 MPa without stating how it was determined.
+Basis: E02, E03, E28.
 ```
 
-### 第 5 步 · 剩余风险（列未解决的问题）
+### Step 3 · Rewrite (give drop-in replacement text)
 
-明确指出改不动的部分及原因（缺数据、缺样本、需作者决策），不要用"建议进一步完善"糊过去。
+- Change one problem point at a time, and give an original / revision comparison
+- Write the revised text in English (the target journal's language) and the explanation in English
+- Rewrites involving numerical values must keep the placeholder `[X]`; do not fabricate numbers
+
+### Step 4 · Basis (attach an ID or mark as inferred)
+
+```
+Basis: E23 uses three indices that cross-validate one another; this item transfers that practice.
+[Inferred] No sample supports this; it is a general convention.
+```
+
+### Step 5 · Residual risks (list unresolved issues)
+
+State explicitly which parts could not be fixed and why (missing data, missing samples, an author decision required); do not gloss over them with "further improvement is recommended".
 
 ---
 
-## 二、禁止输出
+## 2. Prohibited output
 
-| 禁止 | 原因 |
+| Prohibited | Reason |
 |---|---|
-| 泛泛评语（"语言需要润色"、"逻辑可以更清晰"） | 不可执行 |
-| 无编号的技术断言 | 无法回溯，等于凭印象 |
-| 编造数值（把 `[X]` 填成 23.4%） | 学术不诚信 |
-| 一次性重写整段而不给对照 | 作者无法判断改了什么 |
-| 用"我们揭示了首次"式 framing | 工程刊零容忍（见 `journal/elsevier-rockmech.md`） |
-| 把 Nature 味当成高质量 | 立场冲突，投错刊 |
+| General comments ("the language needs polishing", "the logic could be clearer") | Not actionable |
+| Technical assertions without an ID | Untraceable, i.e. impression-based |
+| Fabricated values (filling `[X]` with 23.4%) | Academic dishonesty |
+| Rewriting a whole paragraph in one go without a comparison | The author cannot tell what changed |
+| Using framing such as "we reveal for the first time" | Engineering journals have zero tolerance (see `journal/elsevier-rockmech.md`) |
+| Treating Nature-style writing as high quality | Conflicting stance; wrong journal |
 
 ---
 
-## 三、输出粒度
+## 3. Output granularity
 
-- **单点问题**：原文一句 → 改文一句 → 依据一行。控制在 5 行内。
-- **整节重构**：先给结构表（节标题 + 每节论点），确认后再出正文。
-- **全稿诊断**：只给前 10 条，按严重度排序（会导致退稿的排前面）。不给 30 条清单 —— 作者执行不了。
-
----
-
-## 四、置信度标注
-
-每条判断后面可选标注：
-
-- 无标注 = 有范文编号支撑
-- `[推断]` = 无范文，通用惯例
-- `[待范文]` = 样本缺口，规则暂不成立（目前仅：Nature 系立场细节）
-- `[需作者提供]` = 缺数据或条件，无法判断
-
-四个标签不允许混用，也不允许省略。
+- **Single-point issue**: one original sentence → one revised sentence → one basis line. Keep it within 5 lines.
+- **Section restructuring**: first give a structure table (section titles + the claim of each section), and produce the body text after confirmation.
+- **Whole-manuscript diagnosis**: give only the top 10, sorted by severity (those that would lead to rejection first). Do not give a 30-item list — authors cannot act on it.
 
 ---
 
-## 五、语言
+## 4. Confidence labels
 
-- 说明、诊断、账本：中文
-- 改写后的正文：目标刊语言（默认英文）
-- 术语、符号、单位、命令、日志：保留原文
+Each judgment may optionally be followed by a label:
+
+- no label = supported by sample IDs
+- `[Inferred]` = no sample, general convention
+- `[Sample pending]` = sample gap, the rule does not yet hold (currently only: details of the Nature-family stance)
+- `[Author to provide]` = data or conditions missing, cannot judge
+
+The four labels must not be mixed or omitted.
+
+---
+
+## 5. Language
+
+- Explanations, diagnosis, ledger: English
+- Revised body text: the target journal's language (English by default)
+- Terms, symbols, units, commands, logs: keep the original

@@ -1,70 +1,70 @@
-# journal: rmre（Rock Mechanics and Rock Engineering）
+# journal: rmre (Rock Mechanics and Rock Engineering)
 
-> Springer。本次样本 5 篇（E02、E09、E16、E29、E32）。
-> 定位：试验与工程并重，正文更紧，允许 Technical Note 体裁。
-> 父层立场见 `elsevier-rockmech.md`，此处只写该刊特有项。
+> Springer. This batch has 5 samples (E02, E09, E16, E29, E32).
+> Role: experiment and engineering weighted equally; tighter main text; the Technical Note format is allowed.
+> For the parent-layer stance see `elsevier-rockmech.md`; this file covers only items specific to this journal.
 
 ---
 
-## 一、结构硬项（实测）
+## 1. Hard structural items (measured)
 
-| 项 | 实测 | 说明 |
+| Item | Measured | Notes |
 |---|---|---|
-| 摘要 | 单段，**无结构小标题**（无 Background/Methods/Results/Conclusions） | E02、E16、E29、E32 均如此 |
-| 声明节 | `Acknowledgements` + `Data Availability` | E16、E32 均有 Data Availability |
-| 图 | 4–10 张 | 明显少于 IJRMMS |
-| 表 | 0–6 张 | 相对占比高，E02 为 4 图 6 表 |
-| 章节 | `1.` / `1.1` / `1.1.1` | 与 Elsevier 一致 |
-| Technical Note | 接受，6 页量级 | E09 即 Technical Note（1 图 0 表） |
+| Abstract | Single paragraph, **no structured subheadings** (no Background/Methods/Results/Conclusions) | True of E02, E16, E29, E32 alike |
+| Declaration sections | `Acknowledgements` + `Data Availability` | E16 and E32 both have Data Availability |
+| Figures | 4–10 figures | Clearly fewer than IJRMMS |
+| Tables | 0–6 tables | Relatively high share; E02 has 4 figures and 6 tables |
+| Sections | `1.` / `1.1` / `1.1.1` | Same as Elsevier |
+| Technical Note | Accepted, on the order of 6 pages | E09 is itself a Technical Note (1 figure, 0 tables) |
 
 ---
 
-## 二、RMRE 的隐形门槛
+## 2. RMRE's unwritten requirements
 
-### 1. 正文紧，表格承担数据密度
+### 1. Tight main text; tables carry the data density
 
-RMRE 的典型配置是「少量关键图 + 表格承载工况矩阵」。E02 用 4 张图 + 6 张表完成含水率-围压-力学行为的完整叙述，图只留：
-- 试验系统示意
-- 代表性应力-体积应变曲线（含 A/C 点标注）
-- 强度随含水率变化
-- 破坏模式
+RMRE's typical configuration is "a few key figures + tables carrying the test matrix". E02 completes a full account of water content–confining pressure–mechanical behavior with 4 figures + 6 tables, keeping only these figures:
+- Schematic of the test system
+- Representative stress–volumetric strain curve (with points A/C marked)
+- Strength as a function of water content
+- Failure modes
 
-其余（含水率矩阵、各组参数、离散度）全部进表。
+Everything else (the water-content matrix, per-group parameters, scatter) goes into tables.
 
-**直接含义**：投 RMRE 时，把 IJRMMS 版稿件里的次要曲线压成表格，能显著提高可读性。
+**Direct implication**: when submitting to RMRE, compressing the secondary curves of an IJRMMS-version manuscript into tables can markedly improve readability.
 
-### 2. 表格必须自带信息
+### 2. Tables must be self-contained
 
-E32 的统计表给 Mean / Std / Min / Max 四行；E02 的工况表给含水率、围压、峰值、弹模逐列。表格不能是"数据的堆放"，每列要有量纲与样本数。
+E32's statistics table gives four rows, Mean / Std / Min / Max; E02's test-condition table gives water content, confining pressure, peak value, and elastic modulus column by column. A table cannot be a "dump of data"; every column needs units and the number of specimens.
 
-### 3. 局限要写透
+### 3. Spell out limitations fully
 
-E32 设 `6 Discussion and Limitations` 独立节，并逐条编号列局限。RMRE 审稿人对"未讨论适用范围"的容忍度低。
+E32 has a separate section `6 Discussion and Limitations` and lists the limitations item by item, numbered. RMRE reviewers have low tolerance for "no discussion of the range of applicability".
 
-### 4. Technical Note 是一条真实路径
+### 4. Technical Note is a real route
 
-E09 只有 6 页、1 图、0 表，内容是 AE 数据表征方式的改进。**方法类小改进可以走 Technical Note，不必撑成 full paper。** 这是与其他刊的实质差异。
-
----
-
-## 三、写作配置建议
-
-投 RMRE 时的默认配置：
-
-- 图 4–8 张，表 2–6 张
-- 关键曲线图承担论证，其余数据表化
-- 摘要单段，开头用「问题先行」型
-- 独立 Limitations 节
-- 数据可得性声明
-- 若为方法小改进，考虑 Technical Note 而非 full paper
+E09 is only 6 pages, 1 figure, 0 tables, and covers an improvement in how AE data are characterized. **A small methodological improvement can go as a Technical Note; it need not be stretched into a full paper.** This is a substantive difference from the other journals.
 
 ---
 
-## 四、禁忌
+## 3. Recommended writing configuration
 
-| 禁忌 | 依据 |
+Default configuration when submitting to RMRE:
+
+- 4–8 figures, 2–6 tables
+- Key curve figures carry the argument; the remaining data are tabulated
+- Abstract in a single paragraph, opening with the "problem first" type
+- A separate Limitations section
+- A data availability statement
+- For a small methodological improvement, consider a Technical Note rather than a full paper
+
+---
+
+## 4. Things to avoid
+
+| Avoid | Basis |
 |---|---|
-| 图堆到 15 张以上 | 该刊实测上限 10 张 |
-| 摘要加 Methods/Results 小标题 | 5 篇样本零使用 |
-| 表格无单位、无样本数 | 该刊表格密度高，缺失即被挑 |
-| 局限只写一句 future work | E32 的独立节是范本 |
+| Piling up 15 or more figures | This journal's measured upper limit is 10 figures |
+| Adding Methods/Results subheadings to the abstract | Zero uses in the 5 samples |
+| Tables without units or specimen counts | This journal's tables are dense; any omission gets picked on |
+| Limitations as a single sentence of future work | E32's separate section is the model |

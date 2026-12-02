@@ -1,196 +1,196 @@
-# 术语与符号基线 · 岩石力学 / 采矿工程英文刊
+# Terminology and symbol baseline · English-language rock mechanics / mining engineering journals
 
 ## Contents
 
-- [一、六组必查判别项](#一六组必查判别项)
-- [二、单位与量纲](#二单位与量纲)
-- [三、试样尺寸与条件的最小充分集](#三试样尺寸与条件的最小充分集)
-- [四、AE 参数（失败模式 4 的术语基础）](#四ae-参数失败模式-4-的术语基础)
-- [五、期刊侧术语差异](#五期刊侧术语差异)
-- [六、账本初始化模板](#六账本初始化模板)
+- [1. Six must-check distinctions](#1-six-must-check-distinctions)
+- [2. Units and dimensions](#2-units-and-dimensions)
+- [3. Minimum sufficient set for specimen size and conditions](#3-minimum-sufficient-set-for-specimen-size-and-conditions)
+- [4. AE parameters (terminology basis for failure mode 4)](#4-ae-parameters-terminology-basis-for-failure-mode-4)
+- [5. Journal-side terminology differences](#5-journal-side-terminology-differences)
+- [6. Ledger initialization template](#6-ledger-initialization-template)
 
-> 定位：`nature-shared/core/terminology-ledger.md` 只规定**流程**（先建账、锁定、全文统一），不给**内容**。本文件补的是领域默认值。
-> 用法：接触稿件时用它初始化账本，而不是每次从零判断。稿件实际用法与本文冲突时，**以稿件为准并记入账本**，本文只提供默认建议。
-> 每条结论后挂证据编号，编号对应 `evidence-matrix.md`。`[推断]` = 无范文支撑，属通用惯例。
+> Role: `nature-shared/core/terminology-ledger.md` prescribes only the **process** (build the ledger first, lock it, keep it consistent throughout) and gives no **content**. This file supplies the domain defaults.
+> Usage: when you first handle a manuscript, use this file to initialize the ledger instead of judging from scratch each time. When the manuscript's actual usage conflicts with this file, **follow the manuscript and record it in the ledger**; this file provides default recommendations only.
+> Each conclusion carries an evidence ID, and IDs resolve in `evidence-matrix.md`. `[Inferred]` = a general convention with no sample support.
 
 ---
 
-## 一、六组必查判别项
+## 1. Six must-check distinctions
 
-### 1. rockburst / rock burst（附带计数证据）
+### 1. rockburst / rock burst (with count evidence)
 
-实测 9 篇的用词分布（全文出现次数）：
+Distribution of wording measured in 9 papers (number of occurrences in the full text):
 
-| 证据 | 刊 / 年 | `rockburst` | `rock burst` | 倾向 |
+| Evidence | Journal / year | `rockburst` | `rock burst` | Tendency |
 |---|---|---|---|---|
-| E21 | IJRMMS 2021 | 149 | 0 | 单词式 |
-| E32 | RMRE 2025 | 181 | 3 | 单词式 |
-| E28 | IJRMMS 2023 | 74 | 7 | 单词式 |
-| E19 | JRMGE 2023（综述） | 675 | 30 | 单词式 |
-| E27 | IJRMMS 2019 | 25 | 49 | **同篇混用** |
-| E23 | IJRMMS 2019 | 3 | 34 | 双词式 |
-| E29 | RMRE 2019 | 7 | 202 | 双词式 |
-| E30 | TUST 2020 | 20 | 172 | 双词式 |
-| E36 | IJRMMS 2010 | 13 | 31 | 双词式 |
+| E21 | IJRMMS 2021 | 149 | 0 | One-word form |
+| E32 | RMRE 2025 | 181 | 3 | One-word form |
+| E28 | IJRMMS 2023 | 74 | 7 | One-word form |
+| E19 | JRMGE 2023 (review) | 675 | 30 | One-word form |
+| E27 | IJRMMS 2019 | 25 | 49 | **Mixed within the same paper** |
+| E23 | IJRMMS 2019 | 3 | 34 | Two-word form |
+| E29 | RMRE 2019 | 7 | 202 | Two-word form |
+| E30 | TUST 2020 | 20 | 172 | Two-word form |
+| E36 | IJRMMS 2010 | 13 | 31 | Two-word form |
 
-结论：**两种拼写都在流通，2021 年后 IJRMMS/RMRE 明显偏向 `rockburst` 单词式，TUST 与 2010 年代文献偏向 `rock burst` 双词式。**
+Conclusion: **both spellings are in circulation; after 2021, IJRMMS/RMRE clearly lean toward the one-word form `rockburst`, while TUST and 2010s literature lean toward the two-word form `rock burst`.**
 
-规则：
-- 全文只能选定一种，包括图题、表头、参考文献标题之外的正文（参考文献保留原题写法）。
-- 投 IJRMMS / RMRE 且参考文献以 2020 年后为主 → 默认 `rockburst`。
-- 投 TUST 或沿用课题组既有稿 → 默认 `rock burst`。
-- **禁止同篇混用**：E27 是实际反例，全文 25:49 并存，审稿人会当成校对疏漏。
-- `rock-burst` 带连字符形式仅见于 E08、E19 极少数位置，不用。
+Rules:
+- Choose only one spelling for the whole paper. This covers figure captions, table headers, and the body text outside reference titles (references keep the original spelling of the title).
+- Submitting to IJRMMS / RMRE with references mostly from after 2020 → default to `rockburst`.
+- Submitting to TUST or continuing the research group's existing manuscripts → default to `rock burst`.
+- **Never mix the two within one paper**: E27 is a real counterexample, with 25:49 coexisting throughout the paper, and reviewers will treat it as a proofreading lapse.
+- The hyphenated form `rock-burst` appears only in a few places in E08 and E19; do not use it.
 
-### 2. `strainburst` 是独立术语，不是 rockburst 的简写
+### 2. `strainburst` is a separate term, not shorthand for rockburst
 
-E19 出现 65 次，E36 出现 15 次，E21 出现 6 次。
+It appears 65 times in E19, 15 times in E36, and 6 times in E21.
 
-- `strainburst` = 应变型岩爆（高应力硬岩开挖卸荷引起），与 `fault-slip rockburst`（断层滑移型）并列，属**分类术语**。
-- 不能把 strainburst 当作 rockburst 的同义替换来避免重复用词。
-- 只有在明确讨论分类时才使用；否则统一用 rockburst。
+- `strainburst` = strain-type rockburst (caused by excavation unloading in high-stress hard rock), listed alongside `fault-slip rockburst` (fault-slip type); it is a **classification term**.
+- Do not treat strainburst as a synonym for rockburst to avoid repeating the word.
+- Use it only when classification is explicitly being discussed; otherwise use rockburst throughout.
 
 ### 3. UCS / peak strength / uniaxial strength
 
-`UCS` 缩写使用次数：E07 25、E20 22、E18 14、E10 7、E28 6、E17 5、E02 3、E27 3 —— 缩写本身是通行的。
+Occurrences of the abbreviation `UCS`: E07 25, E20 22, E18 14, E10 7, E28 6, E17 5, E02 3, E27 3 — the abbreviation itself is in common use.
 
-规则：
-- 首次出现写全称 + 缩写：`uniaxial compressive strength (UCS)`，之后只用 `UCS`。
-- **`UCS` ≠ `peak strength`**：UCS 指单轴条件下的峰值；`peak strength` 是任意围压下的峰值。E02、E03 讨论三轴时一律用 `peak strength`，不用 UCS。
-- `uniaxial strength` 属含糊写法：若等同 UCS 就在首次出现处写明 "uniaxial strength (i.e., UCS)"，否则改用 UCS。
-- 表头写法参考 E10、E28：`UCS σc (MPa)` —— 缩写 + 符号 + 单位三件套齐全。
+Rules:
+- At first occurrence write the full term + abbreviation: `uniaxial compressive strength (UCS)`; after that use only `UCS`.
+- **`UCS` ≠ `peak strength`**: UCS is the peak under uniaxial conditions; `peak strength` is the peak at any confining pressure. E02 and E03 consistently use `peak strength`, not UCS, when discussing triaxial tests.
+- `uniaxial strength` is ambiguous wording: if it equals UCS, write "uniaxial strength (i.e., UCS)" at first occurrence; otherwise use UCS instead.
+- For table-header format see E10 and E28: `UCS σc (MPa)` — the abbreviation + symbol + unit trio, all three present.
 
-### 4. σc 是本文献里最容易被复用的符号（实测四种含义）
+### 4. σc is the most overloaded symbol in this literature (four measured meanings)
 
-| 证据 | σc 的实际含义 |
+| Evidence | Actual meaning of σc |
 |---|---|
-| E10 | UCS，即单轴抗压强度 |
-| E28 | 峰值强度（Peak strength，含三轴） |
-| E13 | 围压（confining stress） |
-| E30 | 岩爆发生时的临界应力 |
+| E10 | UCS, i.e. uniaxial compressive strength |
+| E28 | Peak strength (including triaxial) |
+| E13 | Confining stress |
+| E30 | Critical stress at rockburst |
 
-规则：
-- **σc 必须在首次出现处定义，且不得同时承担两种含义。**
-- 推荐：峰值强度用 σp 或 σ₁（峰值处），UCS 用 σ_ucs，围压用 σ₃ 或 σ_conf。
-- 若稿件坚持用 σc，则全文只允许一种含义，另一概念必须换符号。
+Rules:
+- **σc must be defined at first occurrence and must never carry two meanings at the same time.**
+- Recommended: use σp or σ₁ (at peak) for peak strength, σ_ucs for UCS, and σ₃ or σ_conf for confining pressure.
+- If the manuscript insists on σc, only one meaning is permitted throughout, and the other concept must change symbol.
 
 ### 5. confining pressure vs lateral pressure
 
-`confining pressure` 出现次数：E02 79、E01 54、E20 14、E16 9、E13 4。
-`lateral pressure` 出现：E30 12、E36 1。
+Occurrences of `confining pressure`: E02 79, E01 54, E20 14, E16 9, E13 4.
+Occurrences of `lateral pressure`: E30 12, E36 1.
 
-规则：
-- 默认用 `confining pressure`。
-- `lateral pressure` 仅当指代侧向压力而不涉及围压控制时保留（E30 的用法），否则替换。
-- 与 σ₃ 的关系要写清：是 σ₂=σ₃ 的常规三轴，还是真三轴下 σ₂≠σ₃。E08、E36 是真三轴，必须区分。
+Rules:
+- Use `confining pressure` by default.
+- Keep `lateral pressure` only when it refers to lateral pressure without involving confining-pressure control (E30's usage); otherwise replace it.
+- The relationship to σ₃ must be written out clearly: whether it is conventional triaxial with σ₂=σ₃, or true-triaxial with σ₂≠σ₃. E08 and E36 are true-triaxial, so the two must be distinguished.
 
-### 6. 应力特征点的符号与取法
+### 6. Symbols and determination of stress characteristic points
 
-| 概念 | 推荐符号 | 定义依据 | 证据 |
+| Concept | Recommended symbol | Definition basis | Evidence |
 |---|---|---|---|
-| 起裂应力 | σci | 裂纹起裂，体积应变开始偏离线性 | E07、E10 |
-| 损伤应力 | σcd | **体积应变反转点 / 扩容起点** | E03 明确表述；E08、E17 使用 |
-| 峰值强度 | σp 或 σ₁ᵖ | 应力-应变曲线最大值 | E02、E03、E28 |
-| 残余强度 | σr | 峰后稳定段 | E03 |
-| 体积应变 | εv = ε1 + 2ε3 | 常规三轴 | E02 明确给出 |
+| Crack initiation stress | σci | Crack initiation; the volumetric strain begins to deviate from linearity | E07, E10 |
+| Crack damage stress | σcd | **Reversal point of volumetric strain / onset of dilation** | Stated explicitly in E03; used in E08, E17 |
+| Peak strength | σp or σ₁ᵖ | Maximum of the stress–strain curve | E02, E03, E28 |
+| Residual strength | σr | Post-peak stable segment | E03 |
+| Volumetric strain | εv = ε1 + 2ε3 | Conventional triaxial | Given explicitly in E02 |
 
-规则：
-- σcd 的定义必须写成"体积应变反转点"而不是含糊的"损伤开始"，E03 的表述可直接沿用。
-- 报峰值强度时必须说明取法（最大应力 / 指定应变处），E28 的做法是给定义再给值。
+Rules:
+- The definition of σcd must be written as the "reversal point of volumetric strain" rather than a vague "onset of damage"; E03's wording can be reused directly.
+- When reporting peak strength, state how it was determined (maximum stress / at a specified strain); E28's approach is to give the definition first and then the value.
 
 ---
 
-## 二、单位与量纲
+## 2. Units and dimensions
 
-| 量 | 单位 | 禁止混用 | 证据 |
+| Quantity | Unit | Do not mix with | Evidence |
 |---|---|---|---|
-| 应力 | MPa | 与 GPa 混写；表内不标单位 | E02、E10、E28 |
-| 弹性模量 | GPa | 与 MPa 混写（同一表内必须统一，或列内标单位） | E20、E28 |
-| 位移速率 | mm/min 或 mm/s | **不得与应变率 s⁻¹ 混用** | E10 同时给 `0.3 mm/min (5.0×10⁻⁵ s⁻¹)` |
-| 应变率 | s⁻¹ | 写成 1/s、s^-1、sec⁻¹ 三种形式混用 | E01、E05、E06 |
-| 应力速率 | MPa/s | 与 mm/min 混用 | E02 同时给 0.1 MPa/s 与 0.05 mm/min |
-| 能量密度 | MJ/m³ 或 mJ/mm³ | 与 J 混用（能量 vs 能量密度） | E08 明确声明"strain energy 实指 energy density" |
+| Stress | MPa | Writing it together with GPa; leaving the unit off inside tables | E02, E10, E28 |
+| Elastic modulus | GPa | Writing it together with MPa (must be uniform within one table, or give the unit in the column) | E20, E28 |
+| Displacement rate | mm/min or mm/s | **Must not be mixed with strain rate s⁻¹** | E10 gives both `0.3 mm/min (5.0×10⁻⁵ s⁻¹)` |
+| Strain rate | s⁻¹ | Using the three forms 1/s, s^-1 and sec⁻¹ interchangeably | E01, E05, E06 |
+| Stress rate | MPa/s | Mixing it with mm/min | E02 gives both 0.1 MPa/s and 0.05 mm/min |
+| Energy density | MJ/m³ or mJ/mm³ | Mixing it with J (energy vs energy density) | E08 states explicitly that "strain energy actually means energy density" |
 
-**E10 与 E02 是最规范的写法：位移控制给 mm/min，同时换算给 s⁻¹ 或给应力速率。** 只给 mm/min 而不给应变率，在动力或率相关研究中会被要求补。
-
----
-
-## 三、试样尺寸与条件的最小充分集
-
-实测写法（全部为原文）：
-
-- E01：`Φ50 mm × 50 mm`，`L/D = 1:1`
-- E02：`Φ50 × 100 mm`，围压 0.1 MPa/s，轴压 0.05 mm/min
-- E03：`50 mm in diameter`，`102 mm long`，0.005 mm/s
-- E10：`0.3 mm/min (5.0 × 10⁻⁵ s⁻¹)`
-- E28：按 ISRM 加工 `Φ50 mm × 100 mm` 圆柱与 `50 mm × 50 mm × 100 mm` 棱柱，等效加载速率 1.0 MPa/s
-- E07：前置放大 40 dB、门槛 45 dB、0.200 mm/min
-
-规则 —— 每个试样条件段必须能回答以下 8 问，缺一项就是可被要求补实验的口子：
-
-1. 岩性 + 产地（E02 给到"湖南宝山主井 240 中段"）
-2. 直径 × 高度，并给高径比
-3. 端部处理（磨平 / 平行度 / 是否用减摩垫片）
-4. 控制方式（位移 mm/min 还是应力 MPa/s）+ 具体数值
-5. 换算后的应变率（动力/率相关研究必给）
-6. 含水状态（干燥 / 天然 / 饱和，饱和方式与时长）
-7. 试样数量 n 与取舍标准
-8. 加载设备型号与量程（E02 给最大围压 100 MPa、最大偏应力 500 MPa）
-
-尺寸写法统一：`Φ50 mm × 100 mm`（直径 × 高度），不用 `50×100 mm` 省略直径符号。
+**E10 and E02 are the most standard examples: give mm/min for displacement control and, alongside it, the converted s⁻¹ or the stress rate.** Giving only mm/min without the strain rate will draw a request for it in dynamic or rate-dependent studies.
 
 ---
 
-## 四、AE 参数（失败模式 4 的术语基础）
+## 3. Minimum sufficient set for specimen size and conditions
 
-| 参数 | 含义 | 必报项 | 证据 |
+Measured wording (all taken from the original papers):
+
+- E01: `Φ50 mm × 50 mm`, `L/D = 1:1`
+- E02: `Φ50 × 100 mm`, confining pressure 0.1 MPa/s, axial load 0.05 mm/min
+- E03: `50 mm in diameter`, `102 mm long`, 0.005 mm/s
+- E10: `0.3 mm/min (5.0 × 10⁻⁵ s⁻¹)`
+- E28: `Φ50 mm × 100 mm` cylinders and `50 mm × 50 mm × 100 mm` prisms prepared per ISRM, equivalent loading rate 1.0 MPa/s
+- E07: preamplifier gain 40 dB, threshold 45 dB, 0.200 mm/min
+
+Rule — every specimen-conditions paragraph must be able to answer the following eight questions; each missing item is an opening for a request for more experiments:
+
+1. Lithology + source location (E02 goes down to "the 240 level of the Baoshan main shaft, Hunan")
+2. Diameter × height, with the height-to-diameter ratio
+3. End-surface preparation (grinding flat / parallelism / whether friction-reducing shims were used)
+4. Control mode (displacement in mm/min or stress in MPa/s) + the specific value
+5. Converted strain rate (mandatory for dynamic/rate-dependent studies)
+6. Moisture condition (dry / natural / saturated; saturation method and duration)
+7. Number of specimens n and exclusion criteria
+8. Loading machine model and capacity (E02 gives a maximum confining pressure of 100 MPa and a maximum deviatoric stress of 500 MPa)
+
+Write dimensions in one consistent form: `Φ50 mm × 100 mm` (diameter × height); do not use `50×100 mm`, which omits the diameter symbol.
+
+---
+
+## 4. AE parameters (terminology basis for failure mode 4)
+
+| Parameter | Meaning | Must report | Evidence |
 |---|---|---|---|
-| hit | 超过门槛的一次信号 | 门槛值 dB、PDT/HDT/HLT | E05、E07 |
-| count / ring-down count | 振铃计数 | 是否做过门槛补偿 | E05 |
-| amplitude | 幅值 dB | 前置放大倍数 | E05、E07、E36 |
-| RA | 上升时间 / 幅值 | 计算窗口 | E05 |
-| AF | 平均频率（振铃计数/持续时间） | 计算窗口 | E05、E09 |
-| b-value | 幅频关系斜率 | 计算所用事件数与拟合区间 | E19 |
-| energy | 绝对能量或相对能量 | 标定方式 | E36 |
+| hit | A signal that exceeds the threshold | Threshold value in dB, PDT/HDT/HLT | E05, E07 |
+| count / ring-down count | Ring-down count | Whether threshold compensation was applied | E05 |
+| amplitude | Amplitude in dB | Preamplifier gain | E05, E07, E36 |
+| RA | Rise time / amplitude | Calculation window | E05 |
+| AF | Average frequency (ring-down count / duration) | Calculation window | E05, E09 |
+| b-value | Slope of the amplitude–frequency relation | Number of events used for the calculation and the fitting interval | E19 |
+| energy | Absolute energy or relative energy | Calibration method | E36 |
 
-实测采集参数（可直接作为默认建议）：
+Measured acquisition parameters (usable directly as default recommendations):
 
-- 前置放大 **40 dB**：E05、E07、E36 三篇一致
-- 检测门槛 **45 dB**：E05、E07 一致
-- 采样率：E05 用 40 Msps（SHPB）与 10 Msps（常规）；E36 用 1 MHz
-- 时间参数：E05 给 PDT 200 μs / HDT 800 μs / HLT —— 必须在方法里写明
-- 探头数量：E07 用 8 个、E05 用 4 个 PICO（550 kHz 谐振）
-- 定位：E08 报 AE 震源位置；定位误差与波速取值必须给
+- Preamplifier gain **40 dB**: E05, E07 and E36 agree
+- Detection threshold **45 dB**: E05 and E07 agree
+- Sampling rate: E05 uses 40 Msps (SHPB) and 10 Msps (conventional); E36 uses 1 MHz
+- Timing parameters: E05 gives PDT 200 μs / HDT 800 μs / HLT — they must be stated in the Methods
+- Number of sensors: E07 uses 8, E05 uses 4 PICO sensors (550 kHz resonant)
+- Source location: E08 reports AE hypocenter locations; the location error and the assumed wave velocity must be given
 
-规则：RA–AF 分类必须给分界线依据（斜率值或聚类方法），E05 用 k-means 聚类，属可复现写法；只写"RA 低 AF 高为张拉型"而不给分界依据，不合格。
+Rule: an RA–AF classification must give the basis for the dividing line (slope value or clustering method); E05 uses k-means clustering, which is a reproducible way of writing it; writing only "low RA and high AF means tensile type" without a basis for the boundary does not pass.
 
 ---
 
-## 五、期刊侧术语差异
+## 5. Journal-side terminology differences
 
-| 项 | IJRMMS / RMRE | TUST |
+| Item | IJRMMS / RMRE | TUST |
 |---|---|---|
-| 岩爆拼写 | rockburst（2020 后为主） | rock burst 亦通行 |
-| 章节编号 | 数字 1./1.1 | 数字 1./1.1（同） |
-| 摘要结构 | 单段，无小标题 | 单段，无小标题 |
-| 关键词数量 | 4–6 | 4–6 |
-| 符号表 | 部分刊物要求 nomenclature（E28 有） | 少见 |
+| Rockburst spelling | rockburst (mainly after 2020) | rock burst is also in common use |
+| Section numbering | Numeric 1./1.1 | Numeric 1./1.1 (same) |
+| Abstract structure | Single paragraph, no subheadings | Single paragraph, no subheadings |
+| Number of keywords | 4–6 | 4–6 |
+| Symbol list | Some journals require a nomenclature (E28 has one) | Rare |
 
-`nomenclature` 表：E28 提供完整符号表（含 CoV、ESE、DSE 等缩写），E19 有 abbreviations。若稿件符号超过 12 个，建议加 nomenclature，这是 E28 的做法。
+`nomenclature` table: E28 provides a complete symbol table (including abbreviations such as CoV, ESE and DSE), and E19 has abbreviations. If the manuscript uses more than 12 symbols, adding a nomenclature is recommended; this is what E28 does.
 
 ---
 
-## 六、账本初始化模板
+## 6. Ledger initialization template
 
-接触稿件第一步，把下表填满再动文字：
+The first step when you receive a manuscript: fill in the table below completely before touching the text:
 
 | Canonical term | First-use definition | Variants seen in source | Decision |
 |---|---|---|---|
-| rockburst | — | rock burst / rock-burst | 全文取 rockburst |
-| UCS | uniaxial compressive strength | uniaxial strength / σc | 首用全称+缩写，σc 不承担此义 |
-| peak strength | 该围压下应力峰值 | UCS / 强度 | 与 UCS 分开 |
-| σcd | 体积应变反转点 | 损伤应力 / σcd | 保留 σcd |
-| confining pressure | — | lateral pressure | 取 confining pressure |
-| AE hit | 超门槛信号 | 事件 / event | hit 用于信号，event 用于定位 |
+| rockburst | — | rock burst / rock-burst | Use rockburst throughout |
+| UCS | uniaxial compressive strength | uniaxial strength / σc | Full term + abbreviation at first use; σc does not carry this meaning |
+| peak strength | Stress peak at that confining pressure | UCS / strength | Keep separate from UCS |
+| σcd | Reversal point of volumetric strain | damage stress / σcd | Keep σcd |
+| confining pressure | — | lateral pressure | Use confining pressure |
+| AE hit | Signal above the threshold | event | Use hit for signals, event for source localization |
 
-判定顺序：**先锁术语，再锁符号，再锁单位，最后才改句子。** 顺序颠倒会返工。
+Order of decisions: **lock terms first, then symbols, then units, and only then edit sentences.** Reversing the order causes rework.

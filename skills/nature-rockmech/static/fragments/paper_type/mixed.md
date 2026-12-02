@@ -1,141 +1,141 @@
-# paper_type: mixed（试验 + 数值 / 监测 + 反演）
+# paper_type: mixed (experiment + numerical / monitoring + back-analysis)
 
-> 适用：两套以上证据链并重且必须互相咬合的稿件。这是本领域最贴近真实工作流的类型（FLAC3D/PFC3D 配试验），也是上游 taxonomy 五个原有值都不覆盖的类型。
-> 证据编号对应 `references/evidence-matrix.md`。`[推断]` = 无范文支撑。
+> Applies to: manuscripts in which two or more evidence chains carry equal weight and must interlock. This is the type closest to real workflows in this field (FLAC3D/PFC3D paired with experiments), and also the type that none of the five original values in upstream's taxonomy covers.
+> Evidence IDs resolve in `references/evidence-matrix.md`. `[Inferred]` = no sample support.
 
 ---
 
-## 一、先判断属于哪个亚型
+## 1. First decide the subtype
 
-三种亚型的叙事顺序完全不同，混用会写成流水账。
+The three subtypes have completely different narrative orders; mixing them produces a running log.
 
-| 亚型 | 结构 | 主导证据 | 实测 |
+| Subtype | Structure | Dominant evidence | Measured |
 |---|---|---|---|
-| **M1 · 试验标定 → 数值外推** | 试验定义参数 → 数值扩到现场尺度 | 试验 | E20、E25 |
-| **M2 · 数值预测 → 试验验证** | 模型先给预测 → 试验检验 | 数值 | E07（4.1 用数值验证力学行为） |
-| **M3 · 现场监测 → 数值反演** | 现场数据 → 反演参数 → 回算校核 | 现场 | E21、E22 |
+| **M1 · experimental calibration → numerical extrapolation** | tests define the parameters → numerics extend to field scale | Experimental | E20, E25 |
+| **M2 · numerical prediction → experimental validation** | the model gives the prediction first → tests check it | Numerical | E07 (4.1 uses numerics to verify mechanical behavior) |
+| **M3 · field monitoring → numerical back-analysis** | field data → back-analyzed parameters → back-calculation check | Field | E21, E22 |
 
-判断方法：问「如果只能保留一套证据，撤掉哪一套论文还成立？」——留下的那套是主导。
-
----
-
-## 二、M1：试验标定 → 数值外推
-
-### 结构
-
-```
-1. Introduction（为什么要外推：试验尺度不足）
-2. 试验（标定集：给全条件，符合 experimental 片段要求）
-3. 数值模型（几何、本构、边界、网格）
-4. 参数标定（一一映射：哪个试验曲线对应哪个参数）
-5. 验证（验证集必须不同于标定集）
-6. 外推（现场尺度 / 其他工况）
-7. Limitations（外推的边界）
-```
-
-### 关键要求
-
-- **第 4 步与第 5 步必须分节**，且写 `without further adjustment`（见 `numerical.md` 第三节）
-- 试验部分不能因为"只是标定用"就写简略。E20 的试验段依旧给全了单轴、三轴、巴西劈裂、动态四类试验的条件
-- 外推结论必须标明是「模型预测」而非「实测」，措辞用 `the model predicts`，不用 `the results show`
-
-### 实测范例
-
-E20：KCC 本构 → 单轴与常规三轴标定四组参数 → 巴西劈裂与 SHPB 动态验证 → 说明可推广到白云岩数值建模。每一步都有独立的试验或数值证据，没有一处靠"合理假设"过渡。
-
-E25：室内孔壁崩落试验（提供形态与深度）→ PFC 标定表 → 模拟不同水平应力与孔径 → 尺寸效应结论。注意它把"试验做不到的（各阶段崩落形态）"明确写成局限，而不是含糊带过。
+How to decide: ask "if only one evidence set could be kept, which one could you remove and still have a paper?" — the set that remains is the dominant one.
 
 ---
 
-## 三、M2：数值预测 → 试验验证
+## 2. M1: experimental calibration → numerical extrapolation
 
-### 结构
+### Structure
 
 ```
-1. Introduction（缺口：现有模型未经独立检验）
-2. 模型建立（含网格与边界的必报项）
-3. 预测结果（明确标注为预测，未调参）
-4. 试验验证（条件与预测工况一一对应）
-5. 偏差分析（差多少、为什么差）
+1. Introduction (why extrapolate: the test scale is insufficient)
+2. Tests (calibration set: give all conditions, meeting the requirements of the experimental fragment)
+3. Numerical model (geometry, constitutive model, boundaries, mesh)
+4. Parameter calibration (one-to-one mapping: which test curve fixes which parameter)
+5. Validation (the validation set must differ from the calibration set)
+6. Extrapolation (field scale / other cases)
+7. Limitations (the limits of the extrapolation)
+```
+
+### Key requirements
+
+- **Steps 4 and 5 must be separate sections**, and write `without further adjustment` (see `numerical.md` Section 3)
+- The test part must not be written briefly just because it is "only for calibration". E20's test section still gives the conditions of all four test types: uniaxial, triaxial, Brazilian splitting, and dynamic
+- Extrapolated conclusions must be labeled "model prediction" rather than "measured"; use the wording `the model predicts`, not `the results show`
+
+### Measured examples
+
+E20: KCC constitutive model → four parameter groups calibrated with uniaxial and conventional triaxial tests → validation with Brazilian splitting and SHPB dynamic tests → shows that it can be generalized to numerical modeling of dolomite. Every step has independent experimental or numerical evidence; at no point does it bridge a gap with "reasonable assumptions".
+
+E25: laboratory borehole breakout tests (providing morphology and depth) → PFC calibration table → simulation of different horizontal stresses and hole diameters → size-effect conclusion. Note that it states explicitly "what the tests cannot do (the breakout morphology at each stage)" as a limitation, rather than glossing over it.
+
+---
+
+## 3. M2: numerical prediction → experimental validation
+
+### Structure
+
+```
+1. Introduction (gap: existing models have not been independently tested)
+2. Model setup (including the required mesh and boundary items)
+3. Predicted results (clearly labeled as predictions, no parameter tuning)
+4. Experimental validation (conditions correspond one-to-one to the predicted cases)
+5. Deviation analysis (how large the difference is, and why)
 6. Limitations
 ```
 
-### 关键要求
+### Key requirements
 
-- **预测段必须视觉上早于验证段**，顺序颠倒就变成 M1
-- 必须有**偏差分析**：不能只写"吻合良好"，要给差值百分比并解释来源
-- 若验证结果不理想，保留真实结果并分析，不要回头调参再报"吻合良好"——这是循环论证的变体
+- **The prediction part must visibly precede the validation part**; reversing the order turns it into M1
+- There must be a **deviation analysis**: do not write only "good agreement"; give the percentage difference and explain its sources
+- If the validation result is unsatisfactory, keep the real result and analyze it; do not go back, tune the parameters, and then report "good agreement" — this is a variant of circular reasoning
 
-`[推断]` 审稿人判断 M2 真伪的方法是看预测段是否出现"参数经微调后"。正文出现 `after slight adjustment` 即被判为 M1 伪装。
+`[Inferred]` The way reviewers judge whether an M2 is genuine is to check whether "after the parameters were fine-tuned" appears in the prediction part. If `after slight adjustment` appears in the text, it is judged to be an M1 in disguise.
 
 ---
 
-## 四、M3：现场监测 → 数值反演
+## 4. M3: field monitoring → numerical back-analysis
 
-### 结构
+### Structure
 
 ```
-1. Introduction（工程问题 + 现场条件）
-2. 现场监测系统（设备、布置、采样、时段）
-3. 监测结果与现象（先给事实，不给解释）
-4. 数值模型（几何取自现场，边界取自实测应力或位移）
-5. 反演/校核（用监测数据反演参数或校核模型）
-6. 机理分析（模型解释现象）
-7. 工程建议（可执行参数）
+1. Introduction (engineering problem + field conditions)
+2. Field monitoring system (equipment, layout, sampling, time window)
+3. Monitoring results and phenomena (facts first, no explanation)
+4. Numerical model (geometry taken from the field, boundaries taken from measured stress or displacement)
+5. Back-analysis/check (use the monitoring data to back-analyze parameters or check the model)
+6. Mechanism analysis (the model explains the phenomena)
+7. Engineering recommendations (actionable parameters)
 8. Limitations
 ```
 
-### 关键要求
+### Key requirements
 
-- **第 3 步只给事实**。监测段出现"这说明……"就是提前解释，会削弱后面机理分析的说服力
-- 边界条件来源必须交代：E22 用上尺度模型算出的应力分量作为子模型应力边界；E21 用实测地应力
-- 反演要说明目标函数与收敛标准（`[推断]`：本次样本未给，属通用要求）
-- 现场数据量要够：E24 同时监测三处（保留巷道、试验巷道、工作面），单点数据不足以支撑机理
+- **Step 3 gives facts only**. If "this indicates…" appears in the monitoring part, that is explaining too early, and it weakens the persuasiveness of the mechanism analysis that follows
+- The source of the boundary conditions must be stated: E22 uses the stress components computed by the upper-scale model as the submodel's stress boundary; E21 uses measured in-situ stress
+- Back-analysis must state the objective function and the convergence criterion (`[Inferred]`: not given in this batch's samples; a general requirement)
+- Enough field data are needed: E24 monitors three locations at the same time (retained roadway, trial roadway, working face); single-point data are not enough to support a mechanism
 
-### 实测范例
+### Measured examples
 
-E22：两座长壁矿的巷道稳定性 → 现场监测（顶板变形、支护响应）→ 先算大尺度采场应力分布，再用其应力分量作为巷道尺度子模型的边界 → 对比模拟与实测。**多尺度边界传递**是这篇最值得抄的技术点。
+E22: roadway stability in two longwall mines → field monitoring (roof deformation, support response) → first compute the large-scale stope stress distribution, then use its stress components as the boundary of the roadway-scale submodel → compare simulation with measurement. **Multiscale boundary transfer** is the technical point of this paper most worth copying.
 
-E21：水电站隧道岩爆 → 微震监测系统 → 视应力/视体积/主频三参数 → 分前震/主震/余震三段预测 → 数值模拟对比现场破坏范围。监测与数值各自独立，最后在"破坏范围"上对齐。
+E21: rockburst in a hydropower station tunnel → microseismic monitoring system → three parameters: apparent stress / apparent volume / dominant frequency → prediction in three phases: foreshock / mainshock / aftershock → numerical simulation compared with the field damage extent. Monitoring and numerics are each independent, and they are finally aligned on the "damage extent".
 
 ---
 
-## 五、两套证据的咬合方式（最容易写坏的地方）
+## 5. How the two evidence sets interlock (where writing most often goes wrong)
 
-| 咬合方式 | 说明 | 样本 |
+| Interlock mode | Notes | Samples |
 |---|---|---|
-| 参数传递 | 试验给参数，数值用该参数 | E20、E25 |
-| 边界传递 | 大尺度结果作小尺度边界 | E22 |
-| 结果对齐 | 两套独立算同一物理量，比差值 | E21 |
-| 机理解释 | 数值解释试验观察到的现象 | E07 |
+| Parameter transfer | tests give the parameters, numerics use them | E20, E25 |
+| Boundary transfer | large-scale results serve as the small-scale boundary | E22 |
+| Result alignment | the two sets independently compute the same physical quantity and the difference is compared | E21 |
+| Mechanistic explanation | numerics explain the phenomena observed in tests | E07 |
 
-**禁止的咬合**：用数值结果"补足"试验缺失的数据点，再声称这是实验规律。这是循环论证的隐蔽形式，且审稿人会直接问"这个点是测的还是算的"。
+**Prohibited interlock**: using numerical results to "fill in" data points missing from the experiment, and then claiming this is an experimental regularity. This is a hidden form of circular reasoning, and reviewers will ask directly "was this point measured or computed?"
 
-写作要求：每个结论后面标明证据来源类型 —— `measured` / `simulated` / `inferred`。这是 `[推断]` 的建议做法，但能一次性解决绝大多数混淆。
-
----
-
-## 六、图表配置
-
-M1/M2/M3 的图表要能看出两套证据的分界：
-
-- 试验图与数值图用不同图例或不同线型（实测曲线实线、模拟曲线虚线）
-- 对比图必须同轴同色标
-- 表格分开：试验条件表、标定参数表、验证对比表（三张，不合并）
-
-实测参考：E20 15 图 4 表、E25 16 图 1 表、E21 13 图 0 表、E22 13 图 0 表。
+Writing requirement: after each conclusion, label the type of evidence source — `measured` / `simulated` / `inferred`. This is an `[Inferred]` recommended practice, but it resolves the vast majority of confusion in one go.
 
 ---
 
-## 七、交稿前自检
+## 6. Figure and table configuration
 
-1. 属于 M1/M2/M3 哪个亚型？主导证据是哪套？
-2. 标定集与验证集是否明确不同？
-3. 是否出现 `after slight adjustment` 一类表述？
-4. 数值部分的网格、边界、阻尼是否给全？
-5. 每个结论是否标明 measured / simulated / inferred？
-6. 偏差是否有量化（百分比）与来源解释？
-7. 现场类：监测段是否只给事实、未提前解释？
-8. 多尺度：边界条件来源是否交代？
-9. 两套证据是否有"用数值补试验数据点"的情况？
-10. Limitations 是否覆盖两套证据各自的边界？
+The figures and tables of M1/M2/M3 must make the boundary between the two evidence sets visible:
+
+- Use different legends or line styles for experimental and numerical plots (measured curves solid, simulated curves dashed)
+- Comparison plots must use the same axes and color scale
+- Keep tables separate: test conditions table, calibration parameter table, validation comparison table (three tables, not merged)
+
+Measured reference: E20 15 figures 4 tables, E25 16 figures 1 table, E21 13 figures 0 tables, E22 13 figures 0 tables.
+
+---
+
+## 7. Pre-submission self-check
+
+1. Which subtype (M1/M2/M3) is this? Which evidence set is dominant?
+2. Are the calibration set and the validation set clearly different?
+3. Does any wording such as `after slight adjustment` appear?
+4. Are the mesh, boundaries, and damping of the numerical part all given?
+5. Is every conclusion labeled measured / simulated / inferred?
+6. Are deviations quantified (percentage) and their sources explained?
+7. Field papers: does the monitoring part give only facts, without explaining too early?
+8. Multiscale: is the source of the boundary conditions stated?
+9. Do the two evidence sets ever involve "using numerics to fill in experimental data points"?
+10. Do the Limitations cover the boundaries of each of the two evidence sets?

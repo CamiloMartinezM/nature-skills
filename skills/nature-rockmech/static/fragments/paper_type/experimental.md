@@ -1,82 +1,82 @@
-# paper_type: experimental（试验类岩石力学论文）
+# paper_type: experimental (experimental rock mechanics papers)
 
-> 适用：以实验室试验为主证据的稿件 —— 单轴/三轴/真三轴、循环加卸载、卸荷、动静组合、含孔或含缺陷试样、AE 与能量演化、岩充组合体。
-> 不适用：纯数值、纯现场监测、综述。
-> 证据编号对应 `references/evidence-matrix.md`。`[推断]` = 无范文支撑的通用惯例。
+> Applies to: manuscripts whose main evidence comes from laboratory tests — uniaxial/triaxial/true-triaxial, cyclic loading–unloading, unloading, coupled static–dynamic loading, hole-containing or flawed specimens, AE and energy evolution, rock–backfill composites.
+> Does not apply to: purely numerical papers, purely field-monitoring papers, reviews.
+> Evidence IDs resolve in `references/evidence-matrix.md`. `[Inferred]` = a general convention with no sample support.
 
 ---
 
-## 一、Results 的组织顺序
+## 1. Ordering of Results
 
-试验类 Results 只有三种可用的组织骨架，选错骨架比写错句子更致命。
+An experimental Results section has only three usable organizing skeletons; choosing the wrong skeleton is more damaging than writing a wrong sentence.
 
-### 骨架 A · 按变量梯度递进
+### Skeleton A · Progress along variable gradients
 
-适用：单变量或双变量对照试验，变量本身就是论文卖点。
+Applies to: controlled tests on one or two variables, where the variable itself is the paper's selling point.
 
-- 每个二级节 = 一个变量水平区间 + 一个响应结论
-- 节标题必须写成「变量 + 响应」，不能写「结果与分析」
+- Each second-level section = one range of levels of a variable + one response conclusion
+- Section titles must be written as "variable + response"; never "Results and analysis"
 
-实测：E06 的 `4.1 Influence of static axial pre-stress and impact velocity on crack…`、`4.2 Influences of static and dynamic factors on the dynamic indirect…`、`4.3 Degree of fragmentation`；E23 的 `3.2.1 Case 1 - Different numbers of drilling holes`、`3.2.2 Case 2 - Same number of holes but different arrangements`（先按孔数、再按布置，两级递进）。
+Measured: E06's `4.1 Influence of static axial pre-stress and impact velocity on crack…`, `4.2 Influences of static and dynamic factors on the dynamic indirect…`, `4.3 Degree of fragmentation`; E23's `3.2.1 Case 1 - Different numbers of drilling holes`, `3.2.2 Case 2 - Same number of holes but different arrangements` (first by number of holes, then by arrangement; a two-level progression).
 
-E23 的写法值得抄：把「孔数」和「布置」拆成两个 Case，而不是在一节里混着讲。审稿人看结构就知道变量隔离干净。
+E23's approach is worth copying: it splits "number of holes" and "arrangement" into two Cases instead of mixing them in one section. Reviewers can tell from the structure alone that the variables are cleanly isolated.
 
-### 骨架 B · 按观测量链并置
+### Skeleton B · Parallel chain of observables
 
-适用：同一批试样测了多个物理量（应力、能量、AE），卖点是多手段互证。
+Applies to: the same batch of specimens measured for several physical quantities (stress, energy, AE), where the selling point is mutual corroboration by multiple methods.
 
-- 每节一个观测量，节内只讲该量的响应
-- 顺序按「力学量 → 能量量 → 声发射量」由外向内
+- One observable per section; within the section, discuss only that quantity's response
+- Order from "mechanical quantities → energy quantities → acoustic emission quantities", from the outside in
 
-实测：E07 的 `3.1 Mechanical behaviors` → `3.2 AE responses` → `3.3 Fractal characteristics of AEs`（三级，第三级再拆 3.3.1–3.3.3 讲算法实现）；E08 的 `3.1 Stress–strain relationships` → `3.2 Strain energy characteristic` → `3.3 AE characteristics and AE hypocenter locations`。
+Measured: E07's `3.1 Mechanical behaviors` → `3.2 AE responses` → `3.3 Fractal characteristics of AEs` (three-level; the third level splits again into 3.3.1–3.3.3 for the algorithm implementation); E08's `3.1 Stress–strain relationships` → `3.2 Strain energy characteristic` → `3.3 AE characteristics and AE hypocenter locations`.
 
-### 骨架 C · 按证据链递进（现象 → 模型 → 微观验证）
+### Skeleton C · Progress along the evidence chain (phenomenon → model → microscale verification)
 
-适用：要建预测模型或给机理结论的稿件。这是最强的骨架，也是最容易被写成流水账的。
+Applies to: manuscripts that build a predictive model or give a mechanism conclusion. This is the strongest skeleton and also the one most easily written as a running log.
 
-- 现象 → 量化规律 → 模型 → 微观/独立手段验证
-- 每个二级节结尾留一句「这引出下一节的问题」
+- Phenomenon → quantitative regularity → model → microscale/independent verification
+- End each second-level section with a sentence saying "this leads to the question of the next section"
 
-实测：E03 用了 7 个二级节：`3.1 Analysis of nuclear magnetic data` → `3.2 Peak strength and peak strain` → `3.3 Post-peak strength` → `3.4 Deformation behaviours` → `3.5 Post-peak strength prediction model` → `3.6 Failure mode` → `3.7 XRD and SEM scanning`。末尾两节是独立验证，不是补充材料。
+Measured: E03 uses 7 second-level sections: `3.1 Analysis of nuclear magnetic data` → `3.2 Peak strength and peak strain` → `3.3 Post-peak strength` → `3.4 Deformation behaviours` → `3.5 Post-peak strength prediction model` → `3.6 Failure mode` → `3.7 XRD and SEM scanning`. The last two sections are independent verification, not supplementary material.
 
-### 选择规则
+### Selection rule
 
-| 你的实验设计 | 选骨架 |
+| Your experimental design | Skeleton |
 |---|---|
-| 单/双变量对照，无模型 | A |
-| 多观测量，无模型 | B |
-| 有预测模型或机理主张 | C |
+| One/two-variable controlled test, no model | A |
+| Multiple observables, no model | B |
+| Predictive model or mechanism claim | C |
 
-### 通用硬约束
+### General hard constraints
 
-- 二级节数量 3–7 个（实测 3–7：E07 三级 3 节、E28 两节、E03 七节）。少于 3 节说明没拆开，多于 7 节说明没合并。
-- 每节只允许一个论点。一个节里出现两个「此外」，就该拆节。
-- 节标题里禁止出现「Results and discussion」这种合并式空标题（E04、E05 用了合并式，属可接受但不是范本；E23、E24 的分节标题质量更高）。
+- 3–7 second-level sections (measured 3–7: E07 three sections (three-level), E28 two, E03 seven). Fewer than 3 means the material was not split up; more than 7 means it was not merged.
+- Each section is allowed only one argument. Two instances of "in addition" in one section mean it should be split.
+- Section titles must not contain a merged, empty title such as "Results and discussion" (E04 and E05 use the merged form, which is acceptable but not a model; the section titles of E23 and E24 are of higher quality).
 
 ---
 
-## 二、试样与条件描述的最小充分集
+## 2. Minimum sufficient set for describing specimens and conditions
 
-8 问全部可答才算合格（与 `failure-modes-rockmech.md` 模式 1 同源）：
+All eight questions must be answerable for the description to count as acceptable (same origin as failure mode 1 in `failure-modes-rockmech.md`):
 
-1. 岩性 + 产地（到矿区/中段级别）
-2. 直径 × 高度 + 高径比
-3. 端部处理（磨平 / 平行度 / 减摩垫片）
-4. 控制方式 + 速率数值（位移 mm/min 或应力 MPa/s）
-5. 换算应变率 s⁻¹（率相关研究必给）
-6. 含水状态与饱和方式、时长
-7. 试样数量 n 与取舍标准
-8. 设备型号与量程
+1. lithology + source location (down to the mine / mining level)
+2. diameter × height + height-to-diameter ratio
+3. end-surface preparation (grinding flat / parallelism / friction-reducing shims)
+4. control mode + rate value (displacement in mm/min or stress in MPa/s)
+5. equivalent strain rate in s⁻¹ (mandatory for rate-dependent studies)
+6. moisture condition, saturation method and duration
+7. number of specimens n and exclusion criteria
+8. machine model and capacity (load range)
 
-### 写法模板（照抄结构，不照抄数值）
+### Writing template (copy the structure, not the numbers)
 
 ```
-Cylindrical specimens of [岩性] were cored from [产地/中段] with a
+Cylindrical specimens of [lithology] were cored from [source/mining level] with a
 diameter of Φ50 mm × 100 mm (height-to-diameter ratio 2:1). Both end
 surfaces were ground to a flatness of [X] mm and parallelism of [Y] mm
 following the ISRM suggested method. Specimens were oven-dried at
-[温度] °C for [时长] h to reach a moisture content of [X] %.
-Tests were conducted on a [设备型号] with a maximum axial load of
+[temperature] °C for [duration] h to reach a moisture content of [X] %.
+Tests were conducted on a [machine model] with a maximum axial load of
 [X] kN and a maximum confining pressure of [Y] MPa. Confining pressure
 was applied at 0.1 MPa/s to the target value; the axial load was then
 applied under displacement control at 0.05 mm/min, corresponding to a
@@ -84,134 +84,134 @@ strain rate of [X] s⁻¹. Three specimens were tested under each condition;
 results differing by more than [X] % from the group mean were discarded.
 ```
 
-关键点：
-- **同时给 mm/min 与 s⁻¹**。E10 写 `0.3 mm/min (5.0×10⁻⁵ s⁻¹)`，E02 写 `0.1 MPa/s` 围压 + `0.05 mm/min` 轴压。只给 mm/min 不换算，率相关研究会被要求补。
-- **端部处理写给 ISRM 建议方法**，E28 直接引用 ISRM 标准加工圆柱与棱柱两种形状。
-- **设备量程要写**，E02 明确给最大围压 100 MPa、最大偏应力 500 MPa。
-- 动力试验补：整形器类型（E01 用半正弦整形器）、杆径与波速（E06 给 50 mm 杆、5667 m/s、弹模 250 GPa）、应变率区间（E06 给 100–10³ s⁻¹）。
+Key points:
+- **Give both mm/min and s⁻¹**. E10 writes `0.3 mm/min (5.0×10⁻⁵ s⁻¹)`; E02 writes `0.1 MPa/s` for confining pressure + `0.05 mm/min` for axial load. Giving only mm/min without the conversion will get you asked to add it in rate-dependent studies.
+- **Cite the ISRM suggested method for end-surface preparation**; E28 cites the ISRM standard directly for machining both cylinders and prisms.
+- **State the machine capacity**; E02 gives explicitly a maximum confining pressure of 100 MPa and a maximum deviatoric stress of 500 MPa.
+- For dynamic tests, add: the pulse shaper type (E01 uses a half-sine pulse shaper), bar diameter and wave speed (E06 gives a 50 mm bar, 5667 m/s, elastic modulus 250 GPa), and the strain-rate range (E06 gives 100–10³ s⁻¹).
 
-尺寸写法统一 `Φ50 mm × 100 mm`，不写 `50×100`。
-
----
-
-## 三、离散性表达
-
-n=3 是可接受的，但**不能只报差值的百分比**。四种合格写法，按证据强度排序：
-
-| 写法 | 示例 | 证据 | 强度 |
-|---|---|---|---|
-| 逐个列个体值 + 均值 | 0.78 / 0.85 / 1.26 MPa → 均值 0.96 MPa | E06 | 最强，可自查离散 |
-| 均值 ± 标准差 | 标准差 17.25% / 12.07% | E28 | 强 |
-| 均值 + 变异系数 | CoV 最大 < 1.51% | E28 | 强（最省版面） |
-| 统计描述表 | Mean / Std / Min / Max 七参数 | E32 | 强，适合多参数 |
-| 在试验设计层面控制 | 同一应变率 94–105 s⁻¹ 下测三件以避开离散 | E04 | 前置处理，加分 |
-
-### 措辞禁忌
-
-- 差值 < 该组标准差时，禁用「提高 / 降低 / 显著」。改用「在该组离散范围内未见系统性差异」。
-- 禁用「平均而言」而不给 n。
-- 单件试样的结果只能写成「代表性试样」，不能写成该条件下的强度。
-
-### 表格化建议
-
-工况多（≥3 变量 × ≥3 水平）时用表而非图承载原始数据：E32 用 5 个表承载七参数统计，E02 用 6 个表承载含水率工况矩阵。图表分工见第六节。
+Write dimensions uniformly as `Φ50 mm × 100 mm`, not `50×100`.
 
 ---
 
-## 四、曲线与特征点
+## 3. Reporting scatter
 
-### 必标点（缺一个就是一个审稿意见）
+n=3 is acceptable, but **do not report only the percentage difference**. Four acceptable formats, ranked by strength of evidence:
 
-| 点 | 符号 | 定义写法 | 证据 |
+| Format | Example | Evidence | Strength |
 |---|---|---|---|
-| 裂纹闭合 | — | 应力-应变曲线由下凹转线性的转折点 | E02（标 A 点） |
-| 起裂应力 | σci | 新生裂纹开始稳定扩展，体积应变偏离线性 | E07、E10 |
-| 损伤应力 | σcd | **体积应变反转点，扩容起点** | E03 原文 "reversal point of volumetric strain at the onset of dilation"；E08、E17 使用 |
-| 峰值强度 | σp / σ₁ᵖ | 曲线最大应力，并说明取法 | E02、E03、E28 |
-| 残余强度 | σr | 峰后稳定段应力 | E03 |
+| Individual values listed + mean | 0.78 / 0.85 / 1.26 MPa → mean 0.96 MPa | E06 | Strongest; the reader can check the scatter |
+| Mean ± standard deviation | standard deviation 17.25% / 12.07% | E28 | Strong |
+| Mean + coefficient of variation | CoV max < 1.51% | E28 | Strong (saves the most space) |
+| Descriptive-statistics table | Mean / Std / Min / Max, seven parameters | E32 | Strong; suits many parameters |
+| Controlled at the test-design level | three specimens measured at the same strain rate (94–105 s⁻¹) to avoid scatter | E04 | Up-front treatment; a bonus |
 
-### 体积应变必须给
+### Wording to avoid
 
-常规三轴：`εv = ε1 + 2ε3`（E02 直接写出公式，并标出 εv 过零点 C）。
+- When the difference is < the group's standard deviation, do not use "increase / decrease / significant". Use "no systematic difference beyond the within-group scatter" instead.
+- Do not use "on average" without giving n.
+- The result of a single specimen can only be written as "representative specimen"; it cannot be written as the strength under that condition.
 
-为什么这条是硬的：卸压、岩爆类研究的核心证据是**扩容起点**，即 εv 的反弯点。E03 用它定义 σcd，E08 用它切换加载控制方式（接近 σcd 后由 0.5 MPa/s 切到 0.015 mm/min），E17 用它作蠕变损伤阈值。不给体积应变，这些结论没有支点。
+### When to use tables
 
-### 峰值强度的取法必须写
-
-- 取曲线最大应力：明说
-- 取指定应变处（如 1% 应变）：给应变值
-- 峰后循环试验：说明每级循环的峰值如何定义（E03 用 `σp(i)` 与 `σcd(i)` 加循环序号）
-
-### 控制方式切换要交代
-
-当峰值段用应力控制、峰后用位移控制时，切换点必须写清：E08 的写法是「σ₁ 接近 σcd 时，将加载方式改为 0.015 mm/min 的位移控制」。这是峰后稳定性的标准处理，不写会被质疑峰后数据不可靠。
+When there are many conditions (≥3 variables × ≥3 levels), use tables rather than figures to carry the raw data: E32 uses 5 tables to carry the seven-parameter statistics, and E02 uses 6 tables to carry the moisture-content test matrix. For the division of labor between figures and tables see Section 6.
 
 ---
 
-## 五、图表配比
+## 4. Curves and characteristic points
 
-### 实测统计（35 篇，按刊）
+### Points that must be marked (each missing one is a reviewer comment)
 
-| 刊 | 篇数 | 图（均值 / 范围） | 表（均值 / 范围） |
+| Point | Symbol | How to define it | Evidence |
 |---|---|---|---|
-| IJRMMS（非综述） | 24 | ≈16 / 11–25 | ≈2 / 0–7 |
+| Crack closure | — | the turning point at which the stress–strain curve changes from concave-up to linear | E02 (marked as point A) |
+| Crack initiation stress | σci | newly formed cracks begin stable propagation; the volumetric strain departs from linearity | E07, E10 |
+| Crack damage stress | σcd | **reversal point of volumetric strain, onset of dilation** | E03's original wording "reversal point of volumetric strain at the onset of dilation"; used by E08, E17 |
+| Peak strength | σp / σ₁ᵖ | the maximum stress on the curve, with how it is determined stated | E02, E03, E28 |
+| Residual strength | σr | stress in the stable post-peak stage | E03 |
+
+### Volumetric strain must be reported
+
+Conventional triaxial: `εv = ε1 + 2ε3` (E02 writes the formula out directly and marks the zero-crossing point C of εv).
+
+Why this is a hard requirement: the core evidence in pressure-relief and rockburst studies is the **onset of dilation**, i.e., the reversal point of εv. E03 uses it to define σcd, E08 uses it to switch the loading control mode (once σcd is approached, switching from 0.5 MPa/s to 0.015 mm/min), and E17 uses it as the creep damage threshold. Without volumetric strain, these conclusions have no fulcrum.
+
+### State how peak strength was determined
+
+- Taken as the maximum stress on the curve: say so explicitly
+- Taken at a specified strain (e.g., 1% strain): give the strain value
+- Post-peak cyclic tests: state how the peak of each cycle is defined (E03 uses `σp(i)` and `σcd(i)` with the cycle index)
+
+### Explain any switch of control mode
+
+When the peak section uses stress control and the post-peak section uses displacement control, the switch point must be stated clearly. E08's wording is "when σ₁ approached σcd, the loading mode was changed to displacement control at 0.015 mm/min". This is the standard treatment for post-peak stability; without it, reviewers will question whether the post-peak data are reliable.
+
+---
+
+## 5. Figure-to-table ratio
+
+### Measured statistics (35 papers, by journal)
+
+| Journal | Papers | Figs (mean / range) | Tables (mean / range) |
+|---|---|---|---|
+| IJRMMS (non-review) | 24 | ≈16 / 11–25 | ≈2 / 0–7 |
 | RMRE | 5 | ≈5 / 1–10 | ≈3 / 0–6 |
 | TUST | 3 | ≈17 / 12–25 | ≈1 / 0–2 |
 
-读法：
-- **IJRMMS 试验类以图为主**，图 11–25 张，表通常 0–2 张。表多的三篇是例外：E15（7 表，微参数标定）、E27（6 表，六种岩石能量参数）、E07（5 表，分形维数）。
-- **RMRE 正文更紧**，图 4–10 张、表 0–6 张。E02 是典型：4 图 6 表，把工况矩阵全部压进表格。
-- **TUST 图多表少**，现场类图量大（E30 25 图 1 表）。
+How to read it:
+- **IJRMMS experimental papers are figure-dominated**, with 11–25 figures and usually 0–2 tables. The three papers with many tables are exceptions: E15 (7 tables, micro-parameter calibration), E27 (6 tables, energy parameters of six rock types), E07 (5 tables, fractal dimensions).
+- **RMRE's main text is tighter**, with 4–10 figures and 0–6 tables. E02 is typical: 4 figures and 6 tables, with the entire test matrix compressed into tables.
+- **TUST has many figures and few tables**; field papers carry large numbers of figures (E30: 25 figures, 1 table).
 
-策略：投 IJRMMS 就把图做足、表压到 2 张以内；投 RMRE 就把工况矩阵转入表格、图只留关键曲线。
+Strategy: for IJRMMS, build out the figures and keep tables to 2 or fewer; for RMRE, move the test matrix into tables and keep only the key curves as figures.
 
-### 图形类型选择
+### Choosing figure types
 
-| 场合 | 用 | 不用 |
+| Situation | Use | Don't use |
 |---|---|---|
-| 应力-应变全过程曲线（含特征点标注） | 曲线图，多条曲线同轴，标注 σci/σcd/σp | 分开画成多张小图 |
-| 单变量对强度的响应（3–5 个水平） | 柱状图 + 误差棒 | 折线（会暗示连续性） |
-| 多水平 + 拟合关系（≥5 个水平） | 离散点 + 拟合线 + R² | 柱状图（丢掉了趋势信息） |
-| 全场变形/裂纹扩展 | DIC 云图序列（E10） | 只给文字描述 |
-| AE 演化 | 时间序列（hit 率 / 累计能量）+ 与应力同轴双 y | 只给累计曲线 |
-| 破坏模式 | 照片 + 素描对照 | 只有照片 |
+| Complete stress–strain curve (with characteristic points marked) | Curve plot, several curves on the same axes, marking σci/σcd/σp | Drawing them as several separate small plots |
+| Response of strength to one variable (3–5 levels) | Bar chart + error bars | Line plot (it implies continuity) |
+| Many levels + a fitted relationship (≥5 levels) | Discrete points + fitted line + R² | Bar chart (it loses the trend information) |
+| Full-field deformation/crack propagation | DIC contour-plot sequence (E10) | Text description only |
+| AE evolution | Time series (hit rate / cumulative energy) + a dual-y plot on the same axes as stress | Cumulative curve only |
+| Specimen failure mode | Photograph + sketch side by side | Photograph only |
 
-### 图表自检
+### Figure and table self-check
 
-- 每条曲线是否标了 n 与代表件编号？
-- 同一物理量在不同图里的坐标范围是否一致？（不一致会被要求统一）
-- 图里出现的符号是否都在正文或 nomenclature 里定义？（E28 给了完整符号表，可作范本）
-- 误差棒是标准差还是标准误？必须注明。
+- Does every curve carry n and the ID of the representative specimen?
+- Are the axis ranges for the same physical quantity consistent across figures? (Inconsistency will get you asked to unify them)
+- Are all symbols appearing in the figures defined in the main text or in a nomenclature? (E28 gives a complete symbol table that can serve as a model)
+- Are the error bars standard deviation or standard error? This must be stated.
 
 ---
 
-## 六、与失败模式的对应
+## 6. Mapping to failure modes
 
-| 你写的部分 | 对应失败模式 | 主要风险 |
+| Part you wrote | Matching failure mode | Main risk |
 |---|---|---|
-| 试样与条件段 | 模式 1 条件不可复现 | 缺 8 问中的任一项 |
-| 结果数值 | 模式 2 重复数不足却报显著 | 只报百分比差值 |
-| 曲线图与峰值取法 | 模式 3 曲线不报定义 | 缺体积应变、缺取法 |
-| AE 相关节 | 模式 4 无筛选标准 | 缺门槛/探头/RA-AF 分界 |
-| Discussion 结论 | 模式 6 结论越界 | 试样尺度结论外推到现场 |
-| 全文用词 | 模式 7 术语漂移 | rockburst 拼写、σc 含义 |
+| Specimen-conditions paragraph | Failure mode 1 (Conditions not reproducible) | Any one of the eight questions missing |
+| Result values | Failure mode 2 (Too few replicates, yet significance claimed) | Reporting only percentage differences |
+| Curve plots and peak-strength determination | Failure mode 3 (Curves reported without definitions) | Volumetric strain missing, determination method missing |
+| AE-related sections | Failure mode 4 (no screening criteria) | Threshold / sensors / RA-AF boundary missing |
+| Discussion conclusions | Failure mode 6 (Conclusions overreach) | Specimen-scale conclusions extrapolated to the field |
+| Wording across the whole paper | Failure mode 7 (terminology drift) | rockburst spelling, meaning of σc |
 
 ---
 
-## 七、交稿前自检清单
+## 7. Pre-submission self-check list
 
-按顺序过，任一项为否则不交。
+Go through in order; if any item is a no, do not submit.
 
-1. Results 用了 A/B/C 哪种骨架？能否一句话说明为什么选它？
-2. 二级节是否 3–7 个，每节一个论点？
-3. 试样条件 8 问是否全答？
-4. 位移控制是否同时给了 mm/min 与 s⁻¹？
-5. 每组 n 是否写明，离散度是否用四种合格写法之一给了？
-6. 报差值时，差值是否大于该组标准差？
-7. 曲线图是否标了 σci、σcd、σp，是否给了 εv？
-8. 峰值强度取法是否写明？
-9. AE 部分是否给了前置放大、门槛、探头数量与布置、PDT/HDT/HLT、RA-AF 分界依据？
-10. 图数与表数是否符合目标刊的实测区间？
-11. 误差棒含义是否注明？
-12. 结论里每个句子的主语是「试样」还是「岩体」，是否与外推边界一致？
-13. 术语与符号是否按 `terminology-baseline.md` 锁定？
+1. Which skeleton (A/B/C) does Results use? Can you say in one sentence why you chose it?
+2. Are there 3–7 second-level sections, with one argument per section?
+3. Are all eight specimen-condition questions answered?
+4. For displacement control, are both mm/min and s⁻¹ given?
+5. Is n stated for every group, and is scatter reported in one of the four acceptable formats?
+6. When a difference is reported, is it larger than the group's standard deviation?
+7. Do the curve plots mark σci, σcd, σp, and is εv given?
+8. Is the determination method for peak strength stated?
+9. Does the AE part give the preamplifier gain, threshold, number and layout of sensors, PDT/HDT/HLT, and the basis for the RA-AF boundary?
+10. Do the figure and table counts fall within the measured ranges of the target journal?
+11. Is the meaning of the error bars stated?
+12. Is the subject of each sentence in the conclusions "specimen" or "rock mass", and is it consistent with the extrapolation limits?
+13. Are terms and symbols locked per `terminology-baseline.md`?

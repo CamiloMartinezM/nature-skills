@@ -9,9 +9,11 @@ description: >
   static-dynamic coupled, flawed or hole-containing specimens, acoustic emission
   and energy evolution, rock-backfill composites), numerical simulation (FLAC3D,
   PFC3D, DEM, phase field, MPM), or a mix of the two. Also covers borehole
-  pressure relief and rockburst / coal-bump topics. Use for 岩石力学论文润色、采矿工程投稿、
-  中文稿投英文刊的改写、试验类或数值类稿件诊断. For Nature-family targets use
-  nature-polishing instead: the stance conflicts.
+  pressure relief and rockburst / coal-bump topics. Use for polishing
+  rock-mechanics papers, preparing mining-engineering submissions, rewriting
+  drafts for English-language journals, and diagnosing experimental or numerical
+  manuscripts. For Nature-family targets use nature-polishing instead: the
+  stance conflicts.
 license: MIT
 ---
 
@@ -78,15 +80,11 @@ For the `section` axis and for sentence-level language work, load the matching
 fragment from `nature-polishing`:
 
 - `../nature-polishing/static/fragments/section/<section>.md`
-- `../nature-polishing/static/fragments/language/<en|zh-to-en>.md`
+- `../nature-polishing/static/fragments/language/en.md`
 
 These are deliberately not copied into this skill: section moves and English
 sentence rules are cross-discipline assets, and the overlay should keep
 inheriting their updates.
-
-For a Chinese draft destined for an English journal, `zh-to-en` is the right
-language fragment: the source is Chinese prose, the target is English prose, and
-the terminology to preserve is fixed by `references/terminology-baseline.md`.
 
 ### 4. Diagnose and revise using the loaded material
 
@@ -102,7 +100,7 @@ sentence polish` rule:
 
 Every technical judgement must carry an evidence ID such as `[E23]`, resolvable
 in [references/evidence-matrix.md](references/evidence-matrix.md). Judgements
-without a sample behind them must be marked `[推断]`. Never invent a number:
+without a sample behind them must be marked `[Inferred]`. Never invent a number:
 leave `[X]` for the author to fill.
 
 If a paragraph's structural problem cannot be fixed without inventing content —

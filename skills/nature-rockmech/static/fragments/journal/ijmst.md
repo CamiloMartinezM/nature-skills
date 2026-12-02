@@ -1,45 +1,45 @@
-# journal: ijmst（International Journal of Mining Science and Technology）
+# journal: ijmst (International Journal of Mining Science and Technology)
 
-> Elsevier × 中国矿业大学。本次样本仅 **4 篇**：E03、E06、E22、E25。
-> 定位：煤炭与采矿方向的主流英文刊，篇幅短、图表集中、接受工程背景强的稿件。
-> 父层立场见 `elsevier-rockmech.md`，此处只写该刊特有项。
-> **样本量说明：4 篇只能支撑结构性观察，不足以写成硬性规范。以下每条都标注了证据条数。**
+> Elsevier × China University of Mining and Technology (CUMT). This batch has only **4 papers**: E03, E06, E22, E25.
+> Role: a mainstream English-language journal in coal and mining; short papers, concentrated figures and tables; accepts manuscripts with a strong engineering background.
+> For the parent-layer stance see `elsevier-rockmech.md`; this file covers only items specific to this journal.
+> **Sample-size note: 4 papers can support only structural observations; they are not enough to write hard norms. Every item below is labeled with the number of pieces of evidence.**
 
 ---
 
-## 一、结构硬项（实测，n=4）
+## 1. Hard structural items (measured, n=4)
 
-| 项 | 实测 | 证据 |
+| Item | Measured | Evidence |
 |---|---|---|
-| 章节编号 | `1.` / `1.1` | 4/4 |
-| 一级节数量 | **5–6 节** | E03 5 节、E06 6 节、E22 6 节、E25 5 节 |
-| 篇幅 | **9–23 页** | E22 9、E06 10、E25 11、E03 23 |
-| 图 | **13–24 张**，均值 17 | E22 13、E06 15、E25 16、E03 24 |
-| 表 | **0–2 张**，均值 1 | E25 1、E03 1、E06 2、E22 0 |
-| 关键词 | 首页，4–6 个 | 4/4 |
-| 摘要 | 单段，无小标题，无 `Highlights` | 4/4 |
+| Section numbering | `1.` / `1.1` | 4/4 |
+| Number of top-level sections | **5–6 sections** | E03 5 sections, E06 6 sections, E22 6 sections, E25 5 sections |
+| Length | **9–23 pages** | E22 9, E06 10, E25 11, E03 23 |
+| Figures | **13–24 figures**, mean 17 | E22 13, E06 15, E25 16, E03 24 |
+| Tables | **0–2 tables**, mean 1 | E25 1, E03 1, E06 2, E22 0 |
+| Keywords | First page, 4–6 | 4/4 |
+| Abstract | Single paragraph, no subheadings, no `Highlights` | 4/4 |
 
-**最显著的倾向：图多表少。** 4 篇表数都不超过 2 张，图都在 13 张以上。与 IJRMMS 的 22 篇（表均值 2.1）相比，本刊更倾向把工况矩阵塞进图和正文，而不是表格。
+**The most notable tendency: many figures, few tables.** None of the 4 papers has more than 2 tables, and all have 13 or more figures. Compared with IJRMMS's 22 papers (mean 2.1 tables), this journal tends more toward putting the test matrix into figures and the main text rather than into tables.
 
 ---
 
-## 二、章节骨架（n=4，两种）
+## 2. Section skeletons (n=4, two kinds)
 
-### 骨架 A · 试验类五–六节
+### Skeleton A · Experimental, five to six sections
 
 ```
 1. Introduction
 2. Experimental apparatus / Specimen preparation and test procedure
-3. Experimental program 或 Results and discussion
+3. Experimental program or Results and discussion
 4. Test results
 5. Discussions
 6. Conclusions
 ```
 
-实例 E06：`1.Introduction / 2.Experimental apparatus / 3.Experimental program / 4.Test results / 5.Discussions / 6.Conclusions`。
-实例 E03：`1.Introduction / 2.Specimen preparation and test procedure / 3.Results and discussion / 4.Discussion / 5.Conclusions`（把 `Results and discussion` 与 `Discussion` 分成两节，少见）。
+Example E06: `1.Introduction / 2.Experimental apparatus / 3.Experimental program / 4.Test results / 5.Discussions / 6.Conclusions`.
+Example E03: `1.Introduction / 2.Specimen preparation and test procedure / 3.Results and discussion / 4.Discussion / 5.Conclusions` (splitting `Results and discussion` and `Discussion` into two sections is rare).
 
-### 骨架 B · 现场 + 数值六节
+### Skeleton B · Field + numerical, six sections
 
 ```
 1. Introduction
@@ -50,62 +50,62 @@
 6. Conclusions
 ```
 
-实例 E22（两座长壁矿的巷道稳定性）：先给矿山条件，再给监测响应，再验证数值模型，最后扩展分析。
+Example E22 (roadway stability in two longwall mines): first give the mine conditions, then the monitored response, then validate the numerical model, and finally extend the analysis.
 
-### 骨架 C · 试验数据 + 数值五节
+### Skeleton C · Test data + numerical, five sections
 
-实例 E25：`1.Introduction / 2.Experimental data / 3.Numerical simulation / 4.Simulation results and discussion / 5.Conclusions`。
+Example E25: `1.Introduction / 2.Experimental data / 3.Numerical simulation / 4.Simulation results and discussion / 5.Conclusions`.
 
-**注意 E25 的写法：把"实验数据"压缩成 1 节（仅为数值提供标定基准），主体给数值。** 这与 `mixed.md` 的 M1 亚型（试验标定 → 数值外推）完全对应，是本刊接受的一种务实结构。
+**Note how E25 does it: the "experimental data" are compressed into 1 section (serving only as the calibration baseline for the numerical work), and the bulk of the paper goes to the numerical work.** This corresponds exactly to the M1 subtype in `mixed.md` (experimental calibration → numerical extrapolation), a pragmatic structure this journal accepts.
 
 ---
 
-## 三、摘要开头四型（真实首句，n=4）
+## 3. Four abstract-opening types (real first sentences, n=4)
 
-| 型 | 实例 | 结构 |
+| Type | Example | Structure |
 |---|---|---|
-| **方法先行** | E03：`This paper investigates mechanical behaviours of sandstone during post-peak cyclic loading and unloading subjected to hydromechanical coupling effect…` | `This paper investigates/presents…` 起手，无 `we` |
-| **意义先行** | E06：`The fracture behaviour and crack propagation features of coal under coupled static-dynamic loading conditions are important when evaluating the dynamic failure of coal.` | 先陈述为什么重要，再 `In this study…` |
-| **背景先行** | E22：`Coal mine longwall gateroads are subject to changing loading conditions induced by the advancing longwall face. The ground response and support requirements are closely related to the magnitude and orientation of the stress changes…` | 两句工程背景，第三句 `This paper presents…` |
-| **缺口先行** | E25：`Estimation of horizontal stress magnitudes from borehole breakouts has been an attractive topic in the petroleum and mining industries, although there are critical research gaps that remain unfilled.` | 已有什么 + `although there are critical research gaps` → `In this paper…` |
+| **Method first** | E03: `This paper investigates mechanical behaviours of sandstone during post-peak cyclic loading and unloading subjected to hydromechanical coupling effect…` | Opens with `This paper investigates/presents…`; no `we` |
+| **Significance first** | E06: `The fracture behaviour and crack propagation features of coal under coupled static-dynamic loading conditions are important when evaluating the dynamic failure of coal.` | First states why it matters, then `In this study…` |
+| **Background first** | E22: `Coal mine longwall gateroads are subject to changing loading conditions induced by the advancing longwall face. The ground response and support requirements are closely related to the magnitude and orientation of the stress changes…` | Two sentences of engineering background, then `This paper presents…` as the third sentence |
+| **Gap first** | E25: `Estimation of horizontal stress magnitudes from borehole breakouts has been an attractive topic in the petroleum and mining industries, although there are critical research gaps that remain unfilled.` | What exists + `although there are critical research gaps` → `In this paper…` |
 
-四型共同点：**主语是 `This paper` / `In this study` / 现象，从不出现 `we`，也没有 `Here we`。** 与 IJRMMS 22 篇的行为一致。
-
----
-
-## 四、本刊取向（据 4 篇的题材判断，`[推断]`）
-
-四条都属于**观察性判断，不是硬规则**：
-
-1. **煤炭与采矿工程背景受欢迎**：4 篇里 2 篇直接是煤矿（E03 砂岩但与采动水力耦合、E22 两座长壁矿），E06 是煤，E25 是砂岩但服务于钻井/采矿应力估算。
-2. **中国作者占比高**（E03、E06 均为国内团队），写作风格与国内期刊英文版接近，`This paper investigates…` 这类中性句式比 `Here we show` 更容易被接受。
-3. **篇幅容忍度低**：4 篇里 3 篇 ≤11 页。写作要压缩到 12 页以内需要提前规划图表数量（13–16 张图、0–1 张表）。
-4. **接受"实验数据仅作标定"的结构**（E25）：如果你的试验只是为数值模型提供参数，不必把试验部分撑成完整独立章节。
+What the four types share: **the subject is `This paper` / `In this study` / the phenomenon; `we` never appears, and neither does `Here we`.** This is consistent with the behavior of IJRMMS's 22 papers.
 
 ---
 
-## 五、写作配置建议（按 4 篇区间取中位）
+## 4. Journal orientation (judged from the topics of 4 papers, `[Inferred]`)
 
-- 图 **15–18 张**，表 **0–1 张**
-- 一级节 5 节，二级节 2–4 个
-- 篇幅 10–14 页
-- 摘要用四型之一，首句 `This paper investigates…` 或背景句
-- 结论段给工程参数或设计建议
+All four items are **observational judgments, not hard rules**:
+
+1. **Coal and mining-engineering backgrounds are welcome**: 2 of the 4 papers are directly about coal mines (E03 is sandstone but tied to mining-induced hydromechanical coupling; E22 covers two longwall mines), E06 is coal, and E25 is sandstone but serves stress estimation for drilling/mining.
+2. **A high share of Chinese authors** (E03 and E06 are both from teams based in China); the writing style is close to the English editions of Chinese domestic journals, and neutral patterns such as `This paper investigates…` are more readily accepted than `Here we show`.
+3. **Low tolerance for length**: 3 of the 4 papers are ≤11 pages. Compressing the writing to within 12 pages requires planning the number of figures and tables in advance (13–16 figures, 0–1 tables).
+4. **Accepts the structure in which "experimental data serve only for calibration"** (E25): if your tests only supply parameters for the numerical model, you need not pad the experimental part into a full, separate section.
 
 ---
 
-## 六、禁忌清单
+## 5. Recommended writing configuration (medians of the 4-paper ranges)
 
-| 禁忌 | 依据 |
+- **15–18 figures**, **0–1 tables**
+- 5 first-level sections, 2–4 second-level sections
+- 10–14 pages
+- The abstract uses one of the four types; the first sentence is `This paper investigates…` or a background sentence
+- The concluding paragraph gives engineering parameters or design recommendations
+
+---
+
+## 6. Things to avoid
+
+| Avoid | Basis |
 |---|---|
-| `here we` / `we show` | 4 篇零使用（与 35 篇工程刊一致） |
-| `for the first time` | 4 篇零使用 |
-| 表堆到 4 张以上 | 4 篇区间 0–2，与 IJRMMS 的表容忍度不同 |
-| 建议砍图做 Extended Data | 本刊体系无 Extended Data |
-| 篇幅铺到 20 页以上 | 4 篇里仅 E03 达 23 页（因其含水力耦合全过程） |
+| `here we` / `we show` | Zero uses in the 4 papers (consistent with the 35 engineering-journal papers) |
+| `for the first time` | Zero uses in the 4 papers |
+| Piling up 4 or more tables | The 4-paper range is 0–2; differs from IJRMMS's tolerance for tables |
+| Suggesting cutting figures into Extended Data | This journal's system has no Extended Data |
+| Stretching to more than 20 pages | Of the 4 papers only E03 reaches 23 pages (because it covers the whole hydromechanical-coupling process) |
 
 ---
 
-## 七、样本量警告
+## 7. Sample-size warning
 
-**只有 4 篇。** 上文的结构区间、图表配比可以当默认值用；但"本刊偏好""本刊接受什么类型"这类判断只有 4 条证据，属 `[推断]`。若你确定投 IJMST，建议再补 4–6 篇近几年论文，我再把这份片段从"观察"升级为"规范"。
+**Only 4 papers.** The structural ranges and figure-to-table ratios above can be used as defaults; but judgments such as "this journal prefers" and "this journal accepts which types" rest on only 4 pieces of evidence and are `[Inferred]`. If you are sure you are submitting to IJMST, I recommend adding 4–6 recent papers, and I will then upgrade this fragment from "observations" to "norms".

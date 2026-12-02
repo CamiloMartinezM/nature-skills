@@ -1,261 +1,261 @@
-# 证据矩阵 · 36 槽范文反推表
+# Evidence matrix · 36-slot table reverse-engineered from samples
 
 ## Contents
 
-- [一、总表](#一总表)
-- [二、槽位偏差记录（实际内容 ≠ 指派槽位）](#二槽位偏差记录实际内容--指派槽位)
-- [三、12 维支撑强度（据实际内容复核后）](#三12-维支撑强度据实际内容复核后)
-- [四、缺口清单（影响片段强度）](#四缺口清单影响片段强度)
-- [五、引用规范](#五引用规范)
-- [六、Nature Portfolio 对照样本（N01–N07）](#六nature-portfolio-对照样本n01n07)
+- [1. Master table](#1-master-table)
+- [2. Slot deviation log (actual content ≠ assigned slot)](#2-slot-deviation-log-actual-content--assigned-slot)
+- [3. Support strength across the 12 dimensions (rechecked against actual content)](#3-support-strength-across-the-12-dimensions-rechecked-against-actual-content)
+- [4. Gap list (affects fragment strength)](#4-gap-list-affects-fragment-strength)
+- [5. Citation conventions](#5-citation-conventions)
+- [6. Nature Portfolio contrast samples (N01–N10)](#6-nature-portfolio-contrast-samples-n01n10)
 
-> 用途：`nature-rockmech` 里每一条写作规则都必须在本文找到出处编号，否则不得写入片段。
-> 编号 = 文件名前两位（E01–E36）。本表由 PDF 全文抽取后人工核读，非书名/摘要猜测。
-> 抽取文本存于 `_work/txt/E?*.txt`，原文页码可通过 `===== PAGE n =====` 回溯。
+> Purpose: every writing rule in `nature-rockmech` must have a source ID in this file, or it may not be written into a fragment.
+> ID = the first two digits of the file name (E01–E36). This table was extracted from the full PDF text and then checked by hand; it is not guessed from titles or abstracts.
+> The extracted text is stored in `_work/txt/E?*.txt`; original page numbers can be traced back through `===== PAGE n =====`.
 
 ---
 
-## 一、总表
+## 1. Master table
 
-| ID | 刊 / 年 | 类型 | 图 | 表 | 服务维度 | 关键证据（可直接引用的事实） |
+| ID | Journal / year | Type | Figs | Tables | Dimensions served | Key evidence (directly citable facts) |
 |---|---|---|---|---|---|---|
-| E01 | IJRMMS 2019 | 试验·动力 | 15 | 2 | 2 | 试样 Φ50×50 mm，L/D=1:1；圆度/端面按 ISRM 动态试验建议处理；用半正弦整形器消除波形振荡 |
-| E02 | RMRE 2022 | 试验·三轴 | 4 | 6 | 2,3,4 | Φ50×100 mm；围压 0.1 MPa/s 施加，轴压 0.05 mm/min 位移控制；明确 εv=ε1+2ε3，标出裂纹闭合点 A 与体积应变过零点 C；每个条件多件重复 |
-| E03 | IJMST 2023 | 试验·峰后循环 | 24 | 1 | 4 | σcd 定义为"体积应变反转点、扩容起点"（reversal point of volumetric strain at the onset of dilation）；50 mm 直径、102 mm 长；0.005 mm/s |
-| E04 | IJRMMS 2023 | 试验·动力 | 14 | 1 | 1,3 | "To avoid discreteness… three specimens were tested under approximately the same strain rate (94–105 s⁻¹)" ——把离散性写进试验设计而非结果 |
-| E05 | IJRMMS 2020 | 试验·AE | 15 | 2 | 5,11 | PICO 传感器 550 kHz；前置放大 40 dB；门槛 45 dB；采样 40 Msps / 10 Msps；PDT 200 μs、HDT 800 μs、HLT；用 RA–AF + k-means 分类断裂模式 |
-| E06 | IJMST 2020 | 试验·动静组合 | 15 | 2 | 3,4 | 三个试样抗拉强度逐个列出 0.78/0.85/1.26 MPa，再给均值 0.96 MPa —— 个体值+均值写法范本 |
-| E07 | IJRMMS 2019 | 试验·AE+缺陷 | 12 | 5 | 5,11 | 8 个 AE 探头；前置放大 40 dB、门槛 45 dB；0.200 mm/min；AE 分形维数用于表征损伤 |
-| E08 | IJRMMS 2019 | 试验·真三轴 | 11 | 1 | 4 | 先 0.5 MPa/s 应力控制加载，接近 σcd 后切换 0.015 mm/min 位移控制 —— 峰值段控制方式切换的标准做法 |
-| E09 | RMRE 2018 | 方法短文 | 1 | 0 | 11 | 只讨论 AE hit 序列的 F(τ) 表征方式；**6 页 1 图，弱样本，仅用于 hit 定义与表征概念** |
-| E10 | IJRMMS 2023 | 试验·三维裂纹 | 18 | 2 | 3,10 | 0.3 mm/min 同时给出 5.0×10⁻⁵ s⁻¹；独立小节 "4.4. Limitations and future work" —— 局限声明结构范本 |
-| E11 | IJRMMS 2018 | 试验·界面剪切 | 15 | 1 | 2,4 | 充填体-岩界面剪切 0.5 mm/min；养护温度作为唯一变量；含微观分析（XRD/SEM）与吸力监测 |
-| E12 | IJRMMS 2023 | 数值·MPM | 21 | 2 | 8,10 | 局部阻尼系数 0.1；临界时间步由背景网格尺寸与膨胀波速决定；**明确边界条件与物理相似模型完全一致** |
-| E13 | IJRMMS 2021 | 数值·相场 THM | 18 | 1 | 8 | 用两种网格尺寸对比，结论"almost insensitive to mesh size" —— 网格无关性验证的唯一显式表述 |
-| E14 | IJRMMS 2024 | 试验·剪切蠕变 | 15 | 1 | 6,10 | 蠕变-冲击耦合加载路径；给出 time-to-failure 判据 |
-| E15 | IJRMMS 2021 | 数值·DEM 标定 | 20 | 7 | 6,7 | 矿物晶粒尺寸按正态分布赋值（Table 1 给均值与标准差）；微参数标定表（Table 2 逐参数给值）；含 "5.4 Limitations and extending to 3D" |
-| E16 | RMRE 2024 | 数值·PFC 标定 | 7 | 4 | 6,7,10 | 平节理+光滑节理双模型参数标定；**自陈局限：多节理角度下细观参数不一致** |
-| E17 | IJRMMS 2021 | 数值·GBM 柱剥落 | 25 | 2 | 10 | 柱体长期强度与时效剥落；自陈"3D 建模运行时间极长"与边界条件适用范围 |
-| E18 | IJRMMS 2024 | 数值·机器学习 | 21 | 4 | 9 | ANN 输入参数按相关性筛选；特征选择过程表格化 |
-| E19 | JRMGE 2023 | **综述** | 36 | 3 | 11 | rockburst 出现 675 次 / rock burst 30 次；术语与分类章节独立成节（2 Definition and classification） |
-| E20 | IJRMMS 2020 | 数值·本构标定 | 15 | 4 | 6,7,8 | KCC 模型分四步标定（失效面/EOS/DIF/损伤参数）；网格敏感性研究，特征单元长度 1.25 mm；UC 用两块刚性墙，下墙固定上墙位移加载 |
-| E21 | IJRMMS 2021 | 数值·微震预测 | 13 | 0 | 6,12 | 微震视应力/视体积/主频三个前兆量 + 数值模拟对比现场破坏 |
-| E22 | IJMST 2019 | 现场+数值 | 13 | 0 | 7 | **大模型算出的应力分量作为子模型（entry-scale）的应力边界条件** —— 多尺度边界传递写法范本 |
-| E23 | IJRMMS 2019 | 试验·卸压钻孔 | 15 | 2 | 1,12 | 三种卸压评价指标（能量耗散指数/强度折减指数/局部起裂程度）；煤相似材料 W/C=0.4；孔数与布置两组对照 |
-| E24 | IJRMMS 2020 | 现场·顶板预裂 | 17 | 0 | 1,12 | 现场试验：预裂角度与高度、装药量与孔距、临时支护四项设计参数分别交代 |
-| E25 | IJMST 2020 | 数值·孔壁崩落 | 11 | 1 | 6,9 | PFC 标定表（法向/剪切强度、刚度比、E、ν）；孔壁崩落尺寸效应 |
-| E26 | TUST 2023 | 解析·排水卸压 | 14 | 2 | 7,9 | **"pressure relief" 在此文指排水降压，非应力卸压，语义不同，禁止用于卸压主题片段**；解析解三重验证（数值软件/已有解/参数研究） |
-| E27 | IJRMMS 2019 | 试验·能量指标 | 12 | 6 | 4 | 峰值强度储能指数；**同一篇内 rockburst 25 次 / rock burst 49 次，术语混用** |
-| E28 | IJRMMS 2023 | 试验·能量 | 15 | 2 | 3,11 | 按 ISRM 加工 Φ50×100 圆柱与 50×50×100 棱柱；等效加载速率 1.0 MPa/s；报 CoV 最大 <1.51%，标准差 17.25%/12.07% |
-| E29 | RMRE 2019 | 现场·前兆 | 5 | 0 | 11 | 微震与 AE 时空演化前兆；**rock burst 202 次 / rockburst 7 次** |
-| E30 | TUST 2020 | 现场·机理 | 25 | 1 | 11,12 | 压缩+撬曲耦合型冲击地压机理与防治原则；**lateral pressure 出现 12 次，与 confining pressure 混用** |
-| E31 | IJRMMS 2022 | — | — | — | — | **缺 PDF，仅 DOI 10.1016/j.ijrmms.2022.105271** |
-| E32 | RMRE 2025 | 数值·分类器 | 10 | 5 | 3,10 | 微震七参数统计描述表（Mean/Std/Min/Max）；独立 "6 Discussion and Limitations" 节 |
-| E33 | TUST 2019 | 现场·支护 | 12 | 0 | 12 | 锚注加固；独立小节 "3.4 Engineering advice" |
-| E34 | EQREA 2021 | **综述·非 Nature** | 6 | 0 | 10 | **刊不对：Earthquake Research Advances，不是 Nature 系，Nature 对照槽仍空缺** |
-| E35 | IJRMMS 2013 | 经典·脆性 | 15 | 0 | 11 | 脆性指标统一判据；试样尺寸与应变测量、峰后稳定性控制单独成节 |
-| E36 | IJRMMS 2010 | 经典·真三轴卸荷 | 13 | 0 | 2,11 | 前置放大 40 dB、增益 10、总放大 1000、采样 1 MHz；三向应力路径逐试样给出 |
+| E01 | IJRMMS 2019 | Experimental · dynamic | 15 | 2 | 2 | Specimen Φ50×50 mm, L/D=1:1; roundness and end faces prepared per ISRM recommendations for dynamic testing; half-sine pulse shaper used to eliminate waveform oscillation |
+| E02 | RMRE 2022 | Experimental · triaxial | 4 | 6 | 2,3,4 | Φ50×100 mm; confining pressure applied at 0.1 MPa/s, axial loading under displacement control at 0.05 mm/min; εv=ε1+2ε3 stated explicitly, with crack closure point A and zero-crossing point of volumetric strain C marked; multiple replicate specimens per condition |
+| E03 | IJMST 2023 | Experimental · post-peak cyclic | 24 | 1 | 4 | σcd defined as the "reversal point of volumetric strain at the onset of dilation"; 50 mm in diameter, 102 mm long; 0.005 mm/s |
+| E04 | IJRMMS 2023 | Experimental · dynamic | 14 | 1 | 1,3 | "To avoid discreteness… three specimens were tested under approximately the same strain rate (94–105 s⁻¹)" — scatter is handled in the test design rather than in the results |
+| E05 | IJRMMS 2020 | Experimental · AE | 15 | 2 | 5,11 | PICO sensors, 550 kHz; preamplifier gain 40 dB; threshold 45 dB; sampling 40 Msps / 10 Msps; PDT 200 μs, HDT 800 μs, HLT; RA–AF + k-means used to classify fracture modes |
+| E06 | IJMST 2020 | Experimental · coupled static–dynamic | 15 | 2 | 3,4 | Tensile strengths of the three specimens listed one by one, 0.78/0.85/1.26 MPa, then the mean, 0.96 MPa — the model format for individual values + mean |
+| E07 | IJRMMS 2019 | Experimental · AE + flaws | 12 | 5 | 5,11 | 8 AE sensors; preamplifier gain 40 dB, threshold 45 dB; 0.200 mm/min; AE fractal dimension used to characterize damage |
+| E08 | IJRMMS 2019 | Experimental · true-triaxial | 11 | 1 | 4 | Loaded first under stress control at 0.5 MPa/s, then switched to displacement control at 0.015 mm/min near σcd — the standard way to switch the control mode in the peak segment |
+| E09 | RMRE 2018 | Short methods paper | 1 | 0 | 11 | Discusses only the F(τ) characterization of AE hit sequences; **6 pages, 1 figure, weak sample, used only for the hit definition and characterization concepts** |
+| E10 | IJRMMS 2023 | Experimental · 3D cracks | 18 | 2 | 3,10 | 0.3 mm/min given together with 5.0×10⁻⁵ s⁻¹; separate subsection "4.4. Limitations and future work" — a structural model for a limitations statement |
+| E11 | IJRMMS 2018 | Experimental · interface shear | 15 | 1 | 2,4 | Backfill–rock interface shear at 0.5 mm/min; curing temperature as the only variable; includes microscale analysis (XRD/SEM) and suction monitoring |
+| E12 | IJRMMS 2023 | Numerical · MPM | 21 | 2 | 8,10 | Local damping coefficient 0.1; critical time step determined by the background grid size and the dilatational wave speed; **states explicitly that the boundary conditions are identical to those of the physical similarity model** |
+| E13 | IJRMMS 2021 | Numerical · phase-field THM | 18 | 1 | 8 | Two mesh sizes compared, with the conclusion "almost insensitive to mesh size" — the only explicit statement of mesh-independence verification |
+| E14 | IJRMMS 2024 | Experimental · shear creep | 15 | 1 | 6,10 | Coupled creep–impact loading path; gives a time-to-failure criterion |
+| E15 | IJRMMS 2021 | Numerical · DEM calibration | 20 | 7 | 6,7 | Mineral grain size assigned from a normal distribution (Table 1 gives the mean and standard deviation); micro-parameter calibration table (Table 2 gives the value of every parameter); includes "5.4 Limitations and extending to 3D" |
+| E16 | RMRE 2024 | Numerical · PFC calibration | 7 | 4 | 6,7,10 | Parameter calibration of the dual flat-joint + smooth-joint model; **self-reported limitation: the mesoscopic parameters are inconsistent across multiple joint angles** |
+| E17 | IJRMMS 2021 | Numerical · GBM pillar spalling | 25 | 2 | 10 | Long-term strength and time-dependent spalling of pillars; self-reports that "3D modeling takes extremely long to run" and the range over which the boundary conditions apply |
+| E18 | IJRMMS 2024 | Numerical · machine learning | 21 | 4 | 9 | ANN input parameters screened by correlation; the feature-selection process is presented in tables |
+| E19 | JRMGE 2023 | **Review** | 36 | 3 | 11 | rockburst appears 675 times / rock burst 30 times; terminology and classification have their own section (2 Definition and classification) |
+| E20 | IJRMMS 2020 | Numerical · constitutive calibration | 15 | 4 | 6,7,8 | KCC model calibrated in four steps (failure surface/EOS/DIF/damage parameters); mesh sensitivity study, characteristic element length 1.25 mm; UC uses two rigid walls, bottom wall fixed and top wall loaded in displacement |
+| E21 | IJRMMS 2021 | Numerical · microseismic prediction | 13 | 0 | 6,12 | Three microseismic precursory quantities (apparent stress / apparent volume / dominant frequency) + numerical simulation compared against field failure |
+| E22 | IJMST 2019 | Field + numerical | 13 | 0 | 7 | **Stress components computed by the large-scale model serve as the stress boundary conditions of the submodel (entry-scale)** — a model of how to write multiscale boundary transfer |
+| E23 | IJRMMS 2019 | Experimental · pressure-relief drilling | 15 | 2 | 1,12 | Three pressure-relief evaluation indices (energy dissipation index / strength reduction index / local fracture initiation degree); coal-like similar material, W/C=0.4; two comparison groups, number of holes and arrangement |
+| E24 | IJRMMS 2020 | Field · roof presplitting | 17 | 0 | 1,12 | Field test: presplitting angle and height, blasting charge and hole distance, and temporary support — the four design parameters are each reported separately |
+| E25 | IJMST 2020 | Numerical · borehole breakout | 11 | 1 | 6,9 | PFC calibration table (normal/shear strength, stiffness ratio, E, ν); size effect on borehole breakout |
+| E26 | TUST 2023 | Analytical · drainage relief | 14 | 2 | 7,9 | **"pressure relief" in this paper means drainage relief, not stress relief; the meaning is different, and it must not be used for pressure-relief topic fragments**; threefold validation of the analytical solution (numerical software / existing solutions / parametric study) |
+| E27 | IJRMMS 2019 | Experimental · energy index | 12 | 6 | 4 | Peak-strength strain energy storage index; **within the same paper rockburst appears 25 times and rock burst 49 times — mixed terminology** |
+| E28 | IJRMMS 2023 | Experimental · energy | 15 | 2 | 3,11 | Φ50×100 cylinders and 50×50×100 prisms prepared per ISRM; equivalent loading rate 1.0 MPa/s; reports a maximum CoV <1.51% and standard deviations of 17.25%/12.07% |
+| E29 | RMRE 2019 | Field · precursors | 5 | 0 | 11 | Spatiotemporal-evolution precursors from microseismic and AE data; **rock burst 202 times / rockburst 7 times** |
+| E30 | TUST 2020 | Field · mechanism | 25 | 1 | 11,12 | Mechanism and prevention principles of rockburst of the coupled compression–prying type; **lateral pressure appears 12 times, mixed with confining pressure** |
+| E31 | IJRMMS 2022 | — | — | — | — | **PDF missing, DOI only: 10.1016/j.ijrmms.2022.105271** |
+| E32 | RMRE 2025 | Numerical · classifier | 10 | 5 | 3,10 | Descriptive-statistics table of seven microseismic parameters (Mean/Std/Min/Max); separate "6 Discussion and Limitations" section |
+| E33 | TUST 2019 | Field · support | 12 | 0 | 12 | Bolt-grouting reinforcement; separate subsection "3.4 Engineering advice" |
+| E34 | EQREA 2021 | **Review · not Nature** | 6 | 0 | 10 | **Wrong journal: Earthquake Research Advances, not a Nature-family journal; the Nature contrast slot is still empty** |
+| E35 | IJRMMS 2013 | Classic · brittleness | 15 | 0 | 11 | Unified criterion for brittleness indices; specimen size and strain measurement, and post-peak stability control, each have their own section |
+| E36 | IJRMMS 2010 | Classic · true-triaxial unloading | 13 | 0 | 2,11 | Preamplifier gain 40 dB, gain 10, total amplification 1000, sampling 1 MHz; stress paths in all three directions given specimen by specimen |
 
 ---
 
-## 二、槽位偏差记录（实际内容 ≠ 指派槽位）
+## 2. Slot deviation log (actual content ≠ assigned slot)
 
-必须记录，否则后续会拿错样本去支撑规则。
+This must be recorded; otherwise later work will pick the wrong sample to support a rule.
 
-| 文件 | 指派槽 | 实际内容 | 处理 |
+| File | Assigned slot | Actual content | Handling |
 |---|---|---|---|
-| E01 | A1 基础力学 | SHPB 动力三轴 | 改用于「动静组合」维度；A1 由 E02/E03/E28 顶上 |
-| E05 | A5 冲击倾向 | 应变率对 AE 的影响 | 改用于 AE 维度（5/11）+ 动力 |
-| E12 | B1 FLAC3D 标定 | MPM 应变软化 | 非 FLAC3D；仅用于维度 8（阻尼/时间步）与 10 |
-| E13 | B2 FLAC3D 现场 | 相场 THM | 非 FLAC3D；用于维度 8（唯一的网格无关性显式表述） |
-| E17 | B6 网格敏感性 | GBM 柱体时效剥落 | 非网格敏感性；用于维度 10（局限声明） |
-| E19 | B8 局限声明 | 综述 | 双重身份：综述体例 + 术语统计最大样本 |
-| E21 | C2 数值→试验 | 微震预测 + 数值 | 实为 C3（监测+反演） |
-| E23 | D1 卸压实验室 | 实验室卸压钻孔 | **完美命中** |
-| E24 | D2 卸压机理数值 | 现场顶板定向预裂 | 实为现场类，归 D4 组 |
-| E26 | D4 卸压现场 | 排水卸压（渗流） | **语义不同，禁止用于卸压主题片段** |
-| E27 | D5 岩爆机理 | 峰值强度储能指数 | 实为判据类，归 D6 |
-| E34 | E4 Nature 对照 | EQREA 综述 | **刊不对，Nature 对照仍空缺** |
+| E01 | A1 basic mechanics | SHPB dynamic triaxial | Reassigned to the "coupled static–dynamic loading" dimension; A1 is covered by E02/E03/E28 |
+| E05 | A5 burst proneness | Effect of strain rate on AE | Reassigned to the AE dimension (5/11) + dynamic |
+| E12 | B1 FLAC3D calibration | MPM strain softening | Not FLAC3D; used only for dimensions 8 (damping/time step) and 10 |
+| E13 | B2 FLAC3D field | Phase-field THM | Not FLAC3D; used for dimension 8 (the only explicit statement of mesh independence) |
+| E17 | B6 mesh sensitivity | GBM pillar time-dependent spalling | Not mesh sensitivity; used for dimension 10 (limitations statement) |
+| E19 | B8 limitations statement | Review | Dual role: review format + the largest sample for terminology statistics |
+| E21 | C2 numerical → experimental | Microseismic prediction + numerical simulation | Actually C3 (monitoring + back-analysis) |
+| E23 | D1 pressure relief, laboratory | Laboratory pressure-relief drilling | **Perfect match** |
+| E24 | D2 pressure-relief mechanism, numerical | Field roof directional presplitting | Actually a field type; belongs to the D4 group |
+| E26 | D4 pressure relief, field | Drainage relief (seepage) | **Different meaning; must not be used for pressure-relief topic fragments** |
+| E27 | D5 rockburst mechanism | Peak-strength strain energy storage index | Actually a criterion type; belongs to D6 |
+| E34 | E4 Nature contrast | EQREA review | **Wrong journal; the Nature contrast is still missing** |
 
 ---
 
-## 三、12 维支撑强度（据实际内容复核后）
+## 3. Support strength across the 12 dimensions (rechecked against actual content)
 
-| 维 | 强支撑（可引原文） | 弱支撑 | 结论 |
+| Dimension | Strong support (quotable) | Weak support | Verdict |
 |---|---|---|---|
-| 1 Results 组织顺序 | E23（按孔数→按布置两组递进）、E24（按设计参数分节）、E06（按变量梯度） | E10 | 够 |
-| 2 试样与条件充分集 | E01,E02,E03,E07,E08,E28,E36 | E10 | 强 |
-| 3 离散性表达 | E06（个体值+均值）、E28（CoV+SD%）、E32（Mean/Std 表）、E04（设计层面控制离散） | E02 | 强 |
-| 4 曲线与特征点 | E02（εv=ε1+2ε3、闭合点/过零点）、E03（σcd=体积应变反转点）、E08（σcd 处切控制）、E27 | E11 | 强 |
-| 5 图表配比 | E23（15 图 2 表）、E24（17 图 0 表）、E30（25 图 1 表）、E07（12 图 5 表） | E09 | 够 |
-| 6 模型陈述顺序 | E20（四步标定）、E15（微参数表）、E25（标定表）、E14（加载路径） | E21 | 够 |
-| 7 标定/验证分离 | E20（标定用 UC/TXC，验证用 BT/动态）、E22（子模型边界传递）、E15,E25,E26（三重验证） | — | 强 |
-| 8 网格/边界/阻尼 | E13（网格无关性唯一显式）、E12（局部阻尼 0.1 + 临界时间步）、E20（刚性墙 + 特征单元长度） | E17 | **偏弱：无一篇给 Rayleigh 阻尼参数** |
-| 9 参数敏感性 | E26（排水孔布置方案对比）、E18（特征筛选）、E25（尺寸效应） | E23 | 够 |
-| 10 局限声明 | E10（4.4 独立小节）、E32（6 Discussion and Limitations）、E15（5.4）、E16、E26（编号式）、E17、E20 | E25 | 强 |
-| 11 术语一致性 | E19（675:30）、E21（149:0）、E32（181:3）、E27（25:49 混用）、E29（7:202）、E30（20:172 + lateral pressure）、E36（13:31） | E09 | 强（可做定量结论） |
-| 12 工程含义落点 | E33（3.4 Engineering advice）、E23（卸压指标→现场应用）、E24、E30（防治原则） | E21 | 够 |
+| 1 Results ordering | E23 (two progressive groups: by number of holes → by arrangement), E24 (sections by design parameter), E06 (by variable gradient) | E10 | Sufficient |
+| 2 Specimen and condition sufficiency | E01,E02,E03,E07,E08,E28,E36 | E10 | Strong |
+| 3 Reporting scatter | E06 (individual values + mean), E28 (CoV+SD%), E32 (Mean/Std table), E04 (scatter controlled at the design level) | E02 | Strong |
+| 4 Curves and characteristic points | E02 (εv=ε1+2ε3, closure point/zero-crossing point), E03 (σcd = reversal point of volumetric strain), E08 (control switched at σcd), E27 | E11 | Strong |
+| 5 Figure-to-table ratio | E23 (15 figures, 2 tables), E24 (17 figures, 0 tables), E30 (25 figures, 1 table), E07 (12 figures, 5 tables) | E09 | Sufficient |
+| 6 Model presentation order | E20 (four-step calibration), E15 (micro-parameter table), E25 (calibration table), E14 (loading path) | E21 | Sufficient |
+| 7 Calibration/validation separation | E20 (UC/TXC for calibration, BT/dynamic for validation), E22 (submodel boundary transfer), E15,E25,E26 (threefold validation) | — | Strong |
+| 8 Mesh/boundary/damping | E13 (the only explicit mesh-independence check), E12 (local damping 0.1 + critical time step), E20 (rigid walls + characteristic element length) | E17 | **Weak: no paper gives Rayleigh damping parameters** |
+| 9 Parameter sensitivity | E26 (comparison of drainage-hole layout options), E18 (feature screening), E25 (size effect) | E23 | Sufficient |
+| 10 Limitations statement | E10 (separate subsection 4.4), E32 (6 Discussion and Limitations), E15 (5.4), E16, E26 (numbered), E17, E20 | E25 | Strong |
+| 11 Terminology consistency | E19 (675:30), E21 (149:0), E32 (181:3), E27 (25:49 mixed), E29 (7:202), E30 (20:172 + lateral pressure), E36 (13:31) | E09 | Strong (supports quantitative conclusions) |
+| 12 Engineering-implication landing point | E33 (3.4 Engineering advice), E23 (pressure-relief indices → field application), E24, E30 (prevention principles) | E21 | Sufficient |
 
 ---
 
-## 四、缺口清单（影响片段强度）
+## 4. Gap list (affects fragment strength)
 
-1. **E31 缺 PDF**（IJRMMS 2022 煤不同采深力学与能量）。影响维度 11 的样本量，不影响结论方向。
-2. **E34 刊不对**（EQREA 综述，非 Nature 系）。该缺口已于 2026-11-30 用 N01–N04 四篇 Nature 系样本部分关闭，见第六节；但「数值主导」与「卸压主题」两类 Nature 系样本仍缺。
-3. **维度 8 无 Rayleigh 阻尼样本**。E12 只给局部阻尼 0.1。规则只能写"必须声明阻尼类型与系数"，不能写"应当用 Rayleigh 阻尼"。
-4. **E26 语义冲突**。TUST 的 pressure relief = 排水降压。若误当应力卸压样本，会把渗流解析解的论证结构错当成卸压论文规范。
-5. **E09 为 6 页方法短文**，图表配比与 Results 组织不可用，只保留 hit 表征概念。
+1. **E31 has no PDF** (IJRMMS 2022, mechanics and energy of coal at different mining depths). It affects the sample size for dimension 11 but not the direction of the conclusion.
+2. **E34 is the wrong journal** (EQREA review, not Nature-family). This gap was partly closed on 2026-11-30 with the four Nature-family samples N01–N04; see Section 6. However, two kinds of Nature-family samples, "numerical-led" and "pressure-relief topic", are still missing.
+3. **No sample for dimension 8 reports Rayleigh damping.** E12 gives only local damping 0.1. The rule can say only "the damping type and coefficient must be stated", not "Rayleigh damping should be used".
+4. **E26 semantic conflict.** In this TUST paper, pressure relief = drainage relief. If it were mistaken for a stress-relief sample, the argument structure of a seepage analytical solution would be taken for the norm of a pressure-relief paper.
+5. **E09 is a 6-page short methods paper**, so its figure-to-table ratio and Results organization are unusable; only the hit-characterization concept is kept.
 
 ---
 
-## 五、引用规范
-片段内引用写法：`[E23]`。多条并列：`[E07,E08,E36]`。
+## 5. Citation conventions
+Citation format inside fragments: `[E23]`. Several at once: `[E07,E08,E36]`.
 
-不允许出现无编号断言。若某条规则只有我的经验而无样本支撑，写成：
+Assertions without an ID are not allowed. If a rule rests only on my experience with no sample behind it, write it as:
 
 ```
-[推断] 此处无范文支撑，属通用工程写作惯例。
+[Inferred] No sample supports this; it is a general engineering-writing convention.
 ```
 
-`[推断]` 标记的条目在验收清单里单独列出，由使用者决定保留或删除。
+Entries marked `[Inferred]` are listed separately in the acceptance checklist, and the user decides whether to keep or delete them.
 
 ---
 
-## 六、Nature Portfolio 对照样本（N01–N10）
+## 6. Nature Portfolio contrast samples (N01–N10)
 
-2026-11-30 分三批补入 10 篇 Nature Portfolio 论文。编号按入库批次固定，**新增只追加、不重排**（映射见 `_work/nature_txt/_nature_map.json`）。
+On 2026-11-30, 10 Nature Portfolio papers were added in three batches. IDs are fixed by the order of intake, and **new ones are only appended, never renumbered** (the mapping is in `_work/nature_txt/_nature_map.json`).
 
-**最重要的结论：Nature Portfolio 不是一个写作体例，是四层。** 用「Nature 系」一把尺子量十篇会直接量错。
+**The most important conclusion: Nature Portfolio is not one writing style but four tiers.** Measuring all ten papers with the single yardstick of "Nature-family" will go wrong from the start.
 
-### 6.1 样本
+### 6.1 Samples
 
-| ID | 批 | 刊 / 年 | 主题 | 主图 | Extended Data | 表 | 章节体例 |
+| ID | Batch | Journal / year | Topic | Main figures | Extended Data | Tables | Section style |
 |---|---|---|---|---|---|---|---|
-| N01 | 1 | Nature Geoscience 2023 | 断层地形学控制断层强度与破裂过程 | 6 | 8 | 2 | 连续叙述，只有 Methods / Data availability |
-| N02 | 1 | Nature 2025 | 摩擦破裂与地震如何成核与演化 | 5 | 7 | 0 | 连续叙述 |
-| N03 | 1 | Nature 2025 | 看似静止的摩擦界面在滑动与愈合 | 5 | 8 | 4 | 连续叙述 |
-| N04 | 1 | Communications Engineering 2026 | 岩爆启发的高频颗粒冲击控向破岩 | 7 | 0 | 1 | 有 Results / Discussion / Conclusion / Methods |
-| N05 | 2 | Scientific Reports 2025 | 卸压巷道防治冲击地压的机理与应用 | 22 | 0 | 4 | 无编号主题式 |
-| N06 | 2 | Scientific Reports 2025 | 采动加载下三重钻孔卸压响应与极限（理论+试验+PFC3D+FLAC3D） | 16 | 0 | 6 | 无编号主题式 |
-| N07 | 2 | Scientific Reports 2026 | 平行长距大直径钻孔 LDBP 参数研究 | 12 | 0 | 1 | 无编号主题式 |
-| **N08** | **3** | **Scientific Reports 2025** | **断层影响下动静载特征与冲击地压诱发机理（FLAC3D 动力模块，全流程数值）** | **12** | **0** | **1** | **无编号主题式** |
-| **N09** | **3** | **Scientific Reports 2025** | **采动巷道围岩能量驱动破坏机理与分类控制（FLAC3D + 现场验证）** | **24** | **0** | **3** | **无编号主题式** |
-| **N10** | **3** | **Nature Communications 2025** | **剪切局部化控制地震动力学（亚毫米—公里双尺度数值耦合）** | **6** | **0** | **1** | **连续叙述 + Methods + Code availability** |
+| N01 | 1 | Nature Geoscience 2023 | Fault topography controls fault strength and the rupture process | 6 | 8 | 2 | Continuous narrative, with only Methods / Data availability |
+| N02 | 1 | Nature 2025 | How frictional rupture and earthquakes nucleate and evolve | 5 | 7 | 0 | Continuous narrative |
+| N03 | 1 | Nature 2025 | Seemingly stationary frictional interfaces are sliding and healing | 5 | 8 | 4 | Continuous narrative |
+| N04 | 1 | Communications Engineering 2026 | Rockburst-inspired high-frequency particle impact for directional rock breaking | 7 | 0 | 1 | Has Results / Discussion / Conclusion / Methods |
+| N05 | 2 | Scientific Reports 2025 | Mechanism and application of pressure relief roadways for preventing rockburst | 22 | 0 | 4 | Unnumbered topical sections |
+| N06 | 2 | Scientific Reports 2025 | Pressure-relief response and limits of triple boreholes under mining-induced loading (theory + tests + PFC3D + FLAC3D) | 16 | 0 | 6 | Unnumbered topical sections |
+| N07 | 2 | Scientific Reports 2026 | Parametric study of parallel long-distance large-diameter boreholes (LDBP) | 12 | 0 | 1 | Unnumbered topical sections |
+| **N08** | **3** | **Scientific Reports 2025** | **Static and dynamic load characteristics under the influence of faults and the mechanism of rockburst induction (FLAC3D dynamic module, whole-process numerical)** | **12** | **0** | **1** | **Unnumbered topical sections** |
+| **N09** | **3** | **Scientific Reports 2025** | **Energy-driven failure mechanism of surrounding rock in mining-affected roadways and classified control (FLAC3D + field verification)** | **24** | **0** | **3** | **Unnumbered topical sections** |
+| **N10** | **3** | **Nature Communications 2025** | **Shear localization controls earthquake dynamics (two-scale numerical coupling from submillimeter to kilometer)** | **6** | **0** | **1** | **Continuous narrative + Methods + Code availability** |
 
-第三批关闭的缺口：
-- **旗舰层数值样本** → N10（纯数值，双尺度耦合，*Nature Communications*）
-- **岩爆数值类** → N08（断层滑移型，FLAC3D 动力模块）
-- **能量驱动 + 分类控制** → N09（FLAC3D + 现场验证，与 N06 互补）
+Gaps closed by the third batch:
+- **Flagship-tier numerical sample** → N10 (purely numerical, two-scale coupling, *Nature Communications*)
+- **Rockburst numerical type** → N08 (fault-slip rockburst, FLAC3D dynamic module)
+- **Energy-driven + classified control** → N09 (FLAC3D + field verification, complementary to N06)
 
-### 6.2 量化对比（同一脚本、同一统计口径）
+### 6.2 Quantitative comparison (same script, same counting basis)
 
-| 指标 | N01 | N02 | N03 | N04 | N05 | N06 | N07 | **N08** | **N09** | **N10** | 工程刊 35 篇 |
+| Metric | N01 | N02 | N03 | N04 | N05 | N06 | N07 | **N08** | **N09** | **N10** | 35 engineering papers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 词数 | 11347 | 11939 | 10334 | 8463 | 5772 | 7205 | 8266 | 5424 | 8173 | 9805 | 5.1k–14.6k |
-| `we`/`our`（每千词） | 7.1 | 7.5 | 7.1 | 2.2 | 0.2 | 0.3 | 0.1 | **0.0** | **0.0** | **4.4** | 0.0–0.9 |
-| `here we` | 4 | 2 | 3 | 1 | 0 | 0 | 0 | **0** | **0** | **3** | 0（全 35 篇） |
+| Word count | 11347 | 11939 | 10334 | 8463 | 5772 | 7205 | 8266 | 5424 | 8173 | 9805 | 5.1k–14.6k |
+| `we`/`our` (per 1,000 words) | 7.1 | 7.5 | 7.1 | 2.2 | 0.2 | 0.3 | 0.1 | **0.0** | **0.0** | **4.4** | 0.0–0.9 |
+| `here we` | 4 | 2 | 3 | 1 | 0 | 0 | 0 | **0** | **0** | **3** | 0 (all 35 papers) |
 | `for the first time` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `novel` | 0 | 0 | 0 | 6 | 4 | 0 | 1 | 0 | 0 | 0 | 0–3（E19 综述 9） |
-| `limitation` | 1 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 多数设独立节 |
-| 主图 | 6 | 5 | 5 | 7 | 22 | 16 | 12 | **12** | **24** | **6** | 11–25 |
-| Extended Data | 8 | 7 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | 无此概念 |
-| 表 | 2 | 0 | 4 | 1 | 4 | 6 | 1 | 1 | 3 | 1 | 0–7 |
-| Supplementary | 16 | 0 | 12 | 10 | — | — | — | 0 | 0 | **4** | 无此概念 |
-| Code availability | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **2** | 无此概念 |
+| `novel` | 0 | 0 | 0 | 6 | 4 | 0 | 1 | 0 | 0 | 0 | 0–3 (E19 review: 9) |
+| `limitation` | 1 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | Most have a separate section |
+| Main figures | 6 | 5 | 5 | 7 | 22 | 16 | 12 | **12** | **24** | **6** | 11–25 |
+| Extended Data | 8 | 7 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | No such concept |
+| Tables | 2 | 0 | 4 | 1 | 4 | 6 | 1 | 1 | 3 | 1 | 0–7 |
+| Supplementary | 16 | 0 | 12 | 10 | — | — | — | 0 | 0 | **4** | No such concept |
+| Code availability | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **2** | No such concept |
 
-**读法**：N05–N09 五个 SciRep 样本在全部语言指标上都落在工程刊区间；N10 的散文特征（`we`/千词 4.4、`here we` 3）落在旗舰档，但图表配置（6 图、0 ED）落在中间档。
+**How to read it**: on all language metrics, the five SciRep samples N05–N09 fall within the engineering-journal range; N10's prose features (`we`/1k words 4.4, `here we` 3) fall in the flagship tier, but its figure and table configuration (6 figures, 0 ED) falls in the middle tier.
 
-### 6.3 四层分档表（本文档最重要的一张表）
+### 6.3 Four-tier table (the most important table in this document)
 
-| 层 | 样本 | 章节 | 主图 | Extended Data | 补充材料 | `we`/千词 | `here we` | 摘要骨架 |
+| Tier | Samples | Sections | Main figures | Extended Data | Supplementary material | `we`/1k words | `here we` | Abstract skeleton |
 |---|---|---|---|---|---|---|---|---|
-| **旗舰 / Nature Geoscience** | N01–N03 | 无编号连续叙述，只有 Methods + Data availability | **5–6** | **7–8** | Supplementary | **7.1–7.5** | 有 | 现象 → 缺口 → `Here we` → 结果 → 有界收尾 |
-| **Nature Communications** | N10 | 连续叙述 + Methods + **Code availability** | 6 | **0** | Supplementary | **4.4** | 有（3 次） | 同上 |
-| **Communications 系列** | N04 | 有 Results / Discussion / Conclusion / Methods | 7 | 0 | Supplementary | 2.2 | 1 | 同上，`Here, we demonstrate` 后立刻给量化 |
-| **Scientific Reports** | N05–N09 | 无编号**主题式**（Theoretical analysis / Numerical simulation / Discussion / Conclusions），无 Introduction 与 Methods 标题 | **12–24** | **0** | 无独立补充材料惯例 | **0.0–0.3** | **0/5** | 工程刊式：`This study investigates…` / `This article adopts the method of numerical simulation…` / `To address the challenge…, this study proposes…` |
-| **工程刊** | E01–E36 | 编号 `1.` / `1.1` | 11–25 | 无此概念 | Supplementary | 0.0–0.9 | 0/35 | 工程问题先行 或 缺口先行 |
+| **Flagship / Nature Geoscience** | N01–N03 | Unnumbered continuous narrative, with only Methods + Data availability | **5–6** | **7–8** | Supplementary | **7.1–7.5** | yes | Phenomenon → gap → `Here we` → result → bounded close |
+| **Nature Communications** | N10 | Continuous narrative + Methods + **Code availability** | 6 | **0** | Supplementary | **4.4** | yes (3 times) | Same as above |
+| **Communications series** | N04 | Has Results / Discussion / Conclusion / Methods | 7 | 0 | Supplementary | 2.2 | 1 | Same as above; `Here, we demonstrate` is immediately followed by quantification |
+| **Scientific Reports** | N05–N09 | Unnumbered **topical** sections (Theoretical analysis / Numerical simulation / Discussion / Conclusions), with no Introduction or Methods headings | **12–24** | **0** | No convention of separate supplementary material | **0.0–0.3** | **0/5** | Engineering-journal style: `This study investigates…` / `This article adopts the method of numerical simulation…` / `To address the challenge…, this study proposes…` |
+| **Engineering journals** | E01–E36 | Numbered `1.` / `1.1` | 11–25 | No such concept | Supplementary | 0.0–0.9 | 0/35 | Engineering problem first or gap first |
 
-**三条推论：**
+**Three corollaries:**
 
-1. **Extended Data 的有无不取决于「是不是 Nature 系」**，只取决于刊。旗舰三篇 7–8 张 ED；NatComms、Comms、SciRep 全是 0，改走 Supplementary。所以「投 Nature 系要砍图做 ED」这句话只对旗舰成立。
-2. **散文语气的分水岭在 `here we`**：旗舰与 NatComms 都有（3–4 次），Comms 系列 1 次，SciRep 0/5，工程刊 0/35。
-3. **SciRep 与工程刊几乎同构**，唯一可见差别是 SciRep 允许 `novel`（N05 用 4 次、N07 1 次，工程刊多为 0）。
+1. **Whether a paper has Extended Data does not depend on "whether it is Nature-family"**, only on the journal. The three flagship papers have 7–8 ED figures; NatComms, Comms and SciRep all have 0 and use Supplementary instead. So "cut figures into ED when targeting a Nature-family journal" holds only for the flagship.
+2. **The dividing line in prose tone is `here we`**: the flagship and NatComms both have it (3–4 times), the Communications series 1 time, SciRep 0/5, engineering journals 0/35.
+3. **SciRep and engineering journals are almost the same in structure**; the only visible difference is that SciRep allows `novel` (N05 uses it 4 times, N07 once; engineering journals mostly 0).
 
-判断口诀：
-- 图 12 张以上、无 ED、摘要写 `This study investigates` → **SciRep 层，按工程刊写**
-- 图 6–7 张、无 ED、摘要第二句是缺口、有 `Here we` → **NatComms 或 Communications 层**
-- 图 6 张以内、**有 Extended Data** → **旗舰层**
+Rule of thumb:
+- 12 or more figures, no ED, abstract written as `This study investigates` → **SciRep tier; write it as for an engineering journal**
+- 6–7 figures, no ED, the second abstract sentence is a gap, has `Here we` → **NatComms or Communications tier**
+- 6 figures or fewer, **has Extended Data** → **flagship tier**
 
-### 6.4 四条规则及其适用边界
+### 6.4 Four rules and their scope
 
-**规则 N-1 · 摘要骨架四段式 —— 适用旗舰、NatComms、Communications 三层**
+**Rule N-1 · Four-part abstract skeleton — applies to the flagship, NatComms and Communications tiers**
 
-| 位置 | N01 | N02 | N03 | N04 | N10 |
+| Position | N01 | N02 | N03 | N04 | N10 |
 |---|---|---|---|---|---|
-| ① 现象 | Faults are rarely completely smooth… | Frictional motion is mediated by… | Frictional interfaces are found in… | Harnessing rockburst… is a promising strategy… | Earthquakes are produced by the propagation of rapid slip… |
-| ② **缺口** | has been **limited** due to a lack of in situ observations | the nucleation process … is **not understood** | **despite** many studies suggesting that this concept is outdated | **However** … remains a **formidable challenge** | Energy dissipation is dictated by… which is itself the result of feedbacks…（把机理不确定性作为缺口） |
+| ① Phenomenon | Faults are rarely completely smooth… | Frictional motion is mediated by… | Frictional interfaces are found in… | Harnessing rockburst… is a promising strategy… | Earthquakes are produced by the propagation of rapid slip… |
+| ② **Gap** | has been **limited** due to a lack of in situ observations | the nucleation process … is **not understood** | **despite** many studies suggesting that this concept is outdated | **However** … remains a **formidable challenge** | Energy dissipation is dictated by… which is itself the result of feedbacks… (treats mechanistic uncertainty as the gap) |
 | ③ **Here we** | Here we **use** … to **show** | Here we **fully describe** | Here we **show** that | Here, we **demonstrate** a method | Here, we **numerically simulate** … and **show** that |
-| ④ 结果 | larger stress drop | well-defined stress threshold | rates down to 10⁻¹² m s⁻¹ | **161.7%** increase at 80 MPa | fracture energy substantially smaller than predicted; a unique scaling law |
-| ⑤ 收尾 | has important implications for… | The theory **may provide** a new framework | hence their hazard | **thus demonstrates** a strategy to… | Our results **indicate** that earthquakes are likely to be… |
+| ④ Result | larger stress drop | well-defined stress threshold | rates down to 10⁻¹² m s⁻¹ | **161.7%** increase at 80 MPa | fracture energy substantially smaller than predicted; a unique scaling law |
+| ⑤ Close | has important implications for… | The theory **may provide** a new framework | hence their hazard | **thus demonstrates** a strategy to… | Our results **indicate** that earthquakes are likely to be… |
 
-**不适用**：N05–N09（SciRep）五篇全无 `Here we`。首句实例：`As a novel method of preventing rock burst, pressure relief roadway has been proposed…`（N05）、`This study investigates the response characteristics…`（N06）、`To address the challenge of coordinating…, this study proposes…`（N07）、`The fault slip type rockburst has the characteristics of…`（N08）、`The energy evolution of surrounding rock under mining influence has a crucial impact…`（N09）。
+**Does not apply to**: N05–N09 (SciRep), none of the five has `Here we`. Examples of first sentences: `As a novel method of preventing rock burst, pressure relief roadway has been proposed…` (N05), `This study investigates the response characteristics…` (N06), `To address the challenge of coordinating…, this study proposes…` (N07), `The fault slip type rockburst has the characteristics of…` (N08), `The energy evolution of surrounding rock under mining influence has a crucial impact…` (N09).
 
-**规则 N-2 · 图表架构 —— 按 6.3 分档执行**
+**Rule N-2 · Figure and table architecture — follow the 6.3 tiering**
 
-**规则 N-3 · 局限处理：不设节、句内设界 —— 仅适用旗舰层**
+**Rule N-3 · Handling limitations: no separate section, bounds set inside sentences — applies to the flagship tier only**
 
-旗舰三篇 `limitation` 合计 1 次、无 Limitations 小节，靠 `may`（4–13 次）与 `cannot`/`remains` 设界。
-**不适用**：N06（SciRep）`limitation` 出现 4 次，接近工程刊；N05、N07–N10 为 0 次但也没有设界句，属**没写**，不能当范本。
+The three flagship papers use `limitation` once in total, have no Limitations subsection, and set bounds with `may` (4–13 times) and `cannot`/`remains`.
+**Does not apply to**: in N06 (SciRep) `limitation` appears 4 times, close to engineering journals; N05 and N07–N10 have 0 occurrences but also no bounding sentences, which means the limitations were **not written** and cannot serve as a model.
 
-**规则 N-4 · 数值类投 Nature Communications 需 Code availability（新增）**
+**Rule N-4 · Numerical papers submitted to Nature Communications need Code availability (new)**
 
-N10 有 `Code availability` 2 处、`Data availability` 1 处、`Peer review` 3 处（同行评审文件随文发布）。十篇里只有 N10 有 Code availability。
+N10 has `Code availability` in 2 places, `Data availability` in 1 place, and `Peer review` in 3 places (the peer-review file is published with the paper). Of the ten papers, only N10 has Code availability.
 
-写作指令：投 Nature Communications / Nature Machine Intelligence 且含数值代码，必须备 Code availability 声明（仓库地址 + 版本 + 许可证）；旗舰三篇与 SciRep 五篇均无此要求。
+Writing instruction: when submitting to Nature Communications / Nature Machine Intelligence with numerical code, a Code availability statement (repository address + version + license) is mandatory; neither the three flagship papers nor the five SciRep papers have this requirement.
 
-### 6.5 必须纠正的一条旧说法
+### 6.5 One earlier claim that must be corrected
 
-上一版 `elsevier-rockmech.md` 与交接单第 5.3 节都写着「Nature 系 novelty 表述 = `for the first time we reveal`」。
+The previous version of `elsevier-rockmech.md` and Section 5.3 of the handover notes both stated: "Nature-family novelty wording = `for the first time we reveal`".
 
-**实测：10 篇 Nature Portfolio 中 `for the first time` 出现 0 次；35 篇工程刊同样 0 次。这句话没有样本支撑，已删除。**
+**Measured: `for the first time` appears 0 times in the 10 Nature Portfolio papers, and likewise 0 times in the 35 engineering-journal papers. This phrase has no sample support and has been deleted.**
 
-真正区分刊层的是：第一人称密度（7.1–7.5 / 4.4 / 2.2 / 0.0–0.3 / 工程刊 0.0–0.9）、`here we` 的有无、主图与 Extended Data 的配比。
+What really distinguishes the journal tiers is: first-person density (7.1–7.5 / 4.4 / 2.2 / 0.0–0.3 / engineering journals 0.0–0.9), the presence or absence of `here we`, and the ratio of main figures to Extended Data.
 
-### 6.6 缺口现状
+### 6.6 Gap status
 
-已关闭：
+Closed:
 
-| 原缺口 | 关闭依据 |
+| Original gap | Closed by |
 |---|---|
-| Nature 系无对照样本 | N01–N04 |
-| Nature 系无卸压主题样本 | N05、N07 |
-| Nature 系无数值主导样本 | N06（理论+试验+PFC3D+FLAC3D）、N10（纯数值双尺度） |
-| 旗舰/高门槛层无数值样本 | N10（Nature Communications） |
-| 岩爆数值类无样本 | N08（断层滑移型，FLAC3D 动力模块） |
+| No Nature-family contrast sample | N01–N04 |
+| No Nature-family pressure-relief topic sample | N05, N07 |
+| No Nature-family numerical-led sample | N06 (theory + tests + PFC3D + FLAC3D), N10 (purely numerical, two-scale) |
+| No numerical sample in the flagship/high-bar tier | N10 (Nature Communications) |
+| No rockburst numerical sample | N08 (fault-slip, FLAC3D dynamic module) |
 
-仍未关闭：
+Still open:
 
-1. **SciRep 层 5 篇全来自同一刊**。npj 系列、Communications Earth & Environment 仍未测，那两格仍 `[待范文]`。
-2. **旗舰（Nature / Nat Geosci）本身仍无卸压题材**。N10 是 NatComms 的断层力学，不是旗舰刊、也不是卸压。若真冲 Nature 正刊写卸压，仍无范本。
-3. **`for the first time` 的替代解释**：45 篇全 0 次，可能是本领域习惯。不写这条规则反而安全。
+1. **All five SciRep-tier papers come from the same journal.** The npj series and Communications Earth & Environment are still unmeasured, so those two cells remain `[Sample pending]`.
+2. **The flagship (Nature / Nat Geosci) itself still has no pressure-relief topic.** N10 is fault mechanics in NatComms, neither a flagship journal nor about pressure relief. If you really aim at the main Nature journal with a pressure-relief paper, there is still no model.
+3. **An alternative explanation for `for the first time`**: all 45 papers have 0 occurrences, which may simply be a habit of this field. Not writing this rule is actually safer.
 
-### 6.7 网格无关性：整个领域都不报
+### 6.7 Mesh independence: the whole field does not report it
 
-统计 `grid independen|mesh independen|mesh sensitiv|mesh convergence|insensitive to mesh|element size`：
+Counted `grid independen|mesh independen|mesh sensitiv|mesh convergence|insensitive to mesh|element size`:
 
-- 工程刊 35 篇：**3 篇**（E12、E13、E20）
-- Nature Portfolio 10 篇：**0 篇**
+- 35 engineering-journal papers: **3 papers** (E12, E13, E20)
+- 10 Nature Portfolio papers: **0 papers**
 
-N08 只给模型尺寸与网格数（1100 m×270 m×150 m，322,400 个单元、340,896 个节点），不做敏感性；N10 只描述网格间距 Δyj，不做收敛研究。
+N08 gives only the model size and mesh counts (1100 m×270 m×150 m, 322,400 elements, 340,896 nodes) and does no sensitivity analysis; N10 only describes the grid spacing Δyj and does no convergence study.
 
-所以 `numerical.md` 里「网格无关性必须显式验证」强于整个领域做法，已降级为建议。同上，阻尼：N08/N09 完全不提阻尼；只有 N06 给局部阻尼 αi。
+So the rule in `numerical.md` that "mesh independence must be verified explicitly" is stronger than the practice of the whole field and has been downgraded to a recommendation. The same applies to damping: N08/N09 do not mention damping at all; only N06 gives the local damping αi.
 
-### 6.8 五个 SciRep 卸压/岩爆样本的横向对照（供主题片段使用）
+### 6.8 Side-by-side comparison of the five SciRep pressure-relief/rockburst samples (for the topic file)
 
-| ID | 证据构成 | 摘要首句类型 | 落点写法 | 可迁移之处 |
+| ID | Evidence mix | Abstract first-sentence type | Landing point | Transferable lesson |
 |---|---|---|---|---|
-| N05 | 理论 + 数值 + 现场 | `As a novel method… has been proposed` | 综合防治技术方案 + 六个百分比 | 摘要可堆叠多个百分比 |
-| N06 | 理论 + 试验 + PFC3D + FLAC3D | `This study investigates…` | 钻孔设计依据 | **混合型摘要：一套证据一句话** |
-| N07 | 理论 + 数值 | `To address the challenge of coordinating…` | 最优位置 + 现场识别方法（钻屑法） | **优化结论要配现场可判指标** |
-| N08 | **纯数值**（FLAC3D 动力模块） | `The fault slip type rockburst has the characteristics of…` | 风险评估与安全开采设计参考 | 纯数值论文的摘要可只报机理与量化结果，不报试验 |
-| N09 | FLAC3D + 现场验证 | `The energy evolution … has a crucial impact` | 分类控制技术（K、V 双判据）+ 两矿现场验证 | **判据 + 分类 + 分类对应技术** 的三段式落点 |
+| N05 | Theory + numerical + field | `As a novel method… has been proposed` | Integrated prevention and control scheme + six percentages | The abstract may stack several percentages |
+| N06 | Theory + tests + PFC3D + FLAC3D | `This study investigates…` | Basis for borehole design | **Mixed-type abstract: one sentence per body of evidence** |
+| N07 | Theory + numerical | `To address the challenge of coordinating…` | Optimal location + field identification method (drilling-cuttings method) | **An optimization conclusion should come with an index that can be judged in the field** |
+| N08 | **Purely numerical** (FLAC3D dynamic module) | `The fault slip type rockburst has the characteristics of…` | Reference for risk assessment and safe-mining design | The abstract of a purely numerical paper can report only the mechanism and quantitative results, with no tests |
+| N09 | FLAC3D + field verification | `The energy evolution … has a crucial impact` | Classified control technology (dual criteria K and V) + field verification at two mines | **A three-part landing point: criterion + classification + technology matched to each class** |

@@ -1,84 +1,84 @@
-# paper_type: numerical（数值模拟类岩石力学论文）
+# paper_type: numerical (numerical-simulation rock mechanics papers)
 
-> 适用：以 FLAC3D / PFC3D / 3DEC / UDEC / LS-DYNA / MPM / 相场 / DEM 等数值手段为主证据的稿件，包括本构标定、参数反演、现场尺度外推、多尺度建模。
-> 不适用：纯解析解（走 methods 或 research）、纯试验、纯监测。
-> 证据编号对应 `references/evidence-matrix.md`。`[推断]` = 无范文支撑的通用惯例。
+> Applies to: manuscripts whose main evidence comes from numerical tools such as FLAC3D / PFC3D / 3DEC / UDEC / LS-DYNA / MPM / phase field / DEM, including constitutive calibration, parameter back-analysis, field-scale extrapolation, and multiscale modeling.
+> Does not apply to: purely analytical solutions (use methods or research), purely experimental papers, purely monitoring papers.
+> Evidence IDs resolve in `references/evidence-matrix.md`. `[Inferred]` = a general convention with no sample support.
 
 ---
 
-## 一、陈述顺序（七步链）
+## 1. Order of presentation (seven-step chain)
 
-数值类论文的可信度全部压在「顺序」上。实测范本是 E20 的四段式（3 模型描述 → 4 参数确定 → 5 建模与验证），扩成七步更完整：
+The credibility of a numerical paper rests entirely on "order". The measured model is E20's four-part pattern (3 model description → 4 parameter determination → 5 modeling and validation); expanding it to seven steps is more complete:
 
 ```
-1. 工程/科学问题 → 为什么必须数值
-2. 控制方程与本构选择 → 为什么选这个本构而不是别的
-3. 模型建立（几何、尺寸、单元类型、材料分区）
-4. 参数确定（标定集是什么、怎么标、标定表）
-5. 验证（验证集是什么、与标定集必须不同）
-6. 结果与机理分析（含参数敏感性）
-7. 局限与外推边界
+1. Engineering/scientific problem → why numerical modeling is necessary
+2. Governing equations and choice of constitutive model → why this constitutive model and not another
+3. Model setup (geometry, dimensions, element type, material zones)
+4. Parameter determination (what the calibration set is, how it is calibrated, calibration table)
+5. Validation (what the validation set is; it must differ from the calibration set)
+6. Results and mechanism analysis (including parameter sensitivity)
+7. Limitations and extrapolation limits
 ```
 
-硬约束：
-- **第 2 步不能省**。直接跳到「采用 Mohr-Coulomb 模型」而不说为什么，是最常见的减分项。
-- **第 4 步与第 5 步必须分开成节**。合在一起就是循环论证，见第三节。
-- 第 3 步必须给几何图 + 边界条件图，E13 的 `Fig. 1. Geometry and boundary conditions of samples` 是标准做法。
+Hard constraints:
+- **Step 2 cannot be skipped**. Jumping straight to "the Mohr-Coulomb model was adopted" without saying why is the most common cause of lost points.
+- **Steps 4 and 5 must be separate sections**. Merging them is circular reasoning; see Section 3.
+- Step 3 must give a geometry figure plus a boundary-condition figure; E13's `Fig. 1. Geometry and boundary conditions of samples` is the standard practice.
 
-节标题写法（照 E15、E20、E25）：`Model calibration`、`Model calibration and verification`、`Numerical modeling and validation` —— 用「标定」「验证」两个词把动作显式化，不要用「参数选取」这种含糊说法。
-
----
-
-## 二、参数标定的陈述要求
-
-### 标定表是必须的
-
-微参数（PFC/DEM）或多参数本构，必须给一张标定表，逐参数给值、给单位、给取值依据。
-
-实测：
-- E15 的 `Table 2` 逐行给微参数值（粒径比、密度、刚度比、抗拉强度、黏结强度、摩擦系数等）；`Table 1` 给矿物晶粒尺寸的均值与标准差。
-- E16 给双模型（平行黏结 + 光滑节理）的完整参数表：黏结弹模、黏结黏聚力、黏结抗拉强度、黏结泊松比、节理切向刚度、节理黏聚力、节理抗拉强度、节理摩擦系数、节理内摩擦角。
-- E25 给 PFC 标定表：法向强度、剪切强度、刚度比 kₙ/kₛ、弹性模量、泊松比。
-
-### 标定顺序要写
-
-不能只给最终值。E15 的做法是把标定拆成 `2.3.1 Micro-parameter and mechanical property` 与 `2.3.2 Hydraulic property` 两段，先力学后水力，顺序即逻辑。E20 的做法更细，分四步：失效面标定 → 状态方程 → 动态增强因子 DIF → 损伤参数。
-
-规则：标定步骤 ≥3 步时，每步给「哪个试验曲线对应哪个参数」，形成一一映射。
-
-### 数值试样的构造要交代
-
-E15 用 Voronoi 晶粒模型（grain-based model），明确矿物组分体积分数与晶粒尺寸按正态分布赋值并给均值/标准差。只写「建立了数值试样」而不给非均质性来源，等于把可复现性丢掉。
+Section title wording (following E15, E20, E25): `Model calibration`, `Model calibration and verification`, `Numerical modeling and validation` — use the two words "calibration" and "validation" to make the action explicit; do not use vague wording such as "parameter selection".
 
 ---
 
-## 三、标定集 / 验证集分离（强制）
+## 2. Reporting requirements for parameter calibration
 
-这是数值类论文被拒的第一大原因。三种合格方案：
+### A calibration table is mandatory
 
-### 方案 A · 按试验类型分离（最常用）
+For micro-parameters (PFC/DEM) or multi-parameter constitutive models, give a calibration table that lists, for every parameter, the value, the unit, and the basis for the value.
 
-用单轴 + 常规三轴标定，用巴西劈裂 + 动态试验验证。
+Measured:
+- E15's `Table 2` gives the micro-parameter values row by row (particle size ratio, density, stiffness ratio, tensile strength, bond strength, friction coefficient, etc.); `Table 1` gives the mean and standard deviation of the mineral grain size.
+- E16 gives the complete parameter table of a dual model (parallel bond + smooth joint): bond elastic modulus, bond cohesion, bond tensile strength, bond Poisson's ratio, joint shear stiffness, joint cohesion, joint tensile strength, joint friction coefficient, joint internal friction angle.
+- E25 gives a PFC calibration table: normal strength, shear strength, stiffness ratio kₙ/kₛ, elastic modulus, Poisson's ratio.
 
-实测 E20：KCC 参数用单轴（UC）与常规三轴（TXC）标定，用巴西劈裂（BT）与 SHPB 动态试验验证。**标定与验证用的是完全不同的试验类型**，这是最干净的分离。
+### State the calibration sequence
 
-### 方案 B · 按数据来源分离
+Do not give only the final values. E15 splits the calibration into two parts, `2.3.1 Micro-parameter and mechanical property` and `2.3.2 Hydraulic property`, mechanical first and hydraulic second; the order is the logic. E20 goes into more detail, in four steps: failure surface calibration → equation of state → dynamic increase factor (DIF) → damage parameters.
 
-用本文试验标定，用文献独立数据验证；或反之。
+Rule: when the calibration has ≥3 steps, state for each step "which test curve fixes which parameter", forming a one-to-one mapping.
 
-实测 E26（解析解）：三重验证 —— 与数值软件计算结果对比、与已有解析解对比、再做参数研究。E26 虽非数值论文，但「多重独立验证」的思路可直接移植。
+### Explain how the numerical specimen is built
 
-### 方案 C · 按尺度分离
+E15 uses a Voronoi grain-based model and states explicitly that the mineral volume fractions and grain sizes are assigned from normal distributions, giving the mean/SD. Writing only "a numerical specimen was built" without giving the source of heterogeneity throws away reproducibility.
 
-用小尺度试样标定，用现场监测数据验证。
+---
 
-实测 E22：大模型算出的应力分量作为子模型（entry-scale）的应力边界条件，子模型结果再与现场监测对比。这是多尺度建模的标准边界传递写法 —— **上尺度结果作为下尺度的边界输入**，而不是两个独立模型各算一遍。
+## 3. Calibration set / validation set separation (mandatory)
 
-### 反例（必须避开）
+This is the number one reason numerical papers are rejected. Three separation schemes are acceptable:
 
-E16 自陈：「the method does not achieve the consistency of mesoscopic parameters under multiple joint angles」，且「the calibration approach has certain limitations…doubts regarding the accuracy」。这是把标定不一致写进局限，属于补救；正确做法是在标定阶段就分离数据集。
+### Option A · Separate by test type (most common)
 
-### 声明模板
+Calibrate with uniaxial + conventional triaxial tests; validate with Brazilian splitting + dynamic tests.
+
+Measured, E20: the KCC parameters were calibrated with uniaxial (UC) and conventional triaxial (TXC) tests and validated with Brazilian splitting (BT) and SHPB dynamic tests. **Calibration and validation use completely different test types**, which is the cleanest separation.
+
+### Option B · Separate by data source
+
+Calibrate with this paper's tests and validate with independent data from the literature, or the reverse.
+
+Measured, E26 (analytical solution): threefold validation — comparison with results from numerical software, comparison with existing analytical solutions, and then a parametric study. E26 is not a numerical paper, but the idea of multiple independent validations can be transplanted directly.
+
+### Option C · Separate by scale
+
+Calibrate with small-scale specimens and validate with field monitoring data.
+
+Measured, E22: the stress components computed by the large-scale model serve as the stress boundary conditions of the submodel (entry-scale), and the submodel results are then compared with field monitoring. This is the standard way to write boundary transfer in multiscale modeling — **the upper-scale result is the boundary input of the lower scale**, rather than two independent models each computing on their own.
+
+### Counter-example (must avoid)
+
+E16 states: "the method does not achieve the consistency of mesoscopic parameters under multiple joint angles", and "the calibration approach has certain limitations…doubts regarding the accuracy". This writes the calibration inconsistency into the limitations as a remedy; the correct approach is to separate the data sets already at the calibration stage.
+
+### Statement template
 
 ```
 Parameters were calibrated against the uniaxial and conventional triaxial
@@ -88,147 +88,147 @@ and dynamic impact tests (Dataset B). Agreement between the predicted and
 measured peak strength was within [X] %.
 ```
 
-关键句是 `without further adjustment` —— 这句话是审稿人判断有没有循环论证的直接依据。缺了它，读者默认你又调了参数。
+The key phrase is `without further adjustment` — this phrase is what reviewers use directly to judge whether there is circular reasoning. Without it, readers assume you adjusted the parameters again.
 
 ---
 
-## 四、必报项清单
+## 4. Required reporting items
 
-### 网格
+### Mesh
 
-| 必报 | 实测写法 | 证据 |
+| Required | Measured wording | Evidence |
 |---|---|---|
-| 单元尺寸 / 特征单元长度 | 特征单元长度 1.25 mm，为精度与计算时间的折中 | E20 |
-| 网格无关性验证 | 两种网格尺寸对比，结果「almost insensitive to mesh size」 | E13 |
-| 单元类型与生成方式 | Voronoi 晶粒、背景网格仅作插值不存信息 | E15、E12 |
+| Element size / characteristic element length | characteristic element length 1.25 mm, a compromise between accuracy and computation time | E20 |
+| Mesh independence check | two mesh sizes compared; result "almost insensitive to mesh size" | E13 |
+| Element type and generation method | Voronoi grains; the background grid is used only for interpolation and stores no information | E15, E12 |
 
-**网格无关性：强烈建议，但不是领域惯例。**
+**Mesh independence: strongly recommended, but not a field convention.**
 
-计数事实：35 篇工程刊样本中只有 3 篇显式做了网格无关性对比（E12、E13、E20）；10 篇 Nature Portfolio 样本 **0 篇**。N08（FLAC3D 动力模块）只给模型尺寸与网格数（1100 m×270 m×150 m，322,400 单元、340,896 节点），不做敏感性；N10（Nature Communications，双尺度数值）只描述网格间距，不做收敛研究。所以这条写上去是加分，不写不算违规。
+Counts: of the 35 engineering-journal samples, only 3 explicitly compared mesh independence (E12, E13, E20); of the 10 Nature Portfolio samples, **0**. N08 (FLAC3D dynamic module) gives only the model size and the mesh counts (1100 m×270 m×150 m, 322,400 elements, 340,896 nodes) and does no sensitivity study; N10 (Nature Communications, two-scale numerical) describes only the grid spacing and does no convergence study. So writing it in earns bonus points, and omitting it is not a violation.
 
-仍建议做的理由：这是审稿重灾区。做法照 E13 —— 用两种网格尺寸对比并给结论（`almost insensitive to mesh size`）；或照 E20 —— 做网格敏感性研究并给特征单元长度（1.25 mm）。
+Why it is still recommended: this is a reviewer hot spot. Follow E13 — compare two mesh sizes and state the conclusion (`almost insensitive to mesh size`); or follow E20 — run a mesh sensitivity study and give the characteristic element length (1.25 mm).
 
-**阻尼：同上，不能要求特定类型。**
+**Damping: same situation; no specific type can be required.**
 
-样本里只有两处给了阻尼：E12 给局部阻尼系数 0.1，N06 给局部阻尼 αi。**没有任何一篇给 Rayleigh 阻尼参数**，N08、N09 完全不提阻尼。规则只能是「声明阻尼类型与系数」，不能写「应当用 Rayleigh」。
+Only two places in the samples give damping: E12 gives a local damping coefficient of 0.1, and N06 gives local damping αi. **Not one sample gives Rayleigh damping parameters**, and N08 and N09 do not mention damping at all. The rule can only be "state the damping type and coefficient"; it cannot say "Rayleigh should be used".
 
-**投 Nature Communications 的额外必报项：Code availability。**
+**Extra required item for Nature Communications: Code availability.**
 
-N10 是十篇 Nature 系样本里唯一带 `Code availability` 声明的（另需 `Data availability`）。投 NatComms / NMI 且含自研代码，必须备仓库地址、版本号与许可证；投旗舰刊与 SciRep 无此要求。
+N10 is the only one of the ten Nature-family samples that carries a `Code availability` statement (a `Data availability` statement is also needed). For NatComms / NMI with in-house code, you must provide the repository address, version number, and license; flagship journals and SciRep do not require this.
 
-若模型含破坏/开裂，还要报：单元删除准则、裂纹表征方式（相场变量、界面单元、键断裂）。
+If the model includes failure/cracking, also report: the element deletion criterion and the crack representation (phase-field variable, interface elements, bond breakage).
 
-### 边界条件
+### Boundary conditions
 
-| 类型 | 实测写法 | 证据 |
+| Type | Measured wording | Evidence |
 |---|---|---|
-| 刚性墙加载 | 试样置于两刚性墙之间，下墙固定，上墙沿轴向位移 | E20 |
-| 位移边界 | 底面竖向位移约束，顶面施加位移增量 | E13 |
-| 应力边界 | 大模型算得应力分量作为子模型应力边界 | E22 |
-| 与物理模型一致 | 几何、材料、边界、加载程序完全沿用物理相似试验 | E12 |
+| Rigid-wall loading | specimen placed between two rigid walls; bottom wall fixed, top wall displaced axially | E20 |
+| Displacement boundary | vertical displacement constraint on the bottom face, displacement increment applied on the top face | E13 |
+| Stress boundary | stress components computed by the large-scale model used as the submodel's stress boundary | E22 |
+| Consistent with the physical model | geometry, materials, boundaries, and loading procedure follow the physical similarity test exactly | E12 |
 
-必须说明三向边界分别是什么。只写「施加围压」不合格，因为围压可以是应力边界、刚性墙或伺服控制，力学响应不同。
+State what the boundary is in each of the three directions. Writing only "confining pressure was applied" is not acceptable, because confining pressure can be a stress boundary, a rigid wall, or servo control, and the mechanical responses differ.
 
-### 阻尼与时间步
+### Damping and time step
 
-- 局部阻尼：E12 给阻尼系数 0.1，并说明「阻尼力与总力成正比、方向相反」。
-- 临界时间步：E12 给公式 `t_cr = l_e / c_d`（单元尺寸 / 膨胀波速），说明为什么必须小于临界值。
-- **Rayleigh 阻尼：现有 35 篇无一篇给出其参数**。所以规则只能要求「声明阻尼类型与系数」，不能要求必须用 Rayleigh。若你的稿用了 Rayleigh，给两个频率与目标阻尼比，这是 `[推断]` 的加分项，不是硬要求。
+- Local damping: E12 gives a damping coefficient of 0.1 and states that "the damping force is proportional to the total force and acts in the opposite direction".
+- Critical time step: E12 gives the formula `t_cr = l_e / c_d` (element size / dilatational wave speed) and explains why the time step must stay below the critical value.
+- **Rayleigh damping: none of the existing 35 papers gives its parameters**. So the rule can only require "state the damping type and coefficient"; it cannot require Rayleigh. If your manuscript uses Rayleigh, give the two frequencies and the target damping ratio; this is an `[Inferred]` bonus, not a hard requirement.
 
-### 开挖/加载路径
+### Excavation/loading path
 
-分步开挖的步长必须给：E12 给「每步开挖长度 5 cm，总长 3.05 m」。加载路径（应力路径或位移路径）要能画出折线图。若是蠕变或动力耦合加载，路径必须分阶段写清：E14 把剪切蠕变与冲击扰动拆成两段加载路径并分别给参数，这种写法可直接搬。
+The step length of staged excavation must be given: E12 gives "5 cm excavated per step, 3.05 m in total". The loading path (stress path or displacement path) must be plottable as a polyline. For creep or coupled dynamic loading, the path must be written out stage by stage: E14 splits shear creep and impact disturbance into two loading paths and gives the parameters for each; this wording can be adopted directly.
 
-### 本构参数的物理来源
+### Physical source of constitutive parameters
 
-每个参数标注：来自本文试验 / 来自文献 / 反演得到 / 假定。E20 明确写「additional TXC results for dolomite were adopted from the」文献 —— 借用数据要标注，这是诚信线。
+Label every parameter as one of: from this paper's tests / from the literature / obtained by back-analysis / assumed. E20 states explicitly "additional TXC results for dolomite were adopted from the" cited literature — borrowed data must be labeled; this is an integrity line.
 
 ---
 
-## 五、参数敏感性分析
+## 5. Parameter sensitivity analysis
 
-### 三种呈现方式
+### Three ways to present it
 
-| 方式 | 适用 | 实测 |
+| Method | Use when | Measured |
 |---|---|---|
-| 方案对比表 | 少数离散方案（如 4 种孔位布置） | E26 的 `5.1 Drainage hole layout options`，Option 1–4 逐项对比 |
-| 单因素扫描曲线 | 单一关键参数连续变化 | E25 的孔壁崩落尺寸效应 |
-| 特征筛选 / 全局敏感性 | 参数多（≥6），需排序 | E18 用相关性筛选 ANN 输入，再给筛选后参数表 |
+| Option comparison table | a few discrete options (e.g., 4 hole arrangements) | E26's `5.1 Drainage hole layout options`, Options 1–4 compared item by item |
+| One-factor sweep curve | a single key parameter varies continuously | E25's borehole breakout size effect |
+| Feature selection / global sensitivity | many parameters (≥6) that need ranking | E18 screens the ANN inputs by correlation, then gives the table of retained parameters |
 
-### 呈现规则
+### Presentation rules
 
-1. **先给基准工况，再给扰动**。没有基准，敏感性数字无意义。
-2. **只报敏感的参数**。全部参数都报等于没做筛选，E18 用特征选择把输入从全量压到筛选后，这个动作本身就是贡献。
-3. 敏感性结果必须回落到工程含义：哪个参数可调、调到什么范围有效。E23 的卸压指标随孔数/布置变化的写法可参考。
+1. **Give the baseline case first, then the perturbations**. Without a baseline, sensitivity numbers are meaningless.
+2. **Report only the sensitive parameters**. Reporting all parameters amounts to not having screened; E18 uses feature selection to cut the inputs from the full set to the screened set, and that step is itself a contribution.
+3. Sensitivity results must fall back to engineering implications: which parameter can be adjusted, and over what range it is effective. E23's way of reporting how the pressure-relief indices change with the number and arrangement of holes is a useful reference.
 
-### 常见错误
+### Common errors
 
-- 用「敏感性分析表明参数 X 影响最大」但不给变化幅度区间。
-- 正交试验只给极差分析表，不给趋势图。
-- 把敏感性分析放在 Conclusion 里一句话带过。
-
----
-
-## 六、模型局限声明
-
-### 结构要求
-
-必须是**独立小节**，不能塞在 Conclusion 最后一句。
-
-实测范本：
-- E10：`4.4 Limitations and future work`（试验类，结构可移植）
-- E32：`6 Discussion and Limitations`
-- E15：`5.4 Limitations and extending to 3D`
-- E26：编号式列出 (1)(2)(3) 三条适用边界
-
-### 必含内容（四问）
-
-1. **维度局限**：2D 还是 3D，缺的那一维影响什么。E17 承认真三轴/3D 建模运行时间极长，边界条件适用范围受限。
-2. **本构局限**：模型不能表征什么。E16 承认峰后强度特征导致标定可靠性存疑。
-3. **尺度局限**：算到的尺度与工程尺度的差距。E25 承认设备限制导致崩落形成机理无法观测。
-4. **数据局限**：缺哪类数据。E20 承认「residual response was not registered because of laboratory limitations，post-failure behavior unknown」。
-
-### 写法禁忌
-
-- 用「future work」代替「limitation」。前者是计划，后者是承认边界。E10、E15 都同时给两者，但分句写。
-- 把局限写成谦虚话（「由于作者水平有限」）。工程刊不接受这种表述。
-- 局限段与结论段矛盾：结论说「可用于现场设计」，局限说「未考虑尺度效应」，二者必须一致 —— 要么降低结论强度，要么补尺度讨论。
+- Writing "the sensitivity analysis shows that parameter X has the greatest influence" without giving the range of variation.
+- Giving only the range-analysis table for an orthogonal test, without trend plots.
+- Disposing of the sensitivity analysis in a single sentence in the Conclusion.
 
 ---
 
-## 七、图表配比
+## 6. Model limitations statement
 
-实测（数值类为主的篇目）：
+### Structural requirements
 
-| 刊 | 图 | 表 |
+It must be an **independent subsection**; it cannot be squeezed into the last sentence of the Conclusion.
+
+Measured models:
+- E10: `4.4 Limitations and future work` (experimental paper; the structure is transferable)
+- E32: `6 Discussion and Limitations`
+- E15: `5.4 Limitations and extending to 3D`
+- E26: lists three scope boundaries as numbered items (1)(2)(3)
+
+### Required content (four questions)
+
+1. **Dimensionality limits**: 2D or 3D, and what the missing dimension affects. E17 admits that true-triaxial/3D modeling takes extremely long to run and that the range of applicable boundary conditions is limited.
+2. **Constitutive limits**: what the model cannot represent. E16 admits that the post-peak strength characteristics cast doubt on the reliability of the calibration.
+3. **Scale limits**: the gap between the computed scale and the engineering scale. E25 admits that equipment limitations made the breakout formation mechanism unobservable.
+4. **Data limits**: which kinds of data are missing. E20 admits "residual response was not registered because of laboratory limitations, post-failure behavior unknown".
+
+### Writing pitfalls
+
+- Using "future work" in place of "limitation". The former is a plan; the latter is an admission of boundaries. E10 and E15 both give both, but in separate sentences.
+- Writing limitations as ritual modesty ("owing to the authors' limited expertise"). Engineering journals do not accept such wording.
+- A limitations paragraph that contradicts the conclusion paragraph: the conclusion says "can be used for field design" while the limitations say "scale effects were not considered"; the two must be consistent — either lower the strength of the conclusion or add a scale discussion.
+
+---
+
+## 7. Figure-to-table ratio
+
+Measured (for predominantly numerical papers):
+
+| Journal | Figs | Tables |
 |---|---|---|
-| IJRMMS | 11–25 | 1–7（E15 7 表为标定类上限） |
-| RMRE | 7–10 | 4–5（E16 7 图 4 表） |
+| IJRMMS | 11–25 | 1–7 (E15's 7 tables are the upper bound for calibration-heavy papers) |
+| RMRE | 7–10 | 4–5 (E16: 7 figures, 4 tables) |
 
-数值类论文的表格比例高于试验类，因为**标定表不可省**。经验配置：
+The proportion of tables in numerical papers is higher than in experimental papers, because **the calibration table cannot be omitted**. Rule-of-thumb configuration:
 
-- 标定表 1 张（微参数或本构参数）
-- 工况矩阵表 1 张（若 ≥3 变量）
-- 敏感性结果表 1 张
-- 其余全部用图：几何与边界、网格、应力/位移云图、曲线对比、敏感性曲线
+- 1 calibration table (micro-parameters or constitutive parameters)
+- 1 test matrix table (if ≥3 variables)
+- 1 sensitivity results table
+- everything else as figures: geometry and boundaries, mesh, stress/displacement contour plots, curve comparisons, sensitivity curves
 
-云图选择：应力场、塑性区、位移场三者至少给两个；破坏/开裂模型给损伤变量场。同一物理量的不同工况云图必须统一色标，否则不可比。
+Choice of contour plots: give at least two of the stress field, plastic zone, and displacement field; for models with failure/cracking, give the damage variable field. Contour plots of the same physical quantity under different cases must use a uniform color scale, otherwise they are not comparable.
 
 ---
 
-## 八、交稿前自检清单
+## 8. Pre-submission self-check list
 
-1. 是否回答了「为什么必须用数值方法」？
-2. 是否说明了本构选择理由？
-3. 标定表是否逐参数给值 + 依据？
-4. 标定集与验证集是否明确不同？是否写了 `without further adjustment`？
-5. 是否做了网格无关性对比并给结论？
-6. 三向边界条件是否分别说明？
-7. 阻尼类型与系数是否给出？
-8. 临界时间步或时间步设置是否交代？
-9. 分步开挖/加载的步长与路径是否给出？
-10. 借用文献数据是否标注？
-11. 敏感性分析是否有基准工况 + 幅度区间 + 工程回落？
-12. 是否有独立的 Limitations 小节，含维度/本构/尺度/数据四问？
-13. 结论强度是否与局限一致？
-14. 云图色标是否在同组图内统一？
+1. Does the paper answer "why must a numerical method be used"?
+2. Is the reason for the constitutive model choice stated?
+3. Does the calibration table give a value + basis for every parameter?
+4. Are the calibration set and the validation set clearly different? Is `without further adjustment` written?
+5. Was a mesh independence comparison done, with a conclusion given?
+6. Are the boundary conditions in the three directions stated separately?
+7. Are the damping type and coefficient given?
+8. Is the critical time step or the time step setting explained?
+9. Are the step length and path of staged excavation/loading given?
+10. Is data borrowed from the literature labeled?
+11. Does the sensitivity analysis have a baseline case + a range of variation + a fall-back to engineering implications?
+12. Is there an independent Limitations subsection covering the four questions of dimensionality / constitutive / scale / data?
+13. Is the strength of the conclusion consistent with the limitations?
+14. Is the contour-plot color scale uniform within each group of figures?

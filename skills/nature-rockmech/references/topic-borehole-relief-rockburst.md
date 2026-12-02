@@ -1,113 +1,113 @@
-# 主题基线 · 钻孔卸压 与 冲击地压（rockburst）
+# Topic baseline · Borehole pressure relief and rockburst
 
 ## Contents
 
-- [零 · 先避开一个语义陷阱](#零--先避开一个语义陷阱)
-- [一、卸压类论文的证据链（四段式）](#一卸压类论文的证据链四段式)
-- [一之一、五个 Nature Portfolio 卸压/岩爆样本的实测参照（N05–N09）](#一之一五个-nature-portfolio-卸压岩爆样本的实测参照n05n09)
-- [二、岩爆/冲击地压类论文的证据链](#二岩爆冲击地压类论文的证据链)
-- [三、这个主题最容易犯的四个越界](#三这个主题最容易犯的四个越界)
-- [四、术语与符号（主题专用）](#四术语与符号主题专用)
-- [五、结构模板](#五结构模板)
-- [六、交稿前自检](#六交稿前自检)
+- [0 · First, avoid a semantic trap](#0--first-avoid-a-semantic-trap)
+- [1. Evidence chain for pressure-relief papers (four parts)](#1-evidence-chain-for-pressure-relief-papers-four-parts)
+- [1a. Measured reference from five Nature Portfolio pressure-relief/rockburst samples (N05–N09)](#1a-measured-reference-from-five-nature-portfolio-pressure-reliefrockburst-samples-n05n09)
+- [2. Evidence chain for rockburst/coal-bump papers](#2-evidence-chain-for-rockburstcoal-bump-papers)
+- [3. The four most common overreaches in this topic](#3-the-four-most-common-overreaches-in-this-topic)
+- [4. Terms and symbols (topic-specific)](#4-terms-and-symbols-topic-specific)
+- [5. Structure templates](#5-structure-templates)
+- [6. Pre-submission self-check](#6-pre-submission-self-check)
 
-> 定位：`paper_type` 片段管「试验类/数值类论文怎么写」，本文件管「**这两个主题的论文该拿什么当证据、结论能推到哪**」。
-> 为什么单独成文：卸压类与岩爆类有固定的证据链要求，写进 paper_type 会污染其他子方向（写成"每篇都像卸压论文"）。
-> 证据编号对应 `references/evidence-matrix.md`。`[推断]` = 无范文支撑。
+> Role: the `paper_type` fragments cover "how to write experimental/numerical papers"; this file covers "**what the papers on these two topics should use as evidence, and how far their conclusions can go**".
+> Why it is a separate file: pressure-relief and rockburst papers have fixed evidence-chain requirements, and putting them into paper_type would contaminate other subfields (so that "every paper reads like a pressure-relief paper").
+> Evidence IDs resolve in `references/evidence-matrix.md`. `[Inferred]` = no sample support.
 
 ---
 
-## 零 · 先避开一个语义陷阱
+## 0 · First, avoid a semantic trap
 
-**`pressure relief` 在岩石力学文献里有两个完全不同的意思：**
+**`pressure relief` has two completely different meanings in the rock mechanics literature:**
 
-| 含义 | 典型语境 | 样本 |
+| Meaning | Typical context | Sample |
 |---|---|---|
-| 应力卸压（本文档的主题） | 钻孔卸压、顶板预裂、卸压开采 | E23、E24 |
-| 排水降压（渗流） | 隧道排水孔降低衬砌外水压 | **E26（TUST 2023）** |
+| Stress relief (the topic of this document) | Borehole pressure relief, roof presplitting, pressure-relief mining | E23, E24 |
+| Drainage relief (seepage) | Tunnel drainage holes reduce the external water pressure on the lining | **E26 (TUST 2023)** |
 
-E26 标题为 `Analytical study on the seepage field of different drainage and pressure relief options for tunnels in high water-rich areas` —— 此处的 pressure relief 指排水降压，与应力卸压无关。**它的论证结构（解析解三重验证）不能搬来解释卸压钻孔。**
+The title of E26 is `Analytical study on the seepage field of different drainage and pressure relief options for tunnels in high water-rich areas` — the pressure relief here means drainage relief and has nothing to do with stress relief. **Its argument structure (threefold validation of the analytical solution) cannot be transplanted to explain pressure-relief boreholes.**
 
-写稿时若同时涉及两者，必须分别定义，例如 `stress relief (mechanical)` 与 `drainage relief (hydraulic)`。
+When a manuscript involves both, they must be defined separately, for example `stress relief (mechanical)` and `drainage relief (hydraulic)`.
 
 ---
 
-## 一、卸压类论文的证据链（四段式）
+## 1. Evidence chain for pressure-relief papers (four parts)
 
-实测最完整的结构是 E23，四段递进：
+The most complete measured structure is E23, four parts in progression:
 
 ```
-1. 卸压效果的评价指标（先定义"怎么算卸压有效"）
-2. 室内验证（相似材料 / 含孔试样，变量隔离）
-3. 参数优化（孔数、孔径、间距、布置）
-4. 现场应用与效果（对照段、监测指标、时间窗）
+1. Evaluation indices of pressure-relief effectiveness (first define "what counts as effective pressure relief")
+2. Laboratory verification (similar material / hole-containing specimens, variables isolated)
+3. Parameter optimization (number of holes, hole diameter, spacing, arrangement)
+4. Field application and effects (control section, monitoring indices, time window)
 ```
 
-### 第 1 段 · 先给指标，再谈效果
+### Part 1 · Indices first, then effects
 
-E23 给了三个互相独立的指标：
+E23 gives three mutually independent indices:
 
-- **能量耗散指数**（energy dissipation index）
-- **强度折减指数**（strength reduction index）
-- **局部起裂与扩展程度**（local fracture initiation and propagation degree）
+- **energy dissipation index**
+- **strength reduction index**
+- **local fracture initiation and propagation degree**
 
-写法要求：每个指标给公式 + 参数含义 + 计算所需数据。三指标并用是为了避免单一指标被质疑"选得刚好支持结论"。
+Writing requirements: for each index give the formula + the meaning of its parameters + the data needed to compute it. The three indices are used together so that a single index cannot be challenged as "conveniently chosen to support the conclusion".
 
-`[推断]` 若只用一个指标，需在方法段说明为何该指标足以代表卸压效果。
+`[Inferred]` If only one index is used, the Methods section must explain why that index is sufficient to represent the pressure-relief effect.
 
-### 第 2 段 · 室内验证要隔离变量
+### Part 2 · Laboratory verification must isolate variables
 
-E23 的做法值得照抄：
+E23's approach is worth copying:
 
-- 用煤相似材料（W/C = 0.4）而非真煤，理由要写明（可重复性、缺陷可控）
-- 两组 Case：`Case 1 - Different numbers of drilling holes`、`Case 2 - Same number of holes but different arrangements`
-- **孔数**与**布置**分两节讨论，不混在一节
+- Use a coal-like similar material (W/C = 0.4) rather than real coal, and state the reasons (repeatability, controllable defects)
+- Two cases: `Case 1 - Different numbers of drilling holes`, `Case 2 - Same number of holes but different arrangements`
+- **Number of holes** and **arrangement** are discussed in two separate sections, not mixed into one
 
-直接含义：卸压参数优化类稿件，变量必须一个一个隔离。同时改孔径和间距再报"效果最好"，审稿人无法判断是哪个参数起作用。
+Direct implication: in manuscripts on pressure-relief parameter optimization, variables must be isolated one at a time. If hole diameter and spacing are changed together and the "best effect" is then reported, reviewers cannot tell which parameter is responsible.
 
-### 第 3 段 · 参数优化要给可执行区间
+### Part 3 · Parameter optimization must give actionable ranges
 
-E24 的现场试验给了四组设计参数，这是工程刊最认的形态：
+The field test in E24 gives four groups of design parameters, which is the form engineering journals recognize most readily:
 
-| 参数 | E24 的处理 |
+| Parameter | How E24 handles it |
 |---|---|
-| 预裂角度与高度 | 单独小节 `3.2.1 Roof presplitting angle and height` |
-| 装药量与孔距 | 单独小节 `3.2.2 Blasting charge and hole distance` |
-| 临时支护 | 单独小节 `3.2.3 Temporary support` |
+| Presplitting angle and height | Separate subsection `3.2.1 Roof presplitting angle and height` |
+| Blasting charge and hole distance | Separate subsection `3.2.2 Blasting charge and hole distance` |
+| Temporary support | Separate subsection `3.2.3 Temporary support` |
 
-每个参数给数值、给选取依据、给现场约束（设备能力、地质条件）。
+For each parameter give the value, the basis for choosing it, and the field constraints (equipment capability, geological conditions).
 
-### 第 4 段 · 现场效果必须有对照
+### Part 4 · Field effects need a control
 
-三种可接受的对照设计：
-- 处理段 vs 未处理段（同巷道不同区段）
-- 处理前 vs 处理后（同区段时间序列）
-- 试验巷道 vs 相邻巷道
+Three acceptable control designs:
+- Treated section vs untreated section (different sections of the same roadway)
+- Before treatment vs after treatment (time series of the same section)
+- Trial roadway vs adjacent roadway
 
-E24 同时监测三处：`retained roadway`、`trial roadway`、`active working face` —— 三点对照，比单点前后对比强得多。
+E24 monitors three locations at once: `retained roadway`, `trial roadway`, `active working face` — a three-point comparison, much stronger than a single-point before/after comparison.
 
-监测指标与时间窗必须给：监测什么（位移、微震事件率、能量）、监测多久、取样频率。
+The monitoring indices and the time window must be given: what is monitored (displacement, microseismic event rate, energy), for how long, and the sampling frequency.
 
 ---
 
-## 一之一、五个 Nature Portfolio 卸压/岩爆样本的实测参照（N05–N09）
+## 1a. Measured reference from five Nature Portfolio pressure-relief/rockburst samples (N05–N09)
 
-五篇都是 *Scientific Reports*，都在你的方向上。它们不在旗舰层那一套（见 `evidence-matrix.md` 6.3），写法与 IJRMMS 基本同构，可直接当**同类稿**参照。
+All five are in *Scientific Reports*, and all are in your field. They do not follow the flagship-tier conventions (see `evidence-matrix.md` 6.3); their writing is essentially the same in structure as IJRMMS, so they can be used directly as references for **comparable manuscripts**.
 
-| ID | 主题 | 图 | 表 | 证据构成 | 摘要结构 |
+| ID | Topic | Figs | Tables | Evidence mix | Abstract structure |
 |---|---|---|---|---|---|
-| N05 | 卸压巷道防冲机理与综合防治（长壁工作面） | **22** | 4 | 理论 + 数值 + 现场应用 | `As a novel method… has been proposed` → 工程背景 → `Firstly… Then…` → **五个百分比**的结果堆叠 |
-| N06 | 采动加载下三重钻孔卸压响应与极限 | **16** | 6 | 理论 + 试验 + PFC3D + FLAC3D | **一套证据一句话**，四段并列 |
-| N07 | 平行长距大直径钻孔（LDBP）布置参数研究 | 12 | 1 | 理论 + 数值 | `To address the challenge of coordinating…, this study proposes…` → 机理 → 参数 → 现场识别判据 |
-| N08 | 断层影响下动静载特征与冲击地压诱发机理 | 12 | 1 | **纯数值**（FLAC3D 动力模块，全流程：断层形成→采动诱发滑移→采场动力响应） | `The fault slip type rockburst has the characteristics of…` → 工程背景 → `Research shows that:` → 量化机理 |
-| N09 | 采动巷道围岩能量驱动破坏机理与分类控制 | **24** | 3 | FLAC3D + 现场验证（两矿） | `The energy evolution … has a crucial impact` → 能量分布 → 双判据分类 → 分类对应技术 → 现场验证 |
+| N05 | Burst-prevention mechanism and integrated prevention and control of pressure relief roadways (longwall working face) | **22** | 4 | Theory + numerical + field application | `As a novel method… has been proposed` → engineering background → `Firstly… Then…` → results stacked as **five percentages** |
+| N06 | Pressure-relief response and limits of triple boreholes under mining-induced loading | **16** | 6 | Theory + tests + PFC3D + FLAC3D | **One sentence per body of evidence**, four parts in parallel |
+| N07 | Parametric study of the layout of parallel long-distance large-diameter boreholes (LDBP) | 12 | 1 | Theory + numerical | `To address the challenge of coordinating…, this study proposes…` → mechanism → parameters → field identification criterion |
+| N08 | Static and dynamic load characteristics under the influence of faults and the mechanism of rockburst induction | 12 | 1 | **Purely numerical** (FLAC3D dynamic module, whole process: fault formation → mining-induced slip → dynamic response of the stope) | `The fault slip type rockburst has the characteristics of…` → engineering background → `Research shows that:` → quantified mechanism |
+| N09 | Energy-driven failure mechanism of surrounding rock in mining-affected roadways and classified control | **24** | 3 | FLAC3D + field verification (two mines) | `The energy evolution … has a crucial impact` → energy distribution → dual-criterion classification → technology matched to each class → field verification |
 
-### 可直接照抄的五点
+### Five points you can copy directly
 
-**1. N06 的摘要结构 —— 混合型论文的最佳范本**
+**1. N06's abstract structure — the best model for a mixed-type paper**
 
 ```
-Theoretical results show … (扩容与塑性区、卸压能力衰减)
+Theoretical results show … (dilation and plastic zone, decay of pressure-relief capacity)
 Laboratory tests reveal a 30.9% increase in peak strength when loading rates
   rise from 0.1 to 1.5 mm/min …
 PFC simulations demonstrate tensile-dominated crack development …
@@ -115,149 +115,149 @@ FLAC3D simulations further confirm reduced plastic zone extent …
 This work provides theoretical and engineering foundations for …
 ```
 
-每套证据一句话、每句带一个量化结论、最后一句落到设计基础。这比 `mixed.md` 里 M1/M2/M3 的分类更省事——**分类是给你判断用的，这个骨架是给你写摘要用的**，两者不冲突。
+One sentence per body of evidence, one quantified conclusion in each sentence, and the last sentence lands on a design basis. This is easier to use than the M1/M2/M3 classification in `mixed.md` — **the classification is for you to make judgments with, and this skeleton is for writing the abstract**; the two do not conflict.
 
-**2. N05 的摘要密度 —— 工程刊/SciRep 层允许百分比堆叠**
+**2. N05's abstract density — the engineering-journal/SciRep tier allows stacked percentages**
 
-`daily energy release is reduced by 80.8%`、`large energy events are reduced by 90%`、`stopping wall deformation reduced by 25%`、`roof subsidence by 90.3%`、`floor heave by 77.9%`、`remaining 75% area is no impact danger area`。
+`daily energy release is reduced by 80.8%`, `large energy events are reduced by 90%`, `stopping wall deformation reduced by 25%`, `roof subsidence by 90.3%`, `floor heave by 77.9%`, `remaining 75% area is no impact danger area`.
 
-六个数字塞进摘要后三分之一。**旗舰层不能这么写**（N01–N03 摘要各只有一个主数字），但投工程刊或 SciRep 这样写反而显得证据扎实。
+Six numbers are packed into the last third of the abstract. **The flagship tier cannot be written this way** (the N01–N03 abstracts each have only one headline number), but for an engineering journal or SciRep, writing this way actually makes the evidence look solid.
 
-**3. N07 的落点 —— 参数研究要给"现场可识别的判据"**
+**3. N07's landing point — a parametric study should give a "criterion identifiable in the field"**
 
-不是笼统的"给出优化参数"，而是：`The optimal location for LDBP is the interface between the plastic and elastic zones, which in practice in situ can be identified reliably using the drilling-cuttings method`。
+Not a vague "optimized parameters are given", but: `The optimal location for LDBP is the interface between the plastic and elastic zones, which in practice in situ can be identified reliably using the drilling-cuttings method`.
 
-一个几何位置 + 一个现场识别方法（钻屑法）。**建议把这条作为标准写法**：优化结论必须配一个现场能测/能判的指标。
+One geometric location + one field identification method (the drilling-cuttings method). **We recommend adopting this as the standard way of writing it**: an optimization conclusion must be paired with an index that can be measured or judged in the field.
 
-**4. N08 的路径 —— 纯数值论文的摘要怎么写得像有证据**
+**4. N08's route — how to write the abstract of a purely numerical paper so that it reads as evidence-backed**
 
-`put forward the "fault formation - mining induced fault slip - dynamic response of stope" whole process numerical simulation method`，然后 `Research shows that:` 起头报三条量化结论（应力集中系数 1.33、影响范围约 140 m、地震矩 M0 指数增长）。
+`put forward the "fault formation - mining induced fault slip - dynamic response of stope" whole process numerical simulation method`, then `Research shows that:` opens three quantified conclusions (stress concentration factor 1.33, affected range of about 140 m, exponential growth of the seismic moment M0).
 
-启示：**纯数值论文不报试验也能立住，条件是给出阶段化方法名 + 三条量化结果**。写成"本文用 FLAC3D 模拟了某矿"是站不住的。
+Takeaway: **a purely numerical paper can stand without reporting tests, provided it gives a staged method name + three quantified results**. Writing "this paper simulates mine X with FLAC3D" does not hold up.
 
-**5. N09 的落点 —— 判据 + 分类 + 分类对应技术，三段式**
+**5. N09's landing point — criterion + classification + technology matched to each class, in three parts**
 
-`K ≥ 1 and V ≥ 1 → impact instability`；`V < 1 → large deformation failure`，然后每类给一套控制技术（`Multi-Level pressure yielding` / `Relief-Support`），最后两个矿现场验证。
+`K ≥ 1 and V ≥ 1 → impact instability`; `V < 1 → large deformation failure`, then one set of control technology for each class (`Multi-Level pressure yielding` / `Relief-Support`), and finally field verification at two mines.
 
-这比本文档第二节写的"防治要落到可执行原则"更具体：**分类判据 → 每类一种技术 → 多矿验证**。
+This is more specific than the statement in Section 2 of this document that "prevention must land on actionable principles": **classification criteria → one technology per class → multi-mine verification**.
 
-### 三条与本文档其他部分的呼应
+### Three links to other parts of this document
 
-- N05–N09 全部 **0 张 Extended Data、12–24 张主图**，与 IJRMMS 的图表习惯一致 → 投 SciRep 不要按旗舰层砍图
-- N05 用 `novel` 4 次、N07 用 1 次 → **SciRep 层允许 `novel`**，旗舰三篇 0 次
-- N06 的 `limitation` 出现 4 次，接近工程刊做法 → 投 SciRep 保留 Limitations 段落是安全的，不必删
-- N08、N09 都不报网格无关性、不报阻尼 → 见 `numerical.md` 的同名说明
-
----
-
-## 二、岩爆/冲击地压类论文的证据链
-
-### 第 1 步 · 分类先行
-
-E19（综述）把 rockburst 分成多类，`strainburst`（应变型）出现 65 次、`fault-slip rockburst` 并列。**开篇必须明确本文讨论哪一类**，否则结论无法归属。
-
-实测：E30 明确研究对象是 `steeply inclined and extremely thick coal seams (SIETCS)` 的压缩+撬曲耦合型；E36 明确是 `true-triaxial unloading` 条件下的应变型。
-
-### 第 2 步 · 判据/指标给公式与分级
-
-| 样本 | 指标 | 要求 |
-|---|---|---|
-| E27 | 峰值强度储能指数 | 给公式、给分级阈值、说明与既有指数的关系 |
-| E28 | 储能与释放潜力（ESE/DSE/ISE 等） | 给线性关系式 + CoV |
-| E19 | LERR 等能量指标 | 给定义并讨论其局限 |
-
-规则：**指标必须能算**。给名称不给公式是该主题最常见的退稿理由。
-
-### 第 3 步 · 前兆要给参数、阈值、命中情况
-
-微震与 AE 前兆的三种写法：
-
-| 写法 | 参数 | 样本 |
-|---|---|---|
-| 多参数统计描述 | 七参数：事件数 MN、能量 ME、视体积 MV、事件率 MNR、能量率 MER、视体积率 MVR、发展天数 DD | E32（附 Mean/Std/Min/Max 表） |
-| 三前兆量 + 数值对照 | 视应力、视体积、主频；分前震/主震/余震三段预测 | E21 |
-| 时空演化规律 | 微震与 AE 的空间迁移与时间加速 | E29 |
-
-要求：
-- 每个预警参数给**阈值**与**阈值确定方法**（统计分位、历史事件回溯、机器学习分类）
-- 给**命中率与误报率**（E32 用分类器，必须报性能指标）
-- 区分**前震 / 主震 / 余震**三阶段的判据（E21 的做法）
-
-### 第 4 步 · 防治要落到可执行原则
-
-E30 的落点是 `principles for its prevention` —— 防治原则，不是"建议加强支护"。
-
-合格落点示例（据样本归纳）：
-- 卸压方式选择（钻孔 / 预裂 / 爆破）与适用条件
-- 参数区间（孔径、间距、角度、高度、装药量）
-- 支护形式与让压量（E33 的锚注加固给出界面强度提升的理论式 + 现场对比）
-- 预警阈值与响应流程
+- N05–N09 all have **0 Extended Data figures and 12–24 main figures**, consistent with IJRMMS figure and table habits → when targeting SciRep, do not cut figures as for the flagship tier
+- N05 uses `novel` 4 times and N07 once → **the SciRep tier allows `novel`**; the three flagship papers use it 0 times
+- N06 uses `limitation` 4 times, close to engineering-journal practice → keeping a Limitations paragraph is safe when targeting SciRep, and there is no need to delete it
+- N08 and N09 report neither mesh independence nor damping → see the note of the same name in `numerical.md`
 
 ---
 
-## 三、这个主题最容易犯的四个越界
+## 2. Evidence chain for rockburst/coal-bump papers
 
-| 越界 | 表现 | 修法 | 依据 |
+### Step 1 · Classify first
+
+E19 (a review) divides rockburst into several classes; `strainburst` (strain-type) appears 65 times, with `fault-slip rockburst` alongside it. **The opening must state which class this paper discusses**, or the conclusions cannot be attributed.
+
+Measured: E30 explicitly studies the coupled compression–prying type in `steeply inclined and extremely thick coal seams (SIETCS)`; E36 explicitly studies the strain type under `true-triaxial unloading` conditions.
+
+### Step 2 · Give criteria/indices with formulas and grades
+
+| Sample | Index | Requirement |
+|---|---|---|
+| E27 | Peak-strength strain energy storage index | Give the formula, give the grading thresholds, and explain the relationship to existing indices |
+| E28 | Energy storage and release potential (ESE/DSE/ISE, etc.) | Give linear relations + CoV |
+| E19 | Energy indices such as LERR | Give the definitions and discuss their limitations |
+
+Rule: **an index must be computable**. Giving a name without a formula is the most common reason for rejection on this topic.
+
+### Step 3 · Precursors need parameters, thresholds, and hit performance
+
+Three ways of writing up microseismic and AE precursors:
+
+| Format | Parameters | Sample |
+|---|---|---|
+| Multi-parameter statistical description | Seven parameters: event count MN, energy ME, apparent volume MV, event rate MNR, energy rate MER, apparent-volume rate MVR, development days DD | E32 (with a Mean/Std/Min/Max table) |
+| Three precursory quantities + numerical comparison | Apparent stress, apparent volume, dominant frequency; prediction in three stages: foreshock/mainshock/aftershock | E21 |
+| Spatiotemporal evolution pattern | Spatial migration and temporal acceleration of microseismic events and AE | E29 |
+
+Requirements:
+- For each warning parameter give the **threshold** and the **threshold-setting method** (statistical quantile, historical event back-tracing, machine-learning classification)
+- Give the **hit rate and false-alarm rate** (E32 uses a classifier, so performance metrics must be reported)
+- Distinguish the criteria for the three stages **foreshock / mainshock / aftershock** (E21's approach)
+
+### Step 4 · Prevention must land on actionable principles
+
+E30's landing point is `principles for its prevention` — prevention principles, not "we recommend strengthening the support".
+
+Examples of acceptable landing points (generalized from the samples):
+- Choice of pressure-relief method (drilling / presplitting / blasting) and its conditions of applicability
+- Parameter ranges (hole diameter, spacing, angle, height, blasting charge)
+- Support type and yielding allowance (E33's bolt-grouting reinforcement gives a theoretical formula for the interface strength increase + a field comparison)
+- Warning thresholds and response procedures
+
+---
+
+## 3. The four most common overreaches in this topic
+
+| Overreach | Symptom | Fix | Basis |
 |---|---|---|---|
-| **相似材料 → 真煤** | 用 W/C=0.4 的相似材料结论直接说"煤体卸压效果" | 明确相似材料与原煤的对应关系与偏差 | E23 明确写相似材料配比与理由 |
-| **实验室尺度 → 现场** | Φ50 试样含孔结论 → 现场孔径设计 | 中间必须有现场试验或数值尺度过渡 | E24 是现场试验，E25 是数值尺寸效应 |
-| **判据 → 预测** | 提出储能指数就说"可用于岩爆预测" | 预测需给命中率/误报率与阈值 | E32 用分类器并报性能；E21 给三阶段判据 |
-| **单一指标 → 结论** | 只用一个指数就断言卸压有效 | 至少两个独立指标，或论证唯一指标的充分性 | E23 用三指标 |
+| **Similar material → real coal** | Stating "the pressure-relief effect of the coal mass" directly from conclusions drawn with similar material at W/C=0.4 | State the correspondence and the deviation between the similar material and raw coal | E23 explicitly states the similar-material mix ratio and the reasons |
+| **Laboratory scale → field** | Conclusions from Φ50 hole-containing specimens → field hole-diameter design | A field test or a numerical scale transition must lie in between | E24 is a field test, E25 is a numerical size effect |
+| **Criterion → prediction** | Proposing an energy storage index and immediately saying it "can be used for rockburst prediction" | Prediction requires the hit rate/false-alarm rate and thresholds | E32 uses a classifier and reports performance; E21 gives three-stage criteria |
+| **Single index → conclusion** | Asserting that pressure relief is effective on the basis of a single index | At least two independent indices, or an argument that the single index is sufficient | E23 uses three indices |
 
 ---
 
-## 四、术语与符号（主题专用）
+## 4. Terms and symbols (topic-specific)
 
-| 项 | 建议 | 注意 |
+| Item | Recommendation | Caution |
 |---|---|---|
-| rockburst / rock burst | 全文择一 | 2021 后 IJRMMS/RMRE 偏 `rockburst`；TUST 与 2010s 偏 `rock burst` |
-| strainburst | 分类术语，非 rockburst 简写 | E19 用 65 次，须与 fault-slip 并列使用 |
-| pressure relief | 必须限定为 mechanical | 与 drainage relief 区分（E26 陷阱） |
-| destressing | 与 pressure relief 同义，择一 | 不要与 de-stress 混写 |
-| 卸压孔 | `pressure relief borehole` / `large-diameter borehole` | E23 用 drilling；孔径须给数值 |
-| σcd | 体积应变反转点 | 卸压效果的核心判据，必须给体积应变 |
-| 能量指标 | ESE / DSE / ISE / LERR | 首次出现给全称，E28 有完整符号表可参考 |
+| rockburst / rock burst | Choose one for the whole paper | After 2021, IJRMMS/RMRE lean toward `rockburst`; TUST and 2010s literature lean toward `rock burst` |
+| strainburst | A classification term, not shorthand for rockburst | E19 uses it 65 times; it must be used alongside fault-slip |
+| pressure relief | Must be restricted to mechanical | Distinguish it from drainage relief (the E26 trap) |
+| destressing | Synonymous with pressure relief; choose one | Do not mix it with de-stress |
+| Pressure relief boreholes | `pressure relief borehole` / `large-diameter borehole` | E23 uses drilling; the hole diameter must be given as a number |
+| σcd | Reversal point of volumetric strain | The core criterion of pressure-relief effectiveness; the volumetric strain must be given |
+| Energy indices | ESE / DSE / ISE / LERR | Give the full name at first occurrence; E28 has a complete symbol table to refer to |
 
 ---
 
-## 五、结构模板
+## 5. Structure templates
 
-### 卸压类（对应 paper_type: experimental 或 numerical）
-
-```
-1. Introduction（工程背景：冲击地压危害 → 卸压是主流手段 → 现有参数选取靠经验）
-2. 卸压效果评价指标（公式 + 依据）
-3. 室内试验 / 数值模型（相似材料或含孔试样；变量隔离）
-4. 参数影响（孔数 → 布置 → 孔径 → 间距，逐项）
-5. 现场应用（设计参数 + 三处对照监测 + 时间窗）
-6. Discussion（与既有研究对照；适用条件）
-7. Conclusions（可执行参数区间 + 边界）
-```
-
-### 岩爆类（对应 paper_type: experimental 或 mixed）
+### Pressure-relief papers (paper_type: experimental or numerical)
 
 ```
-1. Introduction（灾害背景 → 分类归属 → 判据/前兆的缺口）
-2. 试验或监测方法（真三轴卸荷 / 微震系统 / AE 系统，参数齐全）
-3. 力学与能量响应（含体积应变与特征点）
-4. 判据或指标（公式 + 分级）
-5. 前兆与预警（参数 + 阈值 + 命中率）
-6. 防治原则（可执行）
-7. Limitations（尺度、维度、数据）
+1. Introduction (engineering background: rockburst hazard → pressure relief is the mainstream measure → current parameter selection relies on experience)
+2. Evaluation indices of pressure-relief effectiveness (formulas + basis)
+3. Laboratory tests / numerical model (similar material or hole-containing specimens; variables isolated)
+4. Parameter effects (number of holes → arrangement → hole diameter → spacing, one by one)
+5. Field application (design parameters + monitoring with controls at three locations + time window)
+6. Discussion (comparison with existing studies; conditions of applicability)
+7. Conclusions (actionable parameter ranges + boundaries)
+```
+
+### Rockburst papers (paper_type: experimental or mixed)
+
+```
+1. Introduction (hazard background → class attribution → gaps in criteria/precursors)
+2. Test or monitoring methods (true-triaxial unloading / microseismic system / AE system, with all parameters given)
+3. Mechanical and energy response (including volumetric strain and characteristic points)
+4. Criteria or indices (formulas + grades)
+5. Precursors and early warning (parameters + thresholds + hit rate)
+6. Prevention principles (actionable)
+7. Limitations (scale, dimensionality, data)
 ```
 
 ---
 
-## 六、交稿前自检
+## 6. Pre-submission self-check
 
-1. `pressure relief` 是否明确是应力卸压而非排水降压？
-2. rockburst 拼写是否全文统一？strainburst 是否只在分类语境使用？
-3. 卸压效果是否 ≥2 个独立指标？每个指标是否给公式？
-4. 室内试验的变量是否逐个隔离（孔数、布置、孔径、间距分开）？
-5. 相似材料与原煤的偏差是否声明？
-6. 现场部分是否有对照设计（处理/未处理、前/后、试验/相邻）？
-7. 监测指标、时间窗、取样频率是否给全？
-8. 判据是否给公式、阈值、分级？
-9. 预警参数是否给阈值确定方法与命中率/误报率？
-10. 防治结论是否给到可执行参数或原则，而非"加强支护"？
-11. 结论的外推边界是否与 Limitations 一致？
+1. Is it clear that `pressure relief` means stress relief rather than drainage relief?
+2. Is the rockburst spelling consistent throughout? Is strainburst used only in a classification context?
+3. Does the pressure-relief effect rest on ≥2 independent indices? Does each index come with a formula?
+4. Are the variables of the laboratory tests isolated one by one (number of holes, arrangement, hole diameter, spacing kept separate)?
+5. Is the deviation between the similar material and raw coal stated?
+6. Does the field part have a control design (treated/untreated, before/after, trial/adjacent)?
+7. Are the monitoring indices, time window, and sampling frequency all given?
+8. Does each criterion come with a formula, thresholds, and grades?
+9. Do the warning parameters come with a threshold-setting method and a hit rate/false-alarm rate?
+10. Do the prevention conclusions give actionable parameters or principles, rather than "strengthen the support"?
+11. Is the extrapolation boundary of the conclusions consistent with the Limitations?

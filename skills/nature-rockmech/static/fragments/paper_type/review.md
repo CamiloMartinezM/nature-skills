@@ -1,79 +1,79 @@
-# paper_type: review（综述类岩石力学论文）
+# paper_type: review (rock mechanics review papers)
 
-> 适用：无新数据、以二手文献组织为主证据的稿件。
-> 证据编号对应 `references/evidence-matrix.md`。`[推断]` = 无范文支撑。
-
----
-
-## 一、综述与"文献罗列"的分界
-
-E19（JRMGE 2023，rockburst 综述）可以当结构范本，它做了四件研究论文不做的事：
-
-1. **定义与分类单独成节** —— `2 Definition and classification of rockbursts`（2.1 定义、2.2 分类）
-2. **方法按类型分组，不按年份堆叠** —— `3.1 Indirect laboratory experiments` / `3.2 Direct laboratory experiments`，各自再拆方法
-3. **每类方法给能力边界** —— 不是"某某用了什么方法"，而是"该方法能测到什么、测不到什么"
-4. **给领域留出未决问题** —— 结尾指出哪些问题还没有共识
-
-判据：**读完某一节，读者能否判断"我该用哪种方法"？** 不能就是罗列。
+> Applies to: manuscripts with no new data, whose main evidence is the organization of secondary literature.
+> Evidence IDs resolve in `references/evidence-matrix.md`. `[Inferred]` = no sample support.
 
 ---
 
-## 二、结构模板
+## 1. Review versus "literature listing"
+
+E19 (JRMGE 2023, rockburst review) can serve as a structural model; it does four things that research papers do not:
+
+1. **Definition and classification get their own section** — `2 Definition and classification of rockbursts` (2.1 Definition, 2.2 Classification)
+2. **Methods are grouped by type, not stacked by year** — `3.1 Indirect laboratory experiments` / `3.2 Direct laboratory experiments`, each then split by method
+3. **Each class of method gets its capability limits** — not "who used what method", but "what the method can and cannot measure"
+4. **Open questions are left for the field** — the ending points out which questions still lack consensus
+
+Criterion: **after reading a section, can the reader decide "which method should I use"?** If not, it is a listing.
+
+---
+
+## 2. Structure template
 
 ```
-1. Introduction（为什么现在需要这篇综述：领域分歧 / 方法激增 / 工程需求）
-2. 定义与分类（术语先锁死，这是综述最大的贡献点之一）
-3. 方法族 A（原理 → 能测什么 → 局限 → 代表工作）
-4. 方法族 B（同上）
-5. 方法族 C（同上）
-6. 跨方法对比（表格：方法 × 可测量 × 尺度 × 成本 × 适用条件）
-7. 未决问题与展望
+1. Introduction (why this review is needed now: disagreement in the field / proliferation of methods / engineering demand)
+2. Definition and classification (lock the terms first; this is one of the biggest contributions of a review)
+3. Method family A (principle → what it can measure → limitations → representative work)
+4. Method family B (same as above)
+5. Method family C (same as above)
+6. Cross-method comparison (table: method × measurable quantity × scale × cost × applicable conditions)
+7. Open questions and outlook
 ```
 
-关键：第 6 节的对比表是综述的核心产出。没有这张表，综述就只是加长版引言。
+Key: the comparison table in Section 6 is the core output of a review. Without this table, a review is just a longer introduction.
 
 ---
 
-## 三、术语章节的写法（综述的独特价值）
+## 3. Writing the terminology section (the distinctive value of a review)
 
-综述是确立领域术语的地方。E19 的实测用词：`rockburst` 675 次、`rock burst` 30 次、`strainburst` 65 次、`rock-burst` 6 次。
+A review is where field terminology is established. E19's measured word usage: `rockburst` 675 times, `rock burst` 30 times, `strainburst` 65 times, `rock-burst` 6 times.
 
-写法要求：
-- 首次出现给出所有流通变体，然后声明本文采用哪个
-- 分类术语（`strainburst`、`fault-slip rockburst`）必须与总称并列定义，不能当作同义词替换
-- 若不同学派用词不同，列表对照而不是取一个丢一个
+Writing requirements:
+- At first appearance, give all the variants in circulation, then declare which one this paper adopts
+- Classification terms (`strainburst`, `fault-slip rockburst`) must be defined alongside the umbrella term; do not treat them as interchangeable synonyms
+- If different schools use different terms, tabulate the correspondence rather than keeping one and discarding the rest
 
-`[推断]` 综述里允许出现变体对照，但正文主体仍须统一。
+`[Inferred]` A review may contain variant comparisons, but the main text must still be consistent.
 
 ---
 
-## 四、常见失败
+## 4. Common failures
 
-| 失败 | 表现 | 修法 |
+| Failure | Symptom | Fix |
 |---|---|---|
-| 按年份罗列 | "2019 年 A 提出…2020 年 B 提出…" | 改按方法族分组 |
-| 无对比表 | 全文只有文字 | 补方法对比表 |
-| 无分类 | 直接进入方法 | 先做定义与分类 |
-| 只夸不批 | 每篇都"取得了良好效果" | 给每类方法的能力边界 |
-| 无未决问题 | 结尾说"前景广阔" | 列具体未决问题 |
-| 引用不新 | 缺近三年 | 综述的时效性就是可信度 |
+| Listing by year | "In 2019, A proposed…; in 2020, B proposed…" | Regroup by method family |
+| No comparison table | Text only throughout | Add a method comparison table |
+| No classification | Goes straight into methods | Do definition and classification first |
+| Praise without criticism | Every paper "achieved good results" | Give each class of method its capability limits |
+| No open questions | Ends with "has broad prospects" | List specific open questions |
+| Outdated citations | Nothing from the last three years | A review's timeliness is its credibility |
 
 ---
 
-## 五、体例注意
+## 5. Format notes
 
-- 综述**不能直接套用研究论文的 Introduction 结构**（缺口陈述 + 本文路线）。综述的 Introduction 要说清"为什么需要这篇综述"，而不是"本文做了什么实验"。
-- 图表量大是正常的：E19 有 36 图 3 表，是全批样本里图最多的。综述的图多为分类示意图与流程对比图。
-- 参考文献数量通常 150+，正文引用密度高于研究论文。
+- A review **cannot directly reuse the research-paper Introduction structure** (gap statement + this paper's route). A review's Introduction must make clear "why this review is needed", not "what experiments this paper did".
+- A large number of figures is normal: E19 has 36 figures and 3 tables, the most figures of any sample in the batch. The figures in a review are mostly classification schematics and process-comparison diagrams.
+- The reference count is usually 150+, and in-text citation density is higher than in research papers.
 
 ---
 
-## 六、自检清单
+## 6. Self-check list
 
-1. 是否设了独立的定义与分类节？
-2. 方法是否按族分组而非按年份？
-3. 是否有方法对比表（方法 × 可测量 × 尺度 × 成本 × 适用）？
-4. 每类方法是否给了能力边界（能测什么、测不到什么）？
-5. 是否列出具体未决问题（而非"前景广阔"）？
-6. 近三年文献占比是否够？
-7. 术语变体是否对照说明并声明本文采用哪个？
+1. Is there an independent definition and classification section?
+2. Are the methods grouped by family rather than by year?
+3. Is there a method comparison table (method × measurable quantity × scale × cost × applicability)?
+4. Does each class of method give its capability limits (what it can and cannot measure)?
+5. Are specific open questions listed (rather than "has broad prospects")?
+6. Is the share of literature from the last three years sufficient?
+7. Are terminology variants set side by side, with a statement of which one this paper adopts?
