@@ -1,7 +1,5 @@
 # `nature-figure` Skill
 
-[中文说明](README.md)
-
 `nature-figure` designs, generates, and audits submission-grade scientific figures for Nature-series papers, high-impact journals, manuscript panels, mechanism schematics, and graphical-abstract drafts.
 
 ## What To Use It For

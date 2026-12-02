@@ -1,7 +1,5 @@
 # `nature-academic-search` Skill
 
-[中文说明](README.md)
-
 `nature-academic-search` supports multi-source scholarly search, bibliographic metadata checks, citation formatting, strict external-citation audits, and influential-citer analysis.
 
 ## What To Use It For

@@ -7,7 +7,7 @@ The core unit in `nature-skills` is a complete skill directory, not a standalone
 ```bash
 mkdir -p ~/ai-skills
 cd ~/ai-skills
-git clone https://github.com/Yuan1z0825/nature-skills.git
+git clone https://github.com/CamiloMartinezM/nature-skills.git
 ```
 
 To update later:

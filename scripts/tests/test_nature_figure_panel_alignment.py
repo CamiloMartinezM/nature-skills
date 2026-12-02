@@ -488,8 +488,7 @@ class PanelAlignmentWorkflowIntegrationTests(unittest.TestCase):
         python_backend = self.read("skills/nature-figure/static/fragments/backend/python.md")
         r_backend = self.read("skills/nature-figure/static/fragments/backend/r.md")
         qa = self.read("skills/nature-figure/references/qa-contract.md")
-        readme_zh = self.read("skills/nature-figure/README.md")
-        readme_en = self.read("skills/nature-figure/README_EN.md")
+        readme = self.read("skills/nature-figure/README.md")
         evals = json.loads(self.read("skills/nature-figure/evals/evals.json"))
 
         self.assertIn("version: 2.8.0", manifest)
@@ -498,8 +497,7 @@ class PanelAlignmentWorkflowIntegrationTests(unittest.TestCase):
             ("python.md", python_backend),
             ("r.md", r_backend),
             ("qa-contract.md", qa),
-            ("README.md", readme_zh),
-            ("README_EN.md", readme_en),
+            ("README.md", readme),
         ):
             self.assertIn("audit_panel_alignment.py", text, relative)
         self.assertIn("panel_alignment.R", r_backend)

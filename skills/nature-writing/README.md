@@ -1,7 +1,5 @@
 # `nature-writing` Skill
 
-[中文说明](README.md)
-
 `nature-writing` drafts or rebuilds Nature-style manuscript sections and prepares initial-submission packages from author-provided claims, figures, results, notes, or Chinese drafts.
 
 ## What To Use It For

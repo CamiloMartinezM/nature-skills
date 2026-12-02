@@ -48,7 +48,7 @@
 
 ## Tutorial
 
-See the complete [English tutorial](../../docs/nature-paper-card-tutorial_EN.md) for copyable prompts, inputs, the three locator modes, output files, and acceptance checks.
+See the complete [English tutorial](../../docs/nature-paper-card-tutorial.md) for copyable prompts, inputs, the three locator modes, output files, and acceptance checks.
 
 Minimal invocation:
 

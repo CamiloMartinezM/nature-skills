@@ -26,9 +26,9 @@ def read(path: Path) -> str:
 
 def count_skill_index_rows(text: str) -> int:
     try:
-        section = text.split("## 4.", 1)[1].split("## 5.", 1)[0]
+        section = text.split("## 6.", 1)[1].split("## 7.", 1)[0]
     except IndexError:
-        fail("README is missing the section 4 skill index or section 5 boundary")
+        fail("README is missing the section 6 skill index or section 7 boundary")
     return len(re.findall(r"^\| \[`nature-[^`]+`\]\(", section, flags=re.MULTILINE))
 
 

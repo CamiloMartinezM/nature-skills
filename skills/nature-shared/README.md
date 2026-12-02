@@ -32,11 +32,11 @@ always_load:
 
 ## When to Put Files Here
 
-Only place a file here when two or more skills need to reuse the same content. If the content serves only one skill, keep it in that skill's own `static/` or `references/` directory.
+Only place a file here when **two or more skills** need to reuse the same content. If the content serves only one skill, keep it in that skill's own `static/` or `references/` directory.
 
 ## When to Keep Content Local
 
-The shared layer should hold definitions and references only, such as paper-type classifications, reader workflows, ethics rules, or terminology ledgers. Skill-specific diagnosis, drafting, modification, and output logic should remain in each skill's own files.
+The shared layer should hold **definitions and references** only, such as paper-type classifications, reader workflows, ethics rules, or terminology ledgers. Skill-specific diagnosis, drafting, modification, and output logic should remain in each skill's own `static/fragments/`. Multiple skills can reuse the same paper-type taxonomy while running different task logic on top of it.
 
 ## Relationship With Other Skills
 

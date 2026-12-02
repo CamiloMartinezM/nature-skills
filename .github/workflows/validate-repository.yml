@@ -11,6 +11,7 @@ on:
       - 'scripts/validate-skill-index.py'
       - 'scripts/validate-skill-metadata.py'
       - 'scripts/update-reference-tocs.py'
+      - 'scripts/generate-star-history.py'
       - 'scripts/tests/test_generate_star_history.py'
       - '.github/workflows/validate-repository.yml'
   push:
@@ -25,6 +26,7 @@ on:
       - 'scripts/validate-skill-index.py'
       - 'scripts/validate-skill-metadata.py'
       - 'scripts/update-reference-tocs.py'
+      - 'scripts/generate-star-history.py'
       - 'scripts/tests/test_generate_star_history.py'
       - '.github/workflows/validate-repository.yml'
 
