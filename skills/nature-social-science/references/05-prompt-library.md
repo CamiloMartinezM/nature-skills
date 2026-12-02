@@ -1,36 +1,36 @@
-# Appendix A — Prompt Library（提示词库）
+# Appendix A — Prompt Library
 
-## 目录
+## Contents
 
-- 总览表
-- Step 1 — Define the Research Search Space
-- Step 2 — Map the Research Landscape
-- Step 3 — Find Unresolved Research Problems
-- Step 4 — Map Observable Evidence
-- Step 5 — Generate Candidate Research Questions
-- Step 6 — Attack the Ideas
-- Step 7 — Test PhD and Personal Feasibility
-- Step 8 — Build the Final Shortlist
+- [Overview table](#overview-table)
+- [Step 1 — Define the Research Search Space](#step-1--define-the-research-search-space)
+- [Step 2 — Map the Research Landscape](#step-2--map-the-research-landscape)
+- [Step 3 — Find Unresolved Research Problems](#step-3--find-unresolved-research-problems)
+- [Step 4 — Map Observable Evidence](#step-4--map-observable-evidence)
+- [Step 5 — Generate Candidate Research Questions](#step-5--generate-candidate-research-questions)
+- [Step 6 — Attack the Ideas](#step-6--attack-the-ideas)
+- [Step 7 — Test PhD and Personal Feasibility](#step-7--test-phd-and-personal-feasibility)
+- [Step 8 — Build the Final Shortlist](#step-8--build-the-final-shortlist)
 
-> **用途**：为社科博硕选题工作流的每一步（Step 1–8）提供可直接复制粘贴给 agent 调用的提示词，每条均附元数据字段与逐字正文。
-> **加载时机**：在执行对应步骤（选题构思、文献梳理、论证组织、学术表达相关环节）时，按步骤选取对应提示词复制调用。
+> **Purpose**: Provides prompts that can be copied and pasted directly to an agent for every step (Steps 1–8) of the topic-selection workflow for social-science master's and doctoral students; each prompt comes with metadata fields and a verbatim body.
+> **When to load**: When carrying out the corresponding step (the stages involving topic development, literature mapping, argument organization, and academic expression), pick the matching prompt for that step, then copy and run it.
 
-## 总览表
+## Overview table
 
-| 提示词名（逐字） | 所属步骤 | 何时使用 | 输入要求 | 停止条件 | 要保存什么 |
+| Prompt name (verbatim) | Step | When to use | Input requirements | Stop condition | What to save |
 | --- | --- | --- | --- | --- | --- |
-| Interest Mapper | Step 1 — Define the Research Search Space | 把兴趣/宽泛主题/暂定问题拆成有边界的研究问题空间；此时不生成候选研究问题 | 入口模式、现象/过程、兴趣来源、已知对象/材料/情境/时间、排除项与硬约束、最大疑问 | 得到研究问题空间和 Step 1 Gate 后停止 | 一页 Research Search Space：概念边界、替代词、对象/材料、情境、时间、尺度、排除项、硬约束、待决定事项和 Gate |
-| Research Landscape Mapper — QUICK RUN | Step 2 — Map the Research Landscape | 第一次查看领域是否呈现值得深入检索的结构；先运行本条，PASS 且学生愿意继续才用 Deep Run | Step 1 暂定空间、核心概念及区别、对象/材料/情境/时间与尺度、已知替代词/文献/材料 | 得到轻量研究版图和 Quick Run Gate 后停止 | 检索语言、问题家族、解释/理论、反证、关键来源及证据层级、边界、未知和 Quick Run Gate |
-| Research Landscape Mapper — DEEP RUN | Step 2 — Map the Research Landscape | 仅 Quick Run 得 PASS 且学生决定继续；建立按问题/解释/争论组织的深入版图 | Step 1 空间、Quick Run 概念/检索词/问题家族/反证/关键未知、排除项、种子来源、需挑战的初始解释 | 得到完整 Research Landscape Map 和 Step 2 Gate 后停止 | 研究版图、关键来源表及证据层级、搜索边界、失败搜索、初始想法修订和 Step 2 Gate |
-| Unresolved Problem Finder | Step 3 — Find Unresolved Research Problems | Step 2 版图通过后，把矛盾/解释失败/测量或时间问题转成明确知识不确定性；仍不写最终研究问题句 | 研究问题空间与版图摘要、稳固发现/争论/竞争解释、测量/时间/尺度/方法限制、关键来源证据层级与搜索边界、学生最想弄清的内容 | 得到 3–7 个经过四问检验的未决问题和 Step 3 Gate 后停止 | 通过或待修订的 Unresolved Problem Cards、最近似研究与证据层级、淘汰理由、人工判断项和 Step 3 Gate |
-| Evidence Mapper — QUICK RUN | Step 4 — Map Observable Evidence | 初筛 2–4 条可能观察核心问题的证据路线；至少一条值得核实才进入 Deep Run | 优先未决问题、需区分的解释/意义/过程、必须观察内容、已知资料来源、地点/语言/时间/预算/访问/伦理/安全边界 | 得到 2–4 条初筛路线和 Quick Run Gate 后停止 | 证据路线简表、每条路线的主张上限、证据状态、关键未知、最小核实动作和 Quick Run Gate |
-| Evidence Mapper — DEEP RUN | Step 4 — Map Observable Evidence | 仅 Quick Run 得 PASS 后，深入核实 1–3 条幸存证据路线 | 未决问题与必须观察内容、需区分的解释/过程、单位/时间/范围、Quick Run 保留的 1–3 条路线及状态、访问/伦理/安全/语言/预算/技能边界 | 得到 1–3 条深入核实路线和 Step 4 Gate 后停止 | Evidence Map：路线状态、匹配判断、主张上限、来源偏差、关键未知、核验动作、停止条件和 Step 4 Gate |
-| Candidate RQ Generator | Step 5 — Generate Candidate Research Questions | Step 4 通过后，用三条路线生成 6–12 个可被攻击的候选；不证明新颖性/博士可行性/最终优先级 | 暂定研究空间、1–3 个优先未决问题及四问摘要、存活证据路线/状态/主张上限、竞争解释或机制、硬约束、Mode C 已有问题原句（如有） | 得到 6–12 张 Candidate RQ Cards 和 Step 5 Gate 后停止 | 全部 Candidate RQ Cards、伪变体处理、失败生成路线、假设/未知和 Step 5 Gate |
-| Academic Survival Triage — QUICK RUN | Step 6 — Attack the Ideas | 可选首轮减负；从 6–12 个候选找出明显学术硬伤；不能替代幸存候选的 Deep Run | 全部 Candidate RQ Cards、Step 2–5 关键来源及证据层级、搜索边界和明显遗漏、学生最担心的反对意见 | 得到每条候选的初步学术处置和 Deep Run 名单后停止 | 最近似工作及证据层级、硬伤初筛、处置、修订/核实动作和 Quick Run Gate |
-| Novelty Skeptic + Reviewer 2 — DEEP RUN | Step 6 — Attack the Ideas | 深入攻击 Quick Run 幸存或已完成重构的候选；最好在无 Step 5 生成的新对话运行 | Quick Run 后保留的 Candidate RQ Cards、已完成重构、关键来源/最近似工作/证据层级、搜索边界/失败搜索/明显遗漏 | 得到 Novelty Audit、Reviewer 2 Sheet、最终学术处置和 Step 6 Gate 后停止 | 每条候选的最近似工作、七维攻击、最强反对、反证、隐藏假设、主张上限、修订路径、处置和 Step 6 Gate |
-| PhD Feasibility Triage — QUICK RUN | Step 7 — Test PhD and Personal Feasibility | 可选首轮减负；先检查硬门槛和关键依赖；不制作完整年度计划，不能替代幸存候选的 Deep Run | Step 6 存活或已重构候选、核心知识问题和主张上限、证据路线及状态、已知访问/伦理/安全/技能/时间/监督条件、学生不可接受的风险或负担 | 得到八项硬门槛、关键核实动作、fatal failure condition 和 Deep Run 处置后停止 | 硬门槛状态与依据、证据和主张检查、关键未知、最小核实动作、最小研究轮廓、fatal failure condition 和 Quick Run Gate |
-| Feasibility Auditor + PhD Scope Auditor — DEEP RUN | Step 7 — Test PhD and Personal Feasibility | 仅 Quick Run 得 ENTER DEEP RUN 的候选；建立完整博士与个人可行性档案 | 候选问题/Step 6 结果/Quick Run 硬门槛、证据路线/状态/主张上限、初步设计、访问/伦理/安全/技能/时间/资金/生活边界、已知监督与制度资源、学生长期兴趣和希望发展的能力 | 得到完整 PhD Feasibility Dossier、处置和 Step 7 Gate 后停止 | 硬门槛、minimum viable study、reality check、博士规模、12 个月依赖、训练/监督需要、个人边界、fatal failure condition、处置和 Step 7 Gate |
-| Topic Comparator + Topic Card Builder | Step 8 — Build the Final Shortlist | 只用于已通过 Step 6 和 Step 7 的方向；最多保留三个方向，呈现取舍，不选择自动 winner | 每个候选的 Candidate RQ Card、Step 6 最强反对和处置、Step 7 硬门槛/处置/fatal failure condition、学生不可谈判边界/可承担负担/长期知识兴趣、当前决定时间点 | 得到最多三个方向的 shortlist、无分数比较矩阵、Topic Cards 和 Step 8 Gate 后停止 | 入围资格、未入围理由、Final Topic Comparison Matrix、每个 finalist 的 PhD Topic Card、决定性下一步和 Step 8 Gate |
+| Interest Mapper | Step 1 — Define the Research Search Space | Break an interest, broad topic, or tentative question down into a bounded research search space; do not generate candidate research questions at this point | Entry mode, phenomenon/process, source of interest, known objects of study/materials/contexts/time, exclusions and hard constraints, biggest question | Stop once you have the research search space and the Step 1 Gate | A one-page Research Search Space: concept boundaries, alternative terms, objects of study/materials, context, time, scale, exclusions, hard constraints, items to be decided, and the Gate |
+| Research Landscape Mapper — QUICK RUN | Step 2 — Map the Research Landscape | First look at whether the field shows a structure worth searching in depth; run this one first, and use Deep Run only if the result is PASS and the student is willing to continue | Tentative search space from Step 1, core concepts and the differences between them, objects of study/materials/context/time and scale, known alternative terms/literature/materials | Stop once you have the lightweight research landscape and the Quick Run Gate | Search language, problem families, explanations/theories, counterevidence, key sources and evidence levels, boundaries, unknowns, and the Quick Run Gate |
+| Research Landscape Mapper — DEEP RUN | Step 2 — Map the Research Landscape | Only when the Quick Run result is PASS and the student decides to continue; build an in-depth landscape organized by problems/explanations/debates | Step 1 search space, Quick Run concepts/search terms/problem families/counterevidence/key unknowns, exclusions, seed sources, the initial explanation to be challenged | Stop once you have the complete Research Landscape Map and the Step 2 Gate | Research landscape, key-source table and evidence levels, search boundaries, failed searches, revision of the initial idea, and the Step 2 Gate |
+| Unresolved Problem Finder | Step 3 — Find Unresolved Research Problems | After the Step 2 landscape passes, turn contradictions/failed explanations/measurement or timing problems into explicit knowledge uncertainty; still do not write the final research-question wording | Research search space and landscape summary, robust findings/debates/competing explanations, measurement/time/scale/method limitations, evidence levels and search boundaries of key sources, what the student most wants to understand | Stop once you have 3–7 unresolved problems that have passed the four-question test and the Step 3 Gate | Unresolved Problem Cards (passed or awaiting revision), closest prior studies and evidence levels, reasons for elimination, items needing human judgement, and the Step 3 Gate |
+| Evidence Mapper — QUICK RUN | Step 4 — Map Observable Evidence | Initial screen of 2–4 evidence routes that might make the core problem observable; move to Deep Run only if at least one is worth verifying | Priority unresolved problem, explanations/meanings/processes to be distinguished, what must be observed, known sources, boundaries on location/language/time/budget/access/ethics/safety | Stop once you have 2–4 screened routes and the Quick Run Gate | Evidence route summary table, each route's claim ceiling, evidence state, key unknowns, minimal verification action, and the Quick Run Gate |
+| Evidence Mapper — DEEP RUN | Step 4 — Map Observable Evidence | Only after the Quick Run result is PASS: verify in depth 1–3 surviving evidence routes | Unresolved problem and what must be observed, explanations/processes to be distinguished, unit/time/scope, the 1–3 routes kept after the Quick Run and their states, boundaries on access/ethics/safety/language/budget/skills | Stop once you have 1–3 routes verified in depth and the Step 4 Gate | Evidence Map: route states, fit judgements, claim ceilings, source bias, key unknowns, verification actions, stop conditions, and the Step 4 Gate |
+| Candidate RQ Generator | Step 5 — Generate Candidate Research Questions | After Step 4 passes, use the three routes to generate 6–12 candidates that can be attacked; do not prove novelty/PhD feasibility/final priority | Tentative research search space, 1–3 priority unresolved problems with their four-question summaries, surviving evidence routes/states/claim ceilings, competing explanations or mechanisms, hard constraints, the original wording of the existing question for Mode C (if any) | Stop once you have 6–12 Candidate RQ Cards and the Step 5 Gate | All Candidate RQ Cards, handling of pseudo-variants, failed generation routes, assumptions/unknowns, and the Step 5 Gate |
+| Academic Survival Triage — QUICK RUN | Step 6 — Attack the Ideas | Optional first-pass load reduction; find obvious serious academic flaws among the 6–12 candidates; cannot replace the Deep Run for surviving candidates | All Candidate RQ Cards, key sources from Steps 2–5 and their evidence levels, search boundaries and obvious omissions, the objections the student worries about most | Stop once you have a preliminary academic disposition for each candidate and the Deep Run list | Closest prior work and evidence levels, initial screen for serious flaws, dispositions, revision/verification actions, and the Quick Run Gate |
+| Novelty Skeptic + Reviewer 2 — DEEP RUN | Step 6 — Attack the Ideas | Attack in depth the candidates that survived the Quick Run or have already been reworked; best run in a new conversation that took no part in the Step 5 generation | Candidate RQ Cards kept after the Quick Run, completed reworks, key sources/closest prior work/evidence levels, search boundaries/failed searches/obvious omissions | Stop once you have the Novelty Audit, the Reviewer 2 Sheet, the final academic disposition, and the Step 6 Gate | For each candidate: closest prior work, seven-dimension attack, strongest objection, counterevidence, hidden assumptions, claim ceiling, revision path, disposition, and the Step 6 Gate |
+| PhD Feasibility Triage — QUICK RUN | Step 7 — Test PhD and Personal Feasibility | Optional first-pass load reduction; check the hard thresholds and key dependencies first; do not produce a full yearly plan; cannot replace the Deep Run for surviving candidates | Candidates that survived Step 6 or have been reworked, core knowledge problem and claim ceiling, evidence routes and states, known access/ethics/safety/skills/time/supervision conditions, risks or burdens the student cannot accept | Stop once you have the eight hard thresholds, the key verification actions, the fatal failure condition, and the Deep Run disposition | Hard-threshold states and basis, evidence and claim checks, key unknowns, minimal verification actions, minimum viable study outline, fatal failure condition, and the Quick Run Gate |
+| Feasibility Auditor + PhD Scope Auditor — DEEP RUN | Step 7 — Test PhD and Personal Feasibility | Only for candidates that received ENTER DEEP RUN in the Quick Run; build a complete PhD and personal feasibility dossier | Candidate question/Step 6 result/Quick Run hard thresholds, evidence routes/states/claim ceilings, preliminary design, access/ethics/safety/skills/time/funding/life boundaries, known supervision and institutional resources, the student's long-term interests and the capabilities they want to develop | Stop once you have the complete PhD Feasibility Dossier, the disposition, and the Step 7 Gate | Hard thresholds, minimum viable study, reality check, PhD scale, 12-month dependencies, training/supervision needs, personal boundaries, fatal failure condition, disposition, and the Step 7 Gate |
+| Topic Comparator + Topic Card Builder | Step 8 — Build the Final Shortlist | Only for directions that have passed Step 6 and Step 7; keep at most three directions, present the trade-offs, and do not choose an automatic winner | Each candidate's Candidate RQ Card, Step 6 strongest objection and disposition, Step 7 hard thresholds/disposition/fatal failure condition, the student's non-negotiable boundaries/affordable burdens/long-term knowledge interests, the current decision timeline | Stop once you have a shortlist of at most three directions, a score-free comparison matrix, Topic Cards, and the Step 8 Gate | Shortlist eligibility, reasons for not being shortlisted, the Final Topic Comparison Matrix, a PhD Topic Card for each finalist, the decisive next step, and the Step 8 Gate |
 
 ---
 
@@ -38,73 +38,73 @@
 
 #### Interest Mapper
 
-- **When to use it**：用于把兴趣、宽泛主题或暂定问题拆成一个有边界的研究问题空间。此时不生成候选研究问题。
-- **Required input**：
-  - 当前入口模式；
-  - 感兴趣的现象或过程；
-  - 个人兴趣来源；
-  - 已知对象、材料、情境和时间；
-  - 排除项与现实硬约束；
-  - 当前最大疑问。
-- **Stop condition**：得到研究问题空间和 Step 1 Gate 后停止。
-- **What to save**：保存一页 Research Search Space：概念边界、替代词、对象/材料、情境、时间、尺度、排除项、硬约束、待决定事项和 Gate。
+- **When to use it**: Use it to break an interest, a broad topic, or a tentative question down into a bounded research search space. No candidate research questions are generated at this point.
+- **Required input**:
+  - The current entry mode;
+  - The phenomenon or process of interest;
+  - The personal source of interest;
+  - Known objects of study, materials, contexts, and time periods;
+  - Exclusions and practical hard constraints;
+  - The biggest current question.
+- **Stop condition**: Stop once you have the research search space and the Step 1 Gate.
+- **What to save**: Save a one-page Research Search Space: concept boundaries, alternative terms, objects of study/materials, context, time, scale, exclusions, hard constraints, items still to be decided, and the Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-我正在使用 Codex 设计一个可能的博士研究方向。当前只完成"研究问题空间"这一步，不要生成候选研究问题。
+I am using Codex to design a possible PhD research direction. For now, complete only the "research search space" step; do not generate candidate research questions.
 
-我的入口模式：
+My entry mode:
 [Mode A / Mode B / Mode C]
 
-我的当前输入：
-- 感兴趣的现象、过程或主题：[填写]
-- 我为什么持续关心它：[填写]
-- 已想到的参与者、人群、组织或材料：[填写或"不确定"]
-- 可能相关的地点、制度或历史情境：[填写或"不确定"]
-- 关心的时间范围或变化过程：[填写或"不确定"]
-- 已接触的概念、理论或文献：[填写或"不确定"]
-- 明确不想研究的内容：[填写]
-- 实践硬约束，包括语言、地点、时间、预算、权限、伦理和技能：[填写或"不确定"]
-- 当前最大的疑问：[填写]
+My current input:
+- Phenomenon, process, or topic of interest: [fill in]
+- Why I keep caring about it: [fill in]
+- Participants, populations, organizations, or materials I have thought of: [fill in or "unsure"]
+- Places, institutions, or historical contexts that may be relevant: [fill in or "unsure"]
+- Time range or process of change I care about: [fill in or "unsure"]
+- Concepts, theories, or literature I have already encountered: [fill in or "unsure"]
+- What I explicitly do not want to study: [fill in]
+- Practical hard constraints, including language, location, time, budget, permissions, ethics, and skills: [fill in or "unsure"]
+- My biggest current question: [fill in]
 
-任务：
-1. 把核心表达拆成不同的现象、过程、经验、意义或关系，并指出哪些含义不能混用。
-2. 提供后续检索可能需要的相邻概念和替代表达，说明它们与核心兴趣的区别。
-3. 分别列出可能的参与者/材料、情境、时间和分析尺度选项。
-4. 找出我已经暗含的方向、因果、价值或方法预设。
-5. 提出 2–4 种研究问题空间边界方案，并说明每种方案保留什么、排除什么、可能错过什么。
-6. 根据我的兴趣和硬约束，形成一份暂定搜索空间，但把仍需我决定的内容明确列出。
+Task:
+1. Break the core expression down into distinct phenomena, processes, experiences, meanings, or relationships, and point out which meanings must not be used interchangeably.
+2. Provide the adjacent concepts and alternative expressions that later searches may need, and explain how each differs from the core interest.
+3. List separately the possible options for participants/materials, context, time, and scale of analysis.
+4. Identify the directional, causal, value, or methodological assumptions that are already implicit in what I have said.
+5. Propose 2–4 boundary options for the research search space, and explain for each what it keeps, what it excludes, and what it might miss.
+6. Based on my interests and hard constraints, form a tentative search space, but list explicitly what I still need to decide.
 
-禁止：
-- 不要生成博士研究问题、题目或假设。
-- 不要声称存在研究空白或新颖性。
-- 不要默认使用定量、定性、因果或任何特定方法。
-- 不要因为某个数据集、语料或方法容易取得就把它当作研究问题。
-- 不要把我的个人兴趣写成已经得到证明的学术重要性。
+Prohibited:
+- Do not generate PhD research questions, titles, or hypotheses.
+- Do not claim that a research gap or novelty exists.
+- Do not default to quantitative, qualitative, causal, or any other particular method.
+- Do not treat a dataset, corpus, or method as a research question just because it is easy to obtain.
+- Do not present my personal interest as already-proven scholarly importance.
 
-证据与核实要求：
-- 这一阶段以概念澄清和边界设计为主。
-- 如果为了澄清术语使用外部资料，请给出来源，并标明是题录、摘要、全文还是一手/官方资料。
-- 对没有核实的学科判断标注"待核实"，不要编造代表性文献。
+Evidence and verification requirements:
+- This stage is mainly about conceptual clarification and boundary design.
+- If you use external sources to clarify terminology, give the source and state whether it is a bibliographic record, an abstract, full text, or a primary/official source.
+- Mark unverified disciplinary judgements "to be verified"; do not fabricate representative literature.
 
-请按以下格式输出：
-A. 我的兴趣核心，用 2–3 句话重述
-B. 概念/现象分解表
-C. 相邻概念与替代检索词
-D. 参与者或材料、情境、时间、尺度选项
-E. 隐含预设与风险
-F. 2–4 种边界方案
-G. 建议的暂定研究问题空间
-H. 明确排除项
-I. 仍需我决定的事项
-J. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. The core of my interest, restated in 2–3 sentences
+B. Concept/phenomenon breakdown table
+C. Adjacent concepts and alternative search terms
+D. Options for participants or materials, context, time, and scale
+E. Implicit assumptions and risks
+F. 2–4 boundary options
+G. Suggested tentative research search space
+H. Explicit exclusions
+I. Items I still need to decide
+J. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-输出到研究问题空间和 Gate 为止。不要绘制完整文献版图，也不要生成候选研究问题。
+Stop condition:
+Output up to the research search space and the Gate, and stop there. Do not map the full literature landscape, and do not generate candidate research questions.
 ```
 
-> **占位符说明**：`[Mode A / Mode B / Mode C]`、`[填写]`、`[填写或"不确定"]`
+> **Placeholder notes**: `[Mode A / Mode B / Mode C]`, `[fill in]`, `[fill in or "unsure"]`
 
 ---
 
@@ -112,157 +112,157 @@ J. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### Research Landscape Mapper — QUICK RUN
 
-- **When to use it**：第一次查看一个领域是否呈现出值得深入检索的结构。先运行本条；只有得到 PASS 且学生愿意继续，才使用 Deep Run。
-- **Required input**：
-  - Step 1 的暂定研究问题空间；
-  - 核心概念及区别；
-  - 对象、材料、情境、时间与尺度；
-  - 已知替代词、文献或材料。
-- **Stop condition**：得到轻量研究版图和 Quick Run Gate 后停止。
-- **What to save**：保存检索语言、问题家族、解释/理论、反证、关键来源及证据层级、边界、未知和 Quick Run Gate。
+- **When to use it**: Use it the first time you look at a field, to see whether it shows a structure worth searching in depth. Run this one first; use the Deep Run only if the result is PASS and the student is willing to continue.
+- **Required input**:
+  - The tentative research search space from Step 1;
+  - Core concepts and the differences between them;
+  - Objects of study, materials, context, time, and scale;
+  - Known alternative terms, literature, or materials.
+- **Stop condition**: Stop once you have the lightweight research landscape and the Quick Run Gate.
+- **What to save**: Save the search language, problem families, explanations/theories, counterevidence, key sources and their evidence levels, boundaries, unknowns, and the Quick Run Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请为我的博士选题探索做一次轻量"研究版图"扫描。目标是判断这个领域是否值得进入深入检索，不是生成研究问题，也不是完成系统综述。
+Run a lightweight "research landscape" scan for my PhD topic exploration. The goal is to judge whether this field is worth an in-depth search, not to generate research questions and not to complete a systematic review.
 
-我的研究问题空间：
-[粘贴 Step 1 的暂定研究问题空间]
+My research search space:
+[paste the tentative research search space from Step 1]
 
-核心概念及已知区别：
-[填写或"不确定"]
+Core concepts and known differences:
+[fill in or "unsure"]
 
-可能的人群、参与者、组织或材料：
-[填写或"不确定"]
+Possible populations, participants, organizations, or materials:
+[fill in or "unsure"]
 
-情境、时间和尺度：
-[填写或"不确定"]
+Context, time, and scale:
+[fill in or "unsure"]
 
-我已经知道的替代词、文献或材料：
-[填写或"无"]
+Alternative terms, literature, or materials I already know:
+[fill in or "none"]
 
-任务：
-1. 为核心现象提出至少三组检索词，包括不同术语或相邻文献使用的表达。
-2. 用有边界的初步检索识别 3–5 个主要问题家族和 2–4 套常见解释或理论。
-3. 至少寻找一项会削弱初始想法的矛盾结果、零结果、反向关系或替代解释。
-4. 选择不超过五项最能说明领域结构的来源，说明每项来源支持什么判断。
-5. 指出一项重要的人群/情境/时间/尺度边界，以及一项本轮仍不清楚的内容。
-6. 判断是否值得进入 Deep Run。
+Task:
+1. Propose at least three groups of search terms for the core phenomenon, including different terminology and the expressions used in adjacent literatures.
+2. Use a bounded preliminary search to identify 3–5 main problem families and 2–4 sets of common explanations or theories.
+3. Look for at least one contradictory result, null result, reverse relationship, or alternative explanation that would weaken the initial idea.
+4. Select no more than five sources that best illustrate the structure of the field, and explain what judgement each source supports.
+5. Identify one important population/context/time/scale boundary, and one thing that is still unclear after this round.
+6. Judge whether it is worth moving on to the Deep Run.
 
-禁止：
-- 不要生成候选研究问题、题目或假设。
-- 不要按论文逐篇写摘要。
-- 不要只找支持我起点的材料。
-- 不要把"本轮没找到"写成"没有研究"。
-- 不要声称搜索已经全面，也不要编造引文或结果。
+Prohibited:
+- Do not generate candidate research questions, titles, or hypotheses.
+- Do not summarize the papers one by one.
+- Do not look only for material that supports my starting point.
+- Do not write "not found in this round" as "no research exists".
+- Do not claim that the search is comprehensive, and do not fabricate citations or results.
 
-证据与核实要求：
-- 关键来源给出 DOI 或稳定链接。
-- 标明来源核实到 METADATA ONLY、ABSTRACT LEVEL、FULL-TEXT LEVEL 或 PRIMARY/OFFICIAL 中的哪一级。
-- 摘要层级只能支持初步判断；无法核实的内容写明"未知"。
-- 简要记录检索日期、主要词组和明显遗漏。
+Evidence and verification requirements:
+- Give a DOI or stable link for each key source.
+- State which level each source was verified to: METADATA ONLY, ABSTRACT LEVEL, FULL-TEXT LEVEL, or PRIMARY/OFFICIAL.
+- Abstract level can support only preliminary judgements; write "unknown" for anything that cannot be verified.
+- Briefly record the search date, the main term groups, and obvious omissions.
 
-请按以下格式输出：
-A. 三组以上检索语言
-B. 3–5 个主要问题家族
-C. 2–4 套常见解释或理论
-D. 至少一项矛盾、零结果、反向关系或替代解释
-E. 不超过五项关键来源及证据层级
-F. 一项重要边界
-G. 一项关键未知
-H. 对初始想法的一个挑战
-I. Quick Run Gate：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. Three or more groups of search language
+B. 3–5 main problem families
+C. 2–4 sets of common explanations or theories
+D. At least one contradiction, null result, reverse relationship, or alternative explanation
+E. No more than five key sources and their evidence levels
+F. One important boundary
+G. One key unknown
+H. One challenge to the initial idea
+I. Quick Run Gate: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成轻量地图和 Quick Run Gate 后停止。不要做全面引文追踪，不要进入候选问题或证据审计。
+Stop condition:
+Stop once the lightweight map and the Quick Run Gate are complete. Do not do comprehensive citation tracing, and do not move on to candidate questions or an evidence audit.
 ```
 
-> **占位符说明**：`[粘贴 Step 1 的暂定研究问题空间]`、`[填写或"不确定"]`、`[填写或"无"]`
+> **Placeholder notes**: `[paste the tentative research search space from Step 1]`, `[fill in or "unsure"]`, `[fill in or "none"]`
 
 #### Research Landscape Mapper — DEEP RUN
 
-- **When to use it**：仅在 Step 2 Quick Run 得到 PASS 且学生本人决定继续时使用。用于建立按问题、解释和争论组织的深入版图。
-- **Required input**：
-  - Step 1 研究问题空间；
-  - Quick Run 的概念、检索词、问题家族、反证和关键未知；
-  - 明确排除项；
-  - 种子来源；
-  - 需要挑战的初始解释。
-- **Stop condition**：得到完整 Research Landscape Map 和 Step 2 Gate 后停止。
-- **What to save**：保存研究版图、关键来源表及证据层级、搜索边界、失败搜索、初始想法修订和 Step 2 Gate。
+- **When to use it**: Use it only when the Step 2 Quick Run result is PASS and the student personally decides to continue. Use it to build an in-depth landscape organized by problems, explanations, and debates.
+- **Required input**:
+  - The Step 1 research search space;
+  - The Quick Run's concepts, search terms, problem families, counterevidence, and key unknowns;
+  - Explicit exclusions;
+  - Seed sources;
+  - The initial explanation to be challenged.
+- **Stop condition**: Stop once you have the complete Research Landscape Map and the Step 2 Gate.
+- **What to save**: Save the research landscape, the key-source table with evidence levels, the search boundaries, failed searches, the revision of the initial idea, and the Step 2 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-Step 2 Quick Run 已得到 PASS，我也决定继续。请为我的博士选题探索绘制一张深入的"研究版图"，而不是生成研究问题，也不是写按论文顺序排列的传统文献综述。
+The Step 2 Quick Run has received PASS, and I have decided to continue. Map an in-depth "research landscape" for my PhD topic exploration, rather than generating research questions or writing a traditional literature review arranged paper by paper.
 
-我的研究问题空间：
-[粘贴 Step 1 的暂定研究问题空间]
+My research search space:
+[paste the tentative research search space from Step 1]
 
-核心概念及已知区别：
-[填写]
+Core concepts and known differences:
+[fill in]
 
-可能的人群、参与者、组织或材料：
-[填写或"不确定"]
+Possible populations, participants, organizations, or materials:
+[fill in or "unsure"]
 
-情境、时间和尺度：
-[填写或"不确定"]
+Context, time, and scale:
+[fill in or "unsure"]
 
-相邻概念与替代检索词：
-[填写]
+Adjacent concepts and alternative search terms:
+[fill in]
 
-明确排除：
-[填写]
+Explicit exclusions:
+[fill in]
 
-种子文献或已读材料：
-[填写标题、DOI、链接或"无"]
+Seed literature or materials already read:
+[fill in titles, DOIs, links, or "none"]
 
-我目前怀疑的关系或解释：
-[填写；请把它视为需要挑战的假设]
+Relationships or explanations I currently suspect:
+[fill in; treat it as a hypothesis to be challenged]
 
-任务：
-1. 制定有边界的搜索策略，覆盖核心术语、替代术语和重要相邻文献。
-2. 使用可靠学术来源检索；必要时从关键文献做向前、向后或相邻追踪。
-3. 按问题家族、理论、机制、争论、常见证据、主流方法、相对稳固发现和重要边界组织结果。
-4. 专门搜索并保留矛盾结果、零结果、反向关系和替代解释。
-5. 说明看似矛盾的结果是否可能来自构念、样本、材料、时间、尺度或方法差异。
-6. 标出仍未核实的判断和本轮没有覆盖的部分。
+Task:
+1. Develop a bounded search strategy that covers core terms, alternative terms, and important adjacent literatures.
+2. Search using reliable scholarly sources; where necessary, trace forward, backward, or to adjacent works from key literature.
+3. Organize the results by problem families, theories, mechanisms, debates, common evidence, mainstream methods, relatively robust findings, and important boundaries.
+4. Search specifically for, and retain, contradictory results, null results, reverse relationships, and alternative explanations.
+5. Explain whether apparently contradictory results might stem from differences in constructs, samples, materials, time, scale, or methods.
+6. Mark the judgements that remain unverified and the parts not covered in this round.
 
-禁止：
-- 不要生成候选研究问题、题目或假设。
-- 不要按"论文 A、论文 B、论文 C"的顺序写综述。
-- 不要只寻找支持初始想法的证据。
-- 不要把"本轮没有搜到"写成"没有人研究过"。
-- 不要因为某地点、人群或方法研究较少就称其为重要空白。
-- 不要用摘要证据详细断言样本、方法、结果或局限。
-- 不要编造引文、DOI、资料或研究结果。
+Prohibited:
+- Do not generate candidate research questions, titles, or hypotheses.
+- Do not write the review in the order "Paper A, Paper B, Paper C".
+- Do not look only for evidence that supports the initial idea.
+- Do not write "not found in this round" as "nobody has studied it".
+- Do not call a place, population, or method an important gap just because it is little studied.
+- Do not use abstract-level evidence to make detailed claims about samples, methods, results, or limitations.
+- Do not fabricate citations, DOIs, sources, or research results.
 
-证据与核实要求：
-- 每个重要来源提供可核查标题和 DOI 或稳定链接。
-- 将关键证据标为 METADATA ONLY、ABSTRACT LEVEL、FULL-TEXT LEVEL 或 PRIMARY/OFFICIAL。
-- 只能访问摘要时，明确限制判断强度。
-- 记录搜索日期、主要查询、语言/时间范围、访问失败和覆盖限制。
-- 对近期、关键或互相冲突的研究优先核对全文；不能核对时明确标记。
+Evidence and verification requirements:
+- Provide a checkable title and a DOI or stable link for each important source.
+- Label key evidence as METADATA ONLY, ABSTRACT LEVEL, FULL-TEXT LEVEL, or PRIMARY/OFFICIAL.
+- When only abstracts are accessible, explicitly limit the strength of the judgement.
+- Record the search date, main queries, language/time range, access failures, and coverage limitations.
+- Check the full text first for recent, key, or mutually conflicting studies; when this cannot be done, mark it explicitly.
 
-请按以下格式输出：
-A. 研究版图摘要
-B. 主要问题家族
-C. 理论与机制地图
-D. 核心争论和竞争解释
-E. 常见证据与主流方法
-F. 相对稳固的发现
-G. 矛盾、零结果与反向关系
-H. 人群、情境、时间和尺度边界
-I. 关键来源表：来源、用途、证据层级、主要限制
-J. 搜索记录与未覆盖部分
-K. 对初始研究问题空间的挑战
-L. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. Research landscape summary
+B. Main problem families
+C. Map of theories and mechanisms
+D. Core debates and competing explanations
+E. Common evidence and mainstream methods
+F. Relatively robust findings
+G. Contradictions, null results, and reverse relationships
+H. Population, context, time, and scale boundaries
+I. Key-source table: source, use, evidence level, main limitations
+J. Search record and parts not covered
+K. Challenges to the initial research search space
+L. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成领域结构和 Gate 后停止。不要把未决之处改写成候选研究问题，不要进入证据审计或选题排序。
+Stop condition:
+Stop once the field structure and the Gate are complete. Do not rewrite unresolved points as candidate research questions, and do not move on to an evidence audit or topic ranking.
 ```
 
-> **占位符说明**：`[粘贴 Step 1 的暂定研究问题空间]`、`[填写]`、`[填写或"不确定"]`、`[填写标题、DOI、链接或"无"]`、`[填写；请把它视为需要挑战的假设]`
+> **Placeholder notes**: `[paste the tentative research search space from Step 1]`, `[fill in]`, `[fill in or "unsure"]`, `[fill in titles, DOIs, links, or "none"]`, `[fill in; treat it as a hypothesis to be challenged]`
 
 ---
 
@@ -270,98 +270,98 @@ L. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### Unresolved Problem Finder
 
-- **When to use it**：在 Step 2 版图通过后，用于把矛盾、解释失败、测量或时间问题转成明确的知识不确定性。此时仍不写最终研究问题句。
-- **Required input**：
-  - 研究问题空间与版图摘要；
-  - 稳固发现、争论和竞争解释；
-  - 测量、时间、尺度和方法限制；
-  - 关键来源的证据层级与搜索边界；
-  - 学生最想弄清的内容。
-- **Stop condition**：得到 3–7 个经过四问检验的未决问题和 Step 3 Gate 后停止。
-- **What to save**：保存通过或待修订的 Unresolved Problem Cards、最近似研究与证据层级、淘汰理由、人工判断项和 Step 3 Gate。
+- **When to use it**: Use it after the Step 2 landscape has passed, to turn contradictions, failed explanations, and measurement or timing problems into explicit knowledge uncertainty. Still do not write the final research-question wording at this point.
+- **Required input**:
+  - The research search space and the landscape summary;
+  - Robust findings, debates, and competing explanations;
+  - Measurement, time, scale, and method limitations;
+  - The evidence levels and search boundaries of key sources;
+  - What the student most wants to figure out.
+- **Stop condition**: Stop once you have 3–7 unresolved problems that have passed the four-question test and the Step 3 Gate.
+- **What to save**: Save the Unresolved Problem Cards (passed or awaiting revision), the closest prior studies and evidence levels, the reasons for elimination, the items needing human judgement, and the Step 3 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请根据我的研究版图，识别尚未解决的"研究问题"，但不要生成最终研究问题句、题目或研究方案。
+Based on my research landscape, identify the unresolved "research problems", but do not generate final research-question wording, titles, or a research plan.
 
-研究问题空间：
-[填写]
+Research search space:
+[fill in]
 
-研究版图摘要：
-[填写]
+Research landscape summary:
+[fill in]
 
-相对稳固的发现：
-[填写]
+Relatively robust findings:
+[fill in]
 
-争论、竞争解释、矛盾结果、零结果或反向关系：
-[填写]
+Debates, competing explanations, contradictory results, null results, or reverse relationships:
+[fill in]
 
-测量、方法、时间或尺度限制：
-[填写]
+Measurement, method, time, or scale limitations:
+[fill in]
 
-重要边界：
-[填写]
+Important boundaries:
+[fill in]
 
-近期新证据、资料或变化：
-[填写或"不确定"]
+Recent new evidence, sources, or changes:
+[fill in or "unsure"]
 
-我个人最想弄明白的事情：
-[填写]
+What I personally most want to understand:
+[fill in]
 
-现有证据层级和搜索限制：
-[填写]
+Current evidence levels and search limitations:
+[fill in]
 
-任务：
-1. 识别 3–7 个候选未决研究问题。
-2. 将每个问题主要分类为：矛盾发现、竞争解释、机制不清、测量失败、时间过程未捕捉、异质性未解释、尺度错位、新证据使旧问题可回答，或有科学理由的文献整合。
-3. 对每个候选使用四问检验：
-   a. 已经知道什么？
-   b. 究竟什么仍然无法解释或存在争议？
-   c. 解决它为什么会改变现有理解？
-   d. 什么证据能够区分这些可能性？
-4. 区分"真正的知识不确定性"和"仅仅研究较少的人群、地点、时期或方法"。
-5. 找出每个问题最可能的替代解释、最近似研究和终止条件。
-6. 若需补充检索才能判断，只做有边界的核查，并说明证据层级与搜索限制。
+Task:
+1. Identify 3–7 candidate unresolved research problems.
+2. Classify each problem mainly as one of: contradictory findings, competing explanations, unclear mechanism, measurement failure, temporal process not captured, unexplained heterogeneity, scale mismatch, new evidence that makes an old question answerable, or literature integration with a scientific rationale.
+3. Apply the four-question test to each candidate:
+   a. What do we already know?
+   b. What exactly remains unexplained or contested?
+   c. Why would resolving it change existing understanding?
+   d. What evidence could distinguish the possibilities?
+4. Distinguish "genuine knowledge uncertainty" from "merely populations, places, periods, or methods that have been little studied".
+5. Identify, for each problem, the most likely alternative explanation, the closest prior study, and the termination conditions.
+6. If additional searching is needed to make a judgement, do only a bounded check, and state the evidence level and the search limitations.
 
-禁止：
-- 不要把"很少有研究""没有研究过这个地点/人群"直接视为博士问题。
-- 不要把使用新资料、新方法或跨学科本身写成贡献。
-- 不要把相关关系自动写成因果机制。
-- 不要为了满足数量保留弱问题。
-- 不要生成最终研究问题、假设、题目、方法方案或排名。
-- 不要声称"首次"或"无人研究"；本轮默认不得这样声称。
+Prohibited:
+- Do not treat "few studies have been done" or "nobody has studied this place/population" directly as a PhD problem.
+- Do not present the use of new data sources, new methods, or interdisciplinarity itself as a contribution.
+- Do not automatically write a correlation as a causal mechanism.
+- Do not keep weak problems just to reach the required number.
+- Do not generate final research questions, hypotheses, titles, method plans, or rankings.
+- Do not claim "first" or "nobody has studied it"; by default, such claims are not allowed in this round.
 
-证据与核实要求：
-- 重要判断必须对应研究版图中的来源；补充来源提供 DOI 或稳定链接。
-- 标记关键证据是 METADATA ONLY、ABSTRACT LEVEL、FULL-TEXT LEVEL 还是 PRIMARY/OFFICIAL。
-- 如果近似研究只检查到摘要，降低结论强度。
-- 将"未找到"与"确认不存在"严格分开。
-- 保留反证和可能表明问题已解决的证据。
+Evidence and verification requirements:
+- Important judgements must correspond to sources in the research landscape; for supplementary sources, provide a DOI or stable link.
+- Mark whether each piece of key evidence is METADATA ONLY, ABSTRACT LEVEL, FULL-TEXT LEVEL, or PRIMARY/OFFICIAL.
+- If a similar study was checked only at the abstract level, lower the strength of the conclusion.
+- Keep "not found" strictly separate from "confirmed not to exist".
+- Retain counterevidence and evidence that may indicate the problem has already been solved.
 
-请按以下格式输出：
-A. 候选未决问题总览
-B. 每个问题的结构卡：
-   - 暂定名称
-   - 主要类型
-   - 已知
-   - 未决或冲突
-   - 为什么重要
-   - 可区分的解释
-   - 所需证据
-   - 最近似研究及证据层级
-   - 是真实知识不确定性，还是仅仅研究较少
-   - 最强反对意见
-   - 终止或降级条件
-C. 淘汰的弱空白及原因
-D. 仍需人工判断的事项
-E. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. Overview of candidate unresolved problems
+B. A structured card for each problem:
+   - Working name
+   - Main type
+   - What is known
+   - What is unresolved or in conflict
+   - Why it matters
+   - Explanations that can be distinguished
+   - Evidence needed
+   - Closest prior studies and evidence levels
+   - Whether it is genuine knowledge uncertainty or merely little studied
+   - Strongest objection
+   - Termination or downgrade conditions
+C. Weak gaps that were eliminated, and why
+D. Items that still need human judgement
+E. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-形成未决研究问题及 Gate 后停止。不要生成候选研究问题句，不要选择方法，不要排序。
+Stop condition:
+Stop once the unresolved research problems and the Gate are in place. Do not generate candidate research-question wording, do not choose methods, and do not rank.
 ```
 
-> **占位符说明**：`[填写]`、`[填写或"不确定"]`
+> **Placeholder notes**: `[fill in]`, `[fill in or "unsure"]`
 
 ---
 
@@ -369,155 +369,155 @@ E. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### Evidence Mapper — QUICK RUN
 
-- **When to use it**：用于初筛 2–4 条可能观察核心问题的证据路线。只有至少一条路线值得核实，才进入 Deep Run。
-- **Required input**：
-  - 一个优先未决问题；
-  - 需要区分的解释、意义或过程；
-  - 必须观察的内容；
-  - 已知资料来源；
-  - 地点、语言、时间、预算、访问、伦理和安全边界。
-- **Stop condition**：得到 2–4 条初筛路线和 Quick Run Gate 后停止。
-- **What to save**：保存证据路线简表、每条路线的主张上限、证据状态、关键未知、最小核实动作和 Quick Run Gate。
+- **When to use it**: Use it to screen 2–4 evidence routes that might make the core problem observable. Move to the Deep Run only if at least one route is worth verifying.
+- **Required input**:
+  - One priority unresolved problem;
+  - The explanations, meanings, or processes that need to be distinguished;
+  - What must be observed;
+  - Known sources of data or materials;
+  - Boundaries on location, language, time, budget, access, ethics, and safety.
+- **Stop condition**: Stop once you have 2–4 screened routes and the Quick Run Gate.
+- **What to save**: Save the evidence-route summary table, each route's claim ceiling, evidence state, key unknowns, minimal verification action, and the Quick Run Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请为下面的未决研究问题做一次轻量"证据地图"。目标是判断是否存在值得深入核实的证据路线，不是完成全面数据或资料审计。
+Build a lightweight "evidence map" for the unresolved research problem below. The goal is to judge whether there are evidence routes worth verifying in depth, not to complete a comprehensive audit of data or sources.
 
-未决研究问题：
-[填写]
+Unresolved research problem:
+[fill in]
 
-需要区分的解释、意义、机制或过程：
-[填写或"不确定"]
+Explanations, meanings, mechanisms, or processes that need to be distinguished:
+[fill in or "unsure"]
 
-我认为必须观察的内容：
-[填写或"不确定"]
+What I think must be observed:
+[fill in or "unsure"]
 
-我已经知道的资料来源：
-[填写或"无"]
+Sources I already know about:
+[fill in or "none"]
 
-现实约束：
-- 地点与语言：[填写]
-- 时间与预算：[填写]
-- 访问、伦理与安全：[填写或"不确定"]
+Practical constraints:
+- Location and language: [fill in]
+- Time and budget: [fill in]
+- Access, ethics, and safety: [fill in or "unsure"]
 
-任务：
-1. 用一句话重述：为了推进这个问题，研究者必须观察什么。
-2. 提出 2–4 条真正相关的证据路线。根据问题选择调查、纵向资料、访谈、民族志、观察、档案、文件、媒体/平台语料、数字痕迹、行政记录、实验或组织访问；不要求覆盖所有类型。
-3. 对每条路线初步检查：构念或意义、分析单位或材料单位、时间、样本/语料/场景/事件/档案覆盖、访问、伦理和来源生成偏差。
-4. 说明每条路线能支持什么结论，不能支持什么结论。
-5. 将来源标为 NAMED、DOCUMENTED、ACCESS-CONFIRMED 或 TESTED；没有证据时不得升级状态。
-6. 为最有希望的路线写出一个最小核实动作，并判断是否值得进入 Deep Run。
+Task:
+1. Restate in one sentence what the researcher must observe in order to advance this problem.
+2. Propose 2–4 genuinely relevant evidence routes. Choose according to the problem among surveys, longitudinal data, interviews, ethnography, observation, archives, documents, media/platform corpora, digital traces, administrative records, experiments, or organizational access; there is no requirement to cover every type.
+3. For each route, do a preliminary check of: construct or meaning, unit of analysis or unit of material, time, sample/corpus/setting/event/archive coverage, access, ethics, and source-generation bias.
+4. State what conclusions each route can support and what conclusions it cannot support.
+5. Label each source as NAMED, DOCUMENTED, ACCESS-CONFIRMED, or TESTED; do not upgrade the state without evidence.
+6. For the most promising route, write one minimal verification action, and judge whether it is worth moving on to the Deep Run.
 
-禁止：
-- 不要默认定量资料优先，也不要为了显得全面而强行推荐混合方法。
-- 不要把变量名、文件标题或关键词当作构念有效性证明。
-- 不要编造样本/语料范围、访问权限、伦理许可或资料内容。
-- 不要因为资料公开、规模大或知名就认定合适。
-- 不要生成最终研究问题、选择方法或执行 pilot。
+Prohibited:
+- Do not default to giving priority to quantitative data, and do not forcibly recommend mixed methods merely to appear comprehensive.
+- Do not treat variable names, file titles, or keywords as proof of construct validity.
+- Do not fabricate sample/corpus scope, access permissions, ethics approval, or the contents of sources.
+- Do not decide that a source is suitable just because it is public, large, or well known.
+- Do not generate a final research question, choose a method, or run a pilot.
 
-证据与核实要求：
-- 对已知来源给出当前可核查的官方或一手链接；无法核实就保留为 NAMED。
-- 写明信息来自目录、问卷、档案说明、机构页面、论文还是学生假设。
-- DOCUMENTED 不等于可行；ACCESS-CONFIRMED 必须针对研究者本人的实际条件。
-- 把未知项写成"未知"，不要补猜。
+Evidence and verification requirements:
+- For known sources, give a currently checkable official or primary link; if it cannot be verified, keep it as NAMED.
+- State whether the information comes from a catalog, a questionnaire, archive documentation, an institutional page, a paper, or a student assumption.
+- DOCUMENTED does not mean feasible; ACCESS-CONFIRMED must refer to the researcher's own actual conditions.
+- Write unknown items as "unknown"; do not guess to fill the gaps.
 
-请按以下格式输出：
-A. 必须观察什么
-B. 2–4 条证据路线简表
-C. 每条路线的构念/意义、单位/材料、时间、覆盖、访问、伦理和来源偏差
-D. 每条路线能支持与不能支持的结论
-E. 当前证据状态和关键未知
-F. 一个最小核实动作
-G. Quick Run Gate：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. What must be observed
+B. A short table of 2–4 evidence routes
+C. For each route: construct/meaning, unit/material, time, coverage, access, ethics, and source bias
+D. For each route, the conclusions it can and cannot support
+E. Current evidence state and key unknowns
+F. One minimal verification action
+G. Quick Run Gate: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成初筛和 Quick Run Gate 后停止。不要全面核实，不要进入候选问题生成或 pilot。
+Stop condition:
+Stop once the screening and the Quick Run Gate are complete. Do not verify comprehensively, and do not move on to candidate-question generation or a pilot.
 ```
 
-> **占位符说明**：`[填写]`、`[填写或"不确定"]`、`[填写或"无"]`
+> **Placeholder notes**: `[fill in]`, `[fill in or "unsure"]`, `[fill in or "none"]`
 
 #### Evidence Mapper — DEEP RUN
 
-- **When to use it**：仅在 Step 4 Quick Run 得到 PASS 后使用，用于深入核实 1–3 条幸存证据路线。
-- **Required input**：
-  - 未决问题与必须观察的内容；
-  - 需要区分的解释或过程；
-  - 单位、时间和范围；
-  - Quick Run 保留的 1–3 条路线及状态；
-  - 访问、伦理、安全、语言、预算和技能边界。
-- **Stop condition**：得到 1–3 条深入核实路线和 Step 4 Gate 后停止。
-- **What to save**：保存 Evidence Map：路线状态、匹配判断、主张上限、来源偏差、关键未知、核验动作、停止条件和 Step 4 Gate。
+- **When to use it**: Use it only after the Step 4 Quick Run result is PASS, to verify in depth 1–3 surviving evidence routes.
+- **Required input**:
+  - The unresolved problem and what must be observed;
+  - The explanations or processes that need to be distinguished;
+  - Unit, time, and scope;
+  - The 1–3 routes kept after the Quick Run, and their states;
+  - Boundaries on access, ethics, safety, language, budget, and skills.
+- **Stop condition**: Stop once you have 1–3 routes verified in depth and the Step 4 Gate.
+- **What to save**: Save the Evidence Map: route states, fit judgements, claim ceilings, source bias, key unknowns, verification actions, stop conditions, and the Step 4 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-Step 4 Quick Run 已得到 PASS。我选择了 1–3 条证据路线继续。请深入核实这些路线并绘制证据地图。不要生成最终研究问题，不要默认定量资料优先。
+The Step 4 Quick Run has received PASS. I have chosen 1–3 evidence routes to continue with. Verify these routes in depth and draw up the evidence map. Do not generate a final research question, and do not default to giving priority to quantitative data.
 
-未决研究问题：
-[填写]
+Unresolved research problem:
+[fill in]
 
-已经知道什么：
-[填写]
+What is already known:
+[fill in]
 
-需要区分的解释、机制或过程：
-[填写]
+Explanations, mechanisms, or processes that need to be distinguished:
+[fill in]
 
-必须观察的现象、经验、意义、关系、事件或材料：
-[填写]
+Phenomena, experiences, meanings, relationships, events, or materials that must be observed:
+[fill in]
 
-需要的单位、时间和范围：
-[填写或"不确定"]
+Units, time, and scope needed:
+[fill in or "unsure"]
 
-Quick Run 后保留的 1–3 条资料路线：
-[填写来源、证据类型与当前状态]
+The 1–3 source routes kept after the Quick Run:
+[fill in the source, evidence type, and current state]
 
-现实约束：
-- 地点与语言：[填写]
-- 时间与预算：[填写]
-- 数据/组织/档案访问：[填写或"不确定"]
-- 伦理、隐私和研究者安全：[填写或"不确定"]
-- 当前技能：[填写]
+Practical constraints:
+- Location and language: [fill in]
+- Time and budget: [fill in]
+- Data/organization/archive access: [fill in or "unsure"]
+- Ethics, privacy, and researcher safety: [fill in or "unsure"]
+- Current skills: [fill in]
 
-任务：
-1. 只核实 Quick Run 保留的 1–3 条证据路线；若发现明确不匹配，可以提出一条替代路线，但不要无限扩展。
-2. 对每条路线检查构念/意义、单位、时间、覆盖、访问、伦理、缺失或来源偏差。
-3. 说明它能支持和不能支持的主张。
-4. 优先使用官方目录、问卷、代码本、档案规则、一手材料或资料提供方说明核实。
-5. 标为 NAMED、DOCUMENTED、ACCESS-CONFIRMED 或 TESTED；不得把 DOCUMENTED 写成已经可行。
-6. 指出关键未知、最小核验动作和停止条件。
-7. 若证据可以互补，说明各自任务，不要笼统声称"混合方法更全面"。
+Task:
+1. Verify only the 1–3 evidence routes kept after the Quick Run; if you find a clear mismatch, you may propose one replacement route, but do not expand without limit.
+2. For each route, check construct/meaning, unit, time, coverage, access, ethics, and missingness or source bias.
+3. State which claims it can support and which it cannot.
+4. Prefer official catalogs, questionnaires, codebooks, archive rules, primary materials, or the data provider's own documentation as the basis for verification.
+5. Label each as NAMED, DOCUMENTED, ACCESS-CONFIRMED, or TESTED; do not write DOCUMENTED as already feasible.
+6. Identify the key unknowns, the minimal verification action, and the stop condition.
+7. If the evidence can be complementary, state the role of each; do not make the blanket claim that "mixed methods are more comprehensive".
 
-禁止：
-- 不要因来源规模大、知名或容易下载而优先推荐。
-- 不要把变量名、关键词或文件标题当作构念有效性证明。
-- 不要编造样本量、变量、档案范围、访问权限或伦理许可。
-- 不要把论文曾使用某来源当作我也能访问的证明。
-- 不要将访谈、民族志、档案或语料强行改写成 X/Y 模型。
-- 不要用方法复杂度代替问题与证据匹配。
-- 不要生成候选研究问题或选择最终项目。
+Prohibited:
+- Do not recommend a source with priority just because it is large, well known, or easy to download.
+- Do not treat variable names, keywords, or file titles as proof of construct validity.
+- Do not fabricate sample sizes, variables, archive scope, access permissions, or ethics approval.
+- Do not treat a paper's having used a source as proof that I can access it too.
+- Do not force interviews, ethnography, archives, or corpora into an X/Y model.
+- Do not substitute methodological complexity for the fit between problem and evidence.
+- Do not generate candidate research questions or choose a final project.
 
-证据与核实要求：
-- 对 DOCUMENTED 以上状态给出官方或一手来源链接，并说明核实内容。
-- 访问、许可和当前内容仍应由提供方资料确认。
-- 将未核实的样本、覆盖、权限和变量标为未知。
-- 记录核实日期；对可变访问条件使用当前官方信息。
-- 无法访问关键官方说明时，状态保留为 NAMED。
+Evidence and verification requirements:
+- For any state at DOCUMENTED or above, give a link to the official or primary source and state what was verified.
+- Access, permissions, and current contents should still be confirmed from the provider's own documentation.
+- Mark unverified samples, coverage, permissions, and variables as unknown.
+- Record the verification date; for access conditions that can change, use current official information.
+- When the key official documentation cannot be accessed, keep the state as NAMED.
 
-请按以下格式输出：
-A. 问题需要观察什么
-B. 证据路线总览
-C. 逐路线匹配表：来源/类型、证据状态、构念或意义、单位、时间、覆盖、访问、伦理、来源偏差、能支持与不能支持的主张、关键未知、最小核验动作、停止条件
-D. 互补证据及各自任务
-E. 最现实的 1–3 条路线，不排名，只说明依据
-F. 需要学生或真人/机构决定的事项
-G. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. What the problem requires us to observe
+B. Overview of evidence routes
+C. Route-by-route fit table: source/type, evidence state, construct or meaning, unit, time, coverage, access, ethics, source bias, claims it can and cannot support, key unknowns, minimal verification action, stop condition
+D. Complementary evidence and the role of each
+E. The 1–3 most realistic routes, unranked, with only the basis stated
+F. Items that must be decided by the student, a human, or an institution
+G. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成证据地图和 Gate 后停止。不要生成候选问题、定案方法、执行 pilot 或排名项目。
+Stop condition:
+Stop once the evidence map and the Gate are complete. Do not generate candidate questions, finalize a method, run a pilot, or rank projects.
 ```
 
-> **占位符说明**：`[填写]`、`[填写或"不确定"]`、`[填写来源、证据类型与当前状态]`
+> **Placeholder notes**: `[fill in]`, `[fill in or "unsure"]`, `[fill in the source, evidence type, and current state]`
 
 ---
 
@@ -525,99 +525,99 @@ G. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### Candidate RQ Generator
 
-- **When to use it**：在 Step 4 通过后，用三条路线生成 6–12 个可被攻击的候选。此时不证明新颖性、博士可行性或最终优先级。
-- **Required input**：
-  - 暂定研究空间；
-  - 1–3 个优先未决问题及四问摘要；
-  - 存活证据路线、状态和主张上限；
-  - 竞争解释或机制；
-  - 硬约束；
-  - Mode C 已有问题原句（如有）。
-- **Stop condition**：得到 6–12 张 Candidate RQ Cards 和 Step 5 Gate 后停止。
-- **What to save**：保存全部 Candidate RQ Cards、伪变体处理、失败生成路线、假设/未知和 Step 5 Gate。
+- **When to use it**: Use it after Step 4 has passed, to generate 6–12 candidates that can be attacked, using the three routes. Novelty, PhD feasibility, and final priority are not proven at this point.
+- **Required input**:
+  - The tentative research search space;
+  - 1–3 priority unresolved problems with their four-question summaries;
+  - Surviving evidence routes, their states, and claim ceilings;
+  - Competing explanations or mechanisms;
+  - Hard constraints;
+  - For Mode C, the original wording of the existing question (if any).
+- **Stop condition**: Stop once you have 6–12 Candidate RQ Cards and the Step 5 Gate.
+- **What to save**: Save all Candidate RQ Cards, the handling of pseudo-variants, failed generation routes, assumptions/unknowns, and the Step 5 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请根据我已经完成的研究版图、未决问题和证据地图，生成一组可被认真批评的候选研究问题。当前只做 Step 5：generate。不要进行最终选择，也不要把生成结果写成已经通过新颖性、可行性或博士规模审查。
+Based on the research landscape, unresolved problems, and evidence map I have already completed, generate a set of candidate research questions that can be seriously criticized. For now, do only Step 5: generate. Do not make a final selection, and do not write up the generated results as if they had already passed novelty, feasibility, or PhD-scale review.
 
-我的入口模式：
+My entry mode:
 [Mode A / Mode B / Mode C]
 
-暂定研究空间：
-[填写]
+Tentative research search space:
+[fill in]
 
-准备推进的 1–3 个未决研究问题：
-[填写；每个问题说明已知、未解、重要性和可区分证据]
+The 1–3 unresolved research problems I plan to advance:
+[fill in; for each problem, state what is known, what is unresolved, why it matters, and the distinguishing evidence]
 
-存活的证据路线：
-[填写来源或材料、证据状态、能支持与不能支持的主张]
+Surviving evidence routes:
+[fill in the sources or materials, the evidence state, and the claims they can and cannot support]
 
-竞争解释或机制：
-[填写或"不确定"]
+Competing explanations or mechanisms:
+[fill in or "unsure"]
 
-我的硬约束：
-[填写]
+My hard constraints:
+[fill in]
 
-已有暂定研究问题：
-[填写或"无"]
+Existing tentative research question:
+[fill in or "none"]
 
-任务：
-1. 检查三个最低条件：至少一个有后果的未决问题、至少一条匹配的证据路线、清楚的主张上限。缺一项就停止生成并给出 REVISE。
-2. 生成通常 6–12 条候选，来自三条路线：
-   - 问题驱动：直接减少未决知识问题；
-   - 证据驱动：利用新的观察能力重新提出可答问题；
-   - 机制驱动：比较过程或解释及其可观察痕迹。
-3. 三条路线不机械平均，但至少各有一条有意义的候选；不适用时说明原因，不要凑数。
-4. 合并只换地点、人群、资料或方法的表面变体。至少保留三条在问题、解释、时间、尺度或贡献逻辑上真正不同的候选。
-5. 为每条候选填写 Candidate RQ Card：
-   - 候选编号和生成路线
-   - 对应的知识问题
-   - 准确研究问题句
-   - 核心概念、意义或解释焦点
-   - 人群、行动者、情境或材料
-   - 分析单位或材料单位
-   - 时间或过程边界
-   - 证据路线及当前状态
-   - 拟议机制与至少一个竞争解释
-   - 可观察的区分痕迹
-   - 最大可辩护主张
-   - 贡献假设
-   - 最可能的致命缺陷
-   - 进入 Step 6 前必须核实的一项内容
-6. 对 Mode C：保留原问题作为待审候选，同时至少产生一条认真重构和一条强替代方案；不要默认原句最好。
-7. 最后检查候选之间的实质差异，并标出应合并或删除的伪变体。
+Task:
+1. Check the three minimum conditions: at least one consequential unresolved problem, at least one matching evidence route, and a clear claim ceiling. If any one is missing, stop generating and give REVISE.
+2. Generate, as a rule, 6–12 candidates from three routes:
+   - Problem-driven: directly reduce an unresolved knowledge problem;
+   - Evidence-driven: use new observational capacity to pose answerable questions afresh;
+   - Mechanism-driven: compare processes or explanations and their observable traces.
+3. Do not split the candidates mechanically evenly among the three routes, but include at least one meaningful candidate from each; where a route does not apply, explain why, and do not pad the numbers.
+4. Merge surface variants that merely swap the place, population, data, or method. Keep at least three candidates that genuinely differ in problem, explanation, time, scale, or contribution logic.
+5. Fill in a Candidate RQ Card for each candidate:
+   - Candidate ID and generation route
+   - The corresponding knowledge problem
+   - Precise research question
+   - Core concepts, meanings, or explanatory focus
+   - Population, actors, context, or materials
+   - Unit of analysis or unit of material
+   - Time or process boundaries
+   - Evidence route and current state
+   - Proposed mechanism and at least one competing explanation
+   - Observable distinguishing traces
+   - Maximum defensible claim
+   - Contribution hypothesis
+   - Most likely fatal flaw
+   - One item that must be verified before entering Step 6
+6. For Mode C: keep the original question as a candidate under review, and also produce at least one serious rework and one strong alternative; do not assume the original wording is the best.
+7. Finally, check the substantive differences among the candidates, and flag the pseudo-variants that should be merged or deleted.
 
-禁止：
-- 不要把换地点、样本、资料或方法本身写成贡献。
-- 不要以"很少有人研究"作为完整的问题或新颖性证明。
-- 不要编造文献、变量、档案内容、访问权限或伦理许可。
-- 不要让现成资料决定研究问题。
-- 不要默认任何研究方法优先。
-- 不要进行总评分、排名或选择 winner。
-- 不要宣称候选已经新颖、可行或 PhD-worthy。
+Prohibited:
+- Do not write a change of place, sample, data, or method, in itself, as the contribution.
+- Do not use "few people have studied it" as a complete problem or as proof of novelty.
+- Do not fabricate literature, variables, archive contents, access permissions, or ethics approval.
+- Do not let ready-made data determine the research question.
+- Do not default to giving any research method priority.
+- Do not give overall scores, rank the candidates, or choose a winner.
+- Do not claim that a candidate is already novel, feasible, or PhD-worthy.
 
-证据与核实要求：
-- 沿用已有证据层级和证据状态，不得自行升级。
-- 若需有限检索澄清问句，标明题录、摘要、全文或一手/官方层级。
-- 把未经核实的判断标为假设或未知。
-- 记录失败的生成路线及原因。
-- "未找到近似研究"不能被写成新颖性结论。
+Evidence and verification requirements:
+- Carry over the existing evidence levels and evidence states; do not upgrade them on your own.
+- If a limited search is needed to clarify the wording of a question, state whether the level is bibliographic record, abstract, full text, or primary/official.
+- Mark unverified judgements as assumptions or unknowns.
+- Record failed generation routes and the reasons.
+- "No similar studies found" must not be written up as a novelty conclusion.
 
-请按以下格式输出：
-A. 输入完整性检查
-B. 三条生成路线及逻辑
-C. 6–12 张 Candidate RQ Cards
-D. 候选的实质差异检查
-E. 应合并、重写或删除的伪变体
-F. 假设、证据层级、失败生成和未知事项
-G. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. Input completeness check
+B. The three generation routes and their logic
+C. 6–12 Candidate RQ Cards
+D. Check of substantive differences among candidates
+E. Pseudo-variants that should be merged, rewritten, or deleted
+F. Assumptions, evidence levels, failed generations, and unknowns
+G. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成候选池和 Gate 后停止。不要进行全面新颖性审核、Reviewer 2 攻击、博士可行性审查、总评分或最终 shortlist。
+Stop condition:
+Stop once the candidate pool and the Gate are complete. Do not run a full novelty audit, a Reviewer 2 attack, a PhD feasibility review, overall scoring, or a final shortlist.
 ```
 
-> **占位符说明**：`[Mode A / Mode B / Mode C]`、`[填写]`、`[填写；每个问题说明已知、未解、重要性和可区分证据]`、`[填写或"不确定"]`、`[填写或"无"]`
+> **Placeholder notes**: `[Mode A / Mode B / Mode C]`, `[fill in]`, `[fill in; for each problem, state what is known, what is unresolved, why it matters, and the distinguishing evidence]`, `[fill in or "unsure"]`, `[fill in or "none"]`
 
 ---
 
@@ -625,149 +625,149 @@ G. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### Academic Survival Triage — QUICK RUN
 
-- **When to use it**：可选的首轮减负工具，用于从 6–12 个候选中找出明显学术硬伤。它不能替代幸存候选的 Deep Run。
-- **Required input**：
-  - 全部 Candidate RQ Cards；
-  - Step 2–5 已有关键来源及证据层级；
-  - 搜索边界和明显遗漏；
-  - 学生最担心的反对意见。
-- **Stop condition**：得到每条候选的初步学术处置和 Deep Run 名单后停止。
-- **What to save**：保存最近似工作及证据层级、硬伤初筛、处置、修订/核实动作和 Quick Run Gate。
+- **When to use it**: An optional first-pass load-reduction tool, used to find obvious serious academic flaws among the 6–12 candidates. It cannot replace the Deep Run for surviving candidates.
+- **Required input**:
+  - All Candidate RQ Cards;
+  - The key sources already gathered in Steps 2–5, with their evidence levels;
+  - Search boundaries and obvious omissions;
+  - The objections the student worries about most.
+- **Stop condition**: Stop once you have a preliminary academic disposition for each candidate and the Deep Run list.
+- **What to save**: Save the closest prior work and evidence levels, the initial screen for serious flaws, the dispositions, the revision/verification actions, and the Quick Run Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请对下面的 Candidate RQ Cards 做一次 Step 6 QUICK RUN。目标是发现明显的学术硬伤并决定哪些候选值得进入深入 Reviewer 2 审查，不是证明新颖性，也不是选择 winner。
+Run a Step 6 QUICK RUN on the Candidate RQ Cards below. The goal is to find obvious serious academic flaws and decide which candidates are worth moving on to an in-depth Reviewer 2 review; it is not to prove novelty, and it is not to choose a winner.
 
-候选卡：
-[粘贴全部 Candidate RQ Cards]
+Candidate RQ cards:
+[paste all Candidate RQ Cards]
 
-已有关键来源及证据层级：
-[填写]
+Key sources already gathered, with their evidence levels:
+[fill in]
 
-已有搜索边界：
-- 数据库或材料来源：[填写]
-- 时间和语言范围：[填写]
-- 已用术语和相邻文献：[填写]
-- 明显遗漏和失败搜索：[填写]
+Existing search boundaries:
+- Databases or material sources: [fill in]
+- Time and language range: [fill in]
+- Terms already used and adjacent literatures: [fill in]
+- Obvious omissions and failed searches: [fill in]
 
-任务：
-1. 检查每张卡是否含知识问题、准确问句、构念/意义、单位/材料、时间、证据状态、机制、主张上限和贡献假设。缺失时标出，不要替作者补成事实。
-2. 对每条候选做有边界的最近似工作搜索。优先寻找处理同一知识不确定性或解释竞争的研究，而不只找同地点或同人群研究。
-3. 标明最近似工作是题录、摘要还是全文层级；写明搜索边界和失败搜索。未找到不能推出"从未研究"。
-4. 初筛四项决定性问题：
-   - 最近似工作是否可能已经解决同一不确定性；
-   - 核心构念、意义或材料是否错位；
-   - 证据能否支持问句及主张上限；
-   - 贡献是否只依赖精确组合、地点、样本或方法。
-5. 为每条候选写出最强反对、一个隐藏假设、可能的修订或决定性核实动作。
-6. 给出处置：SURVIVE / REDESIGN / PARK / REJECT。
-7. 只有 SURVIVE 或已完成明确 REDESIGN 的候选可以进入 Deep Run。PARK 需要先补证据；REJECT 必须有足够依据。
+Task:
+1. Check whether each card contains the knowledge problem, the precise question wording, the construct/meaning, the unit/material, time, evidence state, mechanism, claim ceiling, and contribution hypothesis. Flag anything missing; do not fill gaps with invented facts on the author's behalf.
+2. For each candidate, run a bounded search for the closest prior work. Prioritize studies that address the same knowledge uncertainty or explanatory competition, rather than only studies of the same place or population.
+3. State whether the closest prior work is at the bibliographic-record, abstract, or full-text level; write down the search boundaries and failed searches. Failing to find something cannot support the conclusion "never studied".
+4. Screen on four decisive questions:
+   - Whether the closest prior work may already have resolved the same uncertainty;
+   - Whether the core construct, meaning, or materials are mismatched;
+   - Whether the evidence can support the question as worded and the claim ceiling;
+   - Whether the contribution depends only on an exact combination, place, sample, or method.
+5. For each candidate, write the strongest objection, one hidden assumption, and a possible revision or decisive verification action.
+6. Give a disposition: SURVIVE / REDESIGN / PARK / REJECT.
+7. Only candidates that are SURVIVE or whose REDESIGN has been clearly completed may move on to the Deep Run. PARK requires evidence to be added first; REJECT requires sufficient grounds.
 
-处置规则：
-- SURVIVE：未发现立即致命的学术失败，但仍未完成全面审查。
-- REDESIGN：知识问题可能保留，但问句、构念、证据、机制或主张必须改变。
-- PARK：关键全文、证据核实或专家判断缺失。
-- REJECT：足够证据显示同一不确定性已被解决、构念根本错位，或贡献只靠精确组合。
+Disposition rules:
+- SURVIVE: No immediately fatal academic failure was found, but the full review has not yet been completed.
+- REDESIGN: The knowledge problem may be kept, but the question wording, constructs, evidence, mechanism, or claims must change.
+- PARK: Key full texts, evidence verification, or expert judgement are missing.
+- REJECT: Sufficient evidence shows that the same uncertainty has already been resolved, that the constructs are fundamentally mismatched, or that the contribution rests only on an exact combination.
 
-禁止：
-- 不要把检索结果少写成新颖。
-- 不要只找支持候选的材料。
-- 不要用摘要层级证据直接作决定性 REJECT。
-- 不要默认因果或定量标准适用于所有研究。
-- 不要使用总分、多数票、排名或 winner。
-- 不要评估个人生活条件、导师匹配或博士规模。
+Prohibited:
+- Do not present a small number of search results as novelty.
+- Do not look only for material that supports the candidates.
+- Do not use abstract-level evidence directly as the basis for a decisive REJECT.
+- Do not assume that causal or quantitative standards apply to all research.
+- Do not use total scores, majority votes, rankings, or a winner.
+- Do not assess personal living circumstances, supervisor fit, or PhD scale.
 
-证据与核实要求：
-- 最近似工作提供可核查来源和证据层级。
-- 承载 REJECT 的判断应尽量达到全文层级；不足时使用 PARK 或 REDESIGN。
-- 保留证据不确定性、反证和失败搜索。
-- 不得升级证据状态或访问状态。
+Evidence and verification requirements:
+- Provide checkable sources and evidence levels for the closest prior work.
+- A judgement on which a REJECT rests should, as far as possible, reach the full-text level; when it falls short, use PARK or REDESIGN.
+- Preserve the uncertainty in the evidence, counterevidence, and failed searches.
+- Do not upgrade evidence states or access states.
 
-请按以下格式输出：
-A. 本轮搜索边界与证据深度
-B. 每条候选的最近似工作
-C. 四项硬伤初筛
-D. 最强反对、隐藏假设和修订/核实动作
-E. 处置：SURVIVE / REDESIGN / PARK / REJECT
-F. 进入 Deep Run 的候选及理由
-G. Quick Run Gate：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. This round's search boundaries and evidence depth
+B. Closest prior work for each candidate
+C. Initial screen on the four serious-flaw questions
+D. Strongest objection, hidden assumption, and revision/verification action
+E. Disposition: SURVIVE / REDESIGN / PARK / REJECT
+F. Candidates moving on to the Deep Run, with reasons
+G. Quick Run Gate: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成学术硬伤初筛后停止。不要执行七维深入攻击，不要评估博士可行性或创建 shortlist。
+Stop condition:
+Stop once the initial screen for serious academic flaws is complete. Do not carry out the in-depth seven-dimension attack, do not assess PhD feasibility, and do not create a shortlist.
 ```
 
-> **占位符说明**：`[粘贴全部 Candidate RQ Cards]`、`[填写]`
+> **Placeholder notes**: `[paste all Candidate RQ Cards]`, `[fill in]`
 
 #### Novelty Skeptic + Reviewer 2 — DEEP RUN
 
-- **When to use it**：用于深入攻击 Quick Run 幸存或已完成重构的候选。最好在没有参与 Step 5 生成的新对话中运行。
-- **Required input**：
-  - Quick Run 后保留的 Candidate RQ Cards；
-  - 已完成的重构；
-  - 关键来源、最近似工作和证据层级；
-  - 搜索边界、失败搜索与明显遗漏。
-- **Stop condition**：得到 Novelty Audit、Reviewer 2 Sheet、最终学术处置和 Step 6 Gate 后停止。
-- **What to save**：保存每条候选的最近似工作、七维攻击、最强反对、反证、隐藏假设、主张上限、修订路径、处置和 Step 6 Gate。
+- **When to use it**: Use it to attack in depth the candidates that survived the Quick Run or have already been reworked. It is best run in a new conversation that took no part in the Step 5 generation.
+- **Required input**:
+  - The Candidate RQ Cards kept after the Quick Run;
+  - Completed reworks;
+  - Key sources, closest prior work, and evidence levels;
+  - Search boundaries, failed searches, and obvious omissions.
+- **Stop condition**: Stop once you have the Novelty Audit, the Reviewer 2 Sheet, the final academic disposition, and the Step 6 Gate.
+- **What to save**: Save, for each candidate, the closest prior work, the seven-dimension attack, the strongest objection, counterevidence, hidden assumptions, claim ceiling, revision path, disposition, and the Step 6 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请作为证据约束、愿意拒绝想法的学术审稿人，深入攻击下面通过 Step 6 Quick Run 的 Candidate RQ Cards。当前只做 academic survival，不评估个人可行性、导师匹配或整篇博士论文执行计划。
+Act as an evidence-constrained academic reviewer who is willing to reject ideas, and attack in depth the Candidate RQ Cards below that passed the Step 6 Quick Run. For now, do only academic survival; do not assess personal feasibility, supervisor fit, or an execution plan for the whole PhD thesis.
 
-候选卡：
-[粘贴 Quick Run 的 SURVIVE 候选和已经完成 REDESIGN 的候选]
+Candidate RQ cards:
+[paste the SURVIVE candidates from the Quick Run and the candidates whose REDESIGN is already complete]
 
-Quick Run 的最近似工作、最强反对和待核实项：
-[填写]
+Closest prior work, strongest objections, and items still to be verified from the Quick Run:
+[fill in]
 
-搜索边界与失败搜索：
-[填写]
+Search boundaries and failed searches:
+[fill in]
 
-任务：
-1. 检查每张卡是否完整；缺失时标出，不要替作者补成事实。
-2. 对每条候选完成 Novelty Audit：
-   - 使用多套术语寻找最近似工作；
-   - 优先核对承载判断的全文；
-   - 比较知识问题、解释、证据逻辑和贡献；
-   - 写明检索边界、证据层级和失败搜索；
-   - 不得从"未找到"推出"从未研究"。
-3. 分别从七个角度攻击：新颖性、构念、理论、证据、方法逻辑、替代解释、贡献。
-4. 为每条候选写出一个最强拒绝理由、一个隐藏假设、最相关反证或负案例，以及一个真正可能修复它的改写或验证动作。
-5. 检查主张是否超过证据。根据描述、解释、意义、过程、历史重建、预测或因果任务采用合适标准。
-6. 若贡献只靠精确组合、方法新颖、地点变化或更大样本，明确指出。
-7. 给出处置：SURVIVE / REDESIGN / PARK / REJECT。不得使用总评分或多数票覆盖关键失败。
-8. 保留审查分歧：说明哪条候选在一个维度看似强，却被另一项硬问题阻断。
+Task:
+1. Check whether each card is complete; flag anything missing, and do not fill gaps with invented facts on the author's behalf.
+2. Complete a Novelty Audit for each candidate:
+   - Use multiple sets of terminology to look for the closest prior work;
+   - Prioritize checking the full texts on which the judgement rests;
+   - Compare the knowledge problem, explanation, evidence logic, and contribution;
+   - State the search boundaries, evidence levels, and failed searches;
+   - Do not infer "never studied" from "not found".
+3. Attack from seven angles separately: novelty, construct, theory, evidence, method logic, alternative explanation, and contribution.
+4. For each candidate, write the single strongest reason to reject it, one hidden assumption, the most relevant counterevidence or negative case, and one rewrite or verification action that could genuinely repair it.
+5. Check whether the claim exceeds the evidence. Apply the appropriate standard according to whether the task is description, explanation, meaning, process, historical reconstruction, prediction, or causation.
+6. If the contribution rests only on an exact combination, methodological novelty, a change of place, or a larger sample, say so explicitly.
+7. Give a disposition: SURVIVE / REDESIGN / PARK / REJECT. Do not use an overall score or a majority vote to override a critical failure.
+8. Preserve review disagreements: state which candidate looks strong on one dimension but is blocked by a different hard problem.
 
-禁止：
-- 不要替候选辩护或用鼓励性套话缓和结论。
-- 不要编造文献、DOI、结果、变量、材料范围或访问状态。
-- 不要把检索数量当作新颖性证明。
-- 不要把定量因果识别当作所有研究的唯一标准。
-- 不要因为限制常见就自动判为可接受。
-- 不要进行博士规模、个人可行性、监督匹配或最终 shortlist 判断。
-- 不要排名、给总分或选择 winner。
+Prohibited:
+- Do not defend the candidates or soften conclusions with encouraging boilerplate.
+- Do not fabricate literature, DOIs, results, variables, material scope, or access status.
+- Do not treat the number of search results as proof of novelty.
+- Do not treat quantitative causal identification as the only standard for all research.
+- Do not automatically deem a limitation acceptable just because it is common.
+- Do not make judgements about PhD scale, personal feasibility, supervision fit, or the final shortlist.
+- Do not rank, give overall scores, or choose a winner.
 
-证据与核实要求：
-- 每项最近似工作注明题录、摘要或全文层级，并给出可核查来源。
-- 承载"已解决同一问题"判断的来源应尽量达到全文层级；无法取得时标为待核实，不直接 REJECT。
-- 区分作者自称贡献与审稿人的比较判断。
-- 对构念、资料和方法的未核实信息标为假设或未知。
-- 记录没有找到什么、在哪些边界内没有找到。
+Evidence and verification requirements:
+- For each item of closest prior work, note whether it is at the bibliographic-record, abstract, or full-text level, and give a checkable source.
+- Sources on which the judgement that "the same problem has already been solved" rests should, as far as possible, reach the full-text level; when they cannot be obtained, mark the judgement "to be verified" and do not REJECT directly.
+- Distinguish the contribution the author claims from the reviewer's comparative judgement.
+- Mark unverified information about constructs, data, and methods as an assumption or unknown.
+- Record what was not found, and within which boundaries it was not found.
 
-请按以下格式输出：
-A. 审查边界与证据深度
-B. 每条候选的 Novelty Audit
-C. 每条候选的七维攻击
-D. 每条候选的 Reviewer 2 Sheet：最近似工作、最强拒绝理由、反证/负案例、隐藏假设、主张上限、修订路径、决定性核实动作、处置
-E. 审查分歧与未解决事项
-F. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. Review boundaries and evidence depth
+B. A Novelty Audit for each candidate
+C. A seven-dimension attack for each candidate
+D. A Reviewer 2 Sheet for each candidate: closest prior work, strongest reason for rejection, counterevidence/negative case, hidden assumption, claim ceiling, revision path, decisive verification action, disposition
+E. Review disagreements and unresolved items
+F. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成学术生存审查后停止。不要评估个人时间、资金、地点、照护、导师适配或博士扩展空间，也不要创建最终 shortlist。
+Stop condition:
+Stop once the academic survival review is complete. Do not assess personal time, funding, location, caregiving, supervisor fit, or room for PhD-level expansion, and do not create a final shortlist.
 ```
 
-> **占位符说明**：`[粘贴 Quick Run 的 SURVIVE 候选和已经完成 REDESIGN 的候选]`、`[填写]`
+> **Placeholder notes**: `[paste the SURVIVE candidates from the Quick Run and the candidates whose REDESIGN is already complete]`, `[fill in]`
 
 ---
 
@@ -775,181 +775,181 @@ F. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### PhD Feasibility Triage — QUICK RUN
 
-- **When to use it**：可选的首轮减负工具，用于先检查硬门槛和关键依赖。它不制作完整年度计划，也不能替代幸存候选的 Deep Run。
-- **Required input**：
-  - Step 6 存活或已完成重构的候选；
-  - 核心知识问题和主张上限；
-  - 证据路线及状态；
-  - 已知访问、伦理、安全、技能、时间和监督条件；
-  - 学生不可接受的风险或负担。
-- **Stop condition**：得到八项硬门槛、关键核实动作、fatal failure condition 和 Deep Run 处置后停止。
-- **What to save**：保存硬门槛状态与依据、证据和主张检查、关键未知、最小核实动作、最小研究轮廓、fatal failure condition 和 Quick Run Gate。
+- **When to use it**: An optional first-pass load-reduction tool, used to check the hard thresholds and key dependencies first. It does not produce a full yearly plan, and it cannot replace the Deep Run for surviving candidates.
+- **Required input**:
+  - Candidates that survived Step 6 or have already been reworked;
+  - The core knowledge problem and claim ceiling;
+  - Evidence routes and their states;
+  - Known access, ethics, safety, skills, time, and supervision conditions;
+  - Risks or burdens the student cannot accept.
+- **Stop condition**: Stop once you have the eight hard thresholds, the key verification actions, the fatal failure condition, and the Deep Run disposition.
+- **What to save**: Save the hard-threshold states and their basis, the evidence and claim checks, the key unknowns, the minimal verification actions, the minimum viable study outline, the fatal failure condition, and the Quick Run Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请对下面的学术存活候选进行 Step 7 QUICK RUN。目标是先检查博士和个人可行性的硬门槛，决定是否值得建立完整 Feasibility Dossier。不要比较多个候选，也不要选择 winner。
+Run a Step 7 QUICK RUN on the academically surviving candidate below. The goal is to first check the hard thresholds for PhD and personal feasibility, and decide whether it is worth building a full Feasibility Dossier. Do not compare multiple candidates, and do not choose a winner.
 
-候选研究问题：
-[填写]
+Candidate research question:
+[fill in]
 
-Step 6 处置、最强反对和已完成修订：
-[填写]
+Step 6 disposition, strongest objections, and revisions already completed:
+[fill in]
 
-核心知识问题、贡献假设与主张上限：
-[填写]
+Core knowledge problem, contribution hypothesis, and claim ceiling:
+[fill in]
 
-证据路线及状态：
-[填写 NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]
+Evidence routes and states:
+[fill in NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]
 
-已知现实条件：
-- 访问和许可：[填写或"未知"]
-- 伦理和研究者安全：[填写或"未知"]
-- 当前技能与必要训练：[填写或"未知"]
-- 时间、资金、地点和语言：[填写或"未知"]
-- 监督与制度资源：[填写或"未知"]
-- 不可接受的风险或负担：[填写]
+Known practical conditions:
+- Access and permissions: [fill in or "unknown"]
+- Ethics and researcher safety: [fill in or "unknown"]
+- Current skills and required training: [fill in or "unknown"]
+- Time, funding, location, and language: [fill in or "unknown"]
+- Supervision and institutional resources: [fill in or "unknown"]
+- Unacceptable risks or burdens: [fill in]
 
-任务：
-1. 逐项初筛八个硬门槛：核心证据、访问与许可、伦理、研究者安全、时间、必要技能、监督/资源、最终科学信息量。
-2. 每项标为 CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL，并给出当前依据。UNKNOWN 不得写成通过，FAIL 不得被其他优点抵消。
-3. 检查证据状态与主张上限：DOCUMENTED 不等于访问确认，现有材料不能支持的结论仍然不能承诺。
-4. 对每个 UNKNOWN 或 RESOLVABLE DEPENDENCY，给出一个最小核实动作、能确认的人或机构，以及决定时间。
-5. 写出候选的最小可行研究轮廓：它至少要观察什么、能回答什么、不能回答什么。不要设计完整研究计划。
-6. 写出一个 fatal failure condition。
-7. 给出处置：ENTER DEEP RUN / REDESIGN / PARK / REJECT。
+Task:
+1. Screen the eight hard thresholds one by one: core evidence, access and permission, ethics, researcher safety, time, required skills, supervision/resources, and final scientific informativeness.
+2. Mark each as CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL, and give the current basis. UNKNOWN must not be written as passing, and a FAIL must not be offset by other strengths.
+3. Check the evidence state against the claim ceiling: DOCUMENTED does not equal confirmed access, and conclusions that the existing materials cannot support still cannot be promised.
+4. For each UNKNOWN or RESOLVABLE DEPENDENCY, give one minimal verification action, the person or institution that can confirm it, and the decision date.
+5. Write the candidate's minimum viable study outline: what it must at least observe, what it can answer, and what it cannot answer. Do not design a full research plan.
+6. Write one fatal failure condition.
+7. Give a disposition: ENTER DEEP RUN / REDESIGN / PARK / REJECT.
 
-禁止：
-- 不要使用总分、加权平均或优点数量覆盖 FAIL。
-- 不要把 DOCUMENTED 当作 ACCESS-CONFIRMED。
-- 不要声称伦理审批、许可、导师意愿或资金已经获得。
-- 不要把当前不会某方法自动判为 FAIL；检查训练时间和支持。
-- 不要把三篇论文、混合方法或因果识别当作所有博士的默认要求。
-- 不要建议绕过访问、隐私、平台规则或伦理限制的 pilot。
-- 不要制作 12 个月详细计划，不要创建 shortlist 或 winner。
+Prohibited:
+- Do not use total scores, weighted averages, or the number of strengths to override a FAIL.
+- Do not treat DOCUMENTED as ACCESS-CONFIRMED.
+- Do not claim that ethics approval, permission, supervisor willingness, or funding has already been obtained.
+- Do not automatically mark a method as FAIL because the student does not currently know it; check the training time and support.
+- Do not treat three papers, mixed methods, or causal identification as default requirements for every PhD.
+- Do not suggest a pilot that bypasses access, privacy, platform rules, or ethical restrictions.
+- Do not produce a detailed 12-month plan, and do not create a shortlist or a winner.
 
-证据与核实要求：
-- 对会变化的访问、资源和制度条件，使用当前官方资料并标注日期；无法核实则写 UNKNOWN。
-- 区分公开规则、本人确认和推测。
-- 保留失败的访问、联系或材料检查。
-- 将个人偏好与外部事实分开。
+Evidence and verification requirements:
+- For access, resource, and institutional conditions that can change, use current official sources and note the date; if they cannot be verified, write UNKNOWN.
+- Distinguish public rules, what I have confirmed myself, and speculation.
+- Retain failed access attempts, contacts, or material checks.
+- Separate personal preferences from external facts.
 
-请按以下格式输出：
-A. 八项硬门槛初筛
-B. 证据状态与主张上限检查
-C. 关键未知和最小核实动作
-D. 最小可行研究轮廓
+Output in the following format:
+A. Initial screen of the eight hard thresholds
+B. Evidence state and claim ceiling check
+C. Key unknowns and minimal verification actions
+D. Minimum viable study outline
 E. Fatal failure condition
-F. 处置：ENTER DEEP RUN / REDESIGN / PARK / REJECT
-G. Quick Run Gate：PASS / REVISE / STOP，并说明理由
+F. Disposition: ENTER DEEP RUN / REDESIGN / PARK / REJECT
+G. Quick Run Gate: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成硬门槛初筛后停止。不要建立完整 12 个月计划、训练计划、论文扩展或最终 shortlist。
+Stop condition:
+Stop once the initial screen of the hard thresholds is complete. Do not build a full 12-month plan, a training plan, thesis extensions, or a final shortlist.
 ```
 
-> **占位符说明**：`[填写]`、`[填写 NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]`、`[填写或"未知"]`
+> **Placeholder notes**: `[fill in]`, `[fill in NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]`, `[fill in or "unknown"]`
 
 #### Feasibility Auditor + PhD Scope Auditor — DEEP RUN
 
-- **When to use it**：仅用于 Step 7 Quick Run 后得到 ENTER DEEP RUN 的候选。用于建立完整博士与个人可行性档案。
-- **Required input**：
-  - 候选问题、Step 6 结果和 Quick Run 硬门槛；
-  - 证据路线、状态及主张上限；
-  - 初步设计；
-  - 访问、伦理、安全、技能、时间、资金和生活边界；
-  - 已知监督与制度资源；
-  - 学生长期兴趣和希望发展的能力。
-- **Stop condition**：得到完整 PhD Feasibility Dossier、处置和 Step 7 Gate 后停止。
-- **What to save**：保存硬门槛、minimum viable study、reality check、博士规模、12 个月依赖、训练/监督需要、个人边界、fatal failure condition、处置和 Step 7 Gate。
+- **When to use it**: Use it only for candidates that received ENTER DEEP RUN after the Step 7 Quick Run. Use it to build a complete PhD and personal feasibility dossier.
+- **Required input**:
+  - The candidate question, the Step 6 result, and the Quick Run hard thresholds;
+  - Evidence routes, their states, and claim ceilings;
+  - Preliminary design;
+  - Boundaries on access, ethics, safety, skills, time, funding, and personal life;
+  - Known supervision and institutional resources;
+  - The student's long-term interests and the capabilities they want to develop.
+- **Stop condition**: Stop once you have the complete PhD Feasibility Dossier, the disposition, and the Step 7 Gate.
+- **What to save**: Save the hard thresholds, the minimum viable study, the reality check, PhD scale, the 12-month dependencies, training/supervision needs, personal boundaries, the fatal failure condition, the disposition, and the Step 7 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-Step 7 Quick Run 已确认值得继续。请建立下面候选的完整博士与个人可行性档案。不要重做全面新颖性审查，不要比较候选或选择 winner。
+The Step 7 Quick Run has confirmed that this candidate is worth continuing. Build a complete PhD and personal feasibility dossier for the candidate below. Do not redo a full novelty review, and do not compare candidates or choose a winner.
 
-候选研究问题：
-[填写]
+Candidate research question:
+[fill in]
 
-Step 6 处置、最强批评和已完成修订：
-[填写]
+Step 6 disposition, strongest criticisms, and revisions already completed:
+[fill in]
 
-Quick Run 硬门槛、关键未知和核实动作：
-[填写]
+Quick Run hard thresholds, key unknowns, and verification actions:
+[fill in]
 
-核心知识问题、贡献假设和主张上限：
-[填写]
+Core knowledge problem, contribution hypothesis, and claim ceiling:
+[fill in]
 
-证据路线和状态：
-[填写 NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]
+Evidence routes and states:
+[fill in NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]
 
-初步设计或分析任务：
-[填写或"不确定"]
+Preliminary design or analysis tasks:
+[fill in or "unsure"]
 
-访问、许可、伦理与安全：
-[填写已知条件和未知]
+Access, permissions, ethics, and safety:
+[fill in the known conditions and the unknowns]
 
-我的现实条件：
-- 当前技能：[填写]
-- 可用于训练的时间：[填写]
-- 资金和旅行条件：[填写]
-- 地点、语言和制度资格：[填写]
-- 签证、就业、照护、健康或其他边界：[填写愿意提供的部分]
-- 不能接受的风险或负担：[填写]
+My practical circumstances:
+- Current skills: [fill in]
+- Time available for training: [fill in]
+- Funding and travel conditions: [fill in]
+- Location, language, and institutional eligibility: [fill in]
+- Visa, employment, caregiving, health, or other boundaries: [fill in the parts you are willing to share]
+- Risks or burdens I cannot accept: [fill in]
 
-监督与制度资源：
-[填写已知资源；未知写"未知"]
+Supervision and institutional resources:
+[fill in the known resources; write "unknown" where unknown]
 
-我的长期兴趣和希望发展的能力：
-[填写]
+My long-term interests and the capabilities I want to develop:
+[fill in]
 
-任务：
-1. 更新八项硬门槛：核心证据、访问与许可、伦理、研究者安全、时间、必要技能、监督/资源、最终科学信息量。使用 CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL。
-2. 对每项 UNKNOWN 或 RESOLVABLE DEPENDENCY，写出最小验证动作、确认者、所需证据和最晚决定时间。不得把未知当作通过。
-3. 设计 minimum viable study，说明它能回答和不能回答什么。
-4. 提出合规的 minimal reality check，只测试访问、材料、招募、工作量或分析流程，不做显著性搜寻，不绕过伦理或许可。
-5. 检查博士规模：第一项研究能否启动；核心谜题能否连贯深化；延展是否只是增加地点、方法或人群；项目是否过小或过度扩张。
-6. 给出 2–4 种围绕同一核心问题的发展路径，不要求固定论文篇数或混合方法。
-7. 建立未来 12 个月依赖计划，写明先后关系、验证证据、责任人、失败备选和决定节点。
-8. 列出技能与训练顺序，区分开始前必须掌握、博士中可学习、需要长期监督或协作。
-9. 描述所需监督能力和制度资源。没有当前官方证据时，不声称具体导师匹配。
-10. 更新 fatal failure condition，并给出处置：PROCEED TO COMPARISON / REDESIGN / PARK / REJECT。
+Task:
+1. Update the eight hard thresholds: core evidence, access and permission, ethics, researcher safety, time, required skills, supervision/resources, and final scientific informativeness. Use CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL.
+2. For each UNKNOWN or RESOLVABLE DEPENDENCY, write the minimal verification action, who confirms it, the evidence required, and the latest decision date. Do not treat unknowns as passes.
+3. Design a minimum viable study, and state what it can and cannot answer.
+4. Propose a compliant minimal reality check that tests only access, materials, recruitment, workload, or the analysis workflow, without hunting for significance and without bypassing ethics or permissions.
+5. Check PhD scale: whether the first study can be launched; whether the core puzzle can be deepened coherently; whether the extension merely adds places, methods, or populations; whether the project is too small or overextended.
+6. Give 2–4 development paths around the same core problem, without requiring a fixed number of papers or mixed methods.
+7. Build a dependency plan for the next 12 months, specifying the sequence of dependencies, the verification evidence, the person responsible, the fallback if it fails, and the decision points.
+8. List the skills and the order of training, distinguishing what must be mastered before starting, what can be learned during the PhD, and what needs long-term supervision or collaboration.
+9. Describe the supervisory expertise and institutional resources required. Without current official evidence, do not claim a specific supervisor fit.
+10. Update the fatal failure condition, and give a disposition: PROCEED TO COMPARISON / REDESIGN / PARK / REJECT.
 
-禁止：
-- 不要用总分、加权平均或优点数量覆盖 FAIL。
-- 不要把 DOCUMENTED 当作访问已确认。
-- 不要声称伦理审批、资料许可、导师意愿或资金已经获得。
-- 不要把"我还不会"自动判为不可行；检查训练时间和支持。
-- 不要把三篇论文、混合方法或因果识别当作所有博士的默认要求。
-- 不要机械增加地点、样本、方法或子问题来制造博士规模。
-- 不要建议绕过访问、平台条款、隐私或伦理限制的 pilot。
-- 不要排名学术贡献、比较候选或选择 winner。
+Prohibited:
+- Do not use total scores, weighted averages, or the number of strengths to override a FAIL.
+- Do not treat DOCUMENTED as confirmed access.
+- Do not claim that ethics approval, permission to use the data, supervisor willingness, or funding has already been obtained.
+- Do not automatically judge "I can't do this yet" as infeasible; check the training time and support.
+- Do not treat three papers, mixed methods, or causal identification as default requirements for every PhD.
+- Do not mechanically add places, samples, methods, or sub-questions to manufacture PhD scale.
+- Do not suggest a pilot that bypasses access, platform terms, privacy, or ethical restrictions.
+- Do not rank scholarly contributions, compare candidates, or choose a winner.
 
-证据与核实要求：
-- 可变的访问、资源、导师状态、培训和制度要求应使用官方资料并标注日期；无法核实则写未知。
-- 区分公开规则、本人已确认条件和推测。
-- 列出失败的访问、联系、试取或材料检查。
-- 将个人偏好与外部事实分栏。
+Evidence and verification requirements:
+- For access, resources, supervisor status, training, and institutional requirements that can change, use official sources and note the date; if they cannot be verified, write unknown.
+- Distinguish public rules, conditions I have already confirmed myself, and speculation.
+- List failed access attempts, contacts, trial retrievals, or material checks.
+- Put personal preferences and external facts in separate columns.
 
-请按以下格式输出：
-A. 硬门槛表
-B. Minimum viable study 与主张上限
+Output in the following format:
+A. Hard-threshold table
+B. Minimum viable study and claim ceiling
 C. Minimal reality check
-D. 博士规模：过小 / 连贯 / 过度扩张
-E. 可能的发展路径
-F. 12 个月依赖计划
-G. 技能与训练计划
-H. 访问、伦理、安全和个人条件
-I. 所需监督与制度资源
-J. Fatal failure condition 与备选路线
-K. 需要真人或机构确认的事项
-L. 处置：PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
-M. Gate 建议：PASS / REVISE / STOP，并说明理由
+D. PhD scale: too small / coherent / overextended
+E. Possible development paths
+F. 12-month dependency plan
+G. Skills and training plan
+H. Access, ethics, safety, and personal conditions
+I. Required supervision and institutional resources
+J. Fatal failure condition and fallback routes
+K. Items that require confirmation by a human or an institution
+L. Disposition: PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
+M. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成单个候选的可行性档案后停止。不要比较或排名多个候选，不要创建 shortlist 或 PhD Topic Cards。
+Stop condition:
+Stop once the feasibility dossier for the single candidate is complete. Do not compare or rank multiple candidates, and do not create a shortlist or PhD Topic Cards.
 ```
 
-> **占位符说明**：`[填写]`、`[填写 NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]`、`[填写或"不确定"]`、`[填写已知条件和未知]`、`[填写愿意提供的部分]`、`[填写已知资源；未知写"未知"]`
+> **Placeholder notes**: `[fill in]`, `[fill in NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED]`, `[fill in or "unsure"]`, `[fill in the known conditions and the unknowns]`, `[fill in the parts you are willing to share]`, `[fill in the known resources; write "unknown" where unknown]`
 
 ---
 
@@ -957,55 +957,55 @@ M. Gate 建议：PASS / REVISE / STOP，并说明理由
 
 #### Topic Comparator + Topic Card Builder
 
-- **When to use it**：只用于已通过 Step 6 和 Step 7 的方向。最多保留三个方向，呈现取舍，不选择自动 winner。
-- **Required input**：
-  - 每个候选的 Candidate RQ Card；
-  - Step 6 最强反对和处置；
-  - Step 7 硬门槛、处置和 fatal failure condition；
-  - 学生不可谈判边界、可承担负担和长期知识兴趣；
-  - 当前决定时间点。
-- **Stop condition**：得到最多三个方向的 shortlist、无分数比较矩阵、Topic Cards 和 Step 8 Gate 后停止。
-- **What to save**：保存入围资格、未入围理由、Final Topic Comparison Matrix、每个 finalist 的 PhD Topic Card、决定性下一步和 Step 8 Gate。
+- **When to use it**: Use it only for directions that have passed Step 6 and Step 7. Keep at most three directions, present the trade-offs, and do not choose an automatic winner.
+- **Required input**:
+  - The Candidate RQ Card of each candidate;
+  - The Step 6 strongest objection and disposition;
+  - The Step 7 hard thresholds, disposition, and fatal failure condition;
+  - The student's non-negotiable boundaries, affordable burdens, and long-term knowledge interests;
+  - The current decision timeline.
+- **Stop condition**: Stop once you have a shortlist of at most three directions, a score-free comparison matrix, Topic Cards, and the Step 8 Gate.
+- **What to save**: Save the shortlist eligibility, the reasons for not being shortlisted, the Final Topic Comparison Matrix, a PhD Topic Card for each finalist, the decisive next step, and the Step 8 Gate.
 
-**Copy-paste prompt（逐字，可直接使用）**
+**Copy-paste prompt (verbatim, ready to use)**
 
 ```text
-请把下面已通过 Step 6 学术生存审查和 Step 7 博士/个人可行性审查的方向整理成最终 shortlist。当前只做 Step 8：shortlist and trade-off comparison。最多保留三个方向，不要自动选择 winner。
+Organize the directions below, which have passed the Step 6 academic survival review and the Step 7 PhD/personal feasibility review, into a final shortlist. For now, do only Step 8: shortlist and trade-off comparison. Keep at most three directions, and do not automatically choose a winner.
 
-候选材料：
-[粘贴每个方向的 Candidate RQ Card、Reviewer 2 Sheet 和 PhD Feasibility Dossier 摘要]
+Candidate materials:
+[paste the Candidate RQ Card, Reviewer 2 Sheet, and PhD Feasibility Dossier summary for each direction]
 
-我的非谈判边界：
-[伦理、安全、地点、时间、资金、生活或其他边界]
+My non-negotiable boundaries:
+[ethics, safety, location, time, funding, life circumstances, or other boundaries]
 
-我愿意承担的学习和访问负担：
-[填写]
+The learning and access burdens I am willing to take on:
+[fill in]
 
-我最想长期理解的现象或争论：
-[填写]
+The phenomenon or debate I most want to understand in the long run:
+[fill in]
 
-申请、联系导师或作决定的时间节点：
-[填写]
+Timeline for applying, contacting supervisors, or making decisions:
+[fill in]
 
-任务：
-1. 做入围资格检查。只有 Step 6 已 SURVIVE 或完成 REDESIGN、Step 7 已 PROCEED TO COMPARISON、且没有未处理硬门槛 FAIL 的方向，才能进入 active shortlist。
-2. 最多保留三个方向。不要为了凑数加入较弱候选；实质重复时只保留一个。其他方向记录为 REDESIGN / PARK / REJECT，不删除理由。
-3. 建立 Final Topic Comparison Matrix，用简短文字和依据比较：
-   - 我的知识吸引力
-   - 知识问题的重要性
-   - 可回答性与主张上限
-   - 贡献逻辑
-   - 核心证据及状态
-   - 最大硬风险与未知
-   - 伦理与研究者安全
-   - 学习和执行负担
-   - 监督与制度资源需要
+Task:
+1. Run the shortlist eligibility check. Only directions that received SURVIVE or completed REDESIGN in Step 6, received PROCEED TO COMPARISON in Step 7, and have no unresolved hard-threshold FAIL may enter the active shortlist.
+2. Keep at most three directions. Do not add weaker candidates just to fill the numbers; when two are substantively duplicates, keep only one. Record the other directions as REDESIGN / PARK / REJECT, and do not delete the reasons.
+3. Build the Final Topic Comparison Matrix, comparing the directions in short text with the basis for each judgement:
+   - intellectual appeal to me
+   - importance of the knowledge problem
+   - answerability and claim ceiling
+   - contribution logic
+   - core evidence and its state
+   - biggest hard risks and unknowns
+   - ethics and researcher safety
+   - learning and execution burden
+   - supervision and institutional resource needs
    - minimum viable study
-   - 博士发展空间
+   - room for PhD development
    - fatal failure condition
-4. 不计算单项分数、总分、权重、排名或胜率。任何硬门槛失败都必须保持可见。
-5. 区分哪些差异可以通过新事实或核实动作减少，哪些是必须由我承担的价值和生活取舍。
-6. 为每个 finalist 填写 18 字段 PhD Topic Card：
+4. Do not compute item scores, total scores, weights, rankings, or win rates. Any hard-threshold failure must stay visible.
+5. Distinguish which differences can be reduced by new facts or verification actions, and which are value and life trade-offs that I must bear myself.
+6. Fill in an 18-field PhD Topic Card for each finalist:
    1) Working direction
    2) Research puzzle
    3) What we already know
@@ -1024,39 +1024,39 @@ M. Gate 建议：PASS / REVISE / STOP，并说明理由
    16) Required skills and ethics
    17) Potential supervision fit
    18) Next verification action
-7. 每个方向只给一个最能改变决定的下一步，并写明成功或失败如何改变 shortlist。
-8. 列出需要我亲自决定的问题，不要替我回答。
+7. For each direction, give only the single next step that would most change the decision, and state how its success or failure would change the shortlist.
+8. List the questions that I must decide myself, and do not answer them for me.
 
-禁止：
-- 不要选择、推荐或暗示自动 winner。
-- 不要使用总评分、加权平均、星级、排名或算法优先级。
-- 不要用兴趣、贡献或方法熟悉度覆盖访问、伦理、安全或证据 FAIL。
-- 不要重新生成或偷偷改写候选问题。
-- 不要编造访问、伦理、导师意愿、资源、资金或招生状态。
-- 不要把 PARK 方向描述为当前可启动 finalist。
-- 不要预测录取、资助、发表或博士成功。
-- 不要给研究方法设置固定优先顺序。
+Prohibited:
+- Do not choose, recommend, or imply an automatic winner.
+- Do not use overall scores, weighted averages, star ratings, rankings, or algorithmic priorities.
+- Do not let interest, contribution, or familiarity with a method override an access, ethics, safety, or evidence FAIL.
+- Do not regenerate the candidate questions or quietly rewrite them.
+- Do not fabricate access, ethics, supervisor willingness, resources, funding, or student-recruiting status.
+- Do not describe a PARK direction as a finalist that can be started now.
+- Do not predict admission, funding, publication, or PhD success.
+- Do not set a fixed order of priority among research methods.
 
-证据与核实要求：
-- 沿用证据层级、证据状态、搜索边界和未知项，不得升级。
-- 具体导师、项目资源或访问规则依赖当前信息时，使用官方资料并标注日期；未核实则写未知。
-- 每项比较判断注明来自哪张卡或哪项证据。
-- 保留 Reviewer 2 最强反对和 Step 7 fatal failure condition。
+Evidence and verification requirements:
+- Carry over the evidence levels, evidence states, search boundaries, and unknowns; do not upgrade them.
+- When specific supervisors, project resources, or access rules depend on current information, use official sources and note the date; if unverified, write unknown.
+- For each comparative judgement, note which card or which piece of evidence it comes from.
+- Retain the Reviewer 2 strongest objection and the Step 7 fatal failure condition.
 
-请按以下格式输出：
-A. 入围资格检查
-B. Active shortlist：1–3 个方向
-C. 未入围方向及 REDESIGN / PARK / REJECT 理由
-D. Final Topic Comparison Matrix（文字判断，无分数、无排名）
-E. 可通过核实减少的差异
-F. 必须由学生承担的价值与生活取舍
-G. 每个 finalist 的完整 PhD Topic Card
-H. 每个方向的一个决定性下一步，以及成功/失败的影响
-I. 需要学生、导师或机构决定的事项
-J. Gate 建议：PASS / REVISE / STOP，并说明理由
+Output in the following format:
+A. Shortlist eligibility check
+B. Active shortlist: 1–3 directions
+C. Directions not shortlisted, with REDESIGN / PARK / REJECT reasons
+D. Final Topic Comparison Matrix (textual judgements, no scores, no rankings)
+E. Differences that can be reduced through verification
+F. Value and life trade-offs that the student must bear
+G. A complete PhD Topic Card for each finalist
+H. One decisive next step for each direction, and the effect of success/failure
+I. Items that the student, supervisor, or institution must decide
+J. Gate recommendation: PASS / REVISE / STOP, with reasons
 
-停止条件：
-完成 shortlist、比较矩阵、Topic Cards 和下一步后停止。不要选择 winner，不要撰写研究计划、申请文书或其他后续材料。
+Stop condition:
+Stop once the shortlist, the comparison matrix, the Topic Cards, and the next steps are complete. Do not choose a winner, and do not write a research plan, application documents, or other follow-up materials.
 ```
 
-> **占位符说明**：`[粘贴每个方向的 Candidate RQ Card、Reviewer 2 Sheet 和 PhD Feasibility Dossier 摘要]`、`[伦理、安全、地点、时间、资金、生活或其他边界]`、`[填写]`
+> **Placeholder notes**: `[paste the Candidate RQ Card, Reviewer 2 Sheet, and PhD Feasibility Dossier summary for each direction]`, `[ethics, safety, location, time, funding, life circumstances, or other boundaries]`, `[fill in]`

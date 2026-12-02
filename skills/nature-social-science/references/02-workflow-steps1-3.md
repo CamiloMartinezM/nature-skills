@@ -1,546 +1,546 @@
-# Part II 前三步：定义研究问题空间、绘制研究版图、定位未决研究问题
+# Part II, First Three Steps: Define the Research Search Space, Map the Research Landscape, Locate Unresolved Research Problems
 
-## 目录
+## Contents
 
-- Part II 导言
-- 步骤 1 — Define the Research Search Space ｜ 定义研究问题空间
-- 步骤 2 — Map the Research Landscape ｜ 绘制研究版图
-- 步骤 3 — Find an Unresolved Research Problem ｜ 定位未决研究问题
+- [Part II Introduction](#part-ii-introduction)
+- [Step 1 — Define the Research Search Space](#step-1--define-the-research-search-space)
+- [Step 2 — Map the Research Landscape](#step-2--map-the-research-landscape)
+- [Step 3 — Find an Unresolved Research Problem](#step-3--find-an-unresolved-research-problem)
 
-> **用途**：辅助社科硕博在选题阶段完成"划界探索范围—梳理文献结构—识别知识困难"前三步，提供可复用的输入模板、输出结构与通过标准。
-> **加载时机**：当用户处于选题构思与文献梳理阶段，需要定义研究问题空间（research search space）、绘制研究版图（research landscape）或寻找未决研究问题（unresolved research problem）时加载。
+> **Purpose**: Helps social-science master's and doctoral students complete, at the topic-selection stage, the first three steps of "bound the exploration space — map the literature structure — identify the knowledge difficulty", and provides reusable input templates, output structures, and pass criteria.
+> **When to load**: Load when the user is at the topic development and literature mapping stage and needs to define the research search space, map the research landscape, or find an unresolved research problem.
 
-## Part II 导言
+## Part II Introduction
 
-Part II — The Eight-Step Workflow（八步工作流）。
+Part II — The Eight-Step Workflow.
 
-本部分收录八步工作流中的前三步：Step 1 定义研究问题空间、Step 2 绘制研究版图、Step 3 定位未决研究问题。三步依次承担"划界探索范围 → 看清领域结构 → 判断知识困难是否真实存在"的职能。
+This part contains the first three steps of the eight-step workflow: Step 1 defines the research search space, Step 2 maps the research landscape, and Step 3 locates unresolved research problems. Taken in order, the three steps serve the functions of "bound the exploration space → see the structure of the field → judge whether a knowledge difficulty really exists".
 
-## 步骤 1 — Define the Research Search Space ｜ 定义研究问题空间
+## Step 1 — Define the Research Search Space
 
-> 划出一片足够宽又足够窄的探索范围，让替代解释和问题浮现。
+> Mark out an exploration space that is wide enough, and narrow enough, for alternative explanations and problems to surface.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-产出一页研究问题空间说明。读完它，一个不熟悉你想法的人应该能看出：
+Produce a one-page description of the research search space. After reading it, someone unfamiliar with your ideas should be able to see:
 
-- 你真正被什么现象或过程吸引；
-- 这片领域可能包含哪些不同含义；
-- 可能涉及谁、什么材料、什么情境和尺度；
-- 哪些边界尚未决定；
-- 哪些个人和现实约束会影响后续选择。
+- what phenomenon or process truly attracts you;
+- what different meanings this area might contain;
+- who, what materials, and what contexts and scales might be involved;
+- which boundaries have not yet been decided;
+- which personal and practical constraints will affect later choices.
 
-空间要足够宽，能让替代解释和不同问题浮现；也要足够窄，可以进行一次认真而有限的文献探索。
+The space must be wide enough for alternative explanations and different problems to surface; it must also be narrow enough to allow one serious but limited exploration of the literature.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-跳过这一步，最容易出现三种错误。
+Skipping this step most easily leads to three mistakes.
 
-第一，把兴趣直接写成问句。"我对照护感兴趣"很重要，但"照护如何影响社会？"只是加了问号，仍然没有研究边界。
+First, writing an interest directly as a question. "I am interested in care" matters, but "How does care affect society?" merely adds a question mark and still has no research boundary.
 
-第二，把两个宽泛词连接起来。"社交媒体与身份认同"可以包含平台治理、自我呈现、群体归属、职业身份、政治身份和无数人群。Codex 会轻易为这种表达生成十个流畅题目，却无法判断哪一个进入了真实的学术争论。
+Second, joining two broad terms. "Social media and identity" can include platform governance, self-presentation, group belonging, occupational identity, political identity, and countless populations. Codex can easily generate ten fluent titles from such a phrase, yet it cannot judge which of them has entered a real scholarly debate.
 
-第三，过早锁定资料或方法。你可能因为手上有某份问卷，就把其中的字段当成目标概念；也可能先决定做访谈或机器学习，再为工具寻找问题。
+Third, locking in materials or methods too early. Because you happen to have a certain survey on hand, you may take its fields as the target concepts; or you may decide on interviews or machine learning first and then look for a problem to fit the tool.
 
-研究问题空间让你暂时保留选择，同时阻止范围无限扩张。
+The research search space lets you keep your options open for now, while stopping the scope from expanding without limit.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-先写下你当前知道的内容。不确定的地方直接写"不确定"。
+Write down what you currently know. Where you are unsure, simply write "unsure".
 
-我的起点属于：Mode A / Mode B / Mode C
+My starting point is: Mode A / Mode B / Mode C
 
-我感兴趣的现象、过程或主题：
+The phenomenon, process, or topic I am interested in:
 
-我已经想到的参与者、人群、组织或材料：
+The participants, populations, organizations, or materials I have already thought of:
 
-可能相关的地点、制度或历史情境：
+Locations, institutions, or historical contexts that may be relevant:
 
-我关心的时间范围或变化过程：
+The time range or change process I care about:
 
-我已经接触过的概念、理论或文献：
+Concepts, theories, or literature I have already encountered:
 
-我不想研究的内容：
+What I do not want to study:
 
-实践上的硬约束：
+Practical hard constraints:
 
-例如语言、地点、时间、预算、数据权限、伦理、方法基础。
+For example, language, location, time, budget, data permissions, ethics, and methodological background.
 
-目前最不确定的地方：
+What I am most unsure about right now:
 
-个人兴趣不需要包装成客观重要性。你可以说"这来自我的实习经历"或"我读到这个争论后一直不服气"。Codex 之后仍需检验它是否对应值得研究的知识问题。
+Personal interest does not need to be dressed up as objective importance. You can say "this comes from my internship experience" or "I have been unconvinced ever since I read about this debate". Codex will still need to check later whether it corresponds to a knowledge problem worth studying.
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-Codex 应完成五项工作。
+Codex should complete five tasks.
 
-5. 拆解概念。列出核心表达可能包含的不同现象或过程，并指出哪些不能直接混为一谈。
-6. 扩展相邻词汇。提供其他学科或文献可能使用的术语，避免后续只搜到一种表达。
-7. 提出边界选项。展示不同参与者、材料、情境、时间和尺度会如何改变探索范围。
-8. 暴露预设。指出你的描述是否已经假定了方向、因果、价值判断或某种方法。
-9. 形成搜索范围。给出一个暂定的纳入/排除框架和需要核实的决定。
+5. Unpack the concepts. List the different phenomena or processes that the core expressions might contain, and point out which cannot simply be conflated.
+6. Expand adjacent vocabulary. Provide terms that other disciplines or literatures might use, so that later searches do not turn up only one way of expressing the idea.
+7. Propose boundary options. Show how different participants, materials, contexts, times, and scales would change the exploration space.
+8. Expose assumptions. Point out whether your description already assumes a direction, causation, a value judgement, or a particular method.
+9. Form the search scope. Give a tentative inclusion/exclusion framework and the decisions that need to be verified.
 
-Codex 不应生成候选博士问题，不应宣称某方向新颖，也不应因为某数据或材料容易获得就替你选定范围。如果它开始列研究问题，请停止它，并要求返回概念和边界构建。
+Codex should not generate candidate PhD questions, should not claim that a direction is novel, and should not choose the scope for you just because certain data or materials are easy to obtain. If it starts listing research questions, stop it and tell it to return to building concepts and boundaries.
 
-这一阶段通常不需要大规模文献搜索。若 Codex 为澄清术语而查询资料，应说明来源层级和不确定性，不能把初步搜索写成领域结论。
+This stage usually does not require a large-scale literature search. If Codex looks up material to clarify terminology, it should state the level of its sources and the uncertainty, and must not write up a preliminary search as a conclusion about the field.
 
 Copy-paste prompt
 
-短预览：告诉 Codex 当前入口、兴趣、对象或材料、情境、时间、排除项与硬约束；要求它拆概念、扩展检索词、提出边界方案，并禁止生成研究问题或宣称新颖。
+Short preview: Tell Codex the current entry mode, interest, objects or materials, context, time, exclusions, and hard constraints; instruct it to unpack the concepts, expand the search terms, and propose boundary options, and prohibit it from generating research questions or claiming novelty.
 
 Full copy-paste version: Prompt Library — Interest Mapper
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-微型示例：档案与文件研究
+Mini example: archival and documentary research
 
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
 
-学生输入：
+Student input:
 
-我对城市更新中的"公众参与"感兴趣。我可能想看某个城市的规划文件，但地点和年份还不确定。我不想做全国比较，也无法进行长期田野。
+I am interested in "public participation" in urban renewal. I might want to look at a certain city's planning documents, but the location and years are not yet certain. I do not want to do a national comparison, and I cannot carry out long-term fieldwork.
 
-一个合格的简版输出可能是：
+An acceptable short version of the output might be:
 
-兴趣核心
+Core of the interest
 
-你关心的并非"城市更新"全部内容，而是正式制度如何定义谁可以参与、什么意见会被记录，以及"参与"在不同决策阶段意味着什么。
+What you care about is not everything in "urban renewal", but how formal institutions define who may participate, which opinions are recorded, and what "participation" means at different decision stages.
 
-需要拆开的现象
+Phenomena that need to be unpacked
 
-表达 可能含义 不能直接等同于
+Expression | Possible meanings | Cannot be directly equated with
 
-公众参与 信息告知、意见征询、共同决策、抗议或非正式协商 文件中出现"参与"一词
+Public participation | Information provision, consultation, joint decision-making, protest, or informal negotiation | The word "participation" appearing in a document
 
-规划文件 法定规划、会议纪要、咨询报告、内部备忘录 完整的决策过程
+Planning documents | Statutory plans, meeting minutes, consultation reports, and internal memos | The complete decision-making process
 
-表达 可能含义 不能直接等同于
+Expression | Possible meanings | Cannot be directly equated with
 
-公众 居民、业主、商户、社群组织、专业人士 一个利益一致的群体
+The public | Residents, property owners, merchants, community organizations, and professionals | A single group with aligned interests
 
-边界方案之一
+One boundary option
 
-聚焦一个城市、一个重大更新计划及其三个决策阶段；材料包括公开规划、会议纪要和咨询文件。排除全国政策比较和居民实际体验，因为现有材料不足以代表后者。
+Focus on one city, one major renewal plan, and its three decision stages; the materials include public plans, meeting minutes, and consultation documents. Exclude national policy comparison and residents' actual experience, because the available materials are not sufficient to represent the latter.
 
-待决定
+To be decided
 
-- 你更关心"参与"的制度定义，还是不同参与者如何被纳入与排除？
-- 档案的开放年份、目录完整性和复制规则尚未核实。
+- Do you care more about the institutional definition of "participation", or about how different participants are included and excluded?
+- The archive's open years, catalog completeness, and copying rules have not yet been verified.
 
-Gate：REVISE
+Gate: REVISE
 
-范围已有轮廓，但必须先选择解释重点并确认可获得的档案边界。
+The scope has taken shape, but you must first choose the interpretive focus and confirm the boundaries of the archive that can actually be accessed.
 
-这个示例没有提前写出研究问题，也没有因为文件可下载就宣称它们足够。
+This example does not write out a research question in advance, nor does it claim that the documents are sufficient merely because they can be downloaded.
 
-空白可复用结构
+Blank reusable template
 
-兴趣核心：
+Core of the interest:
 
-核心现象或过程：
-
-- 
-
-不能混用的概念：
+Core phenomenon or process:
 
 - 
 
-相邻概念与检索词：
+Concepts that must not be conflated:
 
 - 
 
-可能的参与者、人群、组织或材料：
+Adjacent concepts and search terms:
 
 - 
 
-可能的情境：
+Possible participants, populations, organizations, or materials:
 
 - 
 
-可能的时间范围或过程：
+Possible contexts:
 
 - 
 
-可能的分析尺度：
+Possible time range or process:
 
 - 
 
-明确排除：
+Possible scales of analysis:
 
 - 
 
-个人兴趣来源：
-
-实践硬约束：
+Explicit exclusions:
 
 - 
 
-隐含预设：
+Source of personal interest:
+
+Practical hard constraints:
 
 - 
 
-暂定研究问题空间：
-
-待决定事项：
+Implicit assumptions:
 
 - 
 
-Gate：PASS / REVISE / STOP
+Tentative research search space:
 
-理由：
+Items to be decided:
 
-### 通过标准（How do you judge whether the result is good?）
+- 
 
-用下面七项检查：
+Gate: PASS / REVISE / STOP
 
-- [ ] 读者能否在一分钟内说出你要探索的学术领地？
-- [ ] 核心概念是否被拆开，而不是换成更多同义词？
-- [ ] 参与者或材料、情境、时间和尺度是否都有候选边界？
-- [ ] 输出是否保留了至少两种可能方向，而非偷偷选定一个题目？
-- [ ] 个人兴趣和学术重要性是否被分开记录？
-- [ ] 实际约束是否真的影响边界，而不是放在最后当备注？
-- [ ] 输出是否没有候选研究问题、新颖性结论和方法炫技？
+Rationale:
 
-如果其中三项以上答不上来，先不要进入第二步。
+### How do you judge whether the result is good?
+
+Check against the following seven items:
+
+- [ ] Can a reader say within one minute which scholarly territory you intend to explore?
+- [ ] Have the core concepts been unpacked, rather than replaced with more synonyms?
+- [ ] Do the participants or materials, context, time, and scale all have candidate boundaries?
+- [ ] Does the output keep at least two possible directions, rather than quietly settling on one topic?
+- [ ] Are personal interest and scholarly importance recorded separately?
+- [ ] Do the practical constraints actually shape the boundaries, rather than being left at the end as a note?
+- [ ] Is the output free of candidate research questions, novelty conclusions, and method showmanship?
+
+If you cannot answer three or more of them, do not move to Step 2 yet.
 
 Red flags
 
-- "这是一个非常重要且研究不足的领域"，却没有证据。
-- 把你的原话扩写成一页，没有真正拆解含义。
-- 一次列出二三十个相关概念，彼此关系不清。
-- 直接给出十个博士问题或论文标题。
-- 因为某国、某人群"研究较少"就推荐它。
-- 默认问卷、访谈、机器学习或因果设计。
-- 用"影响""导致""塑造"写出尚未验证的方向。
-- 忽略你无法旅行、没有语言能力、无法接触参与者等硬约束。
-- 把"不确定"自动补成具体事实。
+- "This is a very important and under-researched field", with no evidence.
+- Expanding your own words into a full page without genuinely unpacking their meanings.
+- Listing twenty or thirty related concepts at once, with unclear relationships among them.
+- Directly giving ten PhD questions or thesis titles.
+- Recommending a country or population merely because "few studies" exist on it.
+- Defaulting to surveys, interviews, machine learning, or causal designs.
+- Using "affect", "cause", or "shape" to write a direction that has not yet been verified.
+- Ignoring hard constraints such as being unable to travel, lacking language ability, or being unable to reach participants.
+- Automatically turning "unsure" into concrete facts.
 
-如果出现这些输出，直接回复："停止生成问题。请回到研究问题空间，只做概念分解、边界方案和待决定事项。"
+If these outputs appear, reply directly: "Stop generating questions. Return to the research search space and do only concept unpacking, boundary options, and items to be decided."
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
 PASS
 
-你有一份边界清楚但仍允许探索的搜索空间；核心概念已经拆解；硬约束和待定项可见。
+You have a search space with clear boundaries that still allows exploration; the core concepts have been unpacked; the hard constraints and pending items are visible.
 
-下一步：进入第二步，用这份空间绘制研究版图。把相邻概念和排除项一并交给 Codex。
+Next step: move to Step 2 and use this space to map the research landscape. Hand the adjacent concepts and the exclusions to Codex as well.
 
 REVISE
 
-你的兴趣仍值得探索，但空间太大、太窄、由数据或方法主导，或者核心词仍然混乱。
+Your interest is still worth exploring, but the space is too large, too narrow, driven by data or method, or the core terms are still confused.
 
-下一步：选择一个具体问题修订，例如只重做概念边界、材料边界或时间尺度。修改后重新运行本章提示词，不要进入问题生成。
+Next step: choose one specific problem to revise, for example redoing only the concept boundaries, the material boundaries, or the time scale. After revising, rerun this chapter's prompt; do not move on to question generation.
 
 STOP
 
-当前方向与你的长期兴趣不符，触及无法接受的伦理问题，或在不可改变的语言、地点、时间和访问条件下无法开展。
+The current direction does not fit your long-term interests, runs into an ethical problem that cannot be accepted, or cannot be carried out under language, location, time, and access conditions that cannot be changed.
 
-下一步：保存停止原因。回到入口诊断，从更宽的兴趣重新进入，或暂时搁置，等现实条件变化。
+Next step: save the reason for stopping. Return to the entry diagnostic and re-enter from a broader interest, or shelve it for now and wait for practical conditions to change.
 
 Worksheet: Worksheet Appendix — Research Search Space
 
 After the Gate: update Current Research State, then use the Step 1 → Step 2 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：暂定研究问题空间——已拆解的核心概念、相邻概念与检索词、边界方案、明确排除项、硬约束与待决定事项。PASS 段要求"用这份空间绘制研究版图，把相邻概念和排除项一并交给 Codex"。
-- **Leave behind（留在本步）**：候选博士研究问题（Codex 不应生成）；新颖性结论；方法炫技；把"不确定"自动补成的具体事实。
-- **Human decision（必须人来定）**：哪个现象值得你连续读三四年；哪些个人经历是兴趣来源、哪些不适合变成研究对象；你愿意接近哪些人、机构或敏感材料；哪种学术对话更像你想加入的领域；哪些限制不可妥协、哪些能力可通过训练获得；缩小范围之后是否仍让你好奇。请把选择写入工作表，不要只保留 Codex 的推荐。
-- **Blocking unknown（阻塞性未知）**：解释重点尚未选择；档案开放年份、目录完整性和复制规则尚未核实；当前语言/地点/时间/访问条件是否真能满足。
+- **Carry forward**: The tentative research search space — the unpacked core concepts, adjacent concepts and search terms, boundary options, explicit exclusions, hard constraints, and items to be decided. The PASS paragraph requires "use this space to map the research landscape, and hand the adjacent concepts and exclusions to Codex as well".
+- **Leave behind**: Candidate PhD research questions (Codex should not generate them); novelty conclusions; method showmanship; concrete facts that were automatically filled in where you wrote "unsure".
+- **Human decision**: Which phenomenon is worth reading about for three or four years in a row; which personal experiences are a source of interest and which are not suitable to become objects of study; which people, institutions, or sensitive materials you are willing to approach; which scholarly conversation looks more like the field you want to join; which limits are non-negotiable and which abilities can be gained through training; whether you are still curious after narrowing the scope. Write your choices into the worksheet; do not keep only Codex's recommendation.
+- **Blocking unknown**: The interpretive focus has not yet been chosen; the archive's open years, catalog completeness, and copying rules have not yet been verified; whether the current language/location/time/access conditions can really be met.
 
-## 步骤 2 — Map the Research Landscape ｜ 绘制研究版图
+## Step 2 — Map the Research Landscape
 
-> 按问题结构（而非论文清单）画出领域地图，主动搜出反证。
+> Draw a map of the field by problem structure (rather than by a list of papers), and actively search out counterevidence.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-研究版图（research landscape）回答的不是"我读过哪些论文"，而是"这个领域把问题分成了哪些部分，又在哪些地方发生争论"。
+The research landscape answers not "which papers have I read" but "which parts this field has divided its problems into, and where debates arise".
 
-一篇常规文献综述往往服务于已经确定的问题。你现在还在选题，任务不同。你需要先看清：学者通常问什么、借助哪些理论解释、使用什么证据、哪些发现相对稳定、哪些判断互相冲突，以及哪些边界使结论不能直接外推。
+A conventional literature review usually serves a question that has already been determined. You are still choosing a topic, so the task is different. You first need to see clearly: what scholars usually ask, which theories they draw on to explain, what evidence they use, which findings are relatively stable, which judgements conflict with one another, and which boundaries mean that conclusions cannot be directly extrapolated.
 
-建立一张按研究结构组织的领域地图，至少包含：
+Build a map of the field organized by research structure, containing at least:
 
-- 主要问题家族；
-- 常用理论和概念框架；
-- 被提出过的研究机制（mechanism）；
-- 核心争论与竞争性解释；
-- 常见证据与资料类型；
-- 主流方法及其适用范围；
-- 相对稳固的发现；
-- 矛盾结果、零结果和反向关系；
-- 人群、时间、情境和尺度边界。
+- major problem families;
+- commonly used theories and conceptual frameworks;
+- mechanisms that research has proposed;
+- core debates and competing explanations;
+- common types of evidence and source materials;
+- mainstream methods and their scope of application;
+- relatively robust findings;
+- contradictory results, null results, and reverse relationships;
+- boundaries of population, time, context, and scale.
 
-这张地图不是为了证明你的起点正确，而是为了判断你的起点位于哪场对话中，是否需要换词、拆分或转向。
+This map is not meant to prove that your starting point is correct, but to judge which conversation your starting point sits in, and whether it needs a change of wording, splitting, or a change of direction.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-如果你按"论文 A 说……论文 B 说……论文 C 说……"来记笔记，读到最后可能知道很多结论，却仍不知道它们为什么不同。
+If you take notes in the form "Paper A says … Paper B says … Paper C says …", you may know many conclusions by the end and still not know why they differ.
 
-例如，两项研究看似都讨论"数字平台与政治参与"，一项测量的是看到政治内容，另一项研究的是加入线下组织；一项关注青年，另一项关注全部成年用户；一项比较个人差异，另一项追踪平台规则变化。把两篇摘要并排放置，不会自动形成争论。
+For example, two studies may both seem to discuss "digital platforms and political participation", yet one measures seeing political content while the other studies joining offline organizations; one focuses on young people while the other focuses on all adult users; one compares individual differences while the other tracks changes in platform rules. Putting two abstracts side by side does not automatically produce a debate.
 
-另一种风险是确认偏误。学生先认定"某个现象会削弱另一现象"，Codex 很容易找到一批方向相同的材料，再把数量写成共识。研究版图必须主动搜索：
+Another risk is confirmation bias. If a student first decides that "one phenomenon weakens another", Codex can easily find a batch of materials pointing in the same direction and then present their number as consensus. The research landscape must actively search for:
 
-- 与主张相反的结果；
-- 没有发现关系的零结果；
-- 关系只在特定条件下成立的结果；
-- 原本被当作结果的现象反过来影响起点条件的证据；
-- 使用不同术语讨论同一过程的相邻文献。
+- results that run counter to the claim;
+- null results that found no relationship;
+- results in which the relationship holds only under particular conditions;
+- evidence that a phenomenon originally treated as an outcome in fact feeds back on the starting conditions;
+- adjacent literature that uses different terms to discuss the same process.
 
-只有这样，你才知道所谓"矛盾"是发现真的冲突，还是研究对象、概念、时间与尺度根本不同。
+Only then can you tell whether a so-called "contradiction" reflects findings that truly conflict, or whether the objects of study, concepts, time, and scale are simply different.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-把第一步的结果压缩后提供给 Codex：
+Give Codex a condensed version of the Step 1 result:
 
-暂定研究问题空间：
+Tentative research search space:
 
-核心现象或过程：
+Core phenomenon or process:
 
-已经拆开的主要概念：
+Main concepts already unpacked:
 
-可能的参与者、人群、组织或材料：
+Possible participants, populations, organizations, or materials:
 
-情境、时间与尺度：
+Context, time, and scale:
 
-相邻概念和替代检索词：
+Adjacent concepts and alternative search terms:
 
-明确排除：
+Explicit exclusions:
 
-我已经知道或读过的文献：
+Literature I already know or have read:
 
-我目前怀疑的关系或解释：
+Relationships or explanations I currently suspect:
 
-语言、时间、访问等限制：
+Constraints on language, time, access, and so on:
 
-任何不确定项：
+Any uncertain items:
 
-如果你有一两篇种子文献，可以附上标题、DOI、链接或 PDF。没有也可以。不要只给 Codex 一个结论，让它"找证据证明"。
+If you have one or two seed papers, you can attach the title, DOI, link, or PDF. It is fine if you have none. Do not give Codex only a conclusion and ask it to "find evidence to prove it".
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-Codex 要从多个词汇入口搜索，并把找到的材料放入同一张结构图。
+Codex should search from multiple vocabulary entry points and put the materials it finds into one structural map.
 
-先扩展检索语言
+First expand the search language
 
-不同学科可能用不同词描述相似现象。Codex 应区分核心概念、近义词和相邻概念，再组合搜索。它还应查看关键文献引用了谁、后来又被谁引用，避免只依赖一个关键词。
+Different disciplines may use different words to describe similar phenomena. Codex should distinguish core concepts, synonyms, and adjacent concepts, and then combine them in searches. It should also check whom the key papers cite and who later cited them, so as not to rely on a single keyword.
 
-再按问题组织材料
+Then organize the materials by problem
 
-输出应以"问题家族""理论解释""争论""边界"为标题。单篇论文只在支持某一结构判断时出现。不要让文献列表成为正文的骨架。
+The output should use "problem families", "theoretical explanations", "debates", and "boundaries" as headings. A single paper appears only when it supports a particular structural judgement. Do not let a literature list become the skeleton of the body text.
 
-主动寻找削弱起点的材料
+Actively look for material that weakens the starting point
 
-Codex 必须搜索矛盾、零结果、反向关系和替代解释。如果相关证据没有找到，应写"本轮未找到"，并说明搜索边界，不能写成"并不存在"。
+Codex must search for contradictions, null results, reverse relationships, and alternative explanations. If the relevant evidence is not found, it should write "not found in this round" and state the search boundaries; it must not write "does not exist".
 
-标明证据层级
+Mark the evidence level
 
-重要判断至少标成以下一种：
+Important judgements should be labeled with at least one of the following:
 
-- METADATA ONLY：只核对了题录；
-- ABSTRACT LEVEL：判断主要来自摘要；
-- FULL-TEXT LEVEL：核对过论文全文；
-- PRIMARY/OFFICIAL：来自一手材料或官方文档。
+- METADATA ONLY: only the bibliographic record was checked;
+- ABSTRACT LEVEL: the judgement comes mainly from abstracts;
+- FULL-TEXT LEVEL: the full text of the paper has been checked;
+- PRIMARY/OFFICIAL: comes from primary materials or official documents.
 
-普通学生不需要维护复杂的证据数据库，但需要知道一条结论到底读到了哪里。
+Ordinary students do not need to maintain a complex evidence database, but they do need to know how far the reading behind each conclusion actually went.
 
-保留边界和失败
+Keep the boundaries and the failures
 
-Codex 应记录检索日期、主要检索式、语言和时间限制、无法访问的关键来源，以及它没有覆盖的相邻领域。搜索失败不是新颖性证明。
+Codex should record the search date, the main search strings, language and time restrictions, key sources it could not access, and the adjacent fields it did not cover. A failed search is not proof of novelty.
 
 Copy-paste prompt
 
-短预览：先用 QUICK RUN 扩展至少三组检索语言，识别问题家族、解释和一项反证。只有 Quick Run 得到 PASS 且你愿意继续，才用 DEEP RUN 核对关键全文、争论、边界与失败搜索。
+Short preview: First use QUICK RUN to expand at least three sets of search language and identify problem families, explanations, and one piece of counterevidence. Only if the Quick Run gets PASS and you are willing to continue should you use DEEP RUN to check key full texts, debates, boundaries, and failed searches.
 
 Full copy-paste version: Prompt Library — Research Landscape Mapper — QUICK RUN / DEEP RUN
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-微型示例：远程办公与新员工融入
+Mini example: remote work and newcomer integration
 
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
 
-下面只演示结构，不代表已经完成真实文献检索。
+The following demonstrates structure only; it does not mean a real literature search has been completed.
 
-主要问题家族
+Main problem families
 
-问题家族 关注点 需要区分的边界
+Problem family | Focus | Boundaries to distinguish
 
-关系形成 新员工如何建立弱关系、求助渠道和非正式联系 全远程、混合与办公室；入职阶段与稳定任职阶段
+Relationship formation | How newcomers build weak ties, help-seeking channels, and informal contacts | Fully remote, hybrid, and in-office; onboarding stage versus stable-tenure stage
 
-组织归属 员工是否认同组织并感到被接纳 归属感、工作满意度和留职意愿不能混用
+Organizational belonging | Whether employees identify with the organization and feel accepted | Sense of belonging, job satisfaction, and intention to stay must not be conflated
 
-工作自主性 地点灵活性是否增加控制感并改变互动方式 自愿选择与被迫远程；职业和照护条件
+Work autonomy | Whether location flexibility increases a sense of control and changes how people interact | Voluntary choice versus forced remote work; occupation and caregiving conditions
 
-理论与竞争机制
+Theories and competing mechanisms
 
-- 接触机会减少，可能使新关系形成更困难。
-- 自主性增加，可能降低压力并改善有目的的互动。
-- 团队规则和经理实践可能同时影响远程安排与归属感，造成共同原因。
+- Fewer opportunities for contact may make it harder for new relationships to form.
+- Greater autonomy may reduce stress and improve purposeful interaction.
+- Team rules and managers' practices may affect both remote arrangements and the sense of belonging, creating a common cause.
 
-需要主动寻找的证据
+Evidence to actively look for
 
-- 没有发现远程安排与归属差异的研究；
-- 混合办公优于或劣于两端形式的条件性结果；
-- 原有归属感或职位资源影响员工是否获得远程选择的反向关系；
-- 访谈中关于非正式学习、可见性或自主性的过程证据。
+- studies that found no difference in belonging by remote arrangement;
+- conditional results in which hybrid work is better or worse than the two end forms;
+- reverse relationships in which prior belonging or positional resources affect whether employees get a choice of remote work;
+- process evidence from interviews about informal learning, visibility, or autonomy.
 
-Gate：REVISE
+Gate: REVISE
 
-研究空间仍把"新员工融入"作为一个整体。进入第三步前，应先区分关系形成、求助资源和主观归属，并核实相关文献的证据层级。
+The search space still treats "newcomer integration" as a single whole. Before moving to Step 3, first distinguish relationship formation, help-seeking resources, and subjective belonging, and verify the evidence levels of the relevant literature.
 
-空白可复用结构
+Blank reusable template
 
-研究版图摘要：
+Research landscape summary:
 
-1. 主要问题家族
-
-- 
-
-2. 理论与机制
-
-- 理论/框架：
-
-  解释：
-
-  可观察机制：
-
-  边界：
-
-3. 核心争论
-
-- 判断 A：
-
-- 判断 B：
-
-- 分歧可能来自：
-
-4. 常见证据与方法
+1. Main problem families
 
 - 
 
-5. 相对稳固的发现
+2. Theories and mechanisms
 
-- 发现：
+- Theory/framework:
 
-  证据层级：
+  Explanation:
 
-  边界：
+  Observable mechanism:
 
-6. 矛盾、零结果和反向关系
+  Boundaries:
 
-- 
+3. Core debates
 
-7. 重要边界
+- Judgement A:
 
-- 人群：
+- Judgement B:
 
-- 情境：
+- The disagreement may come from:
 
-- 时间：
-
-- 尺度：
-
-8. 关键来源
-
-- 来源：
-
-  DOI/链接：
-
-  用途：
-
-  证据层级：
-
-  限制：
-
-9. 搜索范围和遗漏
+4. Common evidence and methods
 
 - 
 
-10. 初始想法需要改变的地方
+5. Relatively robust findings
+
+- Finding:
+
+  Evidence level:
+
+  Boundaries:
+
+6. Contradictions, null results, and reverse relationships
 
 - 
 
-Gate：PASS / REVISE / STOP
+7. Important boundaries
 
-理由：
+- Population:
+
+- Context:
+
+- Time:
+
+- Scale:
+
+8. Key sources
+
+- Source:
+
+  DOI/link:
+
+  Use:
+
+  Evidence level:
+
+  Limitations:
+
+9. Search scope and omissions
+
+- 
+
+10. Where the initial idea needs to change
+
+- 
+
+Gate: PASS / REVISE / STOP
+
+Rationale:
 
 The idea changed here
 
-冻结的住房案例没有只搜索"住房不稳定导致社会联系下降"。它同时找到负向、零结果、补偿性变化和反向关系。有的移动改变地方联系，却不减少可获得支持；社会关系本身也可能影响人是否搬家。研究版图因此从单向影响转向条件性和双向过程。这里的教训不是某一条住房结论，而是：反证会改变问题的结构。
+The frozen housing example did not search only for "housing instability leads to a decline in social ties". At the same time it found negative relationships, null results, compensatory changes, and reverse relationships. Some moves change local ties without reducing the support available; social relationships themselves may also affect whether people move. The research landscape therefore shifted from one-way influence to conditional and bidirectional processes. The lesson here is not any particular housing conclusion but this: counterevidence changes the structure of the problem.
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 地图是否按问题、理论、机制和争论组织，而不是按论文排列？
-- [ ] 是否使用了不止一组关键词，并覆盖相邻文献？
-- [ ] 是否至少认真寻找了矛盾、零结果和反向关系？
-- [ ] "相对稳固的发现"是否同时写明适用边界？
-- [ ] 关键证据是否有可核查来源和证据层级？
-- [ ] Codex 是否区分"没有找到"和"可以确认不存在"？
-- [ ] 地图是否指出初始概念或关系需要怎样改变？
-- [ ] 读完后，你能否说出这个领域的三场主要对话，而不只是背出作者名字？
+- [ ] Is the map organized by problems, theories, mechanisms, and debates, rather than arranged by paper?
+- [ ] Was more than one set of keywords used, and does the map cover adjacent literature?
+- [ ] Were contradictions, null results, and reverse relationships at least seriously searched for?
+- [ ] Do the "relatively robust findings" also state their boundaries of applicability?
+- [ ] Does the key evidence have verifiable sources and evidence levels?
+- [ ] Does Codex distinguish "not found" from "can be confirmed not to exist"?
+- [ ] Does the map point out how the initial concepts or relationships need to change?
+- [ ] After reading it, can you name the field's three main conversations, rather than merely reciting author names?
 
 Red flags
 
-- 一长串论文摘要，每段开头都是作者和年份。
-- 所有来源都支持你的初始判断。
-- 使用"研究一致表明"，却没有解释样本、概念和边界。
-- 把引用多或期刊有名当作证据强。
-- 用论文标题或搜索摘要推断具体方法和结果。
-- 找不到相反研究，就写"首次""无人研究"。
-- 把几个用词相似、实际构念不同的结果直接比较。
-- 只讨论问卷和回归，忽略该领域的重要访谈、田野、档案或文件传统。
-- 搜索覆盖无限扩大，最后变成一个小型系统综述，却没有更清楚的领域结构。
+- A long string of paper abstracts, each paragraph opening with an author and a year.
+- Every source supports your initial judgement.
+- Using "research consistently shows" without explaining the samples, concepts, and boundaries.
+- Treating many citations or a famous journal as strong evidence.
+- Inferring specific methods and results from paper titles or search-result snippets.
+- Writing "first" or "nobody has studied it" when no opposing study can be found.
+- Directly comparing results whose wording is similar but whose actual constructs differ.
+- Discussing only surveys and regressions while ignoring the field's important interview, fieldwork, archival, or documentary traditions.
+- Search coverage expanding without limit until it becomes a small systematic review, yet without a clearer field structure.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
-如果你只完成了 Quick Run，Gate 只决定是否值得投入 Deep Run：
+If you have completed only the Quick Run, the Gate only decides whether a Deep Run is worth the investment:
 
-- PASS：你已经看到多个问题家族、解释和至少一项反证，而且仍想继续。运行 Deep Run。
-- REVISE：术语太窄、来源过少或领域结构仍混乱。只修补一项关键缺口，再跑一次 Quick Run。
-- STOP：找不到可识别的学术对话，或这个领域与你的兴趣/约束明显不符。返回第一步。
+- PASS: You have seen multiple problem families, explanations, and at least one piece of counterevidence, and you still want to continue. Run the Deep Run.
+- REVISE: The terminology is too narrow, there are too few sources, or the field structure is still confused. Patch only one key gap, then run the Quick Run again.
+- STOP: No recognizable scholarly conversation can be found, or the field clearly does not fit your interests/constraints. Return to Step 1.
 
-完成 Deep Run 后，再使用下面的 Gate 决定是否进入第三步。
+After completing the Deep Run, use the Gate below to decide whether to move to Step 3.
 
 PASS
 
-地图展示了多个问题和理论家族，保留反证，标明证据层级和边界，也能指出你的起点处在哪场争论中。
+The map shows multiple problem and theory families, preserves counterevidence, marks evidence levels and boundaries, and can also point out which debate your starting point sits in.
 
-下一步：进入第三步。从矛盾、竞争解释、机制和测量限制中提取 3 至 7 个未决研究问题。
+Next step: move to Step 3. Extract 3 to 7 unresolved research problems from the contradictions, competing explanations, mechanisms, and measurement limitations.
 
 REVISE
 
-地图过于支持初始想法、主要依赖摘要、概念彼此混乱，或检索范围过窄/过宽。
+The map supports the initial idea too much, relies mainly on abstracts, has concepts that are confused with one another, or has a search scope that is too narrow or too broad.
 
-下一步：只补最关键的缺口，例如反向关系、另一套术语、某个相邻理论或关键全文。修订地图，不要马上扩大成全面系统综述。
+Next step: fill only the most critical gap, such as reverse relationships, another set of terminology, an adjacent theory, or a key full text. Revise the map; do not immediately expand it into a comprehensive systematic review.
 
 STOP
 
-经过合理搜索，找不到可识别的学术对话；或者最接近的高质量研究已经充分回答你原来认为未决的问题，而没有新的解释困难。
+After a reasonable search, no recognizable scholarly conversation can be found; or the closest high-quality research has already fully answered the question you originally thought was unresolved, leaving no new explanatory difficulty.
 
-下一步：记录为什么停止。返回第一步，扩大到上位兴趣、改变概念边界，或选择另一场学术对话。
+Next step: record why you stopped. Return to Step 1 and broaden to a higher-level interest, change the concept boundaries, or choose a different scholarly conversation.
 
 Worksheet: Worksheet Appendix — Research Landscape Map
 
 After the Gate: update Current Research State, then use the Step 2 → Step 3 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：研究版图——问题家族、理论与机制、核心争论、常见证据与方法、相对稳固的发现及边界、矛盾/零结果/反向关系、重要边界、关键来源、搜索范围和遗漏、初始想法需要改变的地方。PASS 段要求"从矛盾、竞争解释、机制和测量限制中提取 3 至 7 个未决研究问题"。
-- **Leave behind（留在本步）**：论文列表/摘要堆砌（文献列表不应成为正文骨架）；"首次""无人研究"式断言；把引用多或期刊有名当作证据强。
-- **Human decision（必须人来定）**：哪一场学术对话真正吸引你；哪些理论差异是实质性的、哪些只是术语差异；你的学科会把什么视为重要贡献；哪些相邻文献必须纳入、哪些会让范围失控；证据不一致时是否愿修改原有立场；当前地图是否足以进入问题识别，还是仍需导师或馆员帮助。Codex 可指出文献群可能相关，但不能替你决定想加入哪个学术共同体。
-- **Blocking unknown（阻塞性未知）**：无法访问的关键来源；Quick Run 未覆盖的相邻领域；某些结论只到 METADATA ONLY / ABSTRACT LEVEL，尚未 FULL-TEXT 核对。
+- **Carry forward**: The research landscape — problem families, theories and mechanisms, core debates, common evidence and methods, relatively robust findings and their boundaries, contradictions/null results/reverse relationships, important boundaries, key sources, search scope and omissions, and where the initial idea needs to change. The PASS paragraph requires "extract 3 to 7 unresolved research problems from the contradictions, competing explanations, mechanisms, and measurement limitations".
+- **Leave behind**: Paper lists/piles of abstracts (a literature list should not become the skeleton of the body text); assertions of the "first" or "nobody has studied it" kind; treating many citations or a famous journal as strong evidence.
+- **Human decision**: Which scholarly conversation truly attracts you; which theoretical differences are substantive and which are only differences in terminology; what your discipline would regard as an important contribution; which adjacent literatures must be included and which would let the scope get out of control; whether you are willing to revise your original position when the evidence is inconsistent; whether the current map is sufficient to move on to problem identification, or still needs help from a supervisor or librarian. Codex can point out clusters of literature that may be relevant, but it cannot decide for you which scholarly community you want to join.
+- **Blocking unknown**: Key sources that cannot be accessed; adjacent fields that the Quick Run did not cover; some conclusions that reach only METADATA ONLY / ABSTRACT LEVEL and have not yet been checked at the FULL-TEXT level.
 
-## 步骤 3 — Find an Unresolved Research Problem ｜ 定位未决研究问题
+## Step 3 — Find an Unresolved Research Problem
 
-> 把版图中的冲突、竞争解释与测量限制，提炼成有科学不确定性的未决问题。
+> Distill the conflicts, competing explanations, and measurement limitations in the landscape into unresolved problems that carry scientific uncertainty.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-"这个主题很少有人研究"通常还不是博士研究问题。
+"Few people have studied this topic" is usually not yet a PhD research question.
 
-研究少只能说明覆盖不足。它没有告诉你：现有认识哪里出了困难，为什么这个困难值得解决，或者新研究能让我们理解得有什么不同。一个强的未决研究问题（unresolved research problem），需要把已知、冲突、后果和可辨别的证据接起来。
+That little research exists shows only that coverage is insufficient. It does not tell you where existing understanding runs into difficulty, why that difficulty is worth solving, or what difference new research would make to our understanding. A strong unresolved research problem needs to connect what is known, the conflict, the consequences, and distinguishing evidence.
 
-这一章是前四步的中心。前两步帮你划出领域、看清版图；这一章决定其中是否真的存在值得博士工作承担的知识困难。
+This chapter is the center of the first four steps. The first two steps help you mark out the field and see the landscape; this chapter decides whether there is really a knowledge difficulty in it that is worth taking on as doctoral work.
 
 Figure 5. Weak Gap vs Strong Research Problem
 
@@ -548,335 +548,335 @@ Visual 4 plain-text equivalent
 
 Weak gap Stronger research problem
 
-Few studies examine population Z 指定 Z 中哪项制度或条件会改变机制与理论预期，并说明什么证据可区分。
+Few studies examine population Z | Specify which institution or condition in Z would change the mechanism and the theoretical expectations, and state what evidence could distinguish them.
 
-No one combines X and Y in country C 指出现有发现因混合不同过程而冲突，拆开后会改变什么解释。
+No one combines X and Y in country C | Point out that existing findings conflict because they mix different processes, and which explanation would change once they are separated.
 
-Method M has not been used 指出现有证据看不见什么重要过程；M 只因让该过程可观察而有用。
+Method M has not been used | Point out which important process the existing evidence cannot see; M is useful only because it makes that process observable.
 
-四问：我们已经知道什么？究竟什么仍未解释或有争议？解决后为什么会改变理解？什么证据可以区分不同可能？
+The four questions: What do we already know? What exactly remains unexplained or contested? Why would resolving it change understanding? What evidence could distinguish the possibilities?
 
 REFERENCE BOX — RESEARCH PROBLEM
 
-研究难题不是"某主题研究得少"。它是现有知识中的具体困难，例如结果互相冲突、解释无法区分、过程看不见或测量错位。一个研究难题还要说明：解决它以后，我们会理解得有什么不同。
+A research problem is not "this topic has been little studied". It is a specific difficulty in existing knowledge, for example results that conflict with each other, explanations that cannot be told apart, processes that cannot be seen, or measurement mismatch. A research problem must also state what we would understand differently once it is solved.
 
-从研究版图中提取 3 至 7 个未决问题。每个问题都要说明：
+Extract 3 to 7 unresolved problems from the research landscape. Each problem must state:
 
-- 已有研究大致知道什么；
-- 哪个解释、机制、测量、时间过程或边界仍然不清；
-- 这个不确定性为什么会影响我们对现象的理解；
-- 什么证据有可能区分不同解释；
-- 它是科学问题，还是仅仅研究覆盖较少。
+- what existing research roughly knows;
+- which explanation, mechanism, measurement, temporal process, or boundary is still unclear;
+- why this uncertainty affects our understanding of the phenomenon;
+- what evidence could possibly distinguish between the different explanations;
+- whether it is a scientific problem or merely one with little research coverage.
 
-此时仍不需要写最终研究问题句。一个研究问题可以支持多种问法和设计。先把"为什么值得问"说清楚，再进入第五步生成候选问题。
+At this point you still do not need to write the final research-question wording. A single research problem can support many ways of asking it and many designs. First make clear "why it is worth asking", and then move to Step 5 to generate candidate questions.
 
-先对任何候选做下面四问。四问中只要有一问只能回答"因为以前没人做"，就先不要放行。
+First put any candidate through the four questions below. If any one of the four can only be answered with "because nobody has done it before", do not let it through yet.
 
-1. 我们已经知道什么？
-2. 究竟什么仍然无法解释、存在争议或没有被妥善观察？
-3. 为什么解决它会改变现有理解？
-4. 什么证据能够区分这些可能性？
+1. What do we already know?
+2. What exactly still cannot be explained, is contested, or has not been properly observed?
+3. Why would resolving it change current understanding?
+4. What evidence could distinguish these possibilities?
 
-后文会展开这四问。现在先把它们当作贯穿整章的判断工具。
+These four questions are developed later. For now, treat them as a judgement tool that runs through the whole chapter.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-博士申请中最常见的薄弱论证，是把四句话连在一起：
+The most common weak argument in PhD applications chains four sentences together:
 
-这个现象很重要。已有很多研究。很少有研究关注某个群体或国家。因此，本研究将填补空白。
+This phenomenon is important. Much research already exists. Few studies focus on a certain group or country. Therefore, this study will fill the gap.
 
-问题在于，最后一句没有从前面的知识中推导出来。即使某个群体没有被单独研究，也可能没有理由预期现有解释会改变；即使某国研究很少，也不代表换地点能产生理论贡献。
+The problem is that the last sentence does not follow from the knowledge before it. Even if a group has not been studied on its own, there may be no reason to expect existing explanations to change; even if a country has little research, that does not mean that changing the location can produce a theoretical contribution.
 
-另一个常见问题是先决定"我要研究影响"，再把所有复杂性压进一个箭头。真实的领域可能存在反向关系、共同原因、过程差异和测量冲突。把它们忽略掉，问题会显得简洁，却无法产生可信解释。
+Another common problem is first deciding "I want to study the impact" and then squeezing all of the complexity into a single arrow. A real field may contain reverse relationships, common causes, process differences, and measurement conflicts. If you ignore them, the problem will look neat but cannot produce a credible explanation.
 
-第三步迫使你回答：究竟是什么还没有被理解，而不仅是什么还没有被做过。
+Step 3 forces you to answer: what exactly has not yet been understood, and not merely what has not yet been done.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-提供第二步的研究版图，以及你认为可能未解决的地方。可以写"不确定"。
+Provide the research landscape from Step 2, along with the places you think may be unresolved. You may write "unsure".
 
-研究问题空间：
+Research search space:
 
-研究版图摘要：
+Research landscape summary:
 
-相对稳固的发现：
+Relatively robust findings:
 
-主要争论或竞争解释：
+Main debates or competing explanations:
 
-矛盾、零结果和反向关系：
+Contradictions, null results, and reverse relationships:
 
-测量和方法限制：
+Measurement and method limitations:
 
-重要的人群、情境、时间和尺度边界：
+Important boundaries of population, context, time, and scale:
 
-近期出现的新证据或材料：
+New evidence or materials that have appeared recently:
 
-我个人最想弄明白的 1–3 件事：
+The 1–3 things I personally most want to understand:
 
-证据层级和搜索限制：
+Evidence levels and search limitations:
 
-仍然不确定：
+Still unsure:
 
-这里的"我最想弄明白"非常重要。Codex 可以评估一个问题是否有根据，却不知道哪一种困惑会让你愿意反复阅读、修改和解释。
+The "what I most want to understand" item here is very important. Codex can assess whether a question is well grounded, but it does not know which kind of puzzlement would make you willing to read, revise, and explain again and again.
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-Codex 应从版图中寻找不同类型的知识困难，并对每个候选问题做强度检查。
+Codex should look in the landscape for different types of knowledge difficulty, and run a strength check on each candidate problem.
 
-1. 区分科学问题与覆盖不足
+1. Distinguish a scientific problem from insufficient coverage
 
-Codex 必须问：缺少这项研究，让我们无法判断什么？如果答案只是"不知道这个关系是否也出现在群体 Z"，它需要继续追问：为什么 Z 会改变机制、测量、边界或理论预期？
+Codex must ask: without this study, what are we unable to judge? If the answer is only "we do not know whether this relationship also appears in group Z", it needs to keep asking: why would Z change the mechanism, measurement, boundaries, or theoretical expectations?
 
-2. 把争论写成可区分的解释
+2. Write the debate as distinguishable explanations
 
-"文献结论不一致"仍然太宽。Codex 应尝试说明：研究可能因为概念不同、对象不同、时间窗口不同、尺度不同、方法偏差，还是因为确实存在竞争机制而得出不同结论。
+"The conclusions in the literature are inconsistent" is still too broad. Codex should try to explain whether studies may have reached different conclusions because of different concepts, different objects, different time windows, different scales, or method bias, or because competing mechanisms really do exist.
 
 REFERENCE BOX — MECHANISM
 
-机制是一个现象如何被产生、维持或改变的过程。它不等于中介变量、访谈主题或一串可能原因。你应该能说出相关行动者或条件、过程顺序，以及不同机制会在数据、叙述、行为、文件或历史记录中留下什么不同痕迹。
+A mechanism is the process by which a phenomenon is produced, maintained, or changed. It is not the same as a mediating variable, an interview theme, or a list of possible causes. You should be able to name the relevant actors or conditions, the order of the process, and the different traces that different mechanisms would leave in data, accounts, behavior, documents, or historical records.
 
-3. 不把方法缺口当贡献
+3. Do not treat a method gap as a contribution
 
-"尚未使用机器学习""缺少纵向研究""没有访谈"都只是设计描述。Codex 要说明，现有证据因为缺少哪种观察而无法解决什么问题。方法只有在改变可观察内容或判断能力时才重要。
+"Machine learning has not been used", "longitudinal research is lacking", and "there are no interviews" are all merely descriptions of design. Codex must explain which problem the existing evidence cannot resolve for lack of which kind of observation. A method matters only when it changes what can be observed or what can be judged.
 
-4. 给问题标注类型
+4. Label each problem with a type
 
-每个候选至少归入一个主要类型：矛盾发现、竞争解释、机制不清、测量失败、时间过程、异质性、尺度错位、新证据使旧问题可回答，或有科学理由的文献整合。
+Each candidate should be assigned at least one main type: contradictory findings, competing explanations, unclear mechanism, measurement failure, temporal process, heterogeneity, scale mismatch, new evidence that makes an old problem answerable, or literature integration with a scientific rationale.
 
-5. 寻找会终止问题的证据
+5. Look for evidence that would end the problem
 
-如果最接近的研究已经直接解决了同一知识困难，Codex 应把问题标为可能已解决，而不是换一个国家继续包装。必要时做一轮有边界的补充检索，并标明证据层级。
+If the closest prior study has already directly resolved the same knowledge difficulty, Codex should mark the problem as possibly already resolved, rather than keep packaging it by switching to another country. When necessary, run one bounded supplementary search and mark the evidence level.
 
 Copy-paste prompt
 
-短预览：把研究版图中的稳固发现、冲突、测量和时间限制交给 Codex；要求它提出 3–7 个未决问题，逐一完成四问检验，并淘汰只剩"研究较少"的弱空白。
+Short preview: Give Codex the robust findings, conflicts, and measurement and time limitations from the research landscape; instruct it to propose 3–7 unresolved problems, complete the four-question test on each, and eliminate weak gaps that come down to nothing more than "few studies".
 
 Full copy-paste version: Prompt Library — Unresolved Problem Finder
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-微型示例：质性社会科学项目
+Mini example: a qualitative social-science project
 
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
 
-下面是假设性的结构示范，不代表已经完成该领域的真实文献审查。
+The following is a hypothetical structural demonstration; it does not mean that a real literature review of this field has been completed.
 
-起点
+Starting point
 
-学生关心第一代大学生在遇到经济困难时，为什么有些人不愿向学校求助。
+The student is concerned with why some first-generation university students are unwilling to seek help from the university when they face financial difficulty.
 
-弱表述
+Weak formulation
 
-很少有研究访谈第一代大学生如何申请经济支持。
+Few studies interview first-generation university students about how they apply for financial support.
 
-为什么弱
+Why it is weak
 
-它只说明某类研究可能较少，没有说明现有解释哪里不足。访谈也只是证据形式，不是贡献。
+It only says that a certain kind of research may be scarce, and does not say where existing explanations fall short. Interviews are also just a form of evidence, not a contribution.
 
-更强的问题结构
+A stronger problem structure
 
-学校可能已经提供正式支持，但"资源存在"不能解释学生何时会把困难说出来。现有解释若分别强调信息不足、污名、对机构的不信任或与工作人员互动中的身份风险，就会对学生在哪个环节退出求助过程作出不同判断。弄清这种退出发生在知道资源之前、决定披露时，还是实际接触机构之后，会改变我们对"可获得支持"的理解。
+The university may already provide formal support, but "resources exist" cannot explain when students disclose their difficulties. If existing explanations emphasize, respectively, insufficient information, stigma, distrust of institutions, or identity risk in interactions with staff, they will make different judgements about the point in the help-seeking process at which students drop out. Clarifying whether this dropout occurs before students know about the resources, at the moment they decide to disclose, or after they actually make contact with the institution would change our understanding of "available support".
 
-四问检验
+Four-question test
 
-1. 已知什么？正式资源与实际求助不是同一件事；求助过程可能涉及信息、关系和身份判断。
-2. 什么未决？不同解释把退出放在不同阶段，但当前材料未必能看到决定过程。
-3. 为什么重要？如果障碍发生在披露和互动，而非信息传播，单纯增加资源宣传不会解决同一个问题。
-4. 什么证据可区分？围绕具体求助事件的访谈、未求助经历、机构文件和不同接触结果；需要避免只招募成功获得支持的人。
+1. What is known? Formal resources and actual help-seeking are not the same thing; the help-seeking process may involve information, relationships, and judgements about identity.
+2. What is unresolved? Different explanations place the dropout at different stages, but current materials may not be able to reveal the decision process.
+3. Why does it matter? If the barrier lies in disclosure and interaction rather than in the spread of information, simply increasing publicity for the resources will not solve the same problem.
+4. What evidence can distinguish them? Interviews centered on specific help-seeking events, experiences of not seeking help, institutional documents, and different contact outcomes; recruiting only people who successfully obtained support must be avoided.
 
-科学问题还是研究较少？
+Scientific problem or merely few studies?
 
-暂定为科学问题，因为不同解释对应可区分的过程和不同理解；仍需真实文献确认近似研究是否已经解决。
+Provisionally a scientific problem, because the different explanations correspond to distinguishable processes and to different understandings; real literature is still needed to confirm whether similar studies have already resolved it.
 
-Gate：PASS（进入证据地图）
+Gate: PASS (move to the evidence map)
 
-问题已经比"缺少访谈"更清楚，但第四步必须检查招募、伦理、事件回忆和机构访问是否现实。
+The problem is already clearer than "interviews are lacking", but Step 4 must check whether recruitment, ethics, event recall, and institutional access are realistic.
 
-空白可复用结构
+Blank reusable template
 
-未决问题暂定名称：
+Provisional name of the unresolved problem:
 
-主要类型：
+Main type:
 
-矛盾发现 / 竞争解释 / 机制不清 / 测量失败 / 时间过程 / 异质性 / 尺度错位 / 新证据 / 有科学理由的整合
+contradictory findings / competing explanations / unclear mechanism / measurement failure / temporal process / heterogeneity / scale mismatch / new evidence / integration with a scientific rationale
 
-已知：
+Known:
 
-未解释或争议之处：
+What is unexplained or contested:
 
-为什么解决后会改变理解：
+Why resolving it would change understanding:
 
-可能解释 A：
+Possible explanation A:
 
-它预期看到什么：
+What it expects to see:
 
-可能解释 B：
+Possible explanation B:
 
-它预期看到什么：
+What it expects to see:
 
-能够区分的证据：
+Evidence that could distinguish them:
 
-最近似研究及证据层级：
+Closest prior studies and their evidence levels:
 
-科学不确定性 / 仅仅研究较少 / 尚不能判断：
+Scientific uncertainty / merely few studies / cannot yet be judged:
 
-最强反对意见：
+Strongest objection:
 
-终止或降级条件：
+Termination or downgrade conditions:
 
-Gate：PASS / REVISE / STOP
+Gate: PASS / REVISE / STOP
 
-九种较强的问题结构（以下示例都只展示写法。真实使用时必须由文献和证据支持。）
+Nine stronger problem structures (The examples below only demonstrate how to write them. In real use they must be supported by literature and evidence.)
 
-1. 矛盾发现
+1. Contradictory findings
 
-弱：有些研究认为远程办公提高归属感，另一些认为会降低，因此需要更多研究。
+Weak: Some studies argue that remote work raises the sense of belonging while others argue that it lowers it, so more research is needed.
 
-为什么弱："更多研究"没有解释分歧来自哪里，也没有说明怎样的观察能推进判断。
+Why it is weak: "More research" does not explain where the disagreement comes from, nor what kind of observation could advance the judgement.
 
-更强：现有结果可能把自愿选择的远程安排与组织强制安排混在一起。若控制感带来好处，而互动机会减少带来损失，两种机制可能同时存在，并在不同安排下占主导。需要能区分选择权、互动结构和归属变化的证据。
+Stronger: Existing results may mix remote arrangements that people choose voluntarily with arrangements imposed by the organization. If a sense of control brings benefits while fewer opportunities for interaction bring losses, both mechanisms may exist at once and each may dominate under different arrangements. Evidence is needed that can distinguish the power to choose, the interaction structure, and changes in belonging.
 
-2. 竞争解释
+2. Competing explanations
 
-弱：需要研究志愿者为什么停止参与。
+Weak: We need to study why volunteers stop participating.
 
-为什么弱：它只描述结果，没有说明哪些解释在竞争。
+Why it is weak: It only describes the outcome and does not say which explanations are competing.
 
-更强：退出可能来自时间资源枯竭，也可能来自组织内缺乏承认。两种解释对"退出前工作负担变化"和"互动中被认可的经验"有不同预期，区分它们会改变组织留任问题的解释。
+Stronger: Withdrawal may come from exhausted time resources, or from a lack of recognition within the organization. The two explanations carry different expectations for "changes in workload before withdrawal" and "experiences of being recognized in interactions", and distinguishing them would change how the problem of retention in organizations is explained.
 
-3. 机制不清
+3. Unclear mechanism
 
-弱：学校纪律政策可能影响学生出勤，需要研究其中机制。
+Weak: School disciplinary policies may affect student attendance, and the mechanisms involved need to be studied.
 
-为什么弱："机制"只是一个占位词。
+Why it is weak: "Mechanism" is just a placeholder word.
 
-更强：政策可能通过实际停学减少上课时间，也可能通过预期惩罚、与教师关系恶化或家庭应对改变出勤。不同路径需要不同时间顺序和过程材料；只比较有无政策不能说明哪条路径成立。
+Stronger: A policy may reduce time in class through actual suspensions, or it may change attendance through anticipated punishment, a worsening relationship with teachers, or family coping. Different pathways require different temporal orders and process materials; merely comparing the presence and absence of the policy cannot show which pathway holds.
 
-4. 测量失败
+4. Measurement failure
 
-弱：现有研究对新闻使用的测量不够好。
+Weak: Existing research does not measure news use well enough.
 
-为什么弱：没有指出测量错误会改变什么结论。
+Why it is weak: It does not point out what conclusion a measurement error would change.
 
-更强：点击、停留和自报"看过"分别捕捉接触、注意和记忆。若研究用点击代表理解，就可能把短暂曝光解释成信息获得。区分这些构念会重新界定平台使用与政治学习之间的关系。
+Stronger: Clicks, dwell time, and self-reported "have seen it" capture exposure, attention, and memory respectively. If a study uses clicks to represent understanding, it may interpret brief exposure as information gain. Distinguishing these constructs would redefine the relationship between platform use and political learning.
 
-5. 时间过程未被捕捉
+5. Temporal process not captured
 
-弱：照护责任与职业认同之间缺少纵向研究。
+Weak: There is a lack of longitudinal research on the relationship between care responsibilities and occupational identity.
 
-为什么弱："纵向"只是方法标签。
+Why it is weak: "Longitudinal" is just a method label.
 
-更强：一次性比较无法区分照护开始前的职业差异、照护初期的短暂冲击和长期适应。若身份变化发生在预期、进入或持续照护的不同阶段，理论解释和干预时点都会不同。
+Stronger: A one-off comparison cannot distinguish occupational differences that exist before care begins, the short-term shock of early care, and long-term adaptation. If identity change occurs at different stages of anticipating, entering, or continuing care, both the theoretical explanation and the timing of interventions will differ.
 
-6. 异质性未解释
+6. Heterogeneity not explained
 
-弱：自动化公共服务对不同群体的影响不同。
+Weak: Automated public services affect different groups differently.
 
-为什么弱：列出群体差异不等于解释差异。
+Why it is weak: Listing group differences does not amount to explaining them.
 
-更强：人们对自动化决定的信任可能取决于以往行政接触、申诉能力和错误成本。群体差异若由这些制度经验产生，就不应被写成固定的人口属性。
+Stronger: People's trust in automated decisions may depend on prior administrative contact, the ability to appeal, and the cost of errors. If group differences arise from these institutional experiences, they should not be written up as fixed demographic attributes.
 
-7. 尺度错位
+7. Scale mismatch
 
-弱：社区绿化可能提升居民归属感，但结果不一致。
+Weak: Community greening may raise residents' sense of belonging, but the results are inconsistent.
 
-为什么弱：绿化和归属可能在不同空间尺度被测量。
+Why it is weak: Greening and belonging may be measured at different spatial scales.
 
-更强：行政区绿化覆盖、居民实际活动空间和其认同的"社区"边界并不相同。若证据尺度不一致，零结果无法判断绿化无关，还是测量没有覆盖居民使用的地点。
+Stronger: Green coverage of administrative districts, the space residents actually move through, and the boundaries of the "community" they identify with are not the same. If the scales of the evidence are inconsistent, a null result cannot tell whether greening is irrelevant or whether the measurement did not cover the places residents use.
 
-8. 新证据使旧问题变得可回答
+8. New evidence makes an old problem answerable
 
-弱：新数字化的劳动仲裁档案此前无人用过。
+Weak: No one has previously used the newly digitized labor arbitration archives.
 
-为什么弱：新材料本身不是贡献。
+Why it is weak: New material is not in itself a contribution.
 
-更强：若旧研究只能看到最终裁决，新开放的立案、调解和裁决序列可能让研究者观察案件如何被重新分类。它的价值在于检验制度筛选过程，而不是档案刚刚数字化。
+Stronger: If earlier research could see only the final rulings, the newly opened sequence of case filing, mediation, and adjudication may let researchers observe how cases are reclassified. Its value lies in testing the institutional filtering process, not in the archive having just been digitized.
 
-9. 有科学理由的文献整合
+9. Literature integration with a scientific rationale
 
-弱：把迁移研究和家庭研究结合起来，形成跨学科创新。
+Weak: Combine migration research and family research to create an interdisciplinary innovation.
 
-为什么弱：两个文献放在一起，不会自动产生问题。
+Why it is weak: Putting two literatures together does not automatically produce a problem.
 
-更强：迁移研究若把搬迁视为个人选择，家庭研究却显示照护义务由多名成员协商，两套解释对"谁的偏好决定迁移"给出不同答案。整合的意义在于解决决策单位和机制冲突。
+Stronger: If migration research treats relocation as an individual choice while family research shows that care obligations are negotiated among several members, the two sets of explanations give different answers to "whose preferences determine migration". The point of integration is to resolve the conflict over the decision unit and the mechanism.
 
-四问检验：每次都重新回答
+Four-question test: answer it anew every time
 
-对任何"空白"使用这四问：
+Apply these four questions to any "gap":
 
-1. 我们已经知道什么？
+1. What do we already know?
 
-写出有边界的知识，不写"存在大量文献"。说明针对什么对象、情境和证据，哪些判断相对稳定。
+Write bounded knowledge, not "a large body of literature exists". State which judgements are relatively stable, and for which objects, contexts, and evidence.
 
-2. 究竟什么仍然无法解释或存在争议？
+2. What exactly still cannot be explained or remains contested?
 
-指出冲突发生在哪里。是方向、机制、概念、时间、尺度、群体边界，还是资料无法观察关键过程？
+Point out where the conflict lies. Is it direction, mechanism, concept, time, scale, group boundaries, or the fact that the sources cannot observe the key process?
 
-3. 为什么解决它会改变理解？
+3. Why would resolving it change understanding?
 
-说明答案可能修正哪套理论、重新解释哪项发现、改变哪种测量，或使何种判断成立/失效。如果答案只是"增加一项案例"，问题通常仍然偏弱。
+State which theory the answer might revise, which finding it might reinterpret, which measurement it might change, or which judgement it would establish or invalidate. If the answer is only "adding one more case", the problem is usually still weak.
 
-4. 什么证据能区分不同可能？
+4. What evidence could distinguish the possibilities?
 
-不要只写"需要更多数据"。说明需要观察哪些事件、叙述、文本变化、比较、时间顺序或反例。第四问也是通往下一章的桥。
+Do not just write "more data is needed". State which events, accounts, textual changes, comparisons, temporal orders, or counterexamples need to be observed. The fourth question is also the bridge to the next chapter.
 
-如果四问中任何一问只能回答"因为以前没人做"，请继续修订。
+If any one of the four questions can only be answered with "because nobody has done it before", keep revising.
 
 The idea changed here
 
-冻结的住房案例没有把"早期成年人研究较少"当成最终问题。更强的未决之处来自：普通移动和受迫不稳定被混用；地方关系损失不一定等于支持减少；关系可能反过来影响居住选择；短期中断、替代和恢复难以区分。这些问题会改变对已有结果的解释，因此比增加一个国家或年龄组更有科学分量。
+The frozen housing example did not treat "few studies of early adults" as the final problem. The stronger unresolved points came from: ordinary mobility and forced instability being conflated; loss of local ties not necessarily meaning reduced support; relationships possibly influencing housing choices in turn; and short-term disruption, substitution, and recovery being hard to tell apart. These problems change how existing results are interpreted, and therefore carry more scientific weight than adding another country or age group.
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 每个问题能否完整回答四问检验？
-- [ ] "未决"是否指向解释、机制、测量、时间、尺度或边界，而非只指研究数量？
-- [ ] 是否至少存在两种可区分的可能解释或判断？
-- [ ] 解决问题后，现有理解会发生什么具体变化？
-- [ ] 所需证据是否说到可观察的事件、材料或比较，而非"更多数据"？
-- [ ] 是否检查了最接近的研究可能已经回答这个问题？
-- [ ] 是否保留了会让问题降级或终止的证据？
-- [ ] 这些问题是否与你的真实兴趣有关，而不是 Codex 挑出的抽象难题？
+- [ ] Can each problem fully answer the four-question test?
+- [ ] Does "unresolved" point to explanation, mechanism, measurement, time, scale, or boundaries, rather than only to the amount of research?
+- [ ] Do at least two possible explanations or judgements exist that can be distinguished?
+- [ ] Once the problem is resolved, what concrete change would occur in current understanding?
+- [ ] Does the required evidence name observable events, materials, or comparisons, rather than "more data"?
+- [ ] Was it checked whether the closest prior study may already have answered this question?
+- [ ] Was evidence that would downgrade or terminate the problem preserved?
+- [ ] Are these problems related to your real interests, rather than abstract difficulties picked out by Codex?
 
 Red flags
 
-- 每个问题都以"很少有研究"开头。
-- 唯一的新意是国家、人群、时间或平台不同。
-- "跨学科"只意味着把两个关键词拼在一起。
-- "机制"之后只是列出中介变量，没有过程解释。
-- "纵向研究不足"却说不出要观察哪段变化。
-- 把群体差异当作天然属性，不解释制度或资源如何产生差异。
-- 只提出一种解释，没有反例或替代解释。
-- 所需证据写成某个著名数据集，而不是需要观察的内容。
-- 最近似研究只看了标题或摘要，却断言问题仍未解决。
-- Codex 生成的问题数量很多，但没有淘汰任何弱空白。
+- Every problem begins with "few studies".
+- The only novelty is a different country, population, time, or platform.
+- "Interdisciplinary" only means putting two keywords together.
+- After "mechanism", only mediating variables are listed, with no process explanation.
+- "Insufficient longitudinal research" is claimed, yet it cannot be said which stretch of change needs to be observed.
+- Treating group differences as natural attributes, without explaining how institutions or resources produce the differences.
+- Offering only one explanation, with no counterexample or alternative explanation.
+- Writing the required evidence as some famous dataset rather than as what needs to be observed.
+- Having looked only at titles or abstracts of the closest prior studies, yet asserting that the problem is still unresolved.
+- Codex generates many problems but eliminates no weak gap.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
 PASS
 
-至少有一个问题通过四问检验，有真实的科学不确定性，能指出可区分的解释和所需证据，并且最接近的研究尚未明显将它解决。
+At least one problem passes the four-question test, has real scientific uncertainty, and can point to distinguishable explanations and the evidence required; and the closest prior study has not clearly resolved it.
 
-下一步：进入第四步，不急着写最终研究问题。先检查现实中什么证据能够观察这个知识困难。
+Next step: move to Step 4, without rushing to write the final research question. First check what evidence could realistically be used to observe this knowledge difficulty.
 
 REVISE
 
-问题有潜力，但仍依赖"很少研究"、机制模糊、贡献不清，或最近似文献核查不足。
+The problem has potential, but still relies on "few studies", has a vague mechanism, an unclear contribution, or insufficient checking of the closest prior literature.
 
-下一步：只选择最有吸引力的 1–3 个候选，补充最近似研究、反证或机制区分。重新做四问检验。
+Next step: choose only the 1–3 most attractive candidates and add the closest prior studies, counterevidence, or a mechanism distinction. Redo the four-question test.
 
 STOP
 
-近似研究已经解决同一不确定性；所有候选都只是覆盖不足；或者没有现实证据可能区分解释。
+Similar studies have already resolved the same uncertainty; all candidates merely reflect insufficient coverage; or there is no realistic evidence that could distinguish the explanations.
 
-下一步：记录终止原因。返回第二步选择另一场争论，或返回第一步改变研究问题空间。不要通过换国家、换样本或换方法来假装问题重生。
+Next step: record the reason for stopping. Return to Step 2 to choose another debate, or return to Step 1 to change the research search space. Do not pretend the problem has been reborn by switching countries, samples, or methods.
 
 Worksheet: Worksheet Appendix — Unresolved Problem Checklist
 
 After the Gate: update Current Research State, then use the Step 3 → Step 4 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：3–7 个未决研究问题——四问检验通过、标注主要类型、列出最近似研究及证据层级、最强反对意见与终止/降级条件。PASS 段要求"进入第四步，先检查现实中什么证据能够观察这个知识困难"。
-- **Leave behind（留在本步）**：只剩"研究较少"的弱空白；只提出一种解释无反例或替代解释的候选；通过换国家、换样本或换方法假装重生的"新问题"。
-- **Human decision（必须人来定）**：哪个知识困难真正让你不满足于现有解释；它是否进入你希望归属的学科对话；解决它的意义是否足以支撑博士工作；是否愿接受答案可能推翻自己的预期；哪种问题类型符合你的研究气质和训练目标；哪些伦理、政治或个人位置需在问题形成时就面对；哪个未决问题值得带给潜在导师讨论。Codex 可说问题"结构更强"，但不能决定它是不是你愿意拥有的博士问题。
-- **Blocking unknown（阻塞性未知）**：最近似研究是否已明显解决同一不确定性（需有边界的补充检索确认）；某些候选所需证据在现实中是否可观察（第四步检查招募、伦理、事件回忆、机构访问是否现实）。
+- **Carry forward**: 3–7 unresolved research problems — those that passed the four-question test, with main types labeled, closest prior studies and evidence levels listed, and the strongest objections and termination/downgrade conditions. The PASS paragraph requires "move to Step 4 and first check what evidence could realistically be used to observe this knowledge difficulty".
+- **Leave behind**: Weak gaps that come down to only "few studies"; candidates that offer only one explanation with no counterexample or alternative explanation; "new problems" that pretend to be reborn by switching countries, samples, or methods.
+- **Human decision**: Which knowledge difficulty truly leaves you unsatisfied with existing explanations; whether it enters the scholarly conversation you hope to belong to; whether the significance of solving it is enough to sustain doctoral work; whether you are willing to accept that the answer may overturn your own expectations; which type of problem fits your research temperament and training goals; which ethical, political, or personal positions need to be faced as soon as the problem takes shape; which unresolved problem is worth bringing to a potential supervisor for discussion. Codex can say that a problem has a "stronger structure", but it cannot decide whether it is a PhD problem you are willing to own.
+- **Blocking unknown**: Whether the closest prior study has already clearly resolved the same uncertainty (to be confirmed by a bounded supplementary search); whether the evidence required by some candidates is actually observable in reality (Step 4 checks whether recruitment, ethics, event recall, and institutional access are realistic).

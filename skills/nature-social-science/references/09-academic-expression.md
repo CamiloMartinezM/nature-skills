@@ -1,231 +1,231 @@
-# 学术表达纪律 — 让每一个句子与证据相称
+# Academic Expression Discipline — Make Every Sentence Match the Evidence
 
-## 目录
+## Contents
 
-- 一、总原则：先定主张上限，再写句子
-- 二、十二个判断题：写作前的自查红线
-- 三、五类必须警惕的表达错误（来自 Step 6 的五种错误）
-- 四、状态词不得升格：六条不许抹平的不等式
-- 五、访问依赖的诚实措辞（直接可用的句式）
-- 六、每一步的 Red flags（成稿后逐条对照）
-- 七、文献梳理的写法（Step 2 专项）
-- 八、论证组织的写法（Step 6 专项）
-- 九、把结论写诚实：一张落地句式表
-- 十、三条关于"谁来做判断"的表达纪律
+- [1. General principle: set the claim ceiling first, then write the sentence](#1-general-principle-set-the-claim-ceiling-first-then-write-the-sentence)
+- [2. Twelve judgement checks: self-check red lines before writing](#2-twelve-judgement-checks-self-check-red-lines-before-writing)
+- [3. Five kinds of expression error to guard against (the five errors from Step 6)](#3-five-kinds-of-expression-error-to-guard-against-the-five-errors-from-step-6)
+- [4. Status words must not be upgraded: six inequalities that must not be flattened](#4-status-words-must-not-be-upgraded-six-inequalities-that-must-not-be-flattened)
+- [5. Honest wording for access dependencies (ready-to-use sentence patterns)](#5-honest-wording-for-access-dependencies-ready-to-use-sentence-patterns)
+- [6. Red flags for each step (check item by item after drafting)](#6-red-flags-for-each-step-check-item-by-item-after-drafting)
+- [7. How to write the literature mapping (Step 2 focus)](#7-how-to-write-the-literature-mapping-step-2-focus)
+- [8. How to write the argument organization (Step 6 focus)](#8-how-to-write-the-argument-organization-step-6-focus)
+- [9. Write conclusions honestly: a practical sentence-pattern table](#9-write-conclusions-honestly-a-practical-sentence-pattern-table)
+- [10. Three expression rules about "who makes the judgement"](#10-three-expression-rules-about-who-makes-the-judgement)
 
-> **用途**：把散落在各步骤中的"表述"规则集中成一张速查表：主张上限、动词与证据的匹配、诚实披露措辞、以及不得写出的句式。
-> **加载时机**：起草或修改任何论证段落、摘要、研究计划书、开题材料、导师沟通邮件时；审阅他人/自己文稿时。
-> **说明**：本文件是跨步骤的**汇总索引**，条目均可回溯到 `02`–`08` 各参考文件中的对应步骤。
-
----
-
-## 一、总原则：先定主张上限，再写句子
-
-**Claim ceiling（主张上限）**：现有证据和设计最多允许你得出什么结论，以及**明确不能得出什么结论**。
-
-> 主张上限就是"这份证据和设计最多允许我得出什么结论"。它不只区分相关与因果，也适用于质性和历史研究。
-> 访谈可以解释经验与意义，机构文件可以分析正式表述，档案可以重建有记录的历史过程，
-> 但它们都**不能自动代表未被访问、未被记录或未被保存的部分**。
-
-**写法**：每条证据路线都要有一句"这项证据最多允许我说什么"。原文给出的四条范式：
-
-- 访谈可以解释参与者如何理解和叙述过程，**不能单独估计总体比例**；
-- 一次性问卷可以描述关联，**无法观察个体变化**；
-- 机构文件可以分析正式分类和表述，**不能直接代表执行经验**；
-- 平台行为日志可以记录可见行为，**不一定说明动机或意义**。
-
-> **问句的动词必须与证据相称。** 材料只能支持解释参与者意义时，不要写成总体因果效应；
-> 档案只保存正式记录时，不要把沉默者的经验写成已被观察；一次性关联资料不能回答个体变化。
+> **Purpose**: gathers the "wording" rules scattered across the steps into one quick-reference sheet: the claim ceiling, matching verbs to evidence, honest disclosure wording, and sentence patterns that must not be written.
+> **When to load**: when drafting or revising any argument paragraph, abstract, research proposal, thesis proposal materials, or email to a supervisor; when reviewing someone else's draft or your own.
+> **Note**: this file is a cross-step **summary index**; every entry can be traced back to the corresponding step in reference files `02`–`08`.
 
 ---
 
-## 二、十二个判断题：写作前的自查红线
+## 1. General principle: set the claim ceiling first, then write the sentence
 
-| 不要混为一谈 | 可操作的检查 |
+**Claim ceiling**: the most that the existing evidence and design allow you to conclude, and **what they clearly do not allow you to conclude**.
+
+> The claim ceiling is "the most this evidence and design allow me to conclude". It does not only separate correlation from causation; it also applies to qualitative and historical research.
+> Interviews can explain experiences and meanings, institutional documents can analyze formal wording, and archives can reconstruct documented historical processes,
+> but none of them **can automatically represent what was not accessed, not recorded, or not preserved**.
+
+**How to write it**: every evidence route needs one sentence stating "What is the most this evidence allows me to say?". The four model statements given in the original text:
+
+- interviews can explain how participants understand and narrate a process, **but cannot on their own estimate population proportions**;
+- a one-off survey can describe associations, **but cannot observe individual change**;
+- institutional documents can analyze formal categories and wording, **but cannot directly represent implementation experience**;
+- platform behavior logs can record visible behavior, **but do not necessarily explain motives or meaning**.
+
+> **The verb in the question must match the evidence.** When the materials can only support explaining participants' meanings, do not write a population-level causal effect;
+> when an archive preserves only formal records, do not write the experiences of the silent as if they had been observed; one-off association data cannot answer individual change.
+
+---
+
+## 2. Twelve judgement checks: self-check red lines before writing
+
+| Do not conflate | Actionable check |
 |---|---|
-| Interest ≠ Topic | 是否已经划出要探索的现象、过程和边界？ |
-| Topic ≠ Research problem | 是否指出领域中具体哪里解释不通？ |
-| Research problem ≠ Research question | 是否把知识困难变成可由证据推进的任务？ |
-| Research gap ≠ "few studies" | 研究少造成了什么知识后果？ |
-| Novelty ≠ nobody has studied it | 是否解决矛盾、机制、测量或新近可回答的问题？ |
-| Interesting ≠ Important | 除了个人兴趣，答案会改变谁对什么的理解？ |
-| Important ≠ Answerable | 是否有合适、合规且时间匹配的证据？ |
-| Available source ≠ Valid evidence | 字段、文本或观察真的对应目标概念吗？ |
-| Correlation ≠ Mechanism | 是否看见过程，还是只看见现象同时出现？ |
-| Advanced method ≠ Strong contribution | 方法是否解决了原来的知识困难？ |
-| Feasible study ≠ PhD-worthy project | 它能否支撑一个核心谜题与连贯发展？ |
-| AI judgement ≠ Researcher judgement | 哪些决定需要你的价值、经验和导师判断？ |
+| Interest ≠ Topic | Have you marked out the phenomenon, process, and boundaries to explore? |
+| Topic ≠ Research problem | Have you pointed to where exactly the field fails to explain something? |
+| Research problem ≠ Research question | Have you turned the knowledge difficulty into a task that evidence can advance? |
+| Research gap ≠ "few studies" | What knowledge consequence does the scarcity of studies cause? |
+| Novelty ≠ nobody has studied it | Does it resolve a contradiction, mechanism, measurement, or newly answerable question? |
+| Interesting ≠ Important | Beyond personal interest, whose understanding of what would the answer change? |
+| Important ≠ Answerable | Is there suitable, compliant, and temporally matched evidence? |
+| Available source ≠ Valid evidence | Do the fields, texts, or observations really correspond to the target concept? |
+| Correlation ≠ Mechanism | Do you see the process, or only see phenomena occurring together? |
+| Advanced method ≠ Strong contribution | Does the method resolve the original knowledge difficulty? |
+| Feasible study ≠ PhD-worthy project | Can it sustain one core puzzle and coherent development? |
+| AI judgement ≠ Researcher judgement | Which decisions require your values, experience, and supervisor judgement? |
 
 ---
 
-## 三、五类必须警惕的表达错误（来自 Step 6 的五种错误）
+## 3. Five kinds of expression error to guard against (the five errors from Step 6)
 
-写成段落之前先检查有没有踩进这五种：
+Before writing a paragraph, check whether you have fallen into any of these five:
 
-1. **精确组合谬误**：把"没有人同时研究过这个国家、这个群体、这个变量和这个方法"写成新颖性。
-2. **构念漂移**：问句谈制度信任，证据却只记录满意度或服务使用。
-3. **理论装饰**：列出理论名称，却没有相互竞争的解释。
-4. **证据过度承诺**：材料只能描述或解释意义，问句却承诺总体效应、因果或完整过程。
-5. **贡献循环**：研究重要，因为它填补空白；空白重要，因为还没有研究。
+1. **Exact-combination fallacy**: writing "nobody has studied this country, this group, this variable, and this method together" as novelty.
+2. **Construct drift**: the question talks about institutional trust, but the evidence records only satisfaction or service use.
+3. **Theory decoration**: listing theory names without any competing explanations.
+4. **Evidence overpromising**: the materials can only describe or explain meaning, but the question promises a population-level effect, causation, or a complete process.
+5. **Circular contribution**: the research matters because it fills a gap; the gap matters because there is no research yet.
 
 ---
 
-## 四、状态词不得升格：六条不许抹平的不等式
+## 4. Status words must not be upgraded: six inequalities that must not be flattened
 
-写作中最常见的失真是**把低状态词写成高状态词**。以下六条在成稿中必须保持可见：
+The most common distortion in writing is **writing a low status word as a high status word**. These six must remain visible in the finished text:
 
-| 不等式 | 含义 |
+| Inequality | Meaning |
 |---|---|
-| `UNKNOWN ≠ PASS` | 未知表示还没有足够依据。它需要核实动作，而不是乐观解释。 |
-| `DOCUMENTED ≠ ACCESS-CONFIRMED` | 官方文件说明来源存在，不等于该学生已经满足资格、许可、地点、费用和伦理条件。 |
-| `SURVIVE ≠ novel` | 通过一次有边界的学术攻击，不等于证明全世界没有近似研究。搜索边界和最近似工作仍要保留。 |
-| `PARK ≠ bad idea` | PARK 表示当前缺少决定性证据或条件。它可能是好想法，但现在不应被包装成可启动方向。 |
-| `PASS ≠ permanent approval` | 新文献、访问变化、伦理意见或实测结果都可能让早先的 PASS 变成 REVISE 或 STOP。 |
-| `REJECT ≠ wasted work` | 拒绝记录保存了最近似工作、失败条件和边界，能阻止以后重复同一错误。 |
+| `UNKNOWN ≠ PASS` | Unknown means there is not yet enough basis. It needs a verification action, not an optimistic interpretation. |
+| `DOCUMENTED ≠ ACCESS-CONFIRMED` | An official document showing that a source exists does not mean the student already meets the eligibility, permission, location, cost, and ethics conditions. |
+| `SURVIVE ≠ novel` | Passing one bounded academic attack does not prove that no similar study exists anywhere in the world. The search boundary and the closest prior work must still be kept. |
+| `PARK ≠ bad idea` | PARK means decisive evidence or conditions are currently missing. It may be a good idea, but it should not now be packaged as a direction ready to start. |
+| `PASS ≠ permanent approval` | New literature, changes in access, ethics opinions, or empirical test results can all turn an earlier PASS into REVISE or STOP. |
+| `REJECT ≠ wasted work` | The rejection record preserves the closest prior work, failure conditions, and boundaries, and can prevent repeating the same mistake later. |
 
-**不要创建"综合状态"。** 一段诚实的文字可以同时写：Step 6 SURVIVE、证据 DOCUMENTED、
-访问依赖 UNKNOWN、Step 7 处置 PARK、本步 Gate REVISE。这些标签并不矛盾，它们回答不同问题。
+**Do not create a "composite status".** An honest passage can state, at the same time: Step 6 SURVIVE, evidence DOCUMENTED,
+access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE. These labels do not contradict each other; they answer different questions.
 
 ---
 
-## 五、访问依赖的诚实措辞（直接可用的句式）
+## 5. Honest wording for access dependencies (ready-to-use sentence patterns)
 
-**不要写"预计可以获得"。** 用状态和动作说明依赖：
+**Do not write "expected to be obtainable".** Describe the dependency with its state and an action:
 
 | Current state | Honest wording | Next evidence |
 |---|---|---|
-| NAMED | 已识别该来源，内容和访问尚未核实 | 官方目录或资料说明 |
-| DOCUMENTED | 官方文件确认相关材料存在，个人访问尚未确认 | 资格、费用、许可和时间确认 |
-| ACCESS-CONFIRMED | 已针对本人条件确认合法访问 | 小规模真实试取或材料检查 |
-| TESTED | 已完成合规的最小现实检验 | 根据结果更新设计与工作量 |
+| NAMED | The source has been identified; content and access have not yet been verified | Official catalogue or source documentation |
+| DOCUMENTED | Official documents confirm that the relevant materials exist; personal access has not yet been confirmed | Confirmation of eligibility, cost, permission, and timing |
+| ACCESS-CONFIRMED | Legal access has been confirmed for my own conditions | Small-scale real trial retrieval or materials check |
+| TESTED | A compliant minimal reality check has been completed | Update the design and workload based on the results |
 
-> 组织许可、参与者招募、档案开放和受限数据申请都应给出**决定日期与失败备选**。
-> 没有备选时，直接写为项目主要风险。
+> Organizational permission, participant recruitment, archive opening, and restricted-data applications should all be given a **decision date and a fallback if it fails**.
+> Where there is no fallback, state it directly as a main project risk.
 
-**申请材料中"可以暂定，不等于可以模糊"。** 至少应诚实说明：
+**In application materials, "tentative does not mean vague".** At a minimum, state honestly:
 
-- 当前要解决的知识问题；
-- 为什么它有后果；
-- 拟议证据能与不能支持什么；
-- 哪些访问、伦理或技能仍是 dependency；
-- 如果关键条件失败，问题或设计会怎样改变。
+- the knowledge problem currently to be solved;
+- why it is consequential;
+- what the proposed evidence can and cannot support;
+- which access, ethics, or skills are still a dependency;
+- how the problem or design would change if a key condition fails.
 
-> **不要把 `UNKNOWN` 写成已解决，也不要把一个候选阶段的 contribution hypothesis 写成已证明的新颖性。**
-
----
-
-## 六、每一步的 Red flags（成稿后逐条对照）
-
-### Step 1 搜索空间
-- "这是一个非常重要且研究不足的领域"，却没有证据。
-- 把原话扩写成一页，没有真正拆解含义。
-- 一次列出二三十个相关概念，彼此关系不清。
-- 直接给出十个博士问题或论文标题。
-- 因为某国、某人群"研究较少"就推荐它。
-- 默认问卷、访谈、机器学习或因果设计。
-- 用"影响""导致""塑造"写出尚未验证的方向。
-- 忽略无法旅行、没有语言能力、无法接触参与者等硬约束。
-- 把"不确定"自动补成具体事实。
-
-### Step 2 研究版图（文献梳理）
-- 一长串论文摘要，每段开头都是作者和年份。
-- 所有来源都支持你的初始判断。
-- 使用"研究一致表明"，却没有解释样本、概念和边界。
-- 把引用多或期刊有名当作证据强。
-- 用论文标题或搜索摘要推断具体方法和结果。
-- 找不到相反研究，就写"首次""无人研究"。
-- 把几个用词相似、实际构念不同的结果直接比较。
-- 只讨论问卷和回归，忽略该领域的重要访谈、田野、档案或文件传统。
-- 搜索覆盖无限扩大，最后变成一个小型系统综述，却没有更清楚的领域结构。
-
-### Step 6 学术攻击
-- "搜索结果很少，所以具有高度原创性。"
-- 最近似工作全部停留在题录或摘要，却直接断言候选已被做过或从未被做过。
-- 只找同地点、同人群的研究，不找同知识问题或相邻术语。
-- 七个审查栏都写"样本量、偏差、推广性"。
-- 对质性、档案或解释性研究只问能否识别因果效应。
-- 对定量研究只因样本大或模型复杂就忽略构念错位。
-- 理论部分列出多个名字，却没有不同预期或观察痕迹。
-- 修订路径只是"加入更多变量""做混合方法"或"扩大样本"。
-- 一项致命证据问题被其他六项优点评分平均掉。
-- Reviewer 2 最终替学生选择了"最佳候选"。
+> **Do not write `UNKNOWN` as resolved, and do not write a candidate-stage contribution hypothesis as proven novelty.**
 
 ---
 
-## 七、文献梳理的写法（Step 2 专项）
+## 6. Red flags for each step (check item by item after drafting)
 
-**不要按论文排列，要按问题结构排列。** 输出应以"问题家族""理论解释""争论""边界"为标题；
-单篇论文只在支持某一结构判断时出现。**不要让文献列表成为正文的骨架。**
+### Step 1 Search space
+- "This is a very important and under-researched field," with no evidence.
+- Expanding the original wording into a page without really breaking down its meaning.
+- Listing twenty or thirty related concepts at once, with unclear relationships between them.
+- Directly giving ten PhD questions or thesis titles.
+- Recommending a country or population because it is "little studied".
+- Defaulting to surveys, interviews, machine learning, or causal designs.
+- Using "affects", "causes", or "shapes" to write directions that have not yet been verified.
+- Ignoring hard constraints such as being unable to travel, lacking language skills, or being unable to reach participants.
+- Automatically filling in "unsure" as a specific fact.
 
-如果按"论文 A 说……论文 B 说……论文 C 说……"来记笔记，读到最后可能知道很多结论，却仍不知道它们为什么不同。
+### Step 2 Research landscape (literature mapping)
+- A long string of paper summaries, each paragraph beginning with the authors and year.
+- All sources support your initial judgement.
+- Using "studies consistently show" without explaining the samples, concepts, and boundaries.
+- Treating many citations or a famous journal as strong evidence.
+- Inferring specific methods and results from paper titles or search snippets.
+- Writing "first" or "nobody has studied it" because no contrary study was found.
+- Directly comparing several results that use similar words but actually involve different constructs.
+- Discussing only surveys and regressions while ignoring the field's important traditions of interviews, fieldwork, archives, or documents.
+- Search coverage expands without limit and ends up as a small systematic review, without a clearer field structure.
 
-必须主动搜索并写进正文的：
-
-- 与主张相反的结果；
-- 没有发现关系的零结果；
-- 关系只在特定条件下成立的结果；
-- 原本被当作结果的现象反过来影响起点条件的证据；
-- 使用不同术语讨论同一过程的相邻文献。
-
-> 只有这样，你才知道所谓"矛盾"是发现真的冲突，还是研究对象、概念、时间与尺度根本不同。
-
-**证据层级必须随句出现**（它描述一项来源读到了哪里）：
-
-- `METADATA ONLY`：只核对了题录；
-- `ABSTRACT LEVEL`：判断主要来自摘要；
-- `FULL-TEXT LEVEL`：核对过论文全文；
-- `PRIMARY/OFFICIAL`：来自一手材料或官方文档。
-
-> `Evidence level` 描述**一项来源**读到了哪里；`evidence state` 描述**整条研究证据路线**核实到了哪里。两者不能互换。
-
----
-
-## 八、论证组织的写法（Step 6 专项）
-
-**每个候选必须能被反驳。** 写论证时，逐项给出：
-
-1. 新颖性：最近似工作已经完成了多少？真正剩下的差异是什么？
-2. 构念：目标概念、指标、代理、意义和材料是否一致？
-3. 理论：理论是否产生不同预期，还是只为问题贴标签？
-4. 证据：观察单位、时间、覆盖和来源生成过程是否支持问句？
-5. 方法逻辑：拟议分析能否处理问题所需的比较、过程或解释？
-6. 替代解释：还有什么同样能够产生观察结果？什么负案例或痕迹可以区分？
-7. 贡献：可信答案会改变哪项理解，而不只是增加一个案例？
-
-**最强反对的写法**（一个会真正改变候选命运的反对，而不是十条泛化缺点）：
-
-> 如果这一反对成立，这条候选为什么不再值得推进？需要什么证据或修订才能回应？
-
-**保留审稿分歧，不要求平均**：若不同审查角度给出不同结果，记录争议——
-例如新颖性审查认为有差异，但构念审查认为证据测错；这条候选仍需 REDESIGN 或 PARK，**不能靠多数票通过**。
-
-**区分可修复问题与硬失败**：
-
-- 可修复：缩小问句、改正构念、降低主张、改变比较、重新指定机制；
-- 硬失败：最近似工作已用相当证据解决同一不确定性；核心构念与可得证据不相容；
-  贡献完全依赖精确组合；任何合理修订都会把问题变成另一项研究。
+### Step 6 Academic attack
+- "There are very few search results, so it is highly original."
+- The closest prior work has all stayed at the bibliographic-record or abstract level, yet the candidate is asserted outright to have already been done or never to have been done.
+- Looking only for studies of the same place and population, not for the same knowledge problem or adjacent terms.
+- Writing "sample size, bias, generalizability" in all seven review columns.
+- Asking of qualitative, archival, or interpretive research only whether it can identify a causal effect.
+- Ignoring construct mismatch in quantitative research just because the sample is large or the model is complex.
+- The theory section lists several names, but without different expectations or observable traces.
+- The revision path is only "add more variables", "use mixed methods", or "enlarge the sample".
+- One fatal evidence problem is averaged away by scores for the other six strengths.
+- Reviewer 2 ends up choosing the "best candidate" for the student.
 
 ---
 
-## 九、把结论写诚实：一张落地句式表
+## 7. How to write the literature mapping (Step 2 focus)
 
-| 情形 | 不要写 | 改写为 |
+**Do not arrange it by paper; arrange it by problem structure.** The output should use headings such as "problem families", "theoretical explanations", "debates", and "boundaries";
+an individual paper appears only when it supports a particular structural judgement. **Do not let the list of literature become the skeleton of the text.**
+
+If you take notes as "Paper A says… Paper B says… Paper C says…", by the end you may know many conclusions and still not know why they differ.
+
+You must actively search for, and write into the text:
+
+- results that contradict the claim;
+- null results that found no relationship;
+- results where the relationship holds only under specific conditions;
+- evidence that a phenomenon originally treated as an outcome in turn affects the starting conditions;
+- adjacent literature that discusses the same process using different terms.
+
+> Only then will you know whether a so-called "contradiction" is a genuine conflict of findings, or whether the research objects, concepts, time, and scale are simply different.
+
+**The evidence level must appear with each sentence** (it describes how far one source has been read):
+
+- `METADATA ONLY`: only the bibliographic record has been checked;
+- `ABSTRACT LEVEL`: the judgement comes mainly from the abstract;
+- `FULL-TEXT LEVEL`: the full text of the paper has been checked;
+- `PRIMARY/OFFICIAL`: comes from primary materials or official documents.
+
+> `Evidence level` describes how far **one source** has been read; `evidence state` describes how far **the whole research evidence route** has been verified. The two are not interchangeable.
+
+---
+
+## 8. How to write the argument organization (Step 6 focus)
+
+**Every candidate must be refutable.** When writing the argument, address each item in turn:
+
+1. Novelty: how much has the closest prior work already done? What is the difference that really remains?
+2. Construct: are the target concept, indicators, proxies, meanings, and materials consistent?
+3. Theory: does the theory produce different expectations, or does it only put a label on the problem?
+4. Evidence: do the unit of observation, time, coverage, and source-generation process support the question?
+5. Method logic: can the proposed analysis handle the comparison, process, or explanation the problem requires?
+6. Alternative explanations: what else could equally produce the observed results? What negative cases or traces could distinguish them?
+7. Contribution: which understanding would a credible answer change, rather than merely adding one more case?
+
+**How to write the strongest objection** (one objection that would really change the candidate's fate, not ten generic weaknesses):
+
+> If this objection holds, why is this candidate no longer worth pursuing? What evidence or revision would be needed to respond to it?
+
+**Keep review disagreements; do not demand an average**: if different review angles give different results, record the dispute —
+for example, the novelty review sees a difference, but the construct review finds that the evidence measures the wrong thing; this candidate still needs REDESIGN or PARK, and it **cannot pass by majority vote**.
+
+**Distinguish fixable problems from hard failures**:
+
+- Fixable: narrow the question, correct the construct, scale back the claim, change the comparison, respecify the mechanism;
+- Hard failure: the closest prior work has already resolved the same uncertainty with comparable evidence; the core construct is incompatible with the available evidence;
+  the contribution depends entirely on an exact combination; any reasonable revision would turn the problem into a different study.
+
+---
+
+## 9. Write conclusions honestly: a practical sentence-pattern table
+
+| Situation | Do not write | Rewrite as |
 |---|---|---|
-| 没找到近似研究 | "无人研究过，首次提出" | "在本次数据库、时间、语言和检索式内未找到；不能据此断言不存在" |
-| 只读过摘要 | "已有研究表明……" | "摘要层级显示……；方法尚未核对（ABSTRACT LEVEL）" |
-| 访问未落实 | "数据可以获得" | "官方文件确认材料存在（DOCUMENTED）；个人访问尚未确认，需在〈日期〉前完成资格与许可确认" |
-| 证据只能解释意义 | "远程办公降低了归属感" | "访谈材料可解释参与者如何理解归属的变化；不能估计总体比例（claim ceiling）" |
-| 方向暂时缺条件 | "这个想法不好" | "PARK：缺少决定性证据或条件；触发重开的条件是……" |
-| 方向被否定 | （删除不提） | "REJECT：理由是……；最近似工作是……；该记录用于避免重复同一错误" |
-| 尚未证明新颖 | "已经证明新颖" | "候选通过一次有边界的学术攻击（SURVIVE）；不等于证明全世界没有近似研究" |
-| 方法很新 | "采用了先进方法，因此有重要贡献" | "方法解决了原来的知识困难，即……" |
+| No similar study found | "Nobody has studied this; proposed here for the first time" | "Not found within this search's databases, time range, languages, and search strings; this does not establish that none exists" |
+| Only the abstract was read | "Existing research shows…" | "At the abstract level, … is reported; the methods have not yet been checked (ABSTRACT LEVEL)" |
+| Access not secured | "The data can be obtained" | "Official documents confirm that the materials exist (DOCUMENTED); personal access has not yet been confirmed, and eligibility and permission must be confirmed before <date>" |
+| Evidence can only explain meaning | "Remote work reduced the sense of belonging" | "The interview materials can explain how participants understand changes in belonging; they cannot estimate population proportions (claim ceiling)" |
+| Direction temporarily lacks conditions | "This idea is bad" | "PARK: decisive evidence or conditions are missing; the trigger for reopening is…" |
+| Direction rejected | (deleted without mention) | "REJECT: the reasons are…; the closest prior work is…; this record is kept to avoid repeating the same mistake" |
+| Novelty not yet proven | "Novelty has been proven" | "The candidate passed one bounded academic attack (SURVIVE); this does not prove that no similar study exists anywhere in the world" |
+| The method is very new | "An advanced method is used, so the contribution is important" | "The method resolves the original knowledge difficulty, namely…" |
 
 ---
 
-## 十、三条关于"谁来做判断"的表达纪律
+## 10. Three expression rules about "who makes the judgement"
 
-1. **AI 可以帮你准备问题，不能替他们授权。** 涉及伦理、访问、监督判断时，写成待确认项，不写成已获同意。
-2. **不要虚构导师匹配。** 除非使用当前官方资料核实，否则不要声称某位导师愿意指导、正在招生或与项目匹配；
-   先写"需要哪些监督能力和制度资源"。
-3. **不要把个人兴趣写成已经得到证明的学术重要性。** 个人经验可以解释为什么关心，
-   研究的重要性仍需通过领域版图判断。
+1. **AI can help you prepare the questions; it cannot grant permission on their behalf.** Where ethics, access, or supervision judgements are involved, write them as items awaiting confirmation, not as consent already given.
+2. **Do not invent supervisor fit.** Unless verified with current official information, do not claim that a particular supervisor is willing to supervise, is recruiting students, or fits the project;
+   first write "which supervision capabilities and institutional resources are needed".
+3. **Do not present personal interest as already-proven scholarly importance.** Personal experience can explain why you care,
+   but the importance of the research still has to be judged through the field landscape.

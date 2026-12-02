@@ -1,529 +1,531 @@
-# 八步工作流 · 第四步与第五步：映射可观察证据 + 生成候选研究问题
+# Eight-Step Workflow · Steps 4 and 5: Map Observable Evidence + Generate Candidate Research Questions
 
-## 目录
+## Contents
 
-- 步骤 4 — Map Observable Evidence ｜ 映射可观察证据
-- 步骤 5 — Generate Candidate Research Questions ｜ 生成候选研究问题
+- [Step 4 — Map Observable Evidence](#step-4--map-observable-evidence)
+- [Step 5 — Generate Candidate Research Questions](#step-5--generate-candidate-research-questions)
 
-> **用途**：提供 Step 4（Map Observable Evidence）与 Step 5（Generate Candidate Research Questions）的逐字操作规范，用于把"哪里有材料"改写为"这些材料能让我知道什么、又不能让我知道什么"，并据此生成可被认真攻击的候选研究问题。
-> **加载时机**：在用户已完成前三步、准备核查现实可观察证据，或要在证据边界内生成候选研究问题时加载。
+> **Purpose**: Provides the verbatim operating specification for Step 4 (Map Observable Evidence) and Step 5 (Generate Candidate Research Questions), used to rewrite "where the materials are" as "what these materials can tell me, and what they cannot", and on that basis to generate candidate research questions that can be seriously attacked.
+> **When to load**: Load it when the user has completed the first three steps and is ready to check what evidence can actually be observed, or is about to generate candidate research questions within the boundaries of that evidence.
 
 ---
 
-## 步骤 4 — Map Observable Evidence ｜ 映射可观察证据
+## Step 4 — Map Observable Evidence
 
-> 把"哪里有材料"改写为"材料能让我知道什么、不能让我知道什么"。
+> Rewrite "where the materials are" as "what the materials can tell me and what they cannot".
 
-研究问题不是靠"有资料"就能回答。你需要的，是能够观察核心现象、过程、经验或意义，并且在单位、时间、范围、访问和伦理上与问题相匹配的证据。一份大型调查可能没有测到你关心的概念；一批可下载文件可能只保存了机构愿意公开的声音；一组访谈可以解释经验，却不能估计发生比例。证据地图（evidence map）的任务，就是把"哪里有材料"改写成"这些材料能让我知道什么，又不能让我知道什么"。
+A research question cannot be answered just because "there are data". What you need is evidence that can observe the core phenomenon, process, experience, or meaning, and that matches the question in unit, time, scope, access, and ethics. A large survey may not have measured the concept you care about; a batch of downloadable documents may preserve only the voices an institution is willing to make public; a set of interviews can explain experience but cannot estimate how prevalent something is. The task of the evidence map is to rewrite "where the materials are" as "what these materials can tell me, and what they cannot".
 
-【原文此处为 Figure 6. Question–Evidence Fit / Visual 5 plain-text equivalent，原抽取内容为空。】
+[In the original, this is Figure 6. Question–Evidence Fit / Visual 5 plain-text equivalent; the extracted content was empty.]
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-为第三步留下的未决问题建立一张问题与证据的匹配表。对每条可能路线，至少判断：
+Build a question-to-evidence matching table for the unresolved problems left over from Step 3. For each possible route, judge at least:
 
-- 构念或意义是否匹配：材料记录的是目标现象，还是一个方便的代理？
-- 单位是否匹配：个人、关系、家庭、组织、地区、事件、文本或历史时期是否与问题一致？
-- 时间是否匹配：能否看见顺序、变化、回忆、持续时间或关键历史节点？
-- 覆盖是否匹配：谁或什么被纳入，谁缺席，样本、语料、场景、事件或档案系列的边界是什么？
-- 访问是否现实：能否合法获得，是否需要审批、付费、合作或现场访问？
-- 伦理是否可接受：同意、隐私、风险、敏感性、平台规则和研究者安全如何处理？
-- 缺失与来源偏差是什么：不回答、失访、档案保存、删帖、选择性公开或招募偏差会怎样影响解释？
-- 能支持什么主张：描述、比较、解释、过程理解、预测或因果判断的上限在哪里？
+- Is the construct or meaning a match: do the materials record the target phenomenon, or a convenient proxy?
+- Is the unit a match: do the individual, relationship, household, organization, region, event, text, or historical period fit the question?
+- Is the timing a match: can you see sequence, change, recall, duration, or key historical turning points?
+- Is the coverage a match: who or what is included, who is absent, and what are the boundaries of the sample, corpus, setting, events, or archival series?
+- Is access realistic: can it be obtained legally, and does it require approval, payment, collaboration, or on-site access?
+- Are the ethics acceptable: how are consent, privacy, risk, sensitivity, platform rules, and researcher safety handled?
+- What are the missingness and source bias: how would nonresponse, attrition, archival preservation, deleted posts, selective disclosure, or recruitment bias affect interpretation?
+- What claims can it support: where is the ceiling for description, comparison, explanation, process understanding, prediction, or causal judgement?
 
-第四步的产物不是一份采购清单，而是一组带证据状态和关键未知项的可行路线。
+The product of Step 4 is not a shopping list but a set of feasible routes with evidence states and key unknowns.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-"数据可用"经常掩盖三个错位。
+"The data are available" often masks three mismatches.
 
-**名称错位**
-变量叫"参与"，可能只问是否加入组织；你真正关心的却是决策权、发言方式或被排除的经验。文件里出现"公众参与"，也不代表参与真的发生。
+**Name mismatch**
+A variable called "participation" may only ask whether someone joined an organization, while what you actually care about is decision-making power, ways of speaking, or the experience of being excluded. A document that mentions "public participation" does not mean participation actually took place.
 
-**时间错位**
-你想研究变化过程，资料却只有一次观察。你想知道某次事件之后发生什么，访谈只能在多年后回忆，或问卷波次无法确定先后。
+**Timing mismatch**
+You want to study a process of change, but the data contain only one observation. You want to know what happened after an event, but interviews can only recall it years later, or the survey waves cannot establish the order of events.
 
-**生成过程错位**
-平台内容不是自然存在的完整社会记录。推荐、删除、账号退出和 API 限制都会决定你能看见什么。档案同样经过保存、整理和开放；行政记录服务于管理，不是为你的概念设计。
+**Generation-process mismatch**
+Platform content is not a naturally occurring, complete social record. Recommendation, deletion, account exit, and API limits all determine what you can see. Archives are likewise preserved, organized, and opened; administrative records serve administration and were not designed around your concepts.
 
-如果不绘制证据地图，你可能在选定问题之后才发现核心现象根本没有被记录。更隐蔽的风险是：你会悄悄缩小概念，让它适合现成资料，却继续使用原来更宽的理论语言。
+If you do not draw an evidence map, you may discover only after choosing a question that the core phenomenon was never recorded at all. A subtler risk: you will quietly narrow the concept to fit the ready-made materials while continuing to use the original, broader theoretical language.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-为每个优先未决问题提供以下信息：
+Provide the following for each priority unresolved problem:
 
 ```
-未决研究问题：
+Unresolved research problem:
 
-已经知道什么：
+What is already known:
 
-需要区分的解释或机制：
+Explanations or mechanisms that need to be distinguished:
 
-必须观察的现象、经验、意义、关系、事件或材料：
+Phenomena, experiences, meanings, relationships, events, or materials that must be observed:
 
-需要的单位：
+Units needed:
 
-需要的时间顺序或历史范围：
+Time sequence or historical range needed:
 
-可能的人群、机构、地点或语料边界：
+Possible population, institution, place, or corpus boundaries:
 
-我已经知道的资料来源：
+Sources I already know about:
 
-我的访问、语言、预算、时间、伦理和技能约束：
+My constraints on access, language, budget, time, ethics, and skills:
 
-我不能接受的证据妥协：
-[填写或"不确定"]
+Evidence compromises I cannot accept:
+[fill in or "unsure"]
 
-不确定：
+Unsure:
 ```
 
-如果你只知道一个来源名称，也可以写上，但要标成 NAMED。不要因为它常被使用，就假设访问和内容已经确认。
+If you only know the name of one source, you can still write it down, but mark it NAMED. Do not assume that access and content are confirmed just because the source is commonly used.
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-Codex 应从"需要观察什么"出发，而不是从"有哪些著名数据集"出发。
+Codex should start from "what needs to be observed", not from "which famous datasets exist".
 
-**Check Ask（核对清单）**
+**Check Ask (checklist)**
 
 ```
 Check Ask
-Construct or meaning 是直接观察、可辩护指标、弱代理还是不匹配？
-Unit or material 个人、关系、组织、事件、文本或档案系列与问题一致吗？
-Timing 能看见顺序、变化、持续时间或历史节点吗？
-Coverage 谁或什么被纳入，谁缺席？
-Access 当前是 NAMED、DOCUMENTED、ACCESS-CONFIRMED 还是 TESTED？
-Ethics 同意、隐私、脆弱性、平台规则和研究者安全能管理吗？
-Source-generation bias 记录、保存、公开、删除或招募过程改变了什么？
-Claim ceiling 最多允许说什么，明确不能说什么？
+Construct or meaning: Is it direct observation, a defensible indicator, a weak proxy, or a mismatch?
+Unit or material: Do the individual, relationship, organization, event, text, or archival series match the question?
+Timing: Can you see sequence, change, duration, or historical turning points?
+Coverage: Who or what is included, and who is absent?
+Access: Is the current state NAMED, DOCUMENTED, ACCESS-CONFIRMED, or TESTED?
+Ethics: Can consent, privacy, vulnerability, platform rules, and researcher safety be managed?
+Source-generation bias: What did the processes of recording, preservation, publication, deletion, or recruitment change?
+Claim ceiling: What is the most it allows you to say, and what can it explicitly not say?
 
-定量例：变量名正确但时间窗不匹配，需 REVISE。质性例：访谈可以解释意义，不能估计总体比例。档案例：可搜索材料系统性遗漏问句中的行动者，可能 REVISE 或 STOP。不设总分。
+Quantitative example: the variable name is right but the time window does not match, so REVISE is needed. Qualitative example: interviews can explain meaning but cannot estimate population proportions. Archival example: the searchable materials systematically omit the actors named in the question, which may mean REVISE or STOP. No total score.
 ```
 
-**1. 同时考虑多种证据路线**
+**1. Consider multiple evidence routes at the same time**
 
-合法的证据包括但不限于：
+Legitimate evidence includes, but is not limited to:
 
-- 横截面调查与问卷；
-- 面板或其他纵向数据；
-- 半结构式访谈、口述史和焦点小组；
-- 民族志、参与式或非参与式观察；
-- 公共与私人档案；
-- 政策、组织和法律文件；
-- 报纸、广播、影像和其他媒体语料；
-- 平台内容和数字痕迹；
-- 行政记录；
-- 实验或准实验材料；
-- 经授权进入的组织流程、会议或内部记录。
+- cross-sectional surveys and questionnaires;
+- panel or other longitudinal data;
+- semi-structured interviews, oral histories, and focus groups;
+- ethnography, participant or non-participant observation;
+- public and private archives;
+- policy, organizational, and legal documents;
+- newspaper, radio, video, and other media corpora;
+- platform content and digital traces;
+- administrative records;
+- experimental or quasi-experimental materials;
+- organizational processes, meetings, or internal records accessed with authorization.
 
-Codex 不应把它们排成固定高低等级。每种证据回答的事情不同。一组扎实访谈可能比拥有百万行却测错概念的数据更合适。
+Codex should not rank them into a fixed hierarchy. Each kind of evidence answers different things. A solid set of interviews may be more appropriate than a million-row dataset that measures the wrong concept.
 
-**2. 给每个来源标注证据状态**
+**2. Label each source with an evidence state**
 
-- NAMED：只知道来源名称或有人提到过；尚未核查内容和访问。
-- DOCUMENTED：已用可靠目录、问卷、档案说明、代码本或官方页面确认相关内容。
-- ACCESS-CONFIRMED：已确认研究者本人在所需条件下能够合法取得，并了解审批、费用、地点和许可。
-- TESTED：已通过小规模真实试取、样本/语料检查、访谈招募测试或其他最小现实检验。
+- NAMED: Only the name of the source is known, or someone has mentioned it; its content and access have not been checked.
+- DOCUMENTED: The relevant content has been confirmed using a reliable catalog, questionnaire, archive description, codebook, or official page.
+- ACCESS-CONFIRMED: It has been confirmed that the researcher personally can legally obtain it under the required conditions, and the approvals, fees, locations, and permissions are understood.
+- TESTED: It has passed a small-scale real trial retrieval, a sample/corpus check, an interview-recruitment test, or another minimal reality check.
 
-状态不能跳跃。DOCUMENTED 不等于可行；官网说"研究者可以申请"也不等于你已经获得访问。
+States cannot be skipped. DOCUMENTED does not equal feasible; an official website saying "researchers may apply" does not mean you have already obtained access.
 
-不要把这里的"证据状态"和第二步的"证据层级"混在一起：证据层级说明你把一篇来源核对到了题录、摘要、全文还是一手/官方资料；证据状态说明一整条研究证据路线目前只被提到、已有文档证明、本人已确认访问，还是已经实际测试。
+Do not conflate the "evidence state" here with the "evidence level" from Step 2: evidence level says whether you checked a source down to its bibliographic record, abstract, full text, or primary/official source; evidence state says whether an entire evidence route has so far only been mentioned, has documentary support, has had access confirmed by you personally, or has actually been tested.
 
-**3. 检查来源如何产生**
+**3. Check how the source was produced**
 
-Codex 应问：谁记录、为什么记录、何时记录、谁可能没有留下记录、什么会被删去或改写。对于调查，要看题目、回答者、适用人群和波次；对于访谈，要看招募和叙述条件；对于档案，要看保存和开放制度；对于数字痕迹，要看平台选择和抓取边界。
+Codex should ask: who recorded it, why, and when; who may have left no record; what would be deleted or rewritten. For surveys, look at the items, respondents, applicable population, and waves; for interviews, look at recruitment and the conditions of narration; for archives, look at the preservation and access regime; for digital traces, look at platform selection and the scraping boundary.
 
 ```
 REFERENCE BOX — SOURCE-GENERATION BIAS
 
-来源生成偏差问的是：这份证据为什么会以现在的形式存在？谁负责记录、保存、公开或删除？谁更容易出现，谁可能缺席？调查不回答、访谈招募、档案保存和平台推荐都会改变你最终看到的材料。
+Source-generation bias asks: why does this evidence exist in its present form? Who was responsible for recording, preserving, publishing, or deleting it? Who is more likely to appear, and who may be absent? Survey nonresponse, interview recruitment, archival preservation, and platform recommendation all change the material you finally see.
 ```
 
-**4. 写出主张上限（Claim ceiling）**
+**4. Write the claim ceiling**
 
-每条路线都要有一句"这项证据最多允许我说什么"。例如：
+Every route needs one sentence: "What is the most this evidence allows me to say?" For example:
 
-- 访谈可以解释参与者如何理解和叙述过程，不能单独估计总体比例；
-- 一次性问卷可以描述关联，无法观察个体变化；
-- 机构文件可以分析正式分类和表述，不能直接代表执行经验；
-- 平台行为日志可以记录可见行为，不一定说明动机或意义。
+- Interviews can explain how participants understand and narrate a process, but cannot on their own estimate population proportions;
+- A one-off survey can describe associations but cannot observe individual change;
+- Institutional documents can analyze formal categories and wording but cannot directly represent the experience of implementation;
+- Platform behavior logs can record visible behavior but do not necessarily show motive or meaning.
 
 ```
 REFERENCE BOX — CLAIM CEILING
 
-主张上限就是"这份证据和设计最多允许我得出什么结论"。它不只区分相关与因果，也适用于质性和历史研究。访谈可以解释经验与意义，机构文件可以分析正式表述，档案可以重建有记录的历史过程，但它们都不能自动代表未被访问、未被记录或未被保存的部分。
+The claim ceiling is "the most this evidence and design allow me to conclude". It does not only distinguish correlation from causation; it also applies to qualitative and historical research. Interviews can explain experience and meaning, institutional documents can analyze formal wording, and archives can reconstruct historical processes that were recorded, but none of them can automatically stand in for the parts that were not accessed, not recorded, or not preserved.
 ```
 
 **Copy-paste prompt**
 
-短预览：先用 QUICK RUN 筛出 2–4 条证据路线，再用 DEEP RUN 核实 1–3 条幸存路线。两轮都必须检查构念/意义、单位、时间、覆盖、访问、伦理、来源生成偏差与 claim ceiling。
+Short preview: First use QUICK RUN to screen 2–4 evidence routes, then use DEEP RUN to verify 1–3 surviving routes. Both rounds must check construct/meaning, unit, timing, coverage, access, ethics, source-generation bias, and the claim ceiling.
 
 Full copy-paste version: Prompt Library — Evidence Mapper — QUICK RUN / DEEP RUN
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-**微型示例：平台劳动者如何理解账号停用**
+**Mini example: how platform workers understand account deactivation**
 
 ```
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
-下面是假设性的证据匹配示范，不代表真实平台或资料已经核实。
+The following is a hypothetical demonstration of evidence matching; it does not mean that any real platform or materials have been verified.
 
-需要观察的过程
-劳动者收到什么通知、如何解释停用原因、能否申诉、向谁求助，以及平台正式规则与实际经历是否一致。
+Process to be observed
+What notice workers receive, how they explain the reason for the deactivation, whether they can appeal, whom they turn to for help, and whether the platform's formal rules match what they actually experience.
 
-证据路线            状态                       合适之处                         关键偏差或限制                                         主张上限                                                 下一步
-经历过停用的       NAMED                      能理解通知、申诉和求助的经验与意义  招募可能只接触到公开发声者；回忆与案件结果有关           解释受访者如何经历和理解过程，不能估计全部劳动者比例       测试招募渠道与伦理保护
-劳动者访谈
-平台公开规则和     DOCUMENTED（假设已核实页面）  可分析平台正式分类、程序和承诺     正式规则不等于实际执行；页面可能更新                     描述公开制度如何定义停用和申诉                           保存版本与更新时间
-帮助文件
-申诉结果记录       NAMED                      可能观察程序阶段和结果             访问、完整性、隐私和选择机制未知                         在覆盖清楚时描述已记录案件，不能代表未申诉者             向资料持有方确认字段、权限和伦理
-社交媒体公开求助帖 NAMED                      可见公开叙述和互助语言             平台推荐、删帖、身份风险；公开不等于同意研究             分析可见帖子中的表达，不能代表真实发生率或全部经验       核查平台条款、伦理与抽样边界
+Evidence route                 Status                                Suitable for                                                                   Key bias or limitation                                                                            Claim ceiling                                                                                                    Next step
+Interviews with workers        NAMED                                 Can capture the experience and meaning of notices, appeals, and help-seeking   Recruitment may reach only workers who speak out publicly; recall is shaped by the case outcome   Explains how interviewees experience and understand the process; cannot estimate the proportion of all workers   Test recruitment channels and ethical protections
+who have experienced
+deactivation
+Public platform rules and      DOCUMENTED (pages assumed verified)   Can analyze the platform's formal categories, procedures, and commitments      Formal rules are not actual enforcement; pages may be updated                                     Describes how the public rules define deactivation and appeal                                                    Save versions and update times
+help documents
+Appeal outcome records         NAMED                                 May show procedural stages and outcomes                                        Access, completeness, privacy, and selection mechanism unknown                                    When coverage is clear, describes recorded cases; cannot represent workers who did not appeal                    Confirm fields, permissions, and ethics with the data provider
+Public help-seeking posts on   NAMED                                 Visible public accounts and mutual-aid language                                Platform recommendation, post deletion, identity risk; public does not mean consent to research   Analyzes expressions in visible posts; cannot represent true incidence or all experiences                        Check platform terms, ethics, and sampling boundaries
+social media
 
-互补逻辑
-规则文件用于分析正式制度；访谈用于理解经历与意义；若合法取得申诉记录，可帮助观察程序序列。三者不能简单互相"验证"，因为它们记录不同层面。
+Complementary logic
+The rules documents are used to analyze the formal institution; interviews are used to understand experience and meaning; if appeal records can be obtained legally, they can help observe the procedural sequence. The three cannot simply "validate" one another, because they record different levels.
 
-Gate：REVISE
-研究所需证据已经说清，但参与者招募、平台材料使用伦理和申诉记录访问均未确认。此时不能称为可行项目。
+Gate: REVISE
+The evidence the study requires has been spelled out, but participant recruitment, the ethics of using platform materials, and access to the appeal records are all unconfirmed. At this point it cannot be called a feasible project.
 ```
 
-**空白可复用结构**
+**Blank reusable template**
 
 ```
-未决研究问题：
+Unresolved research problem:
 
-必须观察：
-- 现象/过程/经验/意义：
-- 单位：
-- 时间：
-- 覆盖：
+Must observe:
+- Phenomenon/process/experience/meaning:
+- Unit:
+- Time:
+- Coverage:
 
-证据路线 1：
-类型：
-状态：NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
-官方或一手来源：
-构念/意义匹配：
-单位匹配：
-时间匹配：
-覆盖：
-访问：
-伦理：
-缺失或来源偏差：
-能支持的主张：
-不能支持的主张：
-关键未知项：
-最小核验动作：
-停止条件：
+Evidence route 1:
+Type:
+Status: NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
+Official or primary source:
+Construct/meaning fit:
+Unit fit:
+Timing fit:
+Coverage:
+Access:
+Ethics:
+Missingness or source bias:
+Claims it can support:
+Claims it cannot support:
+Key unknowns:
+Minimal verification action:
+Stop condition:
 
-证据路线 2：
-[重复以上字段]
+Evidence route 2:
+[repeat the fields above]
 
-互补证据及不同任务：
+Complementary evidence and the different tasks each performs:
 
-需要人工确认：
+Needs human confirmation:
 
-Gate：PASS / REVISE / STOP
-理由：
+Gate: PASS / REVISE / STOP
+Rationale:
 ```
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 41. 每条证据路线是否从问题需要观察的内容出发？
-- [ ] 42. 构念、单位、时间和覆盖是否分别检查，而不是只写"相关"？
-- [ ] 43. 是否使用官方或一手资料核实 DOCUMENTED 以上状态？
-- [ ] 44. NAMED、DOCUMENTED、ACCESS-CONFIRMED 和 TESTED 是否没有被混用？
-- [ ] 45. 是否写明每种证据不能支持什么主张？
-- [ ] 46. 招募、失访、档案保存、平台选择、文件公开或行政生成偏差是否可见？
-- [ ] 47. 伦理、许可和研究者安全是否影响 Gate，而非只作备注？
-- [ ] 48. 是否给出了小而明确的下一步核验动作？
+- [ ] 41. Does each evidence route start from what the question needs to observe?
+- [ ] 42. Are construct, unit, timing, and coverage each checked separately, rather than just writing "related"?
+- [ ] 43. Have official or primary sources been used to verify anything at DOCUMENTED or above?
+- [ ] 44. Have NAMED, DOCUMENTED, ACCESS-CONFIRMED, and TESTED been kept from being mixed up?
+- [ ] 45. Is it stated what claims each kind of evidence cannot support?
+- [ ] 46. Are recruitment, attrition, archival preservation, platform selection, document disclosure, or administrative-generation biases visible?
+- [ ] 47. Do ethics, permissions, and researcher safety affect the Gate, rather than being mere notes?
+- [ ] 48. Is a small, explicit next verification action given?
 
 Red flags
 
-- "这是公开数据，所以可以自由使用。"
-- "该变量名包含信任，因此可以测量制度信任。"
-- "样本很大，因此研究可行。"
-- "论文使用过这个资料，所以我也能获得。"
-- "访谈可以证明某机制导致了结果。"
-- "公开帖子不需要伦理考虑。"
-- "档案是历史事实的完整记录。"
-- "行政数据比自报数据客观"，却不讨论记录目的和缺失。
-- 把 DOCUMENTED 写成"数据已确认可用"。
-- 为了使用现有来源，悄悄改变研究概念，却不修改问题。
-- 笼统推荐"混合方法"，没有说明每种证据分别解决什么。
+- "This is public data, so it can be used freely."
+- "The variable name contains trust, so it can measure institutional trust."
+- "The sample is large, so the study is feasible."
+- "A paper has used this source, so I can get it too."
+- "Interviews can prove that a mechanism caused the outcome."
+- "Public posts need no ethical consideration."
+- "Archives are a complete record of historical fact."
+- "Administrative data are more objective than self-reported data", without discussing the purpose of the records and what is missing.
+- Writing DOCUMENTED as "the data are confirmed usable".
+- Quietly changing the research concept to fit an existing source, without revising the question.
+- Recommending "mixed methods" in general terms, without explaining what each kind of evidence solves.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
-如果你只完成了 Quick Run，Gate 只决定是否值得进入 Deep Run：
+If you have completed only the Quick Run, the Gate only decides whether it is worth entering the Deep Run:
 
-- PASS：至少有一条路线初步匹配，并且关键未知可以核实。选择 1–3 条路线进入 Deep Run。
-- REVISE：问题要求观察的内容仍不清楚，或路线只是资料名称。先改写"必须观察什么"，再跑一次 Quick Run。
-- STOP：所有路线都明显测错概念、无法访问或不可接受。返回第三步。
+- PASS: At least one route is a preliminary match, and the key unknowns can be verified. Select 1–3 routes to enter the Deep Run.
+- REVISE: What the question requires to be observed is still unclear, or the routes are only source names. First rewrite "what must be observed", then run the Quick Run again.
+- STOP: All routes clearly measure the wrong concept, cannot be accessed, or are unacceptable. Go back to Step 3.
 
-完成 Deep Run 后，再使用下面的 Gate 决定是否把证据地图带入第五步。
+After completing the Deep Run, use the Gate below to decide whether to carry the evidence map into Step 5.
 
 **PASS**
-至少有一条证据路线在构念/意义、单位、时间和覆盖上与未决问题相容；访问和伦理看起来现实；关键未知项有可执行的核验办法。此处的 PASS 仍不代表已完成 pilot。
+At least one evidence route is compatible with the unresolved problem in construct/meaning, unit, timing, and coverage; access and ethics look realistic; and the key unknowns have executable verification methods. A PASS here still does not mean a pilot has been completed.
 
-下一步：保存证据地图。等进入第五步后，只在这些证据边界内生成候选研究问题。
+Next step: Save the evidence map. Once in Step 5, generate candidate research questions only within these evidence boundaries.
 
 **REVISE**
-来源可能存在，但测量偏弱、时间错位、访问未确认、伦理方案不足，或它只能回答比原问题更窄的内容。
+The source may exist, but measurement is weak, timing is mismatched, access is unconfirmed, the ethics plan is inadequate, or it can answer only something narrower than the original question.
 
-下一步：选择一种修订：核实关键来源、寻找另一种证据、降低主张，或回到第三步重写未决问题。不要把 DOCUMENTED 升级为可行。
+Next step: Choose one revision: verify the key sources, find another kind of evidence, scale back the claim, or go back to Step 3 and rewrite the unresolved problem. Do not upgrade DOCUMENTED to feasible.
 
 **STOP**
-核心现象无法被观察；访问依赖不现实的机构协议；关键群体不能安全招募；材料使用不合乎伦理；或所有路线只能回答与原问题不同的事情。
+The core phenomenon cannot be observed; access depends on an unrealistic institutional agreement; key groups cannot be recruited safely; use of the materials is unethical; or all routes can answer only something different from the original question.
 
-下一步：记录哪项硬门槛失败。返回第三步选择另一个未决问题，或回到第一步调整研究空间。不要用一个方便的代理偷偷替代原目标。
+Next step: Record which hard threshold failed. Go back to Step 3 to choose another unresolved problem, or go back to Step 1 to adjust the search space. Do not quietly substitute a convenient proxy for the original goal.
 
-> 说明（原文侧注 "The idea changed here"）：冻结的住房案例核查了七个常被使用的纵向数据资源。几个知名数据集没有确认到关键的重复住房暴露或社会结果，因此只能保留为部分核实。只有 HILDA 和 UKHLS 在官方文档层面确认了重复测量的初步可能，但它们仍是 DOCUMENTED，并未通过真实数据测试。正确结果仍然是 REVISE，而不是"已经找到数据，可以开始研究"。
+> Note (original sidebar "The idea changed here"): The frozen housing example checked seven commonly used longitudinal data resources. Several well-known datasets could not be confirmed to contain the key repeated housing exposure or social outcomes, so they could be kept only as partially verified. Only HILDA and UKHLS confirmed, at the level of official documentation, a preliminary possibility of repeated measurement, but they are still DOCUMENTED and have not been tested with real data. The correct outcome is still REVISE, not "data found, ready to start the study".
 
 Worksheet: Worksheet Appendix — Evidence Map
 After the Gate: update Current Research State, then use the Step 4 → Step 5 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：已保存的证据地图（evidence map）：每条证据路线的状态、构念/意义/单位/时间/覆盖匹配情况、主张上限、不能支持的主张、关键未知项与最小核验动作；以及 Gate 判定的证据边界（只在这些边界内生成候选研究问题）。
-- **Leave behind（留在本步）**：资料采购清单式的罗列、仅标注 NAMED 而未核验的来源名称、未被 Gate 接受的路线、缩水后未改写的原问题概念。
-- **Human decision（必须人来定）**：
-  - 哪些观察是问题不可妥协的核心；
-  - 一个代理指标或间接材料是否仍能支持你愿意作出的主张；
-  - 你是否愿意承担访谈、田野、档案、编程或受限数据的时间和训练成本；
-  - 哪些伦理和安全风险不能接受；
-  - 是否愿意缩小或改变问题来匹配现实证据；
-  - 哪些访问条件必须向导师、机构、档案员或数据提供方亲自确认；
-  - 证据路线是否仍然让你感到这是自己的项目。
-  - Codex 可以比较资料属性，不能替资料提供方授权，也不能替伦理委员会作判断。
-- **Blocking unknown（阻塞性未知）**：参与者招募方式、平台材料使用伦理、申诉记录访问、字段/权限/伦理确认、版本与更新时间、平台条款与抽样边界等未确认项；若只完成 Quick Run，关键未知是否可核实仍为未知。
+- **Carry forward**: The saved evidence map: each evidence route's state, its construct/meaning/unit/timing/coverage fit, claim ceiling, claims it cannot support, key unknowns, and minimal verification action; plus the evidence boundaries set by the Gate (candidate research questions are generated only within these boundaries).
+- **Leave behind**: Shopping-list-style enumerations of materials, source names that are merely labeled NAMED and have not been verified, routes the Gate did not accept, and original-question concepts that were shrunk without the question being rewritten.
+- **Human decision**:
+  - Which observations are the non-negotiable core of the question;
+  - Whether a proxy indicator or indirect material can still support the claims you are willing to make;
+  - Whether you are willing to bear the time and training costs of interviews, fieldwork, archives, programming, or restricted data;
+  - Which ethical and safety risks are unacceptable;
+  - Whether you are willing to narrow or change the question to match the evidence that actually exists;
+  - Which access conditions must be confirmed in person with the supervisor, the institution, the archivist, or the data provider;
+  - Whether the evidence route still makes you feel this is your own project.
+  - Codex can compare the properties of the materials, but it cannot grant authorization on behalf of the data provider, nor stand in for an ethics committee's judgement.
+- **Blocking unknown**: Unconfirmed items such as the participant recruitment method, the ethics of using platform materials, access to appeal records, confirmation of fields/permissions/ethics, versions and update times, and platform terms and sampling boundaries; if only the Quick Run was completed, whether the key unknowns can be verified remains unknown.
 
 ---
 
-## 步骤 5 — Generate Candidate Research Questions ｜ 生成候选研究问题
+## Step 5 — Generate Candidate Research Questions
 
-> 在证据边界内生成 6–12 条可被认真攻击的候选研究问题。
+> Within the evidence boundaries, generate 6–12 candidate research questions that can be seriously attacked.
 
-现在才开始写研究问题。
+Only now do we begin writing research questions.
 
-前四步已经限定了研究空间、绘制了领域结构、找出了尚未解决的知识问题，并检查了现实中能够观察到什么。第五步的任务，是把这些材料组合成一组可以被认真攻击的候选研究问题，而不是让 Codex 凭空发明听起来新颖的题目。
+The first four steps have bounded the research space, mapped the structure of the field, identified the knowledge problems that remain unresolved, and checked what can actually be observed in practice. The task of Step 5 is to combine these materials into a set of candidate research questions that can be seriously attacked, rather than letting Codex invent topics out of thin air that merely sound novel.
 
-候选池通常保留 6–12 条。数量太少，你容易爱上第一种表述；数量太多，差异往往只是换国家、换人群或换方法。
+The candidate pool usually keeps 6–12. With too few, you easily fall in love with the first formulation; with too many, the differences are often just a change of country, population, or method.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-通过三条路线生成一组有意保持差异的候选研究问题：
+Generate, through three routes, a set of candidate research questions that are deliberately kept different from one another:
 
-- 1. 问题驱动（problem-driven）：什么问题能够减少第三步识别出的知识不确定性？
-- 2. 证据驱动（evidence-driven）：第四步确认的新观察、材料、序列或比较，使什么原本难以回答的问题变得可问？
-- 3. 机制驱动（mechanism-driven）：什么过程可能产生现象，不同解释会留下什么不同痕迹？
+- 1. Problem-driven: What question would reduce the knowledge uncertainty identified in Step 3?
+- 2. Evidence-driven: What new observations, materials, sequences, or comparisons confirmed in Step 4 make a previously hard-to-answer question askable?
+- 3. Mechanism-driven: What process could produce the phenomenon, and what different traces would different explanations leave?
 
-每条候选都要落在一张简短的 Candidate RQ Card 上。卡片必须具体到可以被反驳：它要写出知识问题、准确问句、核心概念或解释焦点、研究对象或材料、证据路线、拟议机制、主张上限、贡献假设和最可能的致命缺陷。
+Each candidate must land on one short Candidate RQ Card. The card must be concrete enough to be refuted: it should state the knowledge problem, the precise question, the core concept or explanatory focus, the research subjects or materials, the evidence route, the proposed mechanism, the claim ceiling, the contribution hypothesis, and the most likely fatal flaw.
 
-这一步只负责生成和澄清，不负责证明候选新颖、可行或达到博士规模。那些判断分别留给第六步和第七步。
+This step is responsible only for generation and clarification; it is not responsible for proving that a candidate is novel, feasible, or PhD-scale. Those judgements are left to Step 6 and Step 7 respectively.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-如果只让 Codex "根据我的兴趣给十个博士题目"，它很容易生产三类伪差异：
+If you only ask Codex to "give me ten PhD topics based on my interest", it easily produces three kinds of pseudo-differences:
 
-- 同一问题换了不同国家、年龄组或行业；
-- 同一问题换了访谈、问卷或机器学习方法；
-- 同一变量关系换了几个近义词。
+- the same problem in a different country, age group, or industry;
+- the same problem with interviews, a survey, or machine learning swapped in as the method;
+- the same variable relationship reworded with a few synonyms.
 
-这些句子看起来不同，却没有提出不同的知识任务。
+These sentences look different but do not pose different knowledge tasks.
 
-另一个风险是过度服从现成证据。证据驱动不等于"数据里有什么就研究什么"。一项新资料只有在它能观察此前看不见的过程、比较或意义，并因此改变原有问题时，才构成有价值的生成路线。
+Another risk is over-deference to ready-made evidence. Evidence-driven does not mean "study whatever is in the data". A new source constitutes a valuable generation route only if it can observe a process, comparison, or meaning that was previously invisible, and therefore changes the original question.
 
-第五步还要对抗"第一问依恋"。你可能已经带着一条暂定问题进入流程。它可以成为候选之一，但不能因为写得最早就得到保护。Mode C 学生即使跳过广泛生成，也应至少写出：
+Step 5 also has to counter "first-question attachment". You may already have entered the process with a tentative question. It can become one of the candidates, but it cannot be protected just because it was written first. Even if a Mode C student skips broad generation, they should write at least:
 
-- 一条对原问题的认真重构；
-- 一条能够解释同一知识困难的强替代方案。
+- one serious reconstruction of the original question;
+- one strong alternative that explains the same knowledge difficulty.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-不要粘贴前四章的所有对话。只提供当前仍然有效的摘要。
+Do not paste all the conversation from the first four steps. Provide only the summary that is still valid.
 
 ```
-我的入口模式：Mode A / Mode B / Mode C
+My entry mode: Mode A / Mode B / Mode C
 
-暂定研究空间：
+Tentative research space:
 
-我准备推进的 1–3 个未决研究问题：
+The 1–3 unresolved research problems I plan to advance:
 
-每个问题的四问检验摘要：
-- 已知：
-- 未解或有争议：
-- 为什么解决后会改变理解：
-- 什么证据能区分不同可能：
+Four-question test summary for each problem:
+- Known:
+- Unresolved or disputed:
+- Why resolving it would change understanding:
+- What evidence could distinguish the possibilities:
 
-仍然存活的证据路线及状态：
-- 路线：
-- 状态：NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
-- 能支持的主张：
-- 不能支持的主张：
+Evidence routes still alive, and their states:
+- Route:
+- State: NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
+- Claims it can support:
+- Claims it cannot support:
 
-需要比较的解释或机制：
+Explanations or mechanisms to be compared:
 
-我的硬约束：
+My hard constraints:
 
-如果我已有暂定研究问题，原句是：
-[没有则写"无"]
+If I already have a tentative research question, the original wording is:
+[write "none" if there is none]
 
-仍然未知：
+Still unknown:
 ```
 
-输入可以不完整，但不能掩盖未知。例如，访问尚未确认时写 DOCUMENTED，不要写"数据可用"；不知道最合适的方法时写"不确定"，不要要求 Codex 替你包装一种高级方法。
+The input may be incomplete, but it must not conceal unknowns. For example, when access has not been confirmed, write DOCUMENTED, not "data available"; when you do not know the most suitable method, write "unsure", and do not ask Codex to package an advanced method for you.
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-Codex 应先检查输入是否足以生成问题，再从三条路线提出候选。
+Codex should first check whether the input is sufficient to generate questions, and then propose candidates from the three routes.
 
-**从知识问题出发**
-问题驱动的候选要明确：现有理解在哪里冲突、失效或无法区分。问句不应只询问"是否存在关系"，而要与第三步的知识困难相连。
+**Start from the knowledge problem**
+Problem-driven candidates must make clear where existing understanding conflicts, fails, or cannot discriminate. The question should not merely ask "whether a relationship exists"; it should connect to the knowledge difficulty from Step 3.
 
-**让证据改变可问的问题**
-证据驱动的候选要说明：这项证据提供了什么以前缺失的观察能力。它可能是时间顺序、行动过程、负案例、制度变化、跨材料比较或参与者意义，不只是更多样本或更多变量。
+**Let the evidence change which questions can be asked**
+Evidence-driven candidates must explain what previously missing observational capacity this evidence provides. It might be temporal sequence, action processes, negative cases, institutional change, cross-material comparison, or participant meaning — not merely a larger sample or more variables.
 
-**把机制写成可观察过程**
-机制驱动的候选要列出至少两个竞争解释，以及它们会在数据、叙述、行为、文件、历史记录或事件序列中留下的不同痕迹。机制不是一个听起来理论化的名词。
+**Write the mechanism as an observable process**
+Mechanism-driven candidates must list at least two competing explanations and the different traces they would leave in data, narratives, behavior, documents, historical records, or event sequences. A mechanism is not a theoretical-sounding noun.
 
-**让每条问题接受主张上限**
-问句的动词必须与证据相称。材料只能支持解释参与者意义时，不要写成总体因果效应；档案只保存正式记录时，不要把沉默者的经验写成已被观察；一次性关联资料不能回答个体变化。
+**Hold every question to the claim ceiling**
+The verb in the question must match the evidence. When the materials can only support explaining participants' meanings, do not write it as a population-level causal effect; when an archive preserves only formal records, do not write the experience of those who are silent as already observed; one-off correlational data cannot answer questions about individual change.
 
-**制造真正差异，而不是表面变体**
-Codex 应为每条候选说明它与其他候选的差异来自哪里：知识问题、解释、观察对象、时间逻辑、分析尺度或贡献类型。若差异只是地点、样本或方法，应合并或重写。
+**Create real differences, not surface variants**
+Codex should explain for each candidate where its difference from the other candidates comes from: the knowledge problem, the explanation, the object of observation, the temporal logic, the scale of analysis, or the type of contribution. If the difference is only location, sample, or method, merge or rewrite.
 
-Codex 不应在本步进行全面新颖性结论、可行性评分、导师匹配或最终排序。它可以指出明显缺口和致命风险，但不能替第六步和第七步作判决。
+Codex should not, in this step, draw an overall novelty conclusion, give feasibility scores, match supervisors, or produce a final ranking. It can point out obvious gaps and fatal risks, but it cannot deliver the verdicts that belong to Step 6 and Step 7.
 
 **Copy-paste prompt**
 
-短预览：把已通过的未决问题、证据路线和 claim ceiling 交给 Codex；要求它从问题、证据和机制三条路线生成 6–12 张 Candidate RQ Cards，合并只换地点、样本或方法的伪变体，并禁止排序。
+Short preview: Give Codex the unresolved problems, evidence routes, and claim ceiling that have passed; ask it to generate 6–12 Candidate RQ Cards from the problem, evidence, and mechanism routes, merge pseudo-variants that change only the location, sample, or method, and prohibit ranking.
 
 Full copy-paste version: Prompt Library — Candidate RQ Generator
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-**微型示例：正式支持存在，学生为什么仍不披露困难？**
+**Mini example: formal support exists, so why do students still not disclose difficulties?**
 
 ```
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
-以下内容只是展示三种生成路线，不是经过文献核实的选题建议。
+The following only illustrates the three generation routes; it is not a literature-verified topic recommendation.
 
-未决问题摘要
-高校可能提供正式经济支持，但我们仍不清楚，学生在具体求助互动中如何判断披露困难是否安全、必要或会带来污名。
+Summary of the unresolved problem
+Universities may provide formal financial support, but it remains unclear how students, in concrete help-seeking interactions, judge whether disclosing difficulties is safe, necessary, or likely to bring stigma.
 
-候选 A：问题驱动
-路线：问题驱动
-知识问题：正式支持的存在无法解释学生为何在求助互动中披露或隐瞒经济困难。
-研究问题句：第一代大学生如何在与学业支持人员的互动中判断是否披露经济困难？
-焦点：披露判断、制度信任、预期污名和互动线索。
-人群与情境：一所或少数几所高校中曾考虑寻求学业支持的第一代学生。
-证据：参与者访谈；若获许可，可加入支持流程文件或有限观察。
-拟议机制：对保密性、应得性和后果的判断影响披露。
-竞争解释：决定主要由实际资格和资源需求决定，而不是互动判断。
-可观察痕迹：关键转折叙述、负案例、不同接触环节的判断变化。
-主张上限：解释受访者如何形成披露决定；不能估计总体披露率。
-贡献假设：把"是否使用支持"重新解释为互动中形成的判断过程。
-可能致命缺陷：只能招募已经成功接触支持系统的人，无法观察未披露者。
+Candidate A: problem-driven
+Route: problem-driven
+Knowledge problem: The existence of formal support cannot explain why students disclose or conceal financial hardship in help-seeking interactions.
+Research-question wording: How do first-generation university students decide whether to disclose financial hardship in interactions with academic support staff?
+Focus: Judgements about disclosure, institutional trust, anticipated stigma, and interactional cues.
+Population and context: First-generation students at one or a few universities who have considered seeking academic support.
+Evidence: Participant interviews; if permitted, support-process documents or limited observation can be added.
+Proposed mechanism: Judgements about confidentiality, deservingness, and consequences shape disclosure.
+Competing explanation: The decision is determined mainly by actual eligibility and resource needs, not by judgements made in interactions.
+Observable traces: Narratives of key turning points, negative cases, changes in judgement across different contact stages.
+Claim ceiling: Explains how interviewees form disclosure decisions; cannot estimate the population disclosure rate.
+Contribution hypothesis: Reinterprets "whether to use support" as a judgement process formed in interaction.
+Possible fatal flaw: Can recruit only people who have already successfully reached the support system, so non-disclosers cannot be observed.
 
-候选 B：证据驱动
-若档案或机构流程文件能够按时间保存政策表述的变化，可以问：制度对"可披露困难"的正式分类如何变化，以及这些变化重新界定了哪些学生被视为适格求助者。这个候选研究的是制度分类，不应假装回答学生实际经验。
+Candidate B: evidence-driven
+If archives or institutional process documents preserve changes in policy wording over time, one can ask: how has the institution's formal classification of "disclosable difficulties" changed, and how have these changes redefined which students are treated as eligible help-seekers. This candidate studies institutional classification; it should not pretend to answer students' actual experience.
 
-候选 C：机制驱动
-可以比较两种解释：学生不披露主要源于污名预期，还是源于无法识别求助入口和资格。候选问题必须说明，访谈叙述、信息接触序列或负案例怎样区分二者，而不是简单把"污名"和"信息"列成两个变量。
+Candidate C: mechanism-driven
+One can compare two explanations: whether students' nondisclosure arises mainly from anticipated stigma, or from being unable to identify the help entry points and eligibility. The candidate question must explain how interview narratives, sequences of information contact, or negative cases distinguish between the two, rather than simply listing "stigma" and "information" as two variables.
 
-三个候选处理同一片领域，但知识任务、观察对象和主张上限不同。这才是有用的候选差异。
+The three candidates deal with the same area, but their knowledge tasks, objects of observation, and claim ceilings differ. That is what a useful difference between candidates looks like.
 ```
 
-**空白可复用结构**
+**Blank reusable template**
 
 ```
 Candidate RQ Card
 
-候选编号：
-生成路线：问题驱动 / 证据驱动 / 机制驱动
+Candidate ID:
+Generation route: problem-driven / evidence-driven / mechanism-driven
 
-对应的知识问题：
+Corresponding knowledge problem:
 
-准确研究问题句：
+Precise research question:
 
-核心概念、意义或解释焦点：
+Core concept, meaning, or explanatory focus:
 
-人群、行动者、情境或材料：
+Population, actors, context, or materials:
 
-分析单位或材料单位：
+Unit of analysis or unit of material:
 
-时间或过程边界：
+Time or process boundary:
 
-证据路线与状态：
+Evidence route and state:
 
-拟议机制：
+Proposed mechanism:
 
-竞争解释：
+Competing explanation:
 
-可观察的区分痕迹：
+Observable distinguishing traces:
 
-最大可辩护主张：
+Maximum defensible claim:
 
-贡献假设：
+Contribution hypothesis:
 
-最可能的致命缺陷：
+Most likely fatal flaw:
 
-进入 Step 6 前必须核实：
+Must verify before entering Step 6:
 
-假设与未知：
+Assumptions and unknowns:
 ```
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 52. 每条候选是否对应第三步已经识别的知识问题，而不只是一个主题？
-- [ ] 53. 问句是否准确到另一个研究者能指出它可能错在哪里？
-- [ ] 54. 候选池是否真实使用了问题、证据和机制三条路线，而不是把同一句话贴上三个标签？
-- [ ] 55. 至少三条候选是否在解释、时间、尺度、材料或贡献逻辑上实质不同？
-- [ ] 56. 证据状态和主张上限是否从第四步继承，且没有被悄悄升级？
-- [ ] 57. 机制是否包含过程和可观察痕迹，而不只是一个变量或主题名称？
-- [ ] 58. 每张卡是否写出了最可能的致命缺陷和一个明确核实动作？
-- [ ] 59. 输出是否停在候选生成，没有排名、自动选择或宣称通过后续审查？
+- [ ] 52. Does each candidate correspond to a knowledge problem already identified in Step 3, rather than just a topic?
+- [ ] 53. Is the question precise enough that another researcher could point out how it might be wrong?
+- [ ] 54. Does the candidate pool genuinely use the problem, evidence, and mechanism routes, rather than putting three labels on the same sentence?
+- [ ] 55. Do at least three candidates differ substantively in explanation, timing, scale, materials, or contribution logic?
+- [ ] 56. Are the evidence states and claim ceilings inherited from Step 4, and not quietly upgraded?
+- [ ] 57. Does the mechanism include a process and observable traces, and not just a variable or a topic name?
+- [ ] 58. Has each card written down the most likely fatal flaw and one explicit verification action?
+- [ ] 59. Does the output stop at candidate generation, with no ranking, automatic selection, or claim of having passed later review?
 
 Red flags
 
-- "首次研究 A 国 B 群体中的 C"，却没有说明知识理解会怎样改变。
-- 12 条问题只有地名、样本或方法不同。
-- 所有候选都重复学生原来的关系方向。
-- 把"有一份可下载数据"写成问题重要性的理由。
-- 问句承诺因果、总体比例或完整历史过程，证据却不支持。
-- "机制"栏只有一个理论名词、中介变量或访谈主题。
-- 贡献栏写"填补空白""提供启示"，没有具体知识变化。
-- Codex 以流畅程度、新潮程度或方法复杂度给候选打分。
-- 将 DOCUMENTED 写成"访问已解决"。
-- 候选刚生成就被称为"最优""最可行"或"最具博士潜力"。
+- "The first study of C among group B in country A", without explaining how understanding would change.
+- 12 questions that differ only in place name, sample, or method.
+- All candidates repeat the direction of the relationship the student originally assumed.
+- Writing "a downloadable dataset exists" as the reason the question matters.
+- The question promises causation, population proportions, or a complete historical process, but the evidence does not support it.
+- The "mechanism" field contains only a theoretical noun, a mediating variable, or an interview theme.
+- The contribution field says "fill a gap" or "provide implications", with no specific change in knowledge.
+- Codex scores candidates by fluency, trendiness, or methodological sophistication.
+- Writing DOCUMENTED as "access solved".
+- A candidate is called "optimal", "most feasible", or "highest PhD potential" the moment it is generated.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
 **PASS**
-候选池通常包含 6–12 条明确问句；每条都连接有后果的知识问题和可观察证据；至少三条存在实质差异；问题、证据和机制三条路线都被认真尝试；未知和致命风险已经写出。
+The candidate pool usually contains 6–12 clear questions; each connects to a consequential knowledge problem and to observable evidence; at least three differ substantively; the problem, evidence, and mechanism routes have all been seriously attempted; and the unknowns and fatal risks have been written out.
 
-下一步：冻结这一版候选卡，不再润色。把全部候选带入第六步，让独立的批评角色寻找它们无法存活的理由。
+Next step: Freeze this version of the candidate RQ cards and stop polishing. Take all the candidates into Step 6 and let an independent critic role look for reasons they cannot survive.
 
 **REVISE**
-候选仍是主题、伪变体或方法包装；主张超过证据；机制没有可观察痕迹；或者输入中的未决问题和证据路线太模糊。
+The candidates are still topics, pseudo-variants, or method packaging; the claims exceed the evidence; the mechanism has no observable traces; or the unresolved problems and evidence routes in the input are too vague.
 
-下一步：根据失败原因返回第三步或第四步。只修正造成伪问题的那一环，再重新生成，不要靠增加数量掩盖问题。
+Next step: Go back to Step 3 or Step 4, depending on the cause of failure. Fix only the link that produced the pseudo-questions, then regenerate; do not mask the problem by adding more candidates.
 
 **STOP**
-没有任何候选能够同时连接有后果的知识问题与现实可观察证据，或所有候选都必须依赖已经被第四步否定的证据路线。
+No candidate can simultaneously connect a consequential knowledge problem with evidence that can actually be observed, or all candidates must depend on evidence routes already ruled out in Step 4.
 
-下一步：停止这组生成。保存候选和停止原因，返回第三步选择另一项未决问题；必要时回到第一步重新划定研究空间。
+Next step: Stop this round of generation. Save the candidates and the reason for stopping, and go back to Step 3 to choose another unresolved problem; if necessary, go back to Step 1 to redraw the research space.
 
 Worksheet: Worksheet Appendix — Candidate RQ Card
 After the Gate: update Current Research State, then use the Step 5 → Step 6 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：冻结的 6–12 张 Candidate RQ Cards（每条含知识问题、准确问句、焦点、对象/材料、证据路线与状态、拟议机制、竞争解释、可观察痕迹、主张上限、贡献假设、致命缺陷、核实动作与假设未知）；从第四步继承且未升级的证据状态与 claim ceiling。
-- **Leave behind（留在本步）**：新颖性结论、可行性评分、导师匹配或最终排序；只换地点/样本/方法的伪变体合并结果；刚生成即被标注为"最优/最可行"的宣称。
-- **Human decision（必须人来定）**：
-  - 哪些知识问题真的值得你继续拥有，而不只是容易写成问句；
-  - 哪些候选代表你愿意进入的学术对话；
-  - 哪种主张上限仍然足以维持你的兴趣；
-  - 哪些解释值得被放在真正的竞争关系中；
-  - 哪些候选虽不成熟，却值得带入第六步接受攻击；
-  - Mode C 中，你是否愿意让原来的问题被重构或淘汰。
-  - Codex 可以扩大选择空间和暴露伪差异，不能替你判断哪条问题值得投入数年。
-- **Blocking unknown（阻塞性未知）**：未决问题和证据路线若仍模糊则需回第三步/第四步；哪些候选的致命缺陷尚无明确核实动作；哪些证据状态尚未达到 ACCESS-CONFIRMED / TESTED 而可能影响后续可行性。
+- **Carry forward**: The frozen 6–12 Candidate RQ Cards (each containing the knowledge problem, precise question, focus, object/materials, evidence route and state, proposed mechanism, competing explanation, observable traces, claim ceiling, contribution hypothesis, fatal flaw, verification action, and assumptions/unknowns); the evidence states and claim ceiling inherited from Step 4, without upgrades.
+- **Leave behind**: Novelty conclusions, feasibility scores, supervisor fit, or a final ranking; the merged-away pseudo-variants that change only location/sample/method; claims, made the moment a candidate is generated, that it is "optimal/most feasible".
+- **Human decision**:
+  - Which knowledge problems are truly worth continuing to own, and not merely easy to write as questions;
+  - Which candidates represent a scholarly conversation you are willing to enter;
+  - Which claim ceiling is still enough to sustain your interest;
+  - Which explanations deserve to be placed in genuine competition;
+  - Which candidates, though immature, are worth taking into Step 6 to be attacked;
+  - In Mode C, whether you are willing to let the original question be reconstructed or eliminated.
+  - Codex can widen the space of choices and expose pseudo-differences; it cannot decide for you which question is worth investing several years in.
+- **Blocking unknown**: If the unresolved problems and evidence routes are still vague, go back to Step 3/Step 4; which candidates' fatal flaws still have no explicit verification action; which evidence states have not yet reached ACCESS-CONFIRMED / TESTED and may affect later feasibility.

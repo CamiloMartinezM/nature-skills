@@ -62,10 +62,10 @@ class NatureSocialScienceContractTests(unittest.TestCase):
         skill = squash(read(SKILL))
 
         # The four iron rules must be visible at router level, not only in references.
-        self.assertIn("未知", skill)
-        self.assertIn("矛盾、零结果、反向关系和替代解释", skill)
+        self.assertIn('"unknown"', skill)
+        self.assertIn("contradictions, null results, reverse relationships, and alternative explanations", skill)
         # Fabrication ban is stated verbatim for every reply.
-        self.assertIn("不要编造引文、来源或结果", skill)
+        self.assertIn("Do not fabricate citations, sources, or results", skill)
 
     def test_status_systems_are_not_collapsed(self) -> None:
         skill = squash(read(SKILL))
@@ -85,10 +85,11 @@ class NatureSocialScienceContractTests(unittest.TestCase):
     def test_expression_reference_enforces_claim_ceiling(self) -> None:
         expression = squash(read("skills/nature-social-science/references/09-academic-expression.md"))
 
-        self.assertIn("主张上限", expression)
+        self.assertIn("claim ceiling", expression)
         self.assertIn("Red flags", expression)
         # Verb-evidence matching must be explicit, not implied.
-        self.assertTrue("动词" in expression and "证据" in expression)
+        self.assertTrue("verb" in expression and "evidence" in expression)
+        self.assertIn("verb in the question must match the evidence", expression)
 
 
 if __name__ == "__main__":

@@ -1,179 +1,179 @@
 ---
 name: nature-social-science
-description: 社会科学及相邻学科学术写作与选题论证工作台，覆盖选题构思、文献梳理、论证组织、学术表达四大要素。Use for 找论文题目/研究问题、把兴趣或宽泛主题变成可讨论的研究方向、文献综述与领域版图、区分"研究少"与真正未决的知识问题、设计证据路线与主张边界、新颖性审计与"审稿人2"式攻击、博士/论文可行性评估、导师沟通话术、或检查论文中的过度断言与概念混用。也适用于开题报告、研究计划书、学位论文的选题阶段与论证自检。
+description: "A workbench for academic writing and topic argumentation in the social sciences and adjacent disciplines, covering four elements: topic development, literature mapping, argument organization, and academic expression. Use for finding a thesis topic or research question, turning an interest or broad theme into a discussable research direction, literature reviews and field landscapes, distinguishing \"few studies\" from genuinely unresolved knowledge problems, designing evidence routes and claim boundaries, novelty audits and \"Reviewer 2\"-style attacks, PhD/thesis feasibility assessment, wording for supervisor conversations, or checking a paper for overclaiming and concept conflation. Also applies to the topic-selection stage and argument self-checks of thesis proposals, research proposals, and dissertations."
 metadata:
   author: community contribution, adapted from the "Finding a PhD Topic with Codex" workflow
 ---
 
-# Nature Social Science — 社科写作与选题论证工作台
+# Nature Social Science — Social-Science Writing and Topic Argumentation Workbench
 
-本技能将社科硕博科研选题可落地工作流（源自《Finding a PhD Topic with Codex》一文的思想）转成一套可执行的写作与自检流程，覆盖定量、质性、民族志、档案、文件、语料和数字研究。
+This skill turns a practical topic-selection workflow for social-science master's and doctoral students (based on the ideas of "Finding a PhD Topic with Codex") into an executable writing and self-check process, covering quantitative, qualitative, ethnographic, archival, documentary, corpus, and digital research.
 
-**适用范围**：社会科学及相邻人文学科。定量、质性、民族志、档案、文件、语料和数字研究都能用。
-判断标准始终相同：**问题是否清楚，证据是否匹配，主张是否诚实，项目是否能由这名研究者完成。**
+**Scope**: the social sciences and adjacent humanities disciplines. Quantitative, qualitative, ethnographic, archival, documentary, corpus, and digital research can all use it.
+The judging criteria are always the same: **Is the question clear? Does the evidence match? Are the claims honest? Can this researcher actually complete the project?**
 
-**不做什么**：不替你生成一个"正确题目"，不保证新颖、录取、资助、发表或论文成功，
-不把某种方法当作高质量研究的默认答案。**AI 的自信不是证据；填完的表格不是通关证明。**
+**What it does not do**: it does not generate a "correct topic" for you, does not guarantee novelty, admission, funding, publication, or thesis success,
+and does not treat any method as the default answer for high-quality research. **AI confidence is not evidence; a completed form is not proof of passing.**
 
 ---
 
-## 一、先做路由：用户在哪个环节？
+## 1. Route first: which stage is the user at?
 
-| 用户诉求 | 对应要素 | 走哪几步 | 读哪些参考 |
+| User request | Element | Steps | References to read |
 |---|---|---|---|
-| "我想研究 XX"／"帮我找个论文题目" | 选题构思 | Step 1 → 2 → 3 | `01-foundations.md`、`02-workflow-steps1-3.md` |
-| "这方向有人做过吗"／文献怎么梳理／版图怎么画 | 文献梳理 | Step 2 → 3 | `02-workflow-steps1-3.md` |
-| "我有数据/我想用方法 M" | 选题构思（假起点） | 先回 Step 1 | `01-foundations.md` §六 Two false starts |
-| "这个题目能不能做"／证据够不够 | 论证组织 + 可行性 | Step 4 → 7 | `03-workflow-steps4-5.md`、`04-workflow-steps6-8.md` |
-| "帮我生成几个研究问题"／RQ 怎么写 | 选题构思 | Step 5 | `03-workflow-steps4-5.md` |
-| "帮我想想审稿人会怎么攻击"／查新颖性 | 论证组织 | Step 6 | `04-workflow-steps6-8.md` |
-| "结论是不是说过头了"／表述定级 | 学术表达 | Step 4 的 claim ceiling + 术语纪律 | `09-academic-expression.md`、`07-status-terminology.md` |
-| "帮我改稿／润色论证段落" | 学术表达 | 对照 claim ceiling 与 Red flags | `09-academic-expression.md` |
-| "怎么跟导师谈"／开题材料怎么写 | 交付使用 | Part III | `08-usage-handoff.md` |
-| 需要现成提示词 | — | 按步骤取 | `05-prompt-library.md`（唯一权威版本） |
-| 需要填表模板 | — | 按步骤取 | `06-worksheets.md` |
+| "I want to study XX" / "Help me find a thesis topic" | Topic development | Step 1 → 2 → 3 | `01-foundations.md`, `02-workflow-steps1-3.md` |
+| "Has anyone done this direction?" / how to map the literature / how to draw the landscape | Literature mapping | Step 2 → 3 | `02-workflow-steps1-3.md` |
+| "I have data / I want to use method M" | Topic development (false start) | Go back to Step 1 first | `01-foundations.md` §6 Two false starts |
+| "Can this topic be done?" / is the evidence enough? | Argument organization + feasibility | Step 4 → 7 | `03-workflow-steps4-5.md`, `04-workflow-steps6-8.md` |
+| "Help me generate a few research questions" / how to write an RQ | Topic development | Step 5 | `03-workflow-steps4-5.md` |
+| "Help me think through how reviewers would attack this" / check novelty | Argument organization | Step 6 | `04-workflow-steps6-8.md` |
+| "Is this conclusion overclaimed?" / grading the wording | Academic expression | Step 4 claim ceiling + terminology discipline | `09-academic-expression.md`, `07-status-terminology.md` |
+| "Help me revise my draft / polish an argument paragraph" | Academic expression | Check against the claim ceiling and Red flags | `09-academic-expression.md` |
+| "How do I talk to my supervisor?" / how to write proposal materials | Handoff and use | Part III | `08-usage-handoff.md` |
+| Needs ready-made prompts | — | Take them by step | `05-prompt-library.md` (the single authoritative version) |
+| Needs worksheet templates | — | Take them by step | `06-worksheets.md` |
 
-**入口判断（必做第一步）**：只有兴趣 → Mode A；已有宽泛主题或关系 → Mode B；
-已有暂定研究问题 → Mode C（**audit route，不是 advanced route**）。
-只有数据集或方法偏好时，先问"它能帮助理解什么未决现象"，答不出来从 Mode A 开始。
-
----
-
-## 二、四条铁律（每条回复都要守）
-
-1. **不知道的地方写"未知"，不要让 AI 补猜。**
-2. **主动找矛盾、零结果、反向关系和替代解释**——不是找支持起点的材料。
-3. **保留证据层级、证据状态、失败搜索和关键未知**，不把它们抹平成一个乐观结论。
-4. **每步结束后更新 `Current Research State`，不要把整段旧对话带进下一步。**
-
-配套禁止项（写进每一次给出的提示词里）：
-
-- 不要生成选题、题目或假设（在尚未到那一步时）；
-- 不要声称存在研究空白或新颖性；
-- 不要默认使用定量、定性、因果或任何特定方法；
-- 不要把"本轮没找到"写成"没有研究"；
-- 不要把个人兴趣写成已经得到证明的学术重要性；
-- 不要编造引文、来源或结果。
+**Entry check (mandatory first step)**: only an interest → Mode A; a broad topic or relationship → Mode B;
+a tentative research question → Mode C (**an audit route, not an advanced route**).
+When the user has only a dataset or a method preference, first ask "what unresolved phenomenon can it help us understand?"; if that cannot be answered, start from Mode A.
 
 ---
 
-## 三、十二个判断（写作自检红线）
+## 2. Four iron rules (keep them in every reply)
 
-任何一次关于选题或论证的判断，先过这张表。完整版见 `01-foundations.md` §四。
+1. **Where you do not know, write "unknown"; do not let the AI fill the gap with guesses.**
+2. **Actively look for contradictions, null results, reverse relationships, and alternative explanations** — not for material that supports your starting point.
+3. **Keep evidence levels, evidence states, failed searches, and key unknowns**; do not flatten them into one optimistic conclusion.
+4. **Update `Current Research State` at the end of each step; do not carry the whole old conversation into the next step.**
 
-| 不要混为一谈 | 可操作的检查 |
+Accompanying prohibitions (write them into every prompt you give):
+
+- Do not generate topics, titles, or hypotheses (before reaching that step);
+- Do not claim that a research gap or novelty exists;
+- Do not default to quantitative, qualitative, causal, or any other particular method;
+- Do not write "not found in this round" as "no research exists";
+- Do not present personal interest as already-proven scholarly importance;
+- Do not fabricate citations, sources, or results.
+
+---
+
+## 3. Twelve judgements (red lines for writing self-checks)
+
+Run every judgement about a topic or an argument through this table first. For the full version, see `01-foundations.md` §4.
+
+| Do not conflate | Actionable check |
 |---|---|
-| Interest ≠ Topic | 是否已经划出要探索的现象、过程和边界？ |
-| Topic ≠ Research problem | 是否指出领域中具体哪里解释不通？ |
-| Research problem ≠ Research question | 是否把知识困难变成可由证据推进的任务？ |
-| Research gap ≠ "few studies" | 研究少造成了什么知识后果？ |
-| Novelty ≠ nobody has studied it | 是否解决矛盾、机制、测量或新近可回答的问题？ |
-| Interesting ≠ Important | 除了个人兴趣，答案会改变谁对什么的理解？ |
-| Important ≠ Answerable | 是否有合适、合规且时间匹配的证据？ |
-| Available source ≠ Valid evidence | 字段、文本或观察真的对应目标概念吗？ |
-| Correlation ≠ Mechanism | 是否看见过程，还是只看见现象同时出现？ |
-| Advanced method ≠ Strong contribution | 方法是否解决了原来的知识困难？ |
-| Feasible study ≠ PhD-worthy project | 它能否支撑一个核心谜题与连贯发展？ |
-| AI judgement ≠ Researcher judgement | 哪些决定需要用户的价值、经验和导师判断？ |
+| Interest ≠ Topic | Have you marked out the phenomenon, process, and boundaries to explore? |
+| Topic ≠ Research problem | Have you pointed to where exactly the field fails to explain something? |
+| Research problem ≠ Research question | Have you turned the knowledge difficulty into a task that evidence can advance? |
+| Research gap ≠ "few studies" | What knowledge consequence does the scarcity of studies cause? |
+| Novelty ≠ nobody has studied it | Does it resolve a contradiction, mechanism, measurement, or newly answerable question? |
+| Interesting ≠ Important | Beyond personal interest, whose understanding of what would the answer change? |
+| Important ≠ Answerable | Is there suitable, compliant, and temporally matched evidence? |
+| Available source ≠ Valid evidence | Do the fields, texts, or observations really correspond to the target concept? |
+| Correlation ≠ Mechanism | Do you see the process, or only see phenomena occurring together? |
+| Advanced method ≠ Strong contribution | Does the method resolve the original knowledge difficulty? |
+| Feasible study ≠ PhD-worthy project | Can it sustain one core puzzle and coherent development? |
+| AI judgement ≠ Researcher judgement | Which decisions require the user's values, experience, and supervisor judgement? |
 
 ---
 
-## 四、八步工作流一页速览
+## 4. The eight-step workflow on one page
 
-| Step | 主产物 | 决策问题 | Gate |
+| Step | Main output | Decision question | Gate |
 |---|---|---|---|
-| 1. Research Search Space | 一页搜索空间 | 概念与边界是否足以搜索？ | PASS / REVISE / STOP |
-| 2. Research Landscape | 领域版图 | 是否看见多种问题、解释和反证？ | 同上 |
-| 3. Unresolved Problems | 3–7 个问题卡 | 是否存在有后果的知识不确定性？ | 同上 |
-| 4. Evidence Map | 1–3 条证据路线 | 是否能观察核心问题并守住主张上限？ | 同上 |
-| 5. Candidate RQs | 6–12 张候选卡 | 是否有实质不同、可被攻击的问句？ | 同上（起用 PARK） |
-| 6. Academic Survival | Novelty Audit + Reviewer 2 | 候选是否经学术攻击仍存活？ | 同上 |
-| 7. PhD Feasibility | 可行性档案 | 是否没有未处理硬失败，且能发展成博士？ | 同上 |
-| 8. Final Shortlist | 最多三张 Topic Cards | 能否清楚说明取舍和下一项核实？ | 同上 |
+| 1. Research Search Space | One-page search space | Are the concepts and boundaries sufficient for searching? | PASS / REVISE / STOP |
+| 2. Research Landscape | Field landscape | Do you see multiple problems, explanations, and counterevidence? | Same as above |
+| 3. Unresolved Problems | 3–7 problem cards | Is there consequential knowledge uncertainty? | Same as above |
+| 4. Evidence Map | 1–3 evidence routes | Can the core problem be observed while holding the claim ceiling? | Same as above |
+| 5. Candidate RQs | 6–12 candidate RQ cards | Are there substantively different questions that can be attacked? | Same as above (PARK comes into use) |
+| 6. Academic Survival | Novelty Audit + Reviewer 2 | Do the candidates survive academic attack? | Same as above |
+| 7. PhD Feasibility | Feasibility dossier | Are there no unhandled hard failures, and can it develop into a PhD? | Same as above |
+| 8. Final Shortlist | At most three Topic Cards | Can you clearly state the trade-offs and the next verification? | Same as above |
 
-> Step 5 会短暂扩展候选、随后收窄，**这不是纯线性管道**。
+> Step 5 briefly expands the candidates and then narrows them again, so **this is not a purely linear pipeline**.
 
-**回退规则**：若设计只能提供弱代理、错误单位或不合适时间 → 返回 Question；
-若连问题的知识后果也消失 → 返回 Problem。
+**Fallback rule**: if the design can only provide a weak proxy, the wrong unit, or an unsuitable time frame → go back to Question;
+if even the knowledge consequence of the problem disappears → go back to Problem.
 
 ---
 
-## 五、五套状态系统（不要合成一个分数）
+## 5. Five status systems (do not merge them into one score)
 
-| 在问什么 | 用哪套 | 取值 |
+| What is being asked | Which system | Values |
 |---|---|---|
-| 我能进入下一步吗？ | **Workflow Gate** | PASS / REVISE / STOP（+ PARK） |
-| 这条证据路线核实到哪了？ | **Evidence State** | NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED |
-| 这条候选经学术攻击后怎样？ | **Academic Survival** | SURVIVE / REDESIGN / PARK / REJECT |
-| 这项硬条件现在什么状态？ | **PhD Feasibility Dependency** | CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL |
-| 这条候选能进最终比较吗？ | **PhD Feasibility Disposition** | PROCEED TO COMPARISON / REDESIGN / PARK / REJECT |
+| Can I move to the next step? | **Workflow Gate** | PASS / REVISE / STOP (+ PARK) |
+| How far has this evidence route been verified? | **Evidence State** | NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED |
+| What happened to this candidate after academic attack? | **Academic Survival** | SURVIVE / REDESIGN / PARK / REJECT |
+| What is the current state of this hard condition? | **PhD Feasibility Dependency** | CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL |
+| Can this candidate enter the final comparison? | **PhD Feasibility Disposition** | PROCEED TO COMPARISON / REDESIGN / PARK / REJECT |
 
-**六条不许抹平的不等式**：
+**The six inequalities that must not be flattened**:
 
-- `UNKNOWN ≠ PASS` — 未知需要核实动作，不是乐观解释。
-- `DOCUMENTED ≠ ACCESS-CONFIRMED` — 官方文件说来源存在，不等于用户已满足资格、许可、地点、费用和伦理条件。
-- `SURVIVE ≠ novel` — 通过一次有界攻击，不等于证明全世界没有近似研究。
-- `PARK ≠ bad idea` — 缺的是决定性证据或条件，不是想法本身。
-- `PASS ≠ permanent approval` — 新文献、访问变化、伦理意见、实测结果都可能把它变成 REVISE 或 STOP。
-- `REJECT ≠ wasted work` — 拒绝记录保存了最近似工作、失败条件和边界，能阻止以后重复同一错误。
+- `UNKNOWN ≠ PASS` — an unknown needs a verification action, not an optimistic interpretation.
+- `DOCUMENTED ≠ ACCESS-CONFIRMED` — an official document saying that a source exists does not mean the user already meets the eligibility, permission, location, cost, and ethics conditions.
+- `SURVIVE ≠ novel` — passing one bounded attack does not prove that no similar study exists anywhere in the world.
+- `PARK ≠ bad idea` — what is missing is decisive evidence or conditions, not the idea itself.
+- `PASS ≠ permanent approval` — new literature, changes in access, ethics opinions, or empirical test results can all turn it into REVISE or STOP.
+- `REJECT ≠ wasted work` — the rejection record preserves the closest prior work, failure conditions, and boundaries, and can prevent repeating the same mistake later.
 
-**不要创建"综合状态"。** 一条候选完全可以同时是：
-Step 6 SURVIVE、证据 DOCUMENTED、访问依赖 UNKNOWN、Step 7 处置 PARK、本步 Gate REVISE。
-这些标签并不矛盾，它们回答不同问题。详见 `07-status-terminology.md`。
-
----
-
-## 六、工作节奏（每一步重复这五拍）
-
-1. 读当前章节，确认本步的**目的和 Gate**；
-2. 在 `05-prompt-library.md` 找到对应 prompt，只准备 `Required input`；
-3. 把输出写进 `06-worksheets.md` 里的对应表格，**不把长对话当作最终记录**；
-4. 用质量检查和 Red flags 审阅结果；**需要真人判断时停下**；
-5. 更新 `Current Research State`，再按 `08-usage-handoff.md` 进入下一步或暂时退出。
-
-**上下文控制**：每次转段只带 `Carry forward` 的内容，主动丢弃 `Leave behind`。
-`08-usage-handoff.md` 给出了九次交接各自该带什么、丢什么、哪项判断必须由用户作出、
-以及哪类未知会阻塞推进。
+**Do not create a "composite status".** A candidate can perfectly well be, at the same time:
+Step 6 SURVIVE, evidence DOCUMENTED, access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE.
+These labels do not contradict each other; they answer different questions. See `07-status-terminology.md` for details.
 
 ---
 
-## 七、什么时候必须停下来找真人
+## 6. Working rhythm (repeat these five beats at every step)
 
-当你无法判断争论在本学科中的分量、关键全文或资料说明无法取得、研究涉及敏感参与者或高风险材料、
-方法学习成本不清楚，或项目依赖某位导师、机构与资料提供者时——**把当前卡片交给合适的人**。
+1. Read the current section and confirm this step's **purpose and Gate**;
+2. Find the corresponding prompt in `05-prompt-library.md` and prepare only the `Required input`;
+3. Write the output into the corresponding worksheet in `06-worksheets.md`; **do not treat a long conversation as the final record**;
+4. Review the result with the quality checks and Red flags; **stop when human judgement is needed**;
+5. Update `Current Research State`, then move to the next step or pause for now according to `08-usage-handoff.md`.
 
-AI 可以帮你准备问题，**不能替他们授权**。
-
-需要交给真人的典型场景与方法，见 `08-usage-handoff.md` 与 `01-foundations.md` §五「什么时候找真人」。
-
----
-
-## 八、使用约定
-
-- **提示词里的称谓**：`05-prompt-library.md` 中的提示词为**逐字保留**原件，正文里自称"我正在使用 Codex"。
-  直接复制即可；若在别的 agent 里使用，可把 `Codex` 替换为当前助手的名字，其余一字不改。
-- **提示词的唯一权威版本是 `05-prompt-library.md`**。各步骤文件里的"短预览"只作说明，不要另造一版并行维护。
-- **Quick / Deep 分层**：Step 2、4、6、7 提供 Quick Run 与 Deep Run 两档。
-  Quick Run 减少首轮工作量，**不降低证据、伦理、访问或 hard-failure 标准**。
-- **不要把长对话当记录**：所有结论必须落进 `06-worksheets.md` 的对应表格与 `Current Research State`。
-- **不确定的一律写"未知"**，不要接受任何一方（包括你自己）的乐观补全。
+**Context control**: at each step transition, carry only the `Carry forward` content and actively drop the `Leave behind` content.
+`08-usage-handoff.md` gives, for each of the nine handoffs, what to carry, what to drop, which judgement must be made by the user,
+and which kinds of unknowns block progress.
 
 ---
 
-## 九、参考文件索引
+## 7. When you must stop and bring in a human
 
-以下九个文件均位于本 skill 的 `references/` 目录下，按需只读当前步骤需要的那个。
+When you cannot judge how much weight a debate carries in this discipline, when key full texts or source documentation cannot be obtained, when the research involves sensitive participants or high-risk materials,
+when the cost of learning a method is unclear, or when the project depends on a particular supervisor, institution, or data provider — **hand the current card to the right person**.
 
-| 文件 | 内容 |
+AI can help you prepare the questions; **it cannot grant permission on their behalf**.
+
+For typical scenarios and methods for handing off to a human, see `08-usage-handoff.md` and `01-foundations.md` §5 "When to bring in a human".
+
+---
+
+## 8. Usage conventions
+
+- **How the prompts refer to the assistant**: the prompts in `05-prompt-library.md` are originals **kept verbatim**; in the text they say "I am using Codex".
+  Copy them directly; if you use them in another agent, you may replace `Codex` with the current assistant's name and leave every other word unchanged.
+- **The single authoritative version of the prompts is `05-prompt-library.md`**. The "Short preview" in each step file is only for explanation; do not create a separate version to maintain in parallel.
+- **Quick / Deep tiers**: Steps 2, 4, 6, and 7 offer two tiers, Quick Run and Deep Run.
+  Quick Run reduces the first-pass workload; it **does not lower the evidence, ethics, access, or hard-failure standards**.
+- **Do not treat a long conversation as the record**: every conclusion must land in the corresponding worksheet in `06-worksheets.md` and in `Current Research State`.
+- **Write "unknown" for anything uncertain**; do not accept optimistic gap-filling from anyone (including yourself).
+
+---
+
+## 9. Reference file index
+
+The following nine files are all in this skill's `references/` directory; read only the one the current step needs.
+
+| File | Contents |
 |---|---|
-| `01-foundations.md` | 核心概念、六个易混概念、十二个判断、能力边界、证据层级、三种入口模式、Gate 定义、Funnel |
-| `02-workflow-steps1-3.md` | Step 1 搜索空间 / Step 2 领域版图（文献梳理核心）/ Step 3 未决问题 |
-| `03-workflow-steps4-5.md` | Step 4 证据地图与 claim ceiling / Step 5 候选研究问题 |
-| `04-workflow-steps6-8.md` | Step 6 学术攻击（Novelty Audit + Reviewer 2）/ Step 7 可行性 / Step 8 最终短名单 |
-| `05-prompt-library.md` | 全部可复制提示词（**唯一权威版本**） |
-| `06-worksheets.md` | 11 份工作表模板 |
-| `07-status-terminology.md` | 五套状态系统 + 术语小词典 + Current Research State |
-| `08-usage-handoff.md` | 短名单使用、导师沟通、九次交接、恢复规则 |
-| `09-academic-expression.md` | **学术表达纪律**：主张上限、动词与证据相称、诚实措辞句式表、各步 Red flags（起草与改稿时必读） |
+| `01-foundations.md` | Core concepts, six easily conflated concepts, twelve judgements, capability boundaries, evidence levels, the three entry modes, Gate definitions, Funnel |
+| `02-workflow-steps1-3.md` | Step 1 search space / Step 2 field landscape (core of literature mapping) / Step 3 unresolved problems |
+| `03-workflow-steps4-5.md` | Step 4 evidence map and claim ceiling / Step 5 candidate research questions |
+| `04-workflow-steps6-8.md` | Step 6 academic attack (Novelty Audit + Reviewer 2) / Step 7 feasibility / Step 8 final shortlist |
+| `05-prompt-library.md` | All copyable prompts (**the single authoritative version**) |
+| `06-worksheets.md` | 11 worksheet templates |
+| `07-status-terminology.md` | Five status systems + terminology mini reference + Current Research State |
+| `08-usage-handoff.md` | Using the shortlist, supervisor communication, the nine handoffs, resume rules |
+| `09-academic-expression.md` | **Academic expression discipline**: claim ceiling, verb–evidence matching, honest-wording table, Red flags for each step (required reading when drafting and revising) |
 
-**使用时只做四件事**：不知道的写"未知"；要求找反证；保留证据层级与失败记录；每步更新状态表。
+**Do only four things while using it**: write "unknown" where you do not know; ask for counterevidence; keep evidence levels and failure records; update the state sheet at every step.

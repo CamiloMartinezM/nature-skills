@@ -1,483 +1,483 @@
-# Appendix B — Worksheets（科研选题工作表合集）
+# Appendix B — Worksheets
 
-## 目录
+## Contents
 
-- 1. Entry Diagnostic（入口诊断）
-- 2. Research Search Space（研究问题空间）
-- 3. Research Landscape Map（研究版图）
-- 4. Unresolved Problem Checklist（未决问题核查表）
-- 5. Evidence Map（证据地图）
-- 6. Candidate RQ Card（候选研究问题卡）
-- 7. Novelty Audit（新颖性审计）
-- 8. Reviewer 2 Sheet（二号审稿人表）
-- 9. PhD Feasibility Check（博士可行性核查）
-- 10. Final Topic Comparison Matrix（最终选题比较矩阵）
-- 11. PhD Topic Card（博士方向卡）
+- [1. Entry Diagnostic](#1-entry-diagnostic)
+- [2. Research Search Space](#2-research-search-space)
+- [3. Research Landscape Map](#3-research-landscape-map)
+- [4. Unresolved Problem Checklist](#4-unresolved-problem-checklist)
+- [5. Evidence Map](#5-evidence-map)
+- [6. Candidate RQ Card](#6-candidate-rq-card)
+- [7. Novelty Audit](#7-novelty-audit)
+- [8. Reviewer 2 Sheet](#8-reviewer-2-sheet)
+- [9. PhD Feasibility Check](#9-phd-feasibility-check)
+- [10. Final Topic Comparison Matrix](#10-final-topic-comparison-matrix)
+- [11. PhD Topic Card](#11-phd-topic-card)
 
-> **用途**：提供 11 张逐字保留的填空工作表，覆盖从入口诊断到博士方向卡的全流程，供社科硕博按步骤取用填写。
-> **加载时机**：在八步流程中每次进入需要落表的步骤时，只取当前步骤对应的工作表填写。
+> **Purpose**: Provides 11 fill-in worksheets, kept verbatim, that cover the whole process from the entry diagnostic to the PhD topic card, for social-science master's and doctoral students to pick up and fill in step by step.
+> **When to load**: Load it each time the eight-step process reaches a step that needs a worksheet, and take only the worksheet for the current step.
 
-> 每次只填写当前步骤需要的表。未知内容直接写"未知"，不要把整段 Codex 对话复制进来。
+> Fill in only the worksheet the current step needs. Write "unknown" directly for anything unknown; do not paste whole Codex conversations in.
 
-## 1. Entry Diagnostic（入口诊断）
+## 1. Entry Diagnostic
 
-**填写时机**：进入八步流程之前；中途彻底换方向时重新填写。
+**When to fill in**: Before entering the eight-step process; fill it in again if you change direction completely midway.
 
-Purpose: 判断你当前拥有的是兴趣、宽泛主题，还是一条待审核的研究问题。
-What decision this worksheet helps you make: 选择 Mode A、Mode B 或 Mode C，以及 Step 1 需要完整探索还是定向审计。
+Purpose: Determine whether what you currently have is an interest, a broad topic, or a research question awaiting audit.
+What decision this worksheet helps you make: Choose Mode A, Mode B, or Mode C, and whether Step 1 needs a full exploration or a targeted audit.
 
 ```text
-我现在能说出的兴趣：
+The interest I can state now:
 
-我已经能说出的现象、过程或关系：
+The phenomenon, process, or relationship I can already state:
 
-我是否已有一个暂定研究问题：是 / 否
-如果有，原句是：
+Do I already have a tentative research question: yes / no
+If so, the original wording is:
 
-我能否说明它对应的知识困难：能 / 部分能 / 不能
+Can I explain the knowledge difficulty it corresponds to: yes / partly / no
 
-我能否说出可能使用的证据：能 / 部分能 / 不能
+Can I state the evidence I might use: yes / partly / no
 
-我现在是否只有一份资料或一种方法偏好：是 / 否
+Do I currently have only one source of data or one method preference: yes / no
 
-我的入口：Mode A / Mode B / Mode C
+My entry: Mode A / Mode B / Mode C
 
-选择理由：
+Reason for the choice:
 
-本轮允许 Codex 挑战或推翻的假设：
+Assumptions Codex is allowed to challenge or overturn in this round:
 
-第一步采用：完整探索 / 定向审计
+Step 1 will use: full exploration / targeted audit
 ```
 
-## 2. Research Search Space（研究问题空间）
+## 2. Research Search Space
 
-**填写时机**：Step 1。
+**When to fill in**: Step 1.
 
-Purpose: 把兴趣或主题变成足够开放、又能认真检索的研究问题空间。
-What decision this worksheet helps you make: 接下来探索哪些现象、对象、材料、情境和尺度，以及暂时排除什么。
+Purpose: Turn an interest or topic into a research search space that is open enough yet can still be searched seriously.
+What decision this worksheet helps you make: Which phenomena, objects, materials, contexts, and scales to explore next, and what to exclude for now.
 
 ```text
-1. 我的兴趣核心
-我持续关心：
-原因是：
+1. My core interest
+I keep caring about:
+The reason is:
 
-2. 研究领地
-核心现象或过程：
-可能的参与者、人群、组织或材料：
-可能的情境：
-可能的时间或变化过程：
-可能的尺度：个人 / 关系 / 群体 / 组织 / 地方 / 制度 / 历史时期 / 其他
+2. Research territory
+Core phenomenon or process:
+Possible participants, populations, organizations, or materials:
+Possible contexts:
+Possible time frame or process of change:
+Possible scale: individual / relationship / group / organization / place / institution / historical period / other
 
-3. 概念边界
-必须拆开的核心词：
+3. Conceptual boundaries
+Core terms that must be separated:
 
-相邻但不同的概念：
-后续需要搜索的替代表达：
+Adjacent but different concepts:
+Alternative expressions to search for later:
 
-4. 纳入与排除
-本轮纳入：
-本轮明确排除：
-暂不决定：
+4. Inclusion and exclusion
+Included in this round:
+Explicitly excluded in this round:
+Not yet decided:
 
-5. 现实边界
-语言：
-地点或旅行：
-时间：
-预算：
-访问或权限：
-伦理或安全：
-当前技能：
+5. Practical boundaries
+Language:
+Location or travel:
+Time:
+Budget:
+Access or permissions:
+Ethics or safety:
+Current skills:
 
-6. 暂定研究问题空间
-[用 3–5 句话写]
+6. Tentative research search space
+[write in 3–5 sentences]
 
-Gate：PASS / REVISE / STOP
-理由：
-进入下一步前必须解决的一件事：
+Gate: PASS / REVISE / STOP
+Rationale:
+The one thing that must be resolved before the next step:
 ```
 
-## 3. Research Landscape Map（研究版图）
+## 3. Research Landscape Map
 
-**填写时机**：Step 2 Deep Run；Quick Run 可先填写前四项。
+**When to fill in**: Step 2 Deep Run; the Quick Run may fill in the first four items first.
 
-Purpose: 按问题、解释和争论组织领域，而不是逐篇罗列文献。
-What decision this worksheet helps you make: 当前领域是否呈现可辨认的学术对话，以及哪部分值得进入未决问题识别。
+Purpose: Organize the field by problems, explanations, and debates, rather than listing the literature paper by paper.
+What decision this worksheet helps you make: Whether the current field presents a recognizable scholarly conversation, and which part is worth carrying into the identification of unresolved problems.
 
 ```text
-研究问题空间：
-检索日期与范围：
+Research search space:
+Search date and scope:
 
-1. 主要问题家族（3–6 个）
+1. Main problem families (3–6)
 -
 
-2. 主要理论或框架
-- 名称：
-  解释什么：
-  主要边界：
+2. Main theories or frameworks
+- Name:
+  What it explains:
+  Main boundaries:
 
-3. 可能机制或过程
+3. Possible mechanisms or processes
 -
 
-4. 核心争论或竞争解释
+4. Core debates or competing explanations
 -
 
-5. 常见证据
-- 调查/数据：
-- 访谈/观察/民族志：
-- 档案/文件/语料：
-- 其他：
+5. Common evidence
+- Surveys/data:
+- Interviews/observation/ethnography:
+- Archives/documents/corpora:
+- Other:
 
-6. 主流方法及其限制
+6. Mainstream methods and their limitations
 -
 
-7. 相对稳固的发现及边界
+7. Relatively robust findings and their boundaries
 -
 
-8. 矛盾、零结果、反向关系或负案例
+8. Contradictions, null results, reverse relationships, or negative cases
 -
 
-9. 重要的人群、情境、时间或尺度边界
+9. Important boundaries of population, context, time, or scale
 -
 
-10. 不超过五项关键来源
-- 来源：
-  证据层级：METADATA ONLY / ABSTRACT LEVEL / FULL-TEXT LEVEL / PRIMARY/OFFICIAL
-  支持版图中的哪项判断：
+10. No more than five key sources
+- Source:
+  Evidence level: METADATA ONLY / ABSTRACT LEVEL / FULL-TEXT LEVEL / PRIMARY/OFFICIAL
+  Which judgement in the landscape it supports:
 
-11. 搜索未覆盖与失败内容
+11. What the search did not cover, and failed searches
 -
 
-12. 初始想法需要修改什么
+12. What the initial idea needs to change
 -
 
-Gate：PASS / REVISE / STOP
-理由：
-进入下一步前必须补的一项证据：
+Gate: PASS / REVISE / STOP
+Rationale:
+One piece of evidence that must be added before the next step:
 ```
 
-## 4. Unresolved Problem Checklist（未决问题核查表）
+## 4. Unresolved Problem Checklist
 
-**填写时机**：Step 3；每个候选未决问题填写一份，最多七份。
+**When to fill in**: Step 3; fill in one for each candidate unresolved problem, at most seven.
 
-Purpose: 区分有后果的知识不确定性与"某处研究较少"。
-What decision this worksheet helps you make: 哪些未决问题值得继续寻找匹配证据，哪些应修订或停止。
+Purpose: Distinguish consequential knowledge uncertainty from "few studies somewhere".
+What decision this worksheet helps you make: Which unresolved problems are worth continuing to look for matching evidence, and which should be revised or stopped.
 
 ```text
-候选未决问题：
+Candidate unresolved problem:
 
-主要类型：
-[ ] 矛盾发现
-[ ] 竞争解释
-[ ] 机制不清
-[ ] 测量失败
-[ ] 时间过程未捕捉
-[ ] 异质性未解释
-[ ] 尺度错位
-[ ] 新证据使旧问题可回答
-[ ] 有科学理由的文献整合
+Main type:
+[ ] Contradictory findings
+[ ] Competing explanations
+[ ] Unclear mechanism
+[ ] Measurement failure
+[ ] Temporal process not captured
+[ ] Unexplained heterogeneity
+[ ] Scale mismatch
+[ ] New evidence makes an old question answerable
+[ ] Literature integration with a scientific rationale
 
-四问检验：
-1. 已经知道什么？
+Four-question test:
+1. What do we already know?
 
-2. 究竟什么仍然无法解释或存在争议？
+2. What exactly remains unexplained or contested?
 
-3. 为什么解决它会改变理解？
+3. Why would resolving it change understanding?
 
-4. 什么证据能够区分不同可能？
+4. What evidence could distinguish the possibilities?
 
-最近似研究：
-证据层级：
-它已经回答：
-它没有回答：
+Closest prior study:
+Evidence level:
+What it has already answered:
+What it has not answered:
 
-当前判断：
-[ ] 真实的知识不确定性
-[ ] 仅仅研究较少
-[ ] 尚不能判断
+Current judgement:
+[ ] Genuine knowledge uncertainty
+[ ] Merely "few studies"
+[ ] Cannot yet be judged
 
-最强替代解释：
-最强反对：
-终止或降级条件：
-我为什么仍想研究它：
+Strongest alternative explanation:
+Strongest objection:
+Termination or downgrade conditions:
+Why I still want to study it:
 
-Gate：PASS / REVISE / STOP
-下一步需要核实的一件事：
+Gate: PASS / REVISE / STOP
+The one thing to verify next:
 ```
 
-## 5. Evidence Map（证据地图）
+## 5. Evidence Map
 
-**填写时机**：Step 4；每个优先未决问题填写一份。
+**When to fill in**: Step 4; fill in one for each priority unresolved problem.
 
-Purpose: 检查一条证据路线能观察什么、遗漏什么，以及最多支持什么主张。
-What decision this worksheet helps you make: 是否存在与问题匹配、可核实访问且伦理上可接受的证据路线。
+Purpose: Check what an evidence route can observe, what it leaves out, and the most it can support in terms of claims.
+What decision this worksheet helps you make: Whether there is an evidence route that matches the question, has verifiable access, and is ethically acceptable.
 
 ```text
-未决研究问题：
+Unresolved research problem:
 
-必须观察：
-- 现象/过程/经验/意义：
-- 分析单位或材料单位：
-- 时间或顺序：
-- 人群/机构/地点/语料/档案范围：
+Must observe:
+- Phenomenon/process/experience/meaning:
+- Unit of analysis or unit of material:
+- Time or sequence:
+- Population/institution/place/corpus/archive scope:
 
-证据路线 1
-来源或证据类型：
-状态：NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
-核实来源与日期：
-构念或意义匹配：强 / 部分 / 弱 / 不匹配
-单位匹配：
-时间匹配：
-覆盖：
-访问条件：
-伦理与安全：
-缺失或来源生成偏差：
-能够支持：
-不能支持：
-关键未知：
-最小核实动作：
-停止条件：
+Evidence route 1
+Source or type of evidence:
+Status: NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
+Verification source and date:
+Construct or meaning fit: strong / partial / weak / mismatch
+Unit fit:
+Timing fit:
+Coverage:
+Access conditions:
+Ethics and safety:
+Missingness or source-generation bias:
+Can support:
+Cannot support:
+Key unknowns:
+Minimal verification action:
+Stop condition:
 
-证据路线 2
-[重复以上字段]
+Evidence route 2
+[repeat the fields above]
 
-证据路线 3
-[按需重复]
+Evidence route 3
+[repeat as needed]
 
-证据如何互补，各自承担什么任务：
+How the evidence complements each other, and what task each performs:
 
-需要谁确认：
-[ ] 学生本人
-[ ] 潜在导师
-[ ] 资料提供方
-[ ] 馆员或档案员
-[ ] 组织联系人
-[ ] 伦理或数据保护人员
-[ ] 方法教师
+Who needs to confirm:
+[ ] The student personally
+[ ] Potential supervisor
+[ ] Data provider
+[ ] Librarian or archivist
+[ ] Organization contact
+[ ] Ethics or data-protection staff
+[ ] Methods instructor
 
-Claim ceiling：
+Claim ceiling:
 
-Gate：PASS / REVISE / STOP
-理由：
-进入候选生成前必须完成的一项核验：
+Gate: PASS / REVISE / STOP
+Rationale:
+One verification that must be completed before candidate generation:
 ```
 
-## 6. Candidate RQ Card（候选研究问题卡）
+## 6. Candidate RQ Card
 
-**填写时机**：Step 5；通常完成 6–12 张。
+**When to fill in**: Step 5; usually 6–12 are completed.
 
-Purpose: 把每条候选写得足够精确，使其可以在 Step 6 被反驳。
-What decision this worksheet helps you make: 哪些候选代表实质不同的知识任务，值得进入学术攻击。
+Purpose: Write each candidate precisely enough that it can be refuted in Step 6.
+What decision this worksheet helps you make: Which candidates represent substantively different knowledge tasks and are worth taking into academic attack.
 
 ```text
-候选编号：
-生成路线：问题驱动 / 证据驱动 / 机制驱动
+Candidate ID:
+Generation route: problem-driven / evidence-driven / mechanism-driven
 
-对应的知识问题：
-准确研究问题句：
-核心概念、意义或解释焦点：
-人群、行动者、情境或材料：
-分析单位或材料单位：
-时间或过程边界：
+Corresponding knowledge problem:
+Precise research question:
+Core concept, meaning, or explanatory focus:
+Population, actors, context, or materials:
+Unit of analysis or unit of material:
+Time or process boundary:
 
-证据路线：
-证据状态：NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
-最大可辩护主张：
+Evidence route:
+Evidence state: NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
+Maximum defensible claim:
 
-拟议机制：
-竞争解释：
-可观察的区分痕迹：
+Proposed mechanism:
+Competing explanation:
+Observable distinguishing traces:
 
-贡献假设：
-最可能的致命缺陷：
-进入 Step 6 前必须核实：
+Contribution hypothesis:
+Most likely fatal flaw:
+Must verify before Step 6:
 
-与其他候选的实质差异：
-假设与未知：
+Substantive differences from the other candidates:
+Assumptions and unknowns:
 ```
 
-## 7. Novelty Audit（新颖性审计）
+## 7. Novelty Audit
 
-**填写时机**：Step 6。
+**When to fill in**: Step 6.
 
-Purpose: 用最近似工作检验候选的实质差异，不从搜索失败推断新颖性。
-What decision this worksheet helps you make: 候选是否仍有值得深入审查的知识差异，还是应重构、暂存或拒绝。
+Purpose: Test a candidate's substantive difference against the closest prior work, without inferring novelty from failed searches.
+What decision this worksheet helps you make: Whether the candidate still has a knowledge difference worth deeper review, or should be reworked, parked, or rejected.
 
 ```text
-候选编号：
-搜索边界：数据库/材料、时间、语言、术语：
+Candidate ID:
+Search boundary: databases/materials, time range, languages, terms:
 
-最近似工作 1：
-证据层级：METADATA ONLY / ABSTRACT LEVEL / FULL-TEXT LEVEL
-它已经回答：
-它没有回答：
-与本候选的实质差异：
-差异是否改变知识判断：
+Closest prior work 1:
+Evidence level: METADATA ONLY / ABSTRACT LEVEL / FULL-TEXT LEVEL
+What it has already answered:
+What it has not answered:
+Substantive difference from this candidate:
+Whether the difference changes the knowledge judgement:
 
-最近似工作 2：
-[按需重复]
+Closest prior work 2:
+[repeat as needed]
 
-失败搜索和明显遗漏：
+Failed searches and obvious omissions:
 
-当前能够说：
-当前不能说：
+What can currently be said:
+What cannot currently be said:
 
-需要补到全文或专家判断的内容：
+What still needs to be raised to full text or expert judgement:
 ```
 
-## 8. Reviewer 2 Sheet（二号审稿人表）
+## 8. Reviewer 2 Sheet
 
-**填写时机**：Step 6，Novelty Audit 之后。
+**When to fill in**: Step 6, after the Novelty Audit.
 
-Purpose: 对候选提出最强、可改变其命运的学术反对。
-What decision this worksheet helps you make: 候选应 SURVIVE、REDESIGN、PARK 还是 REJECT。
+Purpose: Raise the strongest scholarly objection to the candidate, one that could change its fate.
+What decision this worksheet helps you make: Whether the candidate should SURVIVE, REDESIGN, PARK, or REJECT.
 
 ```text
-候选编号：
+Candidate ID:
 
-新颖性攻击：
-构念攻击：
-理论攻击：
-证据攻击：
-方法逻辑攻击：
-替代解释攻击：
-贡献攻击：
+Novelty attack:
+Construct attack:
+Theory attack:
+Evidence attack:
+Method-logic attack:
+Alternative-explanation attack:
+Contribution attack:
 
-最强拒绝理由：
-如果成立，为什么致命：
-最相关反证或负案例：
-隐藏假设：
-主张上限问题：
-可行修订路径：
-决定性核实动作：
+Strongest reason for rejection:
+If it holds, why it is fatal:
+Most relevant counterevidence or negative case:
+Hidden assumptions:
+Claim ceiling problem:
+Feasible revision path:
+Decisive verification action:
 
-处置：SURVIVE / REDESIGN / PARK / REJECT
-理由：
-需要人工判断：
+Disposition: SURVIVE / REDESIGN / PARK / REJECT
+Rationale:
+Needs human judgement:
 ```
 
-## 9. PhD Feasibility Check（博士可行性核查）
+## 9. PhD Feasibility Check
 
-**填写时机**：Step 7；Quick Run 可先填写硬门槛，Deep Run 再补完整档案。
+**When to fill in**: Step 7; the Quick Run may fill in the hard thresholds first, and the Deep Run then completes the full dossier.
 
-Purpose: 检查学术上存活的候选能否发展成连贯博士项目，并由这名学生现实推进。
-What decision this worksheet helps you make: 候选应进入 Step 8、重构、暂存还是拒绝。
+Purpose: Check whether an academically surviving candidate can be developed into a coherent PhD project that this student can realistically carry forward.
+What decision this worksheet helps you make: Whether the candidate should move on to Step 8, be reworked, parked, or rejected.
 
 ```text
-候选编号：
-研究问题：
+Candidate ID:
+Research question:
 
-硬门槛：
-状态使用 CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL
+Hard thresholds:
+Use these statuses: CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL
 
-1. 核心证据：
-2. 访问与许可：
-3. 伦理：
-4. 研究者安全：
-5. 时间：
-6. 必要技能：
-7. 监督与制度资源：
-8. 最终科学信息量：
+1. Core evidence:
+2. Access and permission:
+3. Ethics:
+4. Researcher safety:
+5. Time:
+6. Required skills:
+7. Supervision and institutional resources:
+8. Final scientific informativeness:
 
-每项依据、确认者和核实动作：
+Basis, confirmed by, and verification action for each item:
 
-Minimum viable study：
-能够回答：
-不能回答：
+Minimum viable study:
+Can answer:
+Cannot answer:
 
-Minimal reality check：
-前置许可：
-成功信号：
-停止信号：
+Minimal reality check:
+Prerequisite permissions:
+Success signal:
+Stop signal:
 
-博士规模：过小 / 连贯 / 过度扩张
-理由：
-可能的发展路径：
+PhD scale: too small / coherent / overextended
+Rationale:
+Possible development path:
 
-12 个月依赖：
-- 依赖：
-  必须先完成：
-  责任人：
-  所需证据：
-  决定日期：
-  失败备选：
+12-month dependencies:
+- Dependency:
+  Must be completed first:
+  Person responsible:
+  Evidence required:
+  Decision date:
+  Fallback if it fails:
 
-技能与训练：
-开始前必须掌握：
-博士中可学习：
-需要监督或协作：
+Skills and training:
+Must master before starting:
+Can be learned during the PhD:
+Needs supervision or collaboration:
 
-所需监督与制度资源：
-个人边界与不可接受负担：
+Required supervision and institutional resources:
+Personal boundaries and unacceptable burdens:
 
-Fatal failure condition：
-备选路线：
-需要真人或机构确认：
+Fatal failure condition:
+Alternative route:
+Needs confirmation from a human or institution:
 
-处置：PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
-Gate：PASS / REVISE / STOP
-理由：
+Disposition: PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
+Gate: PASS / REVISE / STOP
+Rationale:
 ```
 
-## 10. Final Topic Comparison Matrix（最终选题比较矩阵）
+## 10. Final Topic Comparison Matrix
 
-**填写时机**：Step 8，入围资格检查之后。
+**When to fill in**: Step 8, after the shortlist-eligibility check.
 
-Purpose: 比较最多三个 finalist 的真实取舍，同时保持硬失败、未知和个人边界可见。
-What decision this worksheet helps you make: 哪些方向值得进入导师或申请讨论，以及什么新证据最可能改变选择。
+Purpose: Compare the real trade-offs among at most three finalists, while keeping hard failures, unknowns, and personal boundaries visible.
+What decision this worksheet helps you make: Which directions are worth taking into a supervisor or application discussion, and what new evidence would most likely change the choice.
 
 ```text
-入围资格
+Shortlist eligibility
 
-方向 1：
-Step 6：SURVIVE / completed REDESIGN / PARK / REJECT
-Step 7：PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
-未处理硬门槛 FAIL：有 / 无
-进入 active shortlist：是 / 否
-理由：
+Direction 1:
+Step 6: SURVIVE / completed REDESIGN / PARK / REJECT
+Step 7: PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
+Unresolved hard-threshold FAIL: yes / no
+Enters the active shortlist: yes / no
+Rationale:
 
-方向 2：
-[重复以上字段]
+Direction 2:
+[repeat the fields above]
 
-方向 3：
-[按需重复；不要凑数]
+Direction 3:
+[repeat as needed; do not pad the count]
 
-文字比较矩阵
+Written comparison matrix
 ```
 
-| 比较项 | 方向 1 | 方向 2 | 方向 3 |
+| Comparison item | Direction 1 | Direction 2 | Direction 3 |
 | --- | --- | --- | --- |
-| 我的知识吸引力 | | | |
-| 知识问题的重要性 | | | |
-| 可回答性与主张上限 | | | |
-| 贡献逻辑 | | | |
-| 核心证据及状态 | | | |
-| 最大硬风险与未知 | | | |
-| 伦理与研究者安全 | | | |
-| 学习和执行负担 | | | |
-| 监督与资源需要 | | | |
+| My intellectual attraction to it | | | |
+| Importance of the knowledge problem | | | |
+| Answerability and claim ceiling | | | |
+| Contribution logic | | | |
+| Core evidence and its state | | | |
+| Biggest hard risk and unknowns | | | |
+| Ethics and researcher safety | | | |
+| Learning and execution burden | | | |
+| Supervision and resource needs | | | |
 | Minimum viable study | | | |
-| 博士发展空间 | | | |
+| Room for PhD development | | | |
 | Fatal failure condition | | | |
-| 一个决定性下一步 | | | |
+| One decisive next step | | | |
 
 ```text
-方向之间最重要的三项差异：
+The three most important differences among the directions:
 1.
 2.
 3.
 
-可以通过核实减少的未知：
-必须由我承担的价值或生活取舍：
+Unknowns that can be reduced through verification:
+Value or life trade-offs that I must bear:
 ```
 
-不得加入单项分数、总分、权重、排名或 winner。
+Do not add per-item scores, total scores, weights, rankings, or a winner.
 
-## 11. PhD Topic Card（博士方向卡）
+## 11. PhD Topic Card
 
-**填写时机**：Step 8；每个 finalist 一张，最多三张。
+**When to fill in**: Step 8; one for each finalist, at most three.
 
-Purpose: 把每个 finalist 压缩成一张只保留决定性信息的方向卡。
-What decision this worksheet helps you make: 该方向是否值得进入严肃的导师、申请或下一轮核实讨论。
+Purpose: Compress each finalist into one topic card that keeps only the decisive information.
+What decision this worksheet helps you make: Whether the direction is worth taking into a serious discussion with a supervisor, an application, or the next round of verification.
 
 Reusable layout — one card per finalist, maximum three. Complete the fields briefly; link supporting material rather than turning the card into a proposal.
 
@@ -523,10 +523,10 @@ PhD Topic Card — continued
 
 10  Next Decision
 18. Next verification action:
-如果下一步成功，方向如何变化:
-如果下一步失败，方向如何变化:
-仍需学生决定:
-仍需真人或机构确认:
-Gate：PASS / REVISE / STOP:
-理由:
+If the next step succeeds, how the direction changes:
+If the next step fails, how the direction changes:
+Still to be decided by the student:
+Still needs confirmation from a human or institution:
+Gate: PASS / REVISE / STOP:
+Rationale:
 ```

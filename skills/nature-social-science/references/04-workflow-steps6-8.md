@@ -1,829 +1,829 @@
-# 工作流第六至八步：攻击想法、评估博士可行性、建立最终候选名单
+# Workflow Steps 6–8: Attack the Ideas, Assess PhD Feasibility, Build the Final Shortlist
 
-## 目录
+## Contents
 
-- 步骤 6 — Attack the Ideas ｜ 攻击想法
-- 步骤 7 — Can This Become a PhD? ｜ 它能否成为博士？
-- 步骤 8 — Build the Final Shortlist ｜ 建立最终候选名单
+- [Step 6 — Attack the Ideas](#step-6--attack-the-ideas)
+- [Step 7 — Can This Become a PhD?](#step-7--can-this-become-a-phd)
+- [Step 8 — Build the Final Shortlist](#step-8--build-the-final-shortlist)
 
-> **用途**：提供 Step 6–8 的逐字操作规范——学术攻击审查、博士与个人可行性评估、最终 shortlist 比较。
-> **加载时机**：当候选已通过选题与文献梳理（Step 2–5），需要审查学术存活、评估可行性并收敛为最终候选时。
+> **Purpose**: Provides the verbatim operating specification for Steps 6–8 — academic attack review, PhD and personal feasibility assessment, and the final shortlist comparison.
+> **When to load**: Load it when candidates have already come through topic development and literature mapping (Steps 2–5) and you need to review academic survival, assess feasibility, and converge on the final candidates.
 
-## 步骤 6 — Attack the Ideas ｜ 攻击想法
+## Step 6 — Attack the Ideas
 
-> 用 Reviewer 2 视角不替候选辩护地审查它能否在学术上存活。
+> Examine from a Reviewer 2 perspective, without defending the candidate, whether it can survive academically.
 
-第五步的候选写得越流畅，越需要一次不替它辩护的审查。第六步只问一个问题：这条研究问题在学术上能否存活？它会分别攻击新颖性、构念、理论、证据、方法逻辑、替代解释和贡献。它暂时不问你有没有时间学习方法、能否搬去田野点、导师是否匹配，或项目能否扩展成整篇博士论文；这些属于第七步。
+The more fluently a Step 5 candidate is written, the more it needs a review that does not defend it. Step 6 asks only one question: can this research question survive academically? It attacks novelty, constructs, theory, evidence, method logic, alternative explanations, and contribution separately. For now it does not ask whether you have time to learn the methods, whether you can relocate to the field site, whether a supervisor would be a good fit, or whether the project can grow into a full PhD thesis; those belong to Step 7.
 
-这里的 Codex 不是共同作者，而是有证据约束的 Reviewer 2。它的任务不是显得刻薄，而是尽早找到真正会让问题失效的理由。
+Here Codex is not a co-author but an evidence-constrained Reviewer 2. Its job is not to seem harsh but to find, as early as possible, the reasons that would genuinely invalidate the question.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-让每条 Candidate RQ Card 经历两层审查：
+Put each Candidate RQ Card through two layers of review:
 
-- 1. Novelty Audit：找到最近似的已有研究，比较它是否已经提出并回答了同一个知识问题。
-- 2. Reviewer 2 Sheet：提出最强的学术反对意见，并说明什么修订或证据能够回应它。
+- 1. Novelty Audit: Find the closest existing studies and compare whether they have already posed and answered the same knowledge problem.
+- 2. Reviewer 2 Sheet: Raise the strongest scholarly objection and state what revision or evidence could answer it.
 
-每条候选最后只能得到四种处置：
+In the end, each candidate can receive only one of four dispositions:
 
-- SURVIVE：在当前搜索边界内，最强反对尚未使它失效；
-- REDESIGN：知识问题值得保留，但问句、构念、证据、机制或主张必须改变；
-- PARK：目前信息不足，需等待一项关键全文、来源核实或专家判断；
-- REJECT：核心学术理由已经失败，不应靠润色继续推进。
+- SURVIVE: within the current search boundary, the strongest objection has not yet invalidated it;
+- REDESIGN: the knowledge problem is worth keeping, but the question, constructs, evidence, mechanism, or claim must change;
+- PARK: there is currently not enough information; wait for a key full text, source verification, or expert judgement;
+- REJECT: the core scholarly rationale has failed and should not be pushed forward by polishing.
 
-这些处置不是分数，也不是永久真理。SURVIVE 只表示可以进入第七步，绝不等于“已经证明新颖”或“适合做博士”。
+These dispositions are not scores, and they are not permanent truths. SURVIVE only means the candidate can move on to Step 7; it never means "novelty has already been proven" or "suitable for a PhD".
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-生成模型天然擅长为刚生成的内容寻找理由。如果你在同一段对话里问“哪个最好”，它往往会延续原来的假设、把微小差异写成贡献，并用“研究较少”掩盖最近似工作。
+Generative models are naturally good at finding reasons for content they have just generated. If you ask "which one is best" in the same conversation, the model will often carry forward the original assumptions, write tiny differences up as contributions, and use "few studies" to cover up the closest prior work.
 
-一次有用的攻击至少要防止五种错误：
+A useful attack must guard against at least five errors:
 
-- 精确组合谬误：没有人同时研究过这个国家、这个群体、这个变量和这个方法，所以问题被称为新颖；
-- 构念漂移：问句谈制度信任，证据却只记录满意度或服务使用；
-- 理论装饰：列出理论名称，却没有相互竞争的解释；
-- 证据过度承诺：材料只能描述或解释意义，问句却承诺总体效应、因果或完整过程；
-- 贡献循环：研究重要，因为它填补空白；空白重要，因为还没有研究。
+- Exact-combination fallacy: nobody has studied this country, this group, this variable, and this method together, so the question is called novel;
+- Construct drift: the question is about institutional trust, but the evidence records only satisfaction or service use;
+- Theory decoration: theory names are listed, but there are no competing explanations;
+- Evidence overpromising: the materials can only describe or explain meaning, but the question promises a population-level effect, causation, or a complete process;
+- Circular contribution: the research matters because it fills a gap; the gap matters because there is no research yet.
 
-攻击的目标不是淘汰得越多越好。它要让保留下来的方向更诚实，让可修复的问题进入 REDESIGN，让暂时缺证据的方向进入 PARK，并允许真正失败的方向被拒绝。
+The aim of the attack is not to eliminate as many candidates as possible. It should make the directions that remain more honest, send repairable problems into REDESIGN, send directions that temporarily lack evidence into PARK, and allow directions that genuinely fail to be rejected.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-把第五步的每张候选卡单独编号，并附上最相关的已有证据。不要只给题目句。
+Number each Step 5 candidate RQ card separately and attach the most relevant evidence already found. Do not give only the topic statement.
 
 ```text
-Candidate RQ Card 编号：
+Candidate RQ Card ID:
 
-知识问题：
-准确研究问题句：
-核心概念、意义或解释焦点：
+Knowledge problem:
+Precise research question:
+Core concept, meaning, or explanatory focus:
 
-人群、行动者、情境或材料：
-时间与分析单位：
-证据路线和状态：
-拟议机制：
-竞争解释：
-主张上限：
-贡献假设：
-可能的致命缺陷：
+Population, actors, context, or materials:
+Time and unit of analysis:
+Evidence route and status:
+Proposed mechanism:
+Competing explanations:
+Claim ceiling:
+Contribution hypothesis:
+Possible fatal flaws:
 
-Step 2–5 中已经找到的最近似研究：
-- 来源：
-- 证据层级：题录 / 摘要 / 全文 / 一手或官方资料
-- 与本候选的关系：
+Closest prior studies already found in Steps 2–5:
+- Source:
+- Evidence level: bibliographic record / abstract / full text / primary or official sources
+- Relationship to this candidate:
 
-搜索边界与明显遗漏：
+Search boundary and obvious omissions:
 
-我最担心的反对意见：
+Objections I am most worried about:
 
-未知：
+Unknown:
 ```
 
-若候选很多，可以先让 Codex 检查卡片是否完整，再逐批攻击。不要为了节省篇幅只提供题目；缺少知识问题、证据和主张上限时，批评会变成泛泛的“样本可能有偏差”。
+If there are many candidates, you can first have Codex check whether the cards are complete, then attack them in batches. Do not provide only the topic to save space; without the knowledge problem, evidence, and claim ceiling, the criticism turns into a generic "the sample may be biased".
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-1. 先寻找最近似工作
+1. Find the closest prior work first
 
-Codex 应使用候选的多套关键词、相邻概念、关键作者和引用链进行有限而针对性的搜索。目标是寻找最接近的研究，而不是收集支持性引用。
+Codex should run limited but targeted searches using several sets of keywords for the candidate, adjacent concepts, key authors, and citation chains. The goal is to find the closest studies, not to collect supporting citations.
 
-比较时要问：已有工作是否处理同一个知识不确定性、同一种解释竞争、相近的证据逻辑和相同的贡献主张？地点或样本不同，不足以自动构成差异。
+When comparing, ask: does the existing work address the same knowledge uncertainty, the same competition between explanations, a similar evidence logic, and the same contribution claim? A different location or sample is not enough to count automatically as a difference.
 
-搜索失败必须保留边界。“在本次数据库、时间、语言和检索式内未找到”不能改写成“从未有人研究”。
+Failed searches must keep their boundaries. "Not found within this search's databases, time range, languages, and search strings" must not be rewritten as "nobody has ever studied it".
 
-2. 分开攻击七个学术部位
+2. Attack the seven academic dimensions separately
 
-- 1. 新颖性：最近似工作已经完成了多少？真正剩下的差异是什么？
-- 2. 构念：目标概念、指标、代理、意义和材料是否一致？
-- 3. 理论：理论是否产生不同预期，还是只为问题贴标签？
-- 4. 证据：观察单位、时间、覆盖和来源生成过程是否支持问句？
-- 5. 方法逻辑：拟议分析能否处理问题所需的比较、过程或解释？
-- 6. 替代解释：还有什么同样能够产生观察结果？什么负案例或痕迹可以区分？
-- 7. 贡献：可信答案会改变哪项理解，而不只是增加一个案例？
+- 1. Novelty: How much has the closest prior work already done? What difference genuinely remains?
+- 2. Constructs: Are the target concept, indicators, proxies, meaning, and materials consistent?
+- 3. Theory: Does the theory generate different expectations, or does it only put a label on the problem?
+- 4. Evidence: Do the unit of observation, time, coverage, and source-generation process support the question as worded?
+- 5. Method logic: Can the proposed analysis handle the comparison, process, or explanation the question requires?
+- 6. Alternative explanations: What else could equally produce the observed results? What negative cases or traces could distinguish between them?
+- 7. Contribution: What understanding would a credible answer change, rather than merely adding one more case?
 
-这些攻击要适用于定量、质性、档案、文件、语料、民族志和混合材料。方法批评应从推理任务出发，不能把因果识别当作所有研究的默认标准。
+These attacks must work whether the materials are quantitative, qualitative, archival, documentary, corpus-based, ethnographic, or mixed. Method criticism should start from the inferential task and must not treat causal identification as the default standard for all research.
 
-3. 写出最强反对，而不是罗列小缺点
+3. Write out the strongest objection instead of listing minor flaws
 
-Reviewer 2 Sheet 应包含一个会真正改变候选命运的主要反对意见。格式是：如果这一反对成立，这条候选为什么不再值得推进？需要什么证据或修订才能回应？
+The Reviewer 2 Sheet should contain one main objection that would genuinely change the candidate's fate. The format is: if this objection holds, why is the candidate no longer worth pursuing? What evidence or revision would be needed to answer it?
 
-次要限制可以记录，但不能用十条泛化缺点掩盖最关键的失败。
+Minor limitations may be recorded, but ten generic weaknesses must not be used to hide the most critical failure.
 
-4. 区分可修复问题与硬失败
+4. Distinguish repairable problems from hard failures
 
-典型可修复问题包括缩小问句、改正构念、降低主张、改变比较或重新指定机制。典型硬失败包括：最近似工作已经用相当证据解决同一不确定性；核心构念与可得证据不相容；问题的贡献完全依赖精确组合；或任何合理修订都会把问题变成另一项研究。
+Typical repairable problems include narrowing the question, correcting a construct, scaling back the claim, changing the comparison, or re-specifying the mechanism. Typical hard failures include: the closest prior work has already resolved the same uncertainty with comparable evidence; the core construct is incompatible with the available evidence; the question's contribution depends entirely on an exact combination; or any reasonable revision would turn the question into a different study.
 
-5. 保留审稿分歧
+5. Preserve review disagreements
 
-若不同审查角度给出不同结果，不要自动求平均。记录争议：例如新颖性审查认为有差异，但构念审查认为证据测错；这条候选仍需 REDESIGN 或 PARK，不能靠多数票通过。
+If different review angles give different results, do not average them automatically. Record the dispute: for example, the novelty review finds a difference, but the construct review finds that the evidence measures the wrong thing; the candidate still needs REDESIGN or PARK and cannot pass by majority vote.
 
 Copy-paste prompt
 
-短预览：候选较多时先用 QUICK RUN 做最近似工作与硬伤初筛；只把 SURVIVE 或完成重构的候选交给 DEEP RUN，分别攻击新颖性、构念、理论、证据、方法逻辑、替代解释和贡献。
+Short preview: When there are many candidates, first use QUICK RUN for an initial screen of the closest prior work and serious flaws; hand only SURVIVE candidates, or candidates that have been reworked, to DEEP RUN, which attacks novelty, constructs, theory, evidence, method logic, alternative explanations, and contribution separately.
 
 Full copy-paste version: Prompt Library — Academic Survival Triage / Novelty Skeptic + Reviewer 2
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-微型示例：规划文件中的“公众参与”
+Mini example: "public participation" in planning documents
 
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
 
-以下是一个假设性审查片段，不代表真实文献检索结果。
+The following is a hypothetical review excerpt; it does not represent actual literature search results.
 
-候选摘要
+Candidate summary
 
-某市 1970–2000 年规划文件如何重新定义“公众参与”，这些定义变化是否改变了哪些行动者被承认为可以发言的公众？
+How did a city's planning documents from 1970–2000 redefine "public participation", and did these changes in definition alter which actors were recognized as a public entitled to speak?
 
-Novelty Audit 片段
+Novelty Audit excerpt
 
-最近似工作：未知。当前只有摘要层级的城市规划史研究，尚未确认其是否分析同一城市、同一制度分类和同一知识问题。
+Closest prior work: unknown. So far there is only abstract-level research on the history of urban planning, and it has not been confirmed whether it analyzes the same city, the same institutional categories, and the same knowledge problem.
 
-不能下的结论：不能因为暂未找到精确城市案例，就称该候选新颖。
+Conclusion that cannot be drawn: The candidate cannot be called novel merely because no exact case for this city has been found yet.
 
-下一步：取得两篇最接近研究的全文，比较它们是否已经追踪参与者类别和正式决策权。
+Next step: Obtain the full texts of the two closest studies and compare whether they have already traced participant categories and formal decision-making power.
 
-Reviewer 2 Sheet 片段
+Reviewer 2 Sheet excerpt
 
-最强拒绝理由：文件语言的变化可能只是行政写作惯例变化，不能证明实际参与者的制度角色发生变化。
+Strongest reason for rejection: Changes in the language of the documents may merely reflect changes in administrative writing conventions and cannot show that the institutional roles of actual participants changed.
 
-隐藏假设：正式文本中的类别能够代表制度允许的发言位置。
+Hidden assumptions: The categories in formal texts can represent the speaking positions that the institution permits.
 
-负案例：文件增加“参与”用语，但会议纪要中的发言者和决策权没有变化。
+Negative case: The documents add the wording of "participation", but the speakers and decision-making power in the meeting minutes do not change.
 
-主张上限：可以分析有记录的正式分类及其变化，不能仅凭文件推断居民实际影响力。
+Claim ceiling: The study can analyze the formal categories on record and how they change; it cannot infer residents' actual influence from the documents alone.
 
-修订路径：把问题限定为正式分类如何变化；若要讨论制度角色，加入会议记录或其他能够观察参与位置的材料。
+Revision path: Restrict the question to how the formal categories change; if institutional roles are to be discussed, add meeting records or other materials in which participants' positions can be observed.
 
-处置：REDESIGN
+Disposition: REDESIGN
 
-这个结果没有因为档案可下载而判定 SURVIVE，也没有要求档案研究证明因果效应。它攻击的是材料能否支撑问句中的制度变化主张。
+This result did not declare SURVIVE just because the archive can be downloaded, and it did not require archival research to prove causal effects. What it attacks is whether the materials can support the claim about institutional change in the question.
 
-空白可复用结构
+Blank reusable template
 
 ```text
 Novelty Audit
 
-候选编号：
-搜索边界：
-最近似工作 1：
-证据层级：题录 / 摘要 / 全文
-它已经回答了什么：
-它没有回答什么：
-与本候选的实质差异：
-差异是否改变知识判断：
+Candidate ID:
+Search boundary:
+Closest prior work 1:
+Evidence level: bibliographic record / abstract / full text
+What it has already answered:
+What it has not answered:
+Substantive difference from this candidate:
+Whether the difference changes the knowledge judgement:
 
-最近似工作 2：
-[重复以上字段]
+Closest prior work 2:
+[repeat the fields above]
 
-失败搜索和明显遗漏：
-当前能够说：
-当前不能说：
+Failed searches and obvious omissions:
+What can currently be said:
+What cannot currently be said:
 
 Reviewer 2 Sheet
 
-候选编号：
-新颖性攻击：
-构念攻击：
-理论攻击：
-证据攻击：
-方法逻辑攻击：
-替代解释攻击：
-贡献攻击：
+Candidate ID:
+Novelty attack:
+Construct attack:
+Theory attack:
+Evidence attack:
+Method-logic attack:
+Alternative-explanation attack:
+Contribution attack:
 
-最强拒绝理由：
-如果成立，为什么致命：
-最相关反证或负案例：
-隐藏假设：
-主张上限：
-可行修订路径：
-决定性核实动作：
+Strongest reason for rejection:
+If it holds, why it is fatal:
+Most relevant counterevidence or negative case:
+Hidden assumptions:
+Claim ceiling:
+Feasible revision path:
+Decisive verification action:
 
-处置：SURVIVE / REDESIGN / PARK / REJECT
-理由：
+Disposition: SURVIVE / REDESIGN / PARK / REJECT
+Rationale:
 ```
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 69. 是否真的找了最近似工作，而不只是支持候选的一般文献？
-- [ ] 70. 关键新颖性判断是否基于足够的证据层级，并清楚写出搜索边界？
-- [ ] 71. 七项攻击是否针对这条候选，而不是复制通用限制清单？
-- [ ] 72. 最强反对如果成立，是否真的会改变候选命运？
-- [ ] 73. 构念、证据和主张上限是否适用于该项目的研究传统，而非默认一种方法标准？
-- [ ] 74. REDESIGN 是否给出能够改变问题的修订，而不只是“增加更多数据”？
-- [ ] 75. PARK 是否绑定一项明确缺失证据，而非逃避困难判断？
-- [ ] 76. 是否没有使用总分、平均分或多数票覆盖一项硬失败？
+- [ ] 69. Has the closest prior work actually been searched for, rather than only general literature that supports the candidate?
+- [ ] 70. Are the key novelty judgements based on a sufficient evidence level, with the search boundary clearly stated?
+- [ ] 71. Are the seven attacks specific to this candidate, rather than a copied generic list of limitations?
+- [ ] 72. If the strongest objection held, would it genuinely change the candidate's fate?
+- [ ] 73. Do the constructs, evidence, and claim ceiling fit the project's research tradition, rather than defaulting to one methodological standard?
+- [ ] 74. Does REDESIGN give a revision that can change the question, rather than merely "add more data"?
+- [ ] 75. Is PARK tied to one specific piece of missing evidence, rather than an escape from a difficult judgement?
+- [ ] 76. Has no total score, average score, or majority vote been used to override a hard failure?
 
 Red flags
 
-- “搜索结果很少，所以具有高度原创性。”
-- 最近似工作全部停留在题录或摘要，却直接断言候选已被做过或从未被做过。
-- 只找同地点、同人群的研究，不找同知识问题或相邻术语。
-- 七个审查栏都写“样本量、偏差、推广性”。
-- 对质性、档案或解释性研究只问能否识别因果效应。
-- 对定量研究只因样本大或模型复杂就忽略构念错位。
-- 理论部分列出多个名字，却没有不同预期或观察痕迹。
-- 修订路径只是“加入更多变量”“做混合方法”或“扩大样本”。
-- 一项致命证据问题被其他六项优点评分平均掉。
-- Reviewer 2 最终替学生选择了“最佳候选”。
+- "The search returned few results, so it is highly original."
+- Leaving the closest prior work at the bibliographic-record or abstract level while directly asserting that the candidate has already been done or has never been done.
+- Searching only for studies of the same location and the same population, not for the same knowledge problem or adjacent terms.
+- Writing "sample size, bias, generalizability" in all seven review columns.
+- Asking only whether qualitative, archival, or interpretive research can identify causal effects.
+- Ignoring construct mismatch in quantitative research just because the sample is large or the model is complex.
+- The theory section lists several names but gives no differing expectations or observable traces.
+- The revision path is merely "add more variables", "use mixed methods", or "enlarge the sample".
+- One fatal evidence problem is averaged away by the strengths scored on the other six dimensions.
+- Reviewer 2 ends up choosing the "best candidate" for the student.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
 Gate
 
 PASS
 
-至少一条候选在最近似工作、构念、理论、证据、方法逻辑、替代解释和贡献攻击后仍为 SURVIVE；关键来源和搜索边界透明；没有硬失败被平均掉。
+At least one candidate is still SURVIVE after the closest-prior-work, construct, theory, evidence, method-logic, alternative-explanation, and contribution attacks; key sources and the search boundary are transparent; no hard failure has been averaged away.
 
-下一步：只把 SURVIVE 的候选，以及已经完成具体修订的 REDESIGN 候选带入第七步。保留所有拒绝和停放理由。
+Next step: Carry only the SURVIVE candidates, and the REDESIGN candidates whose specific revisions have been completed, into Step 7. Keep all rejection and parking reasons.
 
 REVISE
 
-候选的核心知识问题仍值得保留，但问句、构念、证据、机制或主张需要改变；或最关键的最近似工作尚未达到足够证据层级。
+The candidate's core knowledge problem is still worth keeping, but the question, constructs, evidence, mechanism, or claim needs to change; or the most critical closest prior work has not yet reached a sufficient evidence level.
 
-下一步：完成 Reviewer 2 Sheet 指定的修订或核实，再重新运行相应攻击。不要直接进入个人可行性比较。
+Next step: Complete the revisions or verification specified in the Reviewer 2 Sheet, then re-run the corresponding attacks. Do not move directly to the personal feasibility comparison.
 
 STOP
 
-所有候选都被最近似工作、构念错位、证据失配或空洞贡献击穿，且修订会使它们变成完全不同的项目。
+Every candidate has been defeated by closest prior work, construct mismatch, evidence mismatch, or an empty contribution, and revising them would turn them into entirely different projects.
 
-下一步：保存拒绝账目，返回第五步重新生成；若失败来自未决问题或证据路线本身，返回第三步或第四步。
+Next step: Save the rejection ledger and go back to Step 5 to regenerate; if the failure comes from the unresolved problem or the evidence route itself, go back to Step 3 or Step 4.
 
 Worksheets: Worksheet Appendix — Novelty Audit + Reviewer 2 Sheet
 
 After the Gate: update Current Research State, then use the Step 6 → Step 7 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：SURVIVE 的候选，以及已经完成具体修订的 REDESIGN 候选；其完整候选卡、最近似工作、搜索边界与所有拒绝/停放理由。
-- **Leave behind（留在本步）**：被 REJECT 的候选（保留拒绝账目）；PARK 的候选（保留停放理由，待关键证据后可能重启）。
-- **Human decision（必须人来定）**：
-  - 最近似工作与候选的差异，在你的学科中是否真的有知识后果；
-  - 哪项批评只是可以管理的限制，哪项破坏了核心问题；
-  - 你是否愿意降低主张、改变概念或放弃喜爱的措辞；
-  - 一个 PARK 方向是否值得投入时间取得关键证据；
-  - 审稿分歧需要向哪位导师、方法教师、馆员或领域研究者求证；
-  - 哪些 SURVIVE 或 REDESIGN 后的方向值得进入第七步。
+- **Carry forward**: SURVIVE candidates and REDESIGN candidates whose specific revisions have been completed, together with their complete candidate RQ cards, closest prior work, search boundaries, and all rejection/parking reasons.
+- **Leave behind**: Candidates marked REJECT (keep the rejection ledger); candidates marked PARK (keep the parking reasons; they may be restarted once the key evidence is obtained).
+- **Human decision**:
+  - Whether the difference between the closest prior work and the candidate has real knowledge consequences in your discipline;
+  - Which criticisms are merely limitations that can be managed, and which ones destroy the core question;
+  - Whether you are willing to scale back the claim, change the concept, or give up a favored wording;
+  - Whether a PARK direction is worth the time needed to obtain the key evidence;
+  - Which supervisor, methods instructor, librarian, or field researcher to consult about review disagreements;
+  - Which SURVIVE directions, or directions that have been through REDESIGN, are worth taking into Step 7.
 
-  Codex 可以模拟反对意见，但不能代表整个学科，也不能证明新颖性。领域专家对最近似工作的判断仍然重要。
-- **Blocking unknown（阻塞性未知）**：最近似工作是否处理同一知识不确定性仍待关键全文/来源核实/专家判断确认的 PARK 项；构念审查与新颖性审查相互冲突的争议点。
+  Codex can simulate objections, but it cannot represent a whole discipline, and it cannot prove novelty. Domain experts' judgement of the closest prior work still matters.
+- **Blocking unknown**: PARK items where whether the closest prior work addresses the same knowledge uncertainty still awaits confirmation by a key full text, source verification, or expert judgement; points of dispute where the construct review and the novelty review conflict.
 
-## 步骤 7 — Can This Become a PhD? ｜ 它能否成为博士？
+## Step 7 — Can This Become a PhD?
 
-> 分别评估博士级与个人可行性，建立可现实启动的最小研究路线。
+> Assess PhD-level feasibility and personal feasibility separately, and build a minimal research route that can realistically be started.
 
-一条研究问题可以在学术上存活，却仍然不适合发展成博士项目。它可能只有一篇论文的大小，也可能大到需要一个团队；可能依赖无法确认的访问、不可接受的伦理风险、数年内学不会的方法，或一种现实中不存在的导师组合。
+A research question can survive academically and still be unsuitable for development into a PhD project. It may be only the size of a single paper, or so large that it would need a team; it may depend on access that cannot be confirmed, on unacceptable ethical risk, on methods that cannot be learned within a few years, or on a combination of supervisors that does not exist in reality.
 
-第七步把两个判断放在一起，但不混为一谈：
+Step 7 puts two judgements side by side but does not conflate them:
 
-- 博士级可行性：核心问题能否支持一个连贯、有发展空间的研究项目？
-- 个人可行性：你能否在自己的时间、资金、地点、技能、身份、健康和生活条件下诚实地启动并推进它？
+- PhD-level feasibility: Can the core question support a coherent research project with room to develop?
+- Personal feasibility: Can you honestly start and advance it within your own time, funding, location, skills, identity, health, and living conditions?
 
-这一步不再攻击候选的新颖性和贡献逻辑，那些应已在第六步处理；它也不比较候选之间谁更值得选择，那属于第八步。
+This step no longer attacks the candidate's novelty and contribution logic, which should already have been handled in Step 6; nor does it compare which candidate is more worth choosing, which belongs to Step 8.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-为每条学术上存活的候选建立一份 PhD Feasibility Dossier，至少包含：
+Build a PhD Feasibility Dossier for each academically surviving candidate, containing at least:
 
-- 硬门槛结果；
-- 一条可以在现实时间内启动的最小研究；
-- 未来 12 个月的依赖关系；
-- 访问、伦理、安全与许可路线；
-- 方法和技能训练计划；
-- 需要的监督与制度资源；
-- 从第一项研究扩展为连贯博士论文的路径；
-- 最可能导致项目失败的条件；
-- 哪些判断仍需由真人或机构确认。
+- the hard-threshold results;
+- one minimal study that can be started within a realistic time;
+- the dependencies over the next 12 months;
+- the routes for access, ethics, safety, and permission;
+- the plan for methods and skills training;
+- the supervision and institutional resources required;
+- the path from the first study to a coherent PhD thesis;
+- the conditions most likely to cause the project to fail;
+- which judgements still need to be confirmed by a human or an institution.
 
-可行性不是一个总分。关键访问未解决，不能靠“兴趣很高”和“贡献很强”平均过去；研究者安全不可接受，也不能靠方法容易加分抵消。
+Feasibility is not a total score. Unresolved critical access cannot be averaged away with "high interest" and "strong contribution"; unacceptable researcher safety cannot be offset by extra points for an easy method.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-博士申请中的“可行”经常只意味着一句模糊承诺：“数据可以获得，方法也适合。”真正的项目却由依赖关系组成。
+In PhD applications, "feasible" often means only a vague promise: "The data can be obtained, and the method is appropriate." A real project, however, is made up of dependencies.
 
-例如：
+For example:
 
-- 访谈研究要先有可行的招募入口、风险管理和伦理许可；
-- 档案项目要确认开放范围、访问地点、复制限制、语言和材料量；
-- 受限数据项目可能需要机构资格、培训、审批和安全环境；
-- 组织研究可能完全依赖一个尚未同意的守门人；
-- 数字平台研究即使技术上能抓取，也可能受到条款、隐私和删帖机制限制。
+- an interview study first needs a workable recruitment entry point, risk management, and ethics approval;
+- an archival project must confirm which materials are open, where they can be accessed, copying restrictions, languages, and the volume of materials;
+- a restricted-data project may need institutional eligibility, training, approval, and a secure environment;
+- an organizational study may depend entirely on a gatekeeper who has not yet agreed;
+- a digital-platform study may be constrained by terms of service, privacy, and post-deletion mechanisms even when scraping is technically possible.
 
-另一个常见错误是把“能做一项研究”直接等同于“能写一篇博士论文”。一个可运行的分析可能太窄，只回答一个描述性问题；反过来，一个题目也可能包含三个国家、四类材料和五种方法，实际上是一个研究中心的计划。
+Another common error is to equate "being able to do one study" directly with "being able to write a PhD thesis". A workable analysis may be too narrow and answer only one descriptive question; conversely, a topic may contain three countries, four kinds of material, and five methods, and in practice be the plan of a research center.
 
-第七步要求你找到中间位置：第一项研究足够小，能够开始；核心谜题又足够有延展性，后续研究不是随意拼接。
+Step 7 asks you to find the middle ground: the first study is small enough to begin, while the core puzzle is extensible enough that later studies are not arbitrarily stitched together.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-每条候选分别填写。对不确定的个人条件写“不确定”，不要让 Codex 替你猜。
+Fill this in separately for each candidate. For personal circumstances you are unsure about, write "unsure"; do not let Codex guess for you.
 
 ```text
-候选编号与研究问题：
+Candidate ID and research question:
 
-第六步处置和仍存的主要批评：
+Step 6 disposition and the main criticisms that still stand:
 
-核心知识问题与贡献假设：
+Core knowledge problem and contribution hypothesis:
 
-证据路线及状态：
+Evidence route and status:
 - NAMED / DOCUMENTED / ACCESS-CONFIRMED / TESTED
 
-初步研究设计或分析任务：
-[可以写“不确定”]
+Preliminary research design or analysis task:
+[you may write "unsure"]
 
-访问、许可与伦理条件：
+Access, permission, and ethics conditions:
 
-我目前的技能和方法经验：
+My current skills and methods experience:
 
-可能需要学习的技能：
+Skills I may need to learn:
 
-我能投入的时间、资金和地点条件：
+The time, funding, and location conditions I can commit:
 
-语言、签证、照护、就业、健康或其他现实约束：
-[不适用可写“无”；只写愿意用于此判断的内容]
+Language, visa, caregiving, employment, health, or other practical constraints:
+[write "none" if not applicable; include only what you are willing to use for this judgement]
 
-研究者安全、情绪负担或身份位置：
+Researcher safety, emotional burden, or identity position:
 
-可能的监督和制度资源：
-[知道需要什么即可，不必先有导师姓名]
+Possible supervision and institutional resources:
+[it is enough to know what is needed; you do not need a supervisor's name first]
 
-我希望博士期间发展的能力和长期兴趣：
+The abilities and long-term interests I want to develop during the PhD:
 
-仍然未知：
+Still unknown:
 ```
 
-你不需要把私密信息交给 Codex。可以把约束抽象成“每年最多外出两个月”“不能依赖长期无薪田野”或“需要远程可完成的备选路线”。关键是让计划接受真实边界。
+You do not need to hand private information to Codex. You can abstract the constraints into statements such as "can be away at most two months a year", "cannot depend on long-term unpaid fieldwork", or "needs a fallback route that can be completed remotely". What matters is that the plan accepts real boundaries.
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-1. 先运行硬门槛，再讨论优点
+1. Run the hard thresholds first, then discuss strengths
 
-至少检查以下硬门槛：
+Check at least the following hard thresholds:
 
 ```text
-硬门槛 要问的问题
-核心证据 至少一条证据路线能否观察核心问题，而不是便利代理？
-访问与许可 访问是否已确认，或存在现实、可验证的取得路径？
-伦理 风险是否可能被合规管理，而非假定之后会获批？
-研究者安全 身体、数字、法律、政治和情绪风险是否可接受？
-时间 决定性依赖是否能在申请或博士早期得到答案？
-必要技能 缺失技能是否能在所需时间内学习或获得支持？
-监督与资源 项目是否依赖一种很难同时获得的专业或设施组合？
-科学信息量 即使执行成功，设计是否仍能回答核心问题？
+Hard threshold | Question to ask
+Core evidence | Can at least one evidence route observe the core question, rather than a convenience proxy?
+Access and permission | Has access been confirmed, or is there a realistic, verifiable route to obtaining it?
+Ethics | Can the risks realistically be managed in compliance with ethics requirements, rather than assuming approval will come later?
+Researcher safety | Are the physical, digital, legal, political, and emotional risks acceptable?
+Time | Can the decisive dependencies be answered at the application stage or early in the PhD?
+Required skills | Can the missing skills be learned, or support for them obtained, within the required time?
+Supervision and resources | Does the project depend on a combination of expertise or facilities that is hard to obtain together?
+Scientific informativeness | Even if the study is executed successfully, can the design still answer the core question?
 ```
 
-每项标为：CONFIRMED、RESOLVABLE DEPENDENCY、UNKNOWN 或 FAIL。UNKNOWN 不能被当作通过；FAIL 不能被平均分掩盖。
+Mark each one as CONFIRMED, RESOLVABLE DEPENDENCY, UNKNOWN, or FAIL. UNKNOWN must not be treated as a pass; FAIL must not be hidden by an average score.
 
-2. 区分一项研究、连贯博士与过度项目
+2. Distinguish a single study, a coherent PhD, and an overextended project
 
-Codex 应检查三个层级：
+Codex should check three levels:
 
-- 最小可行研究（minimum viable study）：能否用最小范围产生一个可信、与核心问题相关的结果？
-- 博士发展路径：后续研究能否围绕同一谜题深化、比较、扩展证据或检验解释？
-- 过度扩张警报：扩展是否需要太多地点、材料、技能、许可或互不相干的子问题？
+- Minimum viable study: Can the smallest scope produce a credible result that is relevant to the core question?
+- PhD development path: Can later studies deepen the same puzzle, make comparisons, extend the evidence, or test explanations?
+- Overextension alert: Does the expansion require too many sites, materials, skills, permissions, or unrelated sub-questions?
 
-博士规模不等于必须有三项研究，也不等于必须使用混合方法。专著型历史研究、长期民族志、论文合集和计算项目会有不同结构。需要的是一条连贯发展逻辑，而非统一格式。
+PhD scale does not mean there must be three studies, nor that mixed methods must be used. A monograph-style historical study, a long-term ethnography, a compilation of papers, and a computational project will each have a different structure. What is needed is a coherent logic of development, not a uniform format.
 
-3. 建立 12 个月依赖图
+3. Build a 12-month dependency map
 
-计划不是把十二个月填满任务，而是找出什么必须先发生。例如，招募测试取决于伦理咨询；数据试取取决于审批；档案抽样取决于目录和复制规则；方法训练的时间取决于第一项分析任务。
+A plan is not about filling twelve months with tasks; it is about finding out what must happen first. For example, a recruitment test depends on an ethics consultation; a trial data retrieval depends on approval; archival sampling depends on the catalog and the copying rules; the timing of methods training depends on the first analysis task.
 
-每项依赖要写：责任人、最早验证动作、所需证据、失败后的备选路线和决定日期。
+For each dependency, write down: the person responsible, the earliest verification action, the evidence required, the fallback route if it fails, and the decision date.
 
-4. 设计最小现实检验
+4. Design a minimal reality check
 
-在允许的情况下，提出一个不会假装完成正式研究的 reality check：查看真实代码本和少量字段、测试档案目录与小批材料、与守门人确认流程、评估招募渠道，或用非敏感样本演练分析流程。
+Where permitted, propose a reality check that does not pretend to complete the formal study: look at the real codebook and a few fields, test the archive catalog and a small batch of materials, confirm the process with the gatekeeper, assess recruitment channels, or rehearse the analysis workflow on a non-sensitive sample.
 
-最小现实检验不是为了寻找显著结果，也不能绕过伦理、许可、隐私或平台规则。它只检验依赖是否真实、材料是否存在、工作量是否可估计。
+A minimal reality check is not for hunting for significant results, and it cannot bypass ethics, permission, privacy, or platform rules. It only tests whether the dependencies are real, whether the materials exist, and whether the workload can be estimated.
 
-5. 把个人条件当作设计边界
+5. Treat personal circumstances as design boundaries
 
-Codex 可以帮助比较训练负担、旅行要求、情绪风险和时间依赖，但不能判断学生“应该承受”什么。兴趣、生活安排、身份风险和职业目标不是软性附注；它们决定这是否是你的博士项目。
+Codex can help compare training burden, travel requirements, emotional risk, and time dependencies, but it cannot judge what a student "should bear". Interests, living arrangements, identity risks, and career goals are not soft footnotes; they determine whether this is your PhD project.
 
-6. 描述监督需要，不虚构导师匹配
+6. Describe supervision needs without inventing supervisor fit
 
-先写需要哪些监督能力和制度资源，例如理论领域、档案语言、统计设计、田野伦理、数据安全环境或地区经验。除非使用当前官方资料核实，否则不要声称某位导师愿意指导、正在招生或与项目匹配。
+First write down which supervisory capabilities and institutional resources are needed, for example a theoretical field, archival languages, statistical design, fieldwork ethics, a secure data environment, or regional experience. Unless verified against current official sources, do not claim that a particular supervisor is willing to supervise, is recruiting students, or fits the project.
 
 Copy-paste prompt
 
-短预览：先用 QUICK RUN 检查核心证据、访问、伦理、安全、时间、技能、监督资源和科学信息量。没有未处理 FAIL 且关键 UNKNOWN 有现实核实路径时，再用 DEEP RUN 建立完整可行性档案与 12 个月依赖计划。
+Short preview: First use QUICK RUN to check core evidence, access, ethics, safety, time, skills, supervision resources, and scientific informativeness. Once there is no unresolved FAIL and the key UNKNOWN items have realistic verification routes, use DEEP RUN to build the full feasibility dossier and the 12-month dependency plan.
 
 Full copy-paste version: Prompt Library — PhD Feasibility Triage / Feasibility Auditor + PhD Scope Auditor
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-微型示例：需要长期组织进入的项目
+Mini example: a project that requires long-term entry into an organization
 
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
 
-下面是假设性可行性示范，不代表某个机构、伦理委员会或项目已经同意访问。
+The following is a hypothetical feasibility demonstration; it does not mean that any institution, ethics committee, or project has already agreed to grant access.
 
-候选摘要
+Candidate summary
 
-研究组织内部的非正式求助互动如何影响初入职员工是否披露工作困难。
+Study how informal help-seeking interactions inside an organization affect whether newly hired employees disclose difficulties at work.
 
-硬门槛片段
+Hard-threshold excerpt
 
 ```text
-硬门槛 状态 依据 下一动作
-核心证据 RESOLVABLE DEPENDENCY 需要观察互动或取得接近互动的叙述；只看政策文件不足 比较有限观察与回顾式访谈各自能回答什么
-组织访问 UNKNOWN 尚无守门人同意 在设定决定日期前确认一个现实入口
-伦理与保密 UNKNOWN 可能涉及雇佣脆弱性和同事可识别信息 与伦理人员讨论招募、匿名化和退出机制
-研究者安全 RESOLVABLE DEPENDENCY 角色冲突和组织压力需要边界 写出撤离与数据保护方案
-时间 UNKNOWN 进入组织的等待时间无法估计 设置三个月访问核实节点
+Hard threshold | Status | Basis | Next action
+Core evidence | RESOLVABLE DEPENDENCY | Need to observe interactions or obtain accounts close to the interactions; policy documents alone are not enough | Compare what limited observation and retrospective interviews can each answer
+Organizational access | UNKNOWN | No gatekeeper has agreed yet | Confirm one realistic entry point before the decision date that has been set
+Ethics and confidentiality | UNKNOWN | May involve employment vulnerability and information that makes colleagues identifiable | Discuss recruitment, anonymization, and withdrawal mechanisms with ethics staff
+Researcher safety | RESOLVABLE DEPENDENCY | Role conflict and organizational pressure require boundaries | Write out an exit plan and a data-protection plan
+Time | UNKNOWN | The waiting time for entering the organization cannot be estimated | Set a three-month checkpoint for access verification
 ```
 
 Minimum viable study
 
-先在一个访问条件明确的组织中，围绕一个求助流程开展有限访谈与文件分析，用于理解参与者如何识别披露风险。它不能代表所有新员工，也不能观察未被叙述的全部互动。
+First, in one organization with clear access conditions, carry out limited interviews and document analysis around one help-seeking process, in order to understand how participants recognize the risks of disclosure. It cannot represent all new employees, nor can it observe all interactions that are never narrated.
 
 Fatal failure condition
 
-如果在决定节点前没有任何合法、安全的参与者招募路线，且替代材料不能观察披露判断过程，则停止该设计，而不是把政策文件冒充实际互动。
+If, before the decision checkpoint, there is no lawful and safe route for recruiting participants, and the alternative materials cannot observe the process of judging whether to disclose, stop that design instead of passing off policy documents as actual interaction.
 
-处置：PARK
+Disposition: PARK
 
-学术问题没有在本步被否定，但组织访问和伦理路径都未确认，当前不能进入最终比较中的“可启动方向”。
+The academic question has not been negated in this step, but neither organizational access nor the ethics route has been confirmed, so for now it cannot enter the final comparison as a "direction that can be started".
 
-空白可复用结构
+Blank reusable template
 
 ```text
 PhD Feasibility Dossier
 
-候选编号：
-研究问题：
+Candidate ID:
+Research question:
 
-硬门槛：
-1. 核心证据：CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL
-2. 访问与许可：
-3. 伦理：
-4. 研究者安全：
-5. 时间：
-6. 必要技能：
-7. 监督与资源：
-8. 科学信息量：
+Hard thresholds:
+1. Core evidence: CONFIRMED / RESOLVABLE DEPENDENCY / UNKNOWN / FAIL
+2. Access and permission:
+3. Ethics:
+4. Researcher safety:
+5. Time:
+6. Required skills:
+7. Supervision and resources:
+8. Scientific informativeness:
 
-每项依据和核实动作：
+Basis and verification action for each item:
 
-Minimum viable study：
-能够回答：
-不能回答：
+Minimum viable study:
+Can answer:
+Cannot answer:
 
-Minimal reality check：
-前置许可：
-成功信号：
-停止信号：
+Minimal reality check:
+Prerequisite permissions:
+Success signal:
+Stop signal:
 
-博士规模：过小 / 连贯 / 过度扩张
-理由：
-发展路径：
+PhD scale: too small / coherent / overextended
+Rationale:
+Development path:
 
-12 个月依赖计划：
-依赖 / 先后关系 / 责任人 / 所需证据 / 决定日期 / 失败备选
+12-month dependency plan:
+Dependency / sequence / person responsible / evidence required / decision date / fallback if it fails
 
-技能与训练计划：
-开始前必须掌握：
-博士中可学习：
-需要监督或协作：
+Skills and training plan:
+Must master before starting:
+Can be learned during the PhD:
+Needs supervision or collaboration:
 
-所需监督与制度资源：
+Required supervision and institutional resources:
 
-个人边界与不可接受负担：
+Personal boundaries and unacceptable burdens:
 
-Fatal failure condition：
-备选路线：
+Fatal failure condition:
+Alternative route:
 
-需要真人或机构确认：
+Needs confirmation from a human or institution:
 
-处置：PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
+Disposition: PROCEED TO COMPARISON / REDESIGN / PARK / REJECT
 ```
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 77. 所有硬门槛是否在讨论项目优点之前单独检查？
-- [ ] 78. UNKNOWN 是否保持未知，FAIL 是否没有被总分或其他优点抵消？
-- [ ] 79. 最小研究是否真的推进核心知识问题，而不是仅仅容易执行？
-- [ ] 80. 博士发展路径是否围绕同一谜题，而不是机械增加地点、方法或样本？
-- [ ] 81. 12 个月计划是否显示依赖先后、责任人、证据和失败备选，而非普通待办清单？
-- [ ] 82. 最小现实检验是否遵守伦理和许可，并且不进行显著性搜寻？
-- [ ] 83. 技能差距是否被转化为现实训练计划，而不是自动乐观或自动否定？
-- [ ] 84. 监督、个人负担和研究者安全是否真正影响处置？
+- [ ] 77. Were all the hard thresholds checked separately, before the project's strengths were discussed?
+- [ ] 78. Has UNKNOWN been kept as unknown, and has FAIL not been offset by a total score or other strengths?
+- [ ] 79. Does the minimal study genuinely advance the core knowledge problem, rather than merely being easy to carry out?
+- [ ] 80. Does the PhD development path revolve around the same puzzle, rather than mechanically adding sites, methods, or samples?
+- [ ] 81. Does the 12-month plan show dependency order, persons responsible, evidence, and fallbacks if things fail, rather than an ordinary to-do list?
+- [ ] 82. Does the minimal reality check comply with ethics and permissions, and does it avoid hunting for significant results?
+- [ ] 83. Has the skills gap been turned into a realistic training plan, rather than automatic optimism or automatic rejection?
+- [ ] 84. Do supervision, personal burden, and researcher safety genuinely affect the disposition?
 
 Red flags
 
-- “数据可申请，所以访问不是问题。”
-- “伦理审批以后再说。”
-- 组织、档案或参与者访问完全依赖一个尚未接触的守门人。
-- 通过增加三个国家、四类材料和多种方法来证明“博士规模”。
-- 把一个单次描述性分析包装成完整博士发展路径。
-- 把学生当前不会某种方法直接写成硬失败，或反过来假定几周即可掌握。
-- Pilot 的目标是“先看看有没有显著结果”。
-- 忽略研究者身份、法律风险、数字安全或情绪负担。
-- 虚构具体导师意愿、招生状态或机构资源。
-- 一项访问或伦理 FAIL 被兴趣、贡献或技能高分抵消。
+- "The data can be applied for, so access is not a problem."
+- "Ethics approval can wait until later."
+- Access to an organization, archive, or participants depends entirely on a gatekeeper who has not yet been contacted.
+- Demonstrating "PhD scale" by adding three countries, four kinds of material, and multiple methods.
+- Packaging a single descriptive analysis as a complete PhD development path.
+- Writing the student's current lack of a method directly as a hard failure, or conversely assuming it can be mastered in a few weeks.
+- The goal of the pilot is "to first see whether there are significant results".
+- Ignoring the researcher's identity, legal risk, digital security, or emotional burden.
+- Inventing a specific supervisor's willingness, recruiting status, or institutional resources.
+- An access or ethics FAIL is offset by high scores for interest, contribution, or skills.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
 Gate
 
 PASS
 
-没有未处理的硬门槛 FAIL；所有关键 UNKNOWN 都有现实的验证路径和决定日期；最小研究可在合理时间内启动；核心谜题有连贯的博士发展空间；个人和监督边界已经进入设计。
+There is no unresolved hard-threshold FAIL; every key UNKNOWN has a realistic verification route and a decision date; the minimal study can be started within a reasonable time; the core puzzle has room for coherent PhD development; personal and supervision boundaries have been built into the design.
 
-下一步：把处置为 PROCEED TO COMPARISON 的候选及其完整档案带入第八步。保留依赖和风险，不要在比较时把它们缩成一个分数。
+Next step: Carry the candidates whose disposition is PROCEED TO COMPARISON, together with their complete dossiers, into Step 8. Keep the dependencies and risks; do not collapse them into a single score during the comparison.
 
 REVISE
 
-项目可能成立，但范围、访问路线、技能顺序、伦理设计、时间表或论文发展逻辑需要重构；或关键未知尚未完成最小核实。
+The project may be viable, but its scope, access route, skill sequence, ethics design, timetable, or thesis development logic needs to be reworked; or a key unknown has not yet received minimal verification.
 
-下一步：完成一项决定性核实或缩小项目，再重新检查硬门槛。必要时返回第四步调整证据，或返回第五步重写问句。
+Next step: Complete one decisive verification or narrow the project, then re-check the hard thresholds. If necessary, go back to Step 4 to adjust the evidence, or go back to Step 5 to rewrite the question.
 
 STOP
 
-核心访问、伦理、安全、时间、技能、监督或科学信息量存在无法管理的 FAIL；或者项目无论怎样缩放都只是过小的一项分析或过度扩张的研究计划。
+Core access, ethics, safety, time, skills, supervision, or scientific informativeness has an unmanageable FAIL; or the project, however it is scaled, is only an analysis that is too small or a research plan that is overextended.
 
-下一步：记录 fatal failure condition。拒绝或停放该候选，返回其他学术存活方向。不要让个人投入成本迫使项目继续。
+Next step: Record the fatal failure condition. Reject or park the candidate and return to the other academically surviving directions. Do not let sunk personal investment force the project to continue.
 
 Worksheet: Worksheet Appendix — PhD Feasibility Check
 
 After the Gate: update Current Research State, then use the Step 7 → Step 8 handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：处置为 PROCEED TO COMPARISON 的候选及其完整 PhD Feasibility Dossier（含硬门槛结果、12 个月依赖计划、最小可行研究、fatal failure condition、真实/机构确认事项）。
-- **Leave behind（留在本步）**：REDESIGN（待决定性核实或缩项后重查）、PARK（访问/伦理路径未确认）、REJECT（fatal failure condition 已记录）的候选。
-- **Human decision（必须人来定）**：
-  - 这是否是你愿意长期承担的知识问题，而不只是一项可执行研究；
-  - 哪些个人、家庭、财务、健康和地理边界不能让步；
-  - 你愿意学习什么，愿意用多长时间学习；
-  - 哪些伦理、身份、安全和情绪风险不可接受；
-  - 项目最小版本是否仍然让你认为值得做；
-  - 哪种博士发展形式符合你的学科传统和培养环境；
-  - 何时需要导师、伦理人员、档案员、数据提供方、方法教师或组织联系人作真实确认。
+- **Carry forward**: Candidates whose disposition is PROCEED TO COMPARISON, together with their complete PhD Feasibility Dossiers (including the hard-threshold results, the 12-month dependency plan, the minimum viable study, the fatal failure condition, and the items to be confirmed by a human or an institution).
+- **Leave behind**: Candidates marked REDESIGN (to be rechecked after a decisive verification or after the project is narrowed), PARK (access/ethics route not confirmed), or REJECT (fatal failure condition recorded).
+- **Human decision**:
+  - Whether this is a knowledge problem you are willing to carry for the long term, and not merely a study that can be executed;
+  - Which personal, family, financial, health, and geographic boundaries cannot be compromised;
+  - What you are willing to learn, and how long you are willing to spend learning it;
+  - Which ethical, identity, safety, and emotional risks are unacceptable;
+  - Whether the minimal version of the project still seems worth doing to you;
+  - Which form of PhD development fits your disciplinary tradition and training environment;
+  - When a supervisor, ethics staff member, archivist, data provider, methods instructor, or organizational contact must give real confirmation.
 
-  Codex 可以把依赖显性化，不能批准访问、伦理或监督关系，也不能替你承诺数年的生活安排。
-- **Blocking unknown（阻塞性未知）**：核心证据、组织/档案访问、伦理与保密、研究者安全、时间等标为 UNKNOWN 且尚无决定日期的依赖项；这些不能进入第八步 finalist。
+  Codex can make dependencies explicit; it cannot approve access, ethics, or supervisory relationships, and it cannot promise years of life arrangements on your behalf.
+- **Blocking unknown**: Dependencies such as core evidence, organizational/archival access, ethics and confidentiality, researcher safety, and time that are marked UNKNOWN and have no decision date yet; these cannot enter Step 8 as a finalist.
 
-## 步骤 8 — Build the Final Shortlist ｜ 建立最终候选名单
+## Step 8 — Build the Final Shortlist
 
-> 保留不超过三个值得讨论的方向，并写清它们之间不可消除的取舍。
+> Keep no more than three directions worth discussing, and write out the trade-offs among them that cannot be eliminated.
 
-走到这里，你手上的候选已经经历了四种不同检验：它们来自真实的知识问题，能够连接可观察证据，经受过学术攻击，也有一条现实的博士发展路线。
+By this point, the candidates in your hands have been through four different tests: they come from genuine knowledge problems, they can be connected to observable evidence, they have withstood academic attack, and they have a realistic route to PhD development.
 
-第八步不再生成新问题，不再重做 Reviewer 2，也不再用一个总分宣布“最佳选题”。它只做两件事：保留不超过三个值得认真讨论的方向，并把它们之间不可消除的取舍写清楚。
+Step 8 no longer generates new questions, no longer redoes Reviewer 2, and no longer announces a "best topic" with a single total score. It does only two things: keep no more than three directions worth serious discussion, and write out clearly the trade-offs among them that cannot be eliminated.
 
-Shortlist 是决定工具，不是决定本身。
+The shortlist is a decision tool, not the decision itself.
 
-### 目标（What are you trying to achieve?）
+### What are you trying to achieve?
 
-建立一个最多包含三个方向的最终材料包：
+Build a final materials package containing at most three directions:
 
-- 1. Final Topic Comparison Matrix：用可读的判断比较知识吸引力、重要性、可回答性、贡献、证据、风险、学习负担、监督需要和博士发展空间；
-- 2. PhD Topic Card：为每个方向保留一张只含决定性信息的完整卡片；
-- 3. Next Verification Action：为每个方向确定一个最能改变决定的下一步，例如导师反馈、访问确认、小型现实检验或针对性全文核查。
+- 1. Final Topic Comparison Matrix: compare intellectual attraction, importance, answerability, contribution, evidence, risk, learning burden, supervision needs, and room for PhD development using readable judgements;
+- 2. PhD Topic Card: keep one complete card for each direction, containing only the decisive information;
+- 3. Next Verification Action: for each direction, identify the one next step most likely to change the decision, such as supervisor feedback, access confirmation, a small reality check, or a targeted full-text check.
 
-矩阵不计算总分。某个方向可以在知识吸引力上更强、在访问上更脆弱；另一个可以立即启动，却需要你接受更窄的主张。这些不是等待算法消除的噪音，而是你真正需要作出的取舍。
+The matrix does not calculate a total score. One direction may be stronger in intellectual attraction and more fragile in access; another can be started immediately but requires you to accept a narrower claim. These are not noise waiting for an algorithm to remove; they are the trade-offs you actually have to make.
 
-### 为什么重要（Why does this matter?）
+### Why does this matter?
 
-评分表看起来客观，却经常隐藏三类问题。
+Scoring tables look objective but often hide three kinds of problems.
 
-第一，分数会把不可交换的条件变成可交换。访问失败不能被理论兴趣的高分抵消；不可接受的伦理风险也不能由方法熟悉度补回来。
+First, scores turn non-interchangeable conditions into interchangeable ones. A failure of access cannot be offset by a high score for theoretical interest; unacceptable ethical risk cannot be made up for by familiarity with the method.
 
-第二，权重本身就是判断。把“新颖性”设为 25%、把“个人兴趣”设为 10%，并没有消除主观性，只是把它藏进公式。
+Second, weights are themselves judgements. Setting "novelty" at 25% and "personal interest" at 10% does not remove subjectivity; it only hides it inside a formula.
 
-第三，单一排名会制造虚假确定性。候选之间常常依赖不同的未知项：一个需要确认档案开放范围，一个需要测试参与者招募，另一个需要判断主张是否仍然足够重要。当前最有用的动作不是宣布冠军，而是找到哪项新证据最能改变选择。
+Third, a single ranking creates false certainty. Candidates often depend on different unknowns: one needs confirmation of how much of the archive is open, one needs participant recruitment tested, and another needs a judgement on whether the claim is still important enough. The most useful action at this point is not to announce a champion but to find which new evidence would most change the choice.
 
-最终 shortlist 还要防止“幸存者失忆”。如果第六步发现构念风险，第七步发现访问依赖，这些不能在漂亮的 Topic Card 中消失。
+The final shortlist must also guard against "survivor amnesia". If Step 6 found construct risk and Step 7 found access dependencies, these must not disappear from a polished Topic Card.
 
-### 需要什么输入（What do you need to give Codex?）
+### What do you need to give Codex?
 
-只输入已通过第七步的候选。PARK 可以放在附注中保存，但不能被包装成当前可启动的 finalist；有未解决硬门槛 FAIL 的方向不得进入 shortlist。
+Input only candidates that have passed Step 7. PARK items may be kept in a side note, but they must not be packaged as finalists that can be started now; a direction with an unresolved hard-threshold FAIL must not enter the shortlist.
 
 ```text
-候选方向 1：
-- Candidate RQ Card：
-- Step 6 最强反对与处置：
-- Step 7 硬门槛和处置：
-- 最大可辩护主张：
-- Fatal failure condition：
-- 下一项可能改变决定的证据：
+Candidate direction 1:
+- Candidate RQ Card:
+- Step 6 strongest objection and disposition:
+- Step 7 hard thresholds and disposition:
+- Maximum defensible claim:
+- Fatal failure condition:
+- Next piece of evidence that could change the decision:
 
-候选方向 2：
-[重复以上字段]
+Candidate direction 2:
+[repeat the fields above]
 
-候选方向 3：
-[按需填写；不要为了凑够三个而加入]
+Candidate direction 3:
+[fill in as needed; do not add one just to reach three]
 
-我的比较边界：
-- 我最想长期理解的问题：
-- 不能接受的伦理、生活或风险边界：
-- 愿意承担的学习负担：
-- 申请或决定时间：
-- 需要向导师或机构确认的事项：
+My comparison boundaries:
+- The question I most want to understand over the long term:
+- Ethical, life, or risk boundaries I cannot accept:
+- The learning burden I am willing to take on:
+- Application or decision timing:
+- Matters to confirm with a supervisor or institution:
 
-仍在 PARK 的方向：
-[可选，只记录，不参加当前 shortlist]
+Directions still in PARK:
+[optional; record only, do not include in the current shortlist]
 ```
 
-若只有一个方向通过，也可以只做一张 Topic Card。不要制造两个弱候选来显得比较完整。若有四个以上通过，先删除实质重复项，再由学生选择哪三个值得进入严肃讨论。
+If only one direction passes, it is fine to make just one Topic Card. Do not manufacture two weak candidates to make the comparison look complete. If four or more pass, first remove substantive duplicates, then have the student choose which three are worth serious discussion.
 
-### 应该做什么（What should Codex do?）
+### What should Codex do?
 
-1. 先检查入围资格
+1. Check shortlist eligibility first
 
-Codex 应确认每个方向：
+Codex should confirm that each direction:
 
-- 第六步至少为 SURVIVE，或已经完成指定 REDESIGN；
-- 第七步为 PROCEED TO COMPARISON；
-- 没有未处理的硬门槛 FAIL；
-- 证据状态、主张上限和 fatal failure condition 仍然可见。
+- is at least SURVIVE in Step 6, or has completed the designated REDESIGN;
+- is PROCEED TO COMPARISON in Step 7;
+- has no unresolved hard-threshold FAIL;
+- still shows its evidence state, claim ceiling, and fatal failure condition.
 
-不满足条件的方向应移到 PARK、REDESIGN 或 REJECT 记录，不能因为候选不足而放宽门槛。
+Directions that do not meet the conditions should be moved to the PARK, REDESIGN, or REJECT records; the thresholds must not be relaxed because there are too few candidates.
 
-2. 用文字比较取舍
+2. Compare the trade-offs in words
 
-矩阵中的单元格应写判断和依据，例如：
+The cells in the matrix should state a judgement and its basis, for example:
 
-- “问题吸引力高，但最关键档案系列的开放范围仍未知”；
-- “可以用已确认材料启动，主张上限较窄”；
-- “需要两项可在第一年完成的训练，不依赖罕见设施”。
+- "The question is highly attractive, but how much of the most critical archival series is open is still unknown";
+- "Can be started with confirmed materials; the claim ceiling is narrow";
+- "Needs two kinds of training that can be completed in the first year; does not depend on rare facilities".
 
-不要把这些内容转成 1–5 分，也不要生成加权总分、星级或自动排名。
+Do not convert these into 1–5 scores, and do not produce weighted total scores, star ratings, or automatic rankings.
 
-3. 保留硬门槛和未知项
+3. Keep the hard thresholds and unknowns
 
-硬门槛单独显示。一个 UNKNOWN 必须绑定验证动作和决定日期。若它会决定方向是否存活，就把它放在 Topic Card 的最大风险和下一步中，而不是藏在脚注。
+Display the hard thresholds separately. Every UNKNOWN must be tied to a verification action and a decision date. If it will determine whether a direction survives, put it in the Topic Card's biggest risk and next step rather than hiding it in a footnote.
 
-4. 找出决定性权衡
+4. Identify the decisive trade-offs
 
-Codex 应指出两类差异：
+Codex should point out two kinds of differences:
 
-- 可以通过新证据减少的差异：访问能否取得、材料是否足够、训练时间是否现实；
-- 必须由学生承担的价值取舍：更偏爱哪场学术对话、愿意接受多窄的主张、愿意怎样生活和学习。
+- differences that new evidence can reduce: whether access can be obtained, whether the materials are sufficient, whether the training time is realistic;
+- value trade-offs that the student must bear: which scholarly conversation they prefer, how narrow a claim they are willing to accept, and how they are willing to live and study.
 
-前者产生下一步核实动作，后者必须留给学生。
+The former produces next verification actions; the latter must be left to the student.
 
-5. 建立完整但简洁的 Topic Card
+5. Build a complete but concise Topic Card
 
-每张卡使用架构规定的 18 个字段。技术变量 ID、完整检索日志、文件清单和后台结构不应复制进来；但关键证据层级、访问状态、未知和失败条件必须保留。
+Each card uses the 18 fields prescribed by the framework. Technical variable IDs, full search logs, file inventories, and back-end structure should not be copied in; but the key evidence levels, access status, unknowns, and failure conditions must be kept.
 
-6. 不给最终答案
+6. Do not give a final answer
 
-Codex 可以解释“如果你更重视 A，方向 1 的取舍是什么；如果你不能接受 B，方向 2 会怎样”。它不能宣布哪一个方向“最适合你”，也不能预测录取、资助、发表或论文成功。
+Codex can explain "if you value A more, what the trade-off of Direction 1 is; if you cannot accept B, what happens to Direction 2". It cannot announce which direction is "best for you", and it cannot predict admission, funding, publication, or thesis success.
 
 Copy-paste prompt
 
-短预览：只输入已通过 Step 6 和 Step 7 的方向；要求 Codex 先检查入围资格，再用文字比较不超过三个方向，保留 hard failures、未知和 fatal failure conditions。禁止总分、权重、排名和自动 winner。
+Short preview: Input only directions that have passed Step 6 and Step 7; require Codex to check shortlist eligibility first, then compare no more than three directions in words, keeping hard failures, unknowns, and fatal failure conditions. Prohibit total scores, weights, rankings, and an automatic winner.
 
 Full copy-paste version: Prompt Library — Topic Comparator + Topic Card Builder
 
-### 输出形态（What should the output look like?）
+### What should the output look like?
 
-微型示例：两条方向的真实取舍
+Mini example: the real trade-offs between two directions
 
 HYPOTHETICAL TEACHING EXAMPLE — NOT A VERIFIED TOPIC
 
-下面只展示比较格式。两个方向都是前文教学例子的假设性延伸，不代表已经通过真实文献、访问或伦理审查。
+The following shows only the comparison format. Both directions are hypothetical extensions of the earlier teaching examples and do not mean that they have passed real literature, access, or ethics review.
 
 ```text
-比较项 方向 A：求助互动中的披露判断 方向 B：规划文件中的参与分类
-知识吸引力 学生希望长期理解脆弱情境中的制度互动 学生也感兴趣，但更偏向制度语言而非现场互动
-可回答性 访谈能解释受访者的判断过程；无法估计总体比例 文件可分析正式分类变化；不能代表实际参与经验
-核心证据 招募和伦理路径仍需真实确认 档案目录已说明部分系列，开放完整性仍未知
-最大风险 难以接触没有披露或从未求助的人 保存下来的文本可能把行政语言变化冒充制度实践变化
-学习负担 需要敏感访谈、反身性和安全的数据处理训练 需要档案语言、材料抽样和历史语境判断
-博士发展 可围绕不同互动节点和制度条件深化 可围绕时期变化、文件类型和参与者类别深化
-决定性下一步 与伦理人员和潜在招募入口核实安全路线 取得档案目录样本并核查关键系列与复制规则
+Comparison item | Direction A: disclosure judgements in help-seeking interactions | Direction B: participation categories in planning documents
+Intellectual attraction | The student wants to understand institutional interactions in vulnerable situations over the long term | The student is also interested, but leans more toward institutional language than on-site interaction
+Answerability | Interviews can explain how interviewees reach their judgements; population proportions cannot be estimated | Documents can show changes in formal categories; they cannot represent actual participation experience
+Core evidence | The recruitment and ethics routes still need real confirmation | The archive catalog describes some series; how completely they are open is still unknown
+Biggest risk | Hard to reach people who did not disclose or never sought help | Surviving texts may pass off changes in administrative language as changes in institutional practice
+Learning burden | Needs training in sensitive interviewing, reflexivity, and secure data handling | Needs archival languages, materials sampling, and judgement of historical context
+PhD development | Can deepen around different interaction points and institutional conditions | Can deepen around change across periods, document types, and participant categories
+Decisive next step | Verify a safe route with ethics staff and potential recruitment entry points | Obtain a sample of the archive catalog and check the key series and the copying rules
 ```
 
-这个矩阵没有说 A 或 B 更好。它显示：A 更接近学生的长期兴趣，却更依赖安全招募；B 的材料边界可能更快核实，但主张必须保持在正式记录范围内。
+This matrix does not say that A or B is better. It shows that A is closer to the student's long-term interest but depends more on safe recruitment; B's materials boundary may be verified more quickly, but its claim must stay within the formal record.
 
-PhD Topic Card 缩略示例
+PhD Topic Card abbreviated example
 
 ```text
-Working direction：求助互动中的困难披露
-Research puzzle：正式支持存在，仍不能解释学生何时认为披露是安全或有用的。
-What remains unresolved：互动线索、制度信任与资格判断怎样共同形成披露决定。
-Exact research question：[沿用已经通过 Steps 6–7 的原句，不在本步重写]
-Evidence and access status：访谈路线仍需访问确认；伦理设计待真人核实。
-Maximum defensible claim：解释受访者如何形成判断，不能估计总体比例。
-Biggest risk：招募只覆盖已经接触支持的人。
-Fatal failure condition：无法建立合法、安全且能接触关键差异案例的招募路线。
-Next verification action：在决定日期前与伦理人员和两个现实招募入口核实方案。
+Working direction: Disclosing difficulties in help-seeking interactions
+Research puzzle: Formal support exists, yet it still cannot explain when students judge disclosure to be safe or useful.
+What remains unresolved: How interactional cues, institutional trust, and eligibility judgements together shape the decision to disclose.
+Exact research question: [keep the original wording that has already passed Steps 6–7; do not rewrite it in this step]
+Evidence and access status: The interview route still needs access confirmation; the ethics design awaits verification by a human.
+Maximum defensible claim: Can explain how interviewees form their judgements; cannot estimate population proportions.
+Biggest risk: Recruitment covers only people who have already made contact with support.
+Fatal failure condition: No lawful, safe recruitment route that can reach the key contrasting cases can be established.
+Next verification action: Before the decision date, verify the plan with ethics staff and two realistic recruitment entry points.
 ```
 
-空白可复用结构
+Blank reusable template
 
 ```text
 Final Topic Comparison Matrix
 
-比较项 | 方向 1 | 方向 2 | 方向 3
-我的知识吸引力 |
-知识问题的重要性 |
-可回答性与主张上限 |
-贡献逻辑 |
-核心证据及状态 |
-最大硬风险与未知 |
-伦理与研究者安全 |
-学习和执行负担 |
-监督与资源需要 |
+Comparison item | Direction 1 | Direction 2 | Direction 3
+My intellectual attraction to it |
+Importance of the knowledge problem |
+Answerability and claim ceiling |
+Contribution logic |
+Core evidence and its state |
+Biggest hard risk and unknowns |
+Ethics and researcher safety |
+Learning and execution burden |
+Supervision and resource needs |
 Minimum viable study |
-博士发展空间 |
+Room for PhD development |
 Fatal failure condition |
-一个决定性下一步 |
+One decisive next step |
 
-不得加入总分、权重、排名或 winner。
+Do not add total scores, weights, rankings, or a winner.
 
 PhD Topic Card
 
-1. Working direction：
-2. Research puzzle：
-3. What we already know：
-4. What remains unresolved：
-5. Exact research question：
-6. Why it matters：
-7. Proposed explanation or mechanism：
-8. Population, setting or materials：
-9. Evidence and access status：
-10. Likely method and maximum defensible claim：
-11. Main contribution：
-12. Biggest risk and fatal failure condition：
-13. Why this is PhD-sized：
-14. Minimum viable first study：
-15. Possible thesis extensions：
-16. Required skills and ethics：
-17. Potential supervision fit：
-18. Next verification action：
+1. Working direction:
+2. Research puzzle:
+3. What we already know:
+4. What remains unresolved:
+5. Exact research question:
+6. Why it matters:
+7. Proposed explanation or mechanism:
+8. Population, setting or materials:
+9. Evidence and access status:
+10. Likely method and maximum defensible claim:
+11. Main contribution:
+12. Biggest risk and fatal failure condition:
+13. Why this is PhD-sized:
+14. Minimum viable first study:
+15. Possible thesis extensions:
+16. Required skills and ethics:
+17. Potential supervision fit:
+18. Next verification action:
 
-仍需学生决定：
-仍需真人或机构确认：
+Still to be decided by the student:
+Still needs confirmation from a human or institution:
 ```
 
 The idea changed here
 
-冻结住房流程到达的正确结果是 REVISE。它没有进入候选生成，也没有产生新的住房研究问题。这个停止结果本身说明：shortlist 不能靠一个熟悉案例凑数，REVISE 也不能被包装成 finalist。
+The correct outcome of the frozen housing walkthrough is REVISE. It did not enter candidate generation and did not produce a new housing research question. This stop result itself shows that a shortlist cannot be padded out with one familiar case, and that REVISE cannot be packaged as a finalist.
 
-### 通过标准（How do you judge whether the result is good?）
+### How do you judge whether the result is good?
 
-- [ ] 88. Active shortlist 是否不超过三个方向，而且没有为了凑数加入弱候选？
-- [ ] 89. 每个方向是否已经通过第六步和第七步，而非在本步补做缺失审查？
-- [ ] 90. 比较矩阵是否用判断和依据表达取舍，没有分数、权重、排名或 winner？
-- [ ] 91. 硬门槛、证据状态、最大风险和 fatal failure condition 是否仍然可见？
-- [ ] 92. 18 项 Topic Card 是否完整，但没有塞入不影响决定的技术元数据？
-- [ ] 93. 每个方向是否只有一个真正决定性的下一步，并说明成功或失败会改变什么？
-- [ ] 94. 是否区分了可由新证据减少的未知与必须由学生承担的价值取舍？
-- [ ] 95. Codex 是否停止在比较材料，没有替学生作最终选择或预测成功？
+- [ ] 88. Does the active shortlist contain no more than three directions, with no weak candidate added just to pad the count?
+- [ ] 89. Has every direction already passed Step 6 and Step 7, rather than having the missing reviews made up in this step?
+- [ ] 90. Does the comparison matrix express trade-offs through judgements and their basis, with no scores, weights, rankings, or winner?
+- [ ] 91. Are the hard thresholds, evidence states, biggest risks, and fatal failure conditions still visible?
+- [ ] 92. Is the 18-field Topic Card complete, without stuffing in technical metadata that does not affect the decision?
+- [ ] 93. Does each direction have only one truly decisive next step, with an explanation of what success or failure would change?
+- [ ] 94. Is the distinction kept between unknowns that new evidence can reduce and value trade-offs that the student must bear?
+- [ ] 95. Did Codex stop at the comparison materials, without making the final choice for the student or predicting success?
 
 Red flags
 
-- 生成“综合得分 87/100”的冠军。
-- 某方向访问或伦理失败，却因贡献、兴趣或方法得分较高而保留。
-- 三个 finalist 是同一问题的地点或方法变体。
-- Topic Card 删除了 Reviewer 2 最强反对，只留下优点。
-- 把 DOCUMENTED 或 UNKNOWN 改写成“已具备可行数据”。
-- 每个方向列出十个下一步，无法看出什么最能改变决定。
-- 为了让矩阵整齐，把不适用内容硬填成同一种方法指标。
-- 推荐具体导师，却没有当前官方资料或学生自己的接触确认。
-- 将 shortlist 当成录取概率或资助预测。
-- Codex 用“综合来看”替学生宣布最终选择。
+- Producing a champion with a "composite score of 87/100".
+- A direction fails on access or ethics but is kept because it scores higher on contribution, interest, or method.
+- The three finalists are location or method variants of the same question.
+- The Topic Card deletes Reviewer 2's strongest objection and keeps only the strengths.
+- Rewriting DOCUMENTED or UNKNOWN as "feasible data already in hand".
+- Each direction lists ten next steps, so it is impossible to see which would most change the decision.
+- Forcing inapplicable content into the same kind of method indicator just to make the matrix look tidy.
+- Recommending a specific supervisor without current official sources or the student's own confirmation from direct contact.
+- Treating the shortlist as an admission probability or a funding prediction.
+- Codex uses "taken together" to announce the final choice for the student.
 
-### 状态与门禁（Status / Gate）
+### Status / Gate
 
 Gate
 
 PASS
 
-Shortlist 包含一至三个实质不同、没有未处理硬失败的方向；每张 Topic Card 完整；取舍、未知和下一步清楚；学生能够解释为什么每个方向值得进入严肃讨论，以及什么证据会改变选择。
+The shortlist contains one to three substantively different directions with no unresolved hard failures; every Topic Card is complete; trade-offs, unknowns, and next steps are clear; the student can explain why each direction is worth serious discussion and what evidence would change the choice.
 
-下一步：停止本轮 idea discovery。把卡片带入导师对话或执行每个方向的一项决定性核实。不要让 Codex 自动选出冠军。
+Next step: Stop this round of idea discovery. Take the cards into the supervisor conversation, or carry out one decisive verification for each direction. Do not let Codex automatically pick a champion.
 
 REVISE
 
-比较字段仍有决定性未知；方向是表面变体；Topic Card 隐藏了风险；或某个方向尚未真正完成第六步或第七步。
+The comparison fields still contain decisive unknowns; the directions are surface variants; a Topic Card hides risks; or a direction has not really completed Step 6 or Step 7.
 
-下一步：回到对应章节完成缺失审查，或执行一个决定性核实动作。只更新受新证据影响的字段，再回来比较。
+Next step: Go back to the relevant section to complete the missing review, or carry out one decisive verification action. Update only the fields affected by new evidence, then come back to the comparison.
 
 STOP
 
-没有任何方向满足入围资格，或所有方向都存在未处理的学术、证据、访问、伦理、安全或博士规模硬失败。
+No direction meets the shortlist eligibility conditions, or every direction has an unresolved hard failure in academic merit, evidence, access, ethics, safety, or PhD scale.
 
-下一步：不要强迫形成 proposal。返回最强的早期未决问题，保留已完成的拒绝和停放记录；也可以等待监督或访问条件变化。
+Next step: Do not force a proposal into being. Return to the strongest earlier unresolved problem and keep the rejection and parking records already completed; you may also wait for supervision or access conditions to change.
 
 Worksheets: Worksheet Appendix — Final Topic Comparison Matrix + PhD Topic Card
 
 After the Gate: update Current Research State, then use the Step 8 → supervisor/application handoff.
 
-### 交接（Handoff）
+### Handoff
 
-- **Carry forward（带往下一步）**：一至三个方向的最终材料包——Final Topic Comparison Matrix、每张完整 PhD Topic Card（18 字段）、每个方向的 Next Verification Action；以及仍保留可见的硬门槛、证据状态、最大风险与 fatal failure condition。
-- **Leave behind（留在本步）**：表面变体方向（归入 REVISE）；仍未完成 Step 6/7 审查的方向（退回对应章节）；所有未决的拒绝与停放记录。
-- **Human decision（必须人来定）**：
-  - 哪一个知识问题仍然让你愿意长期追问；
-  - 你愿意接受怎样的主张上限，以及什么样的贡献才足够；
-  - 你愿意承担哪些方法训练、访问等待和生活安排；
-  - 哪些风险即使可以管理，你也不愿接受；
-  - 哪些取舍需要潜在导师的学科判断；
-  - 在取得下一项决定性证据后，是否选择一个方向、继续保留多个方向，或返回前一步。
+- **Carry forward**: The final materials package for one to three directions — the Final Topic Comparison Matrix, each complete PhD Topic Card (18 fields), and the Next Verification Action for each direction; plus the hard thresholds, evidence states, biggest risks, and fatal failure conditions, which must stay visible.
+- **Leave behind**: Surface-variant directions (classified as REVISE); directions that have not yet completed the Step 6/7 reviews (sent back to the corresponding section); all outstanding rejection and parking records.
+- **Human decision**:
+  - Which knowledge problem you are still willing to keep asking about over the long term;
+  - What kind of claim ceiling you are willing to accept, and what kind of contribution would be enough;
+  - Which methods training, access waiting, and life arrangements you are willing to take on;
+  - Which risks you are unwilling to accept even if they can be managed;
+  - Which trade-offs need a potential supervisor's disciplinary judgement;
+  - After the next piece of decisive evidence is obtained, whether to choose one direction, keep several directions, or go back to an earlier step.
 
-  Codex 可以让选择更清楚，不能替你拥有这个项目。最终选择可以在导师讨论、访问确认或最小现实检验之后发生，不必在本章被强迫完成。
-- **Blocking unknown（阻塞性未知）**：访问能否取得、材料是否足够、训练时间是否现实等可由新证据减少的差异（产生下一步核实动作）；以及必须由学生承担的价值取舍（更偏爱哪场学术对话、愿意接受多窄的主张、愿意怎样生活和学习）。
+  Codex can make the choice clearer, but it cannot own the project for you. The final choice can come after supervisor discussions, access confirmation, or a minimal reality check; it does not have to be forced to completion in this chapter.
+- **Blocking unknown**: Differences that new evidence can reduce, such as whether access can be obtained, whether the materials are sufficient, and whether the training time is realistic (these produce the next verification action); and value trade-offs the student must bear (which scholarly conversation they prefer, how narrow a claim they are willing to accept, and how they are willing to live and study).
