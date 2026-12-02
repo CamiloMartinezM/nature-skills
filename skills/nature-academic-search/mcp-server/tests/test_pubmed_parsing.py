@@ -60,7 +60,8 @@ def test_absent_pmcid_does_not_create_a_link():
 def test_invalid_pmcids_do_not_create_links():
     for value in (
         None, "", "12345", "PMC", "PMC0", "PMC0123", "PMC-1",
-        "PMC12/other", "PMC12?x=1", "PMC1.0", "PMC１２３", "PMC1\n2",
+        # \uff11\uff12\uff13 are the full-width digits 1, 2, 3 (non-ASCII digits must be rejected).
+        "PMC12/other", "PMC12?x=1", "PMC1.0", "PMC\uff11\uff12\uff13", "PMC1\n2",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345/",
     ):
         parsed = _parse_article(_with_article_ids(("pmc", value)))

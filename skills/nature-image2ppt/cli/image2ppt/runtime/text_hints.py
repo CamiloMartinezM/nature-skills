@@ -35,7 +35,7 @@ from page_text_metrics import crop_ink_mask, despeckle, glyph_em_ratio, load_gra
 TILE = 96
 MIN_GLYPH_PX = 6
 MAX_TEXT_FILL = 0.65
-CJK_EM_RATIO = glyph_em_ratio("中")
+CJK_EM_RATIO = glyph_em_ratio("\u4e2d")  # a representative CJK ideograph ("middle")
 LATIN_EM_RATIO = glyph_em_ratio("A1")
 
 

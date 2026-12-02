@@ -108,7 +108,8 @@ function rankStrategies(snap, wallInfo) {
     all.find(s => s.name === "cloudflare_turnstile").priority = 0;
   }
   // Boost slider when we see slider keywords in either language
-  if (/滑块|滑动验证|drag|slide|拼图|puzzle/i.test(text)) {
+  // Chinese terms: "slider", "slide verification", "puzzle".
+  if (/\u6ed1\u5757|\u6ed1\u52a8\u9a8c\u8bc1|drag|slide|\u62fc\u56fe|puzzle/i.test(text)) {
     all.find(s => s.name === "cnki_slider").priority = 0;
     all.find(s => s.name === "slider_captcha").priority = 1;
   }
@@ -118,7 +119,7 @@ function rankStrategies(snap, wallInfo) {
 
 // ---------------------------------------------------------------------------
 // Strategy 1: Simple Click Challenge
-// Clicks buttons like "Continue", "Verify", "Proceed", "确认", "验证"
+// Clicks buttons like "Continue", "Verify", "Proceed", and the Chinese labels for "Confirm" and "Verify"
 // ---------------------------------------------------------------------------
 
 async function trySimpleClickChallenge(proxy, target, snap, debug) {
@@ -127,8 +128,10 @@ async function trySimpleClickChallenge(proxy, target, snap, debug) {
       ...document.querySelectorAll('button, input[type="button"], input[type="submit"], a.btn, a.button, [role="button"]')
     ];
     const textPatterns = [
-      /^\\s*(继续|确认|验证|确定|提交|Continue|Verify|Proceed|Submit|Next|OK|Go|I am not a robot|I'm not a robot)\\s*$/i,
-      /继续访问|确认提交|开始验证|立即验证|确认并继续/i,
+      // Chinese exact labels: "continue", "confirm", "verify", "OK", "submit";
+      /^\\s*(\u7ee7\u7eed|\u786e\u8ba4|\u9a8c\u8bc1|\u786e\u5b9a|\u63d0\u4ea4|Continue|Verify|Proceed|Submit|Next|OK|Go|I am not a robot|I'm not a robot)\\s*$/i,
+      // Chinese phrases: "continue visiting", "confirm and submit", "start verification", "verify now", "confirm and continue".
+      /\u7ee7\u7eed\u8bbf\u95ee|\u786e\u8ba4\u63d0\u4ea4|\u5f00\u59cb\u9a8c\u8bc1|\u7acb\u5373\u9a8c\u8bc1|\u786e\u8ba4\u5e76\u7ee7\u7eed/i,
     ];
     for (const b of buttons) {
       const txt = (b.innerText || b.value || b.title || b.getAttribute('aria-label') || '').trim();
@@ -163,7 +166,8 @@ async function trySimpleClickChallenge(proxy, target, snap, debug) {
   const after = await pageSnapshot(proxy, target);
   const stillBlocked = await evalJs(proxy, target, `(()=>{
     const txt = (document.title||'') + ' ' + (document.body?.innerText||'').slice(0,500);
-    return /captcha|robot|cloudflare|verify|challenge|验证|滑块|人机验证/i.test(txt) &&
+    // Chinese terms: "verify", "slider", "human verification".
+    return /captcha|robot|cloudflare|verify|challenge|\u9a8c\u8bc1|\u6ed1\u5757|\u4eba\u673a\u9a8c\u8bc1/i.test(txt) &&
       !/search results|article|download|pdf/i.test(txt);
   })`, 10000).catch(() => true);
 
@@ -553,7 +557,8 @@ async function tryCNKISlider(proxy, target, snap, debug) {
     return JSON.stringify({
       sliderCount: sliders.length,
       canvasCount: canvases.length,
-      hasVerifyText: /验证|滑块|滑动|拼图|拖动/i.test((document.body?.innerText||'') + (document.title||'')),
+      // Chinese terms: "verify", "slider", "slide", "puzzle", "drag".
+      hasVerifyText: /\u9a8c\u8bc1|\u6ed1\u5757|\u6ed1\u52a8|\u62fc\u56fe|\u62d6\u52a8/i.test((document.body?.innerText||'') + (document.title||'')),
       sliderSelectors: sliders.slice(0,5).map(s => s.className?.toString().slice(0,60) || s.tagName),
       canvasSizes: canvases.map(c => ({w:c.width, h:c.height, rw:Math.round(c.getBoundingClientRect().width), rh:Math.round(c.getBoundingClientRect().height)})),
     });
@@ -706,8 +711,9 @@ async function simulateDrag(proxy, target, knob, distance, debug) {
     // Check common success indicators
     const txt = (document.title||'') + ' ' + (document.body?.innerText||'').slice(0,1000);
     const successMarkers = [
-      /验证成功/i, /通过验证/i, /verification successful/i,
-      /验证通过/i, /success/i,
+      // Chinese markers: "verification successful", "passed verification", "verification passed".
+      /\u9a8c\u8bc1\u6210\u529f/i, /\u901a\u8fc7\u9a8c\u8bc1/i, /verification successful/i,
+      /\u9a8c\u8bc1\u901a\u8fc7/i, /success/i,
     ];
     // Check if slider elements are gone (verification completed)
     const slidersGone = !document.querySelector('.yidun_slider, .gt_slider, .nc_wrapper, .slider-captcha, [class*="slider-verify"]');
@@ -720,7 +726,8 @@ async function simulateDrag(proxy, target, knob, distance, debug) {
     if (slidersGone && isArticlePage) return JSON.stringify({passed:true, reason:'slider_gone'});
 
     // Check for failure feedback
-    const failMarkers = [/验证失败/i, /请重试/i, /请再试/i, /try again/i, /retry/i];
+    // Chinese markers: "verification failed", "please retry", "please try again".
+    const failMarkers = [/\u9a8c\u8bc1\u5931\u8d25/i, /\u8bf7\u91cd\u8bd5/i, /\u8bf7\u518d\u8bd5/i, /try again/i, /retry/i];
     for (const re of failMarkers) {
       if (re.test(txt)) return JSON.stringify({passed:false, reason:'fail_text'});
     }
@@ -765,7 +772,8 @@ async function simulateDrag(proxy, target, knob, distance, debug) {
   const finalCheck = await evalJs(proxy, target, `(()=>{
     const slidersGone = !document.querySelector('.yidun_slider, .gt_slider, .nc_wrapper, .slider-captcha, [class*="slider-verify"]');
     const txt = (document.title||'') + ' ' + (document.body?.innerText||'').slice(0,1000);
-    const isArticlePage = /article|detail|kcms|full-text|pdf|download|abstract|搜索|search/i.test(txt);
+    // Chinese term: "search".
+    const isArticlePage = /article|detail|kcms|full-text|pdf|download|abstract|\u641c\u7d22|search/i.test(txt);
     return JSON.stringify({passed: slidersGone || isArticlePage, slidersGone, isArticlePage});
   })`, 10000);
 

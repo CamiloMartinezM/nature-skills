@@ -1,6 +1,7 @@
 import { STATUS } from "./status-codes.mjs";
 
-const LOGIN_RE = /\b(?:log[ -]?in|sign[ -]?in|password|authentication required|access denied|forbidden)\b|登录|统一身份认证|无权访问/i;
+// Chinese terms after the English alternatives: "log in", "unified identity authentication", "no access rights".
+const LOGIN_RE = /\b(?:log[ -]?in|sign[ -]?in|password|authentication required|access denied|forbidden)\b|\u767b\u5f55|\u7edf\u4e00\u8eab\u4efd\u8ba4\u8bc1|\u65e0\u6743\u8bbf\u95ee/i;
 
 function bytesToText(head) {
   return Buffer.from(head || []).toString("utf8");

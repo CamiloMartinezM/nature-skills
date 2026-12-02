@@ -63,14 +63,15 @@ FOREGROUND_TERMS = {
     "symbol",
     "trend",
     "visual object",
-    "前景",
-    "图标",
-    "照片",
-    "截图",
-    "徽章",
-    "贴纸",
-    "语义",
-    "视觉对象",
+    # Chinese equivalents, so manifests and notes written in Chinese also match:
+    "\u524d\u666f",  # Chinese for "foreground"
+    "\u56fe\u6807",  # Chinese for "icon"
+    "\u7167\u7247",  # Chinese for "photo"
+    "\u622a\u56fe",  # Chinese for "screenshot"
+    "\u5fbd\u7ae0",  # Chinese for "badge"
+    "\u8d34\u7eb8",  # Chinese for "sticker"
+    "\u8bed\u4e49",  # Chinese for "semantic"
+    "\u89c6\u89c9\u5bf9\u8c61",  # Chinese for "visual object"
 }
 NON_FOREGROUND_TERMS = {
     "background",
@@ -79,9 +80,10 @@ NON_FOREGROUND_TERMS = {
     "latex",
     "native structural",
     "structural shape",
-    "背景",
-    "公式",
-    "结构",
+    # Chinese equivalents, so manifests and notes written in Chinese also match:
+    "\u80cc\u666f",  # Chinese for "background"
+    "\u516c\u5f0f",  # Chinese for "formula"
+    "\u7ed3\u6784",  # Chinese for "structure"
 }
 ASSET_SHEET_TERMS = {
     "asset-sheet",
@@ -93,7 +95,8 @@ ASSET_SHEET_TERMS = {
     "source-faithful",
     "source faithful",
     "split",
-    "分离",
+    # Chinese equivalents, so manifests and notes written in Chinese also match:
+    "\u5206\u79bb",  # Chinese for "separated"
 }
 FORBIDDEN_FOREGROUND_FALLBACK_TERMS = {
     "approximate",
@@ -111,10 +114,11 @@ FORBIDDEN_FOREGROUND_FALLBACK_TERMS = {
     "text symbol",
     "warning only",
     "warning_only",
-    "近似",
-    "裁切",
-    "裁剪",
-    "降级",
+    # Chinese equivalents, so manifests and notes written in Chinese also match:
+    "\u8fd1\u4f3c",  # Chinese for "approximate"
+    "\u88c1\u5207",  # Chinese for "crop (cut)"
+    "\u88c1\u526a",  # Chinese for "crop (trim)"
+    "\u964d\u7ea7",  # Chinese for "downgrade / fallback"
 }
 
 

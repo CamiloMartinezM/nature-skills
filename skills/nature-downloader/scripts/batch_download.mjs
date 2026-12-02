@@ -140,13 +140,15 @@ function cnkiUrlFromConfig(config, argUrl) {
 async function handleWosAuthPreference(proxy, target) {
   const info = await proxyGet(proxy, "/info", { target }, 8000).catch(() => ({}));
   const marker = `${info.url || ""} ${info.title || ""}`;
-  if (!/AUTH_PREFERENCE_ERROR|身份验证首选项|Authentication Preference/i.test(marker)) {
+  // Chinese term: "authentication preference".
+  if (!/AUTH_PREFERENCE_ERROR|\u8eab\u4efd\u9a8c\u8bc1\u9996\u9009\u9879|Authentication Preference/i.test(marker)) {
     return false;
   }
+  // Browser-side button matcher; its Chinese term means "continue".
   const clicked = await evalJs(
     proxy,
     target,
-    `(()=>{const r=document.querySelector('#radio-shibboleth,input[value="shibboleth"]');if(r)r.click();const b=[...document.querySelectorAll('button,a,input[type=button],input[type=submit]')].find(e=>/(继续|Continue)/i.test(e.innerText||e.value||''));if(b)b.click();return !!b;})()`
+    `(()=>{const r=document.querySelector('#radio-shibboleth,input[value="shibboleth"]');if(r)r.click();const b=[...document.querySelectorAll('button,a,input[type=button],input[type=submit]')].find(e=>/(\u7ee7\u7eed|Continue)/i.test(e.innerText||e.value||''));if(b)b.click();return !!b;})()`
   ).catch(() => false);
   if (clicked) {
     await new Promise((r) => setTimeout(r, 3000));

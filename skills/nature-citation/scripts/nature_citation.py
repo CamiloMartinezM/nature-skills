@@ -347,7 +347,8 @@ def slug_from_text(text: str, max_words: int = 6) -> str:
     """Derive a filename slug from the first meaningful words of manuscript text."""
     text = clean_text(text)
     text = re.sub(r"\[[^\]]+\]|\([A-Za-z]+ et al\.,? \d{4}\)", " ", text)
-    words = re.findall(r"[A-Za-z0-9]+|[一-鿿]+", text)
+    # Words are ASCII alphanumeric runs or runs of CJK Unified Ideographs (U+4E00-U+9FFF).
+    words = re.findall(r"[A-Za-z0-9]+|[\u4e00-\u9fff]+", text)
     stopwords = {
         "the", "a", "an", "and", "or", "of", "to", "in", "for", "by", "with", "on", "at",
         "from", "is", "are", "was", "were", "be", "been", "being", "that", "this", "these",
@@ -588,7 +589,9 @@ def split_sentences(text: str) -> list[str]:
     text = re.sub(r"\s+", " ", text.strip())
     if not text:
         return []
-    pattern = r"(?<=[.!?。！？])\s+|(?<=[。！？])"
+    # Split after ASCII or CJK sentence-final punctuation (ideographic full stop, full-width "!" and
+    # "?"); CJK punctuation also ends a sentence without a following space.
+    pattern = r"(?<=[.!?\u3002\uff01\uff1f])\s+|(?<=[\u3002\uff01\uff1f])"
     return [part.strip() for part in re.split(pattern, text) if part.strip()]
 
 
@@ -596,10 +599,12 @@ def looks_like_heading(text: str) -> bool:
     stripped = text.strip()
     if len(stripped) > 90:
         return False
-    if stripped.endswith((".", "。", "!", "！", "?", "？")):
+    # ASCII and CJK (ideographic full stop, full-width "!" and "?") sentence-final punctuation.
+    if stripped.endswith((".", "\u3002", "!", "\uff01", "?", "\uff1f")):
         return False
     words = stripped.split()
-    if 0 < len(words) <= 8 and not any(char in stripped for char in ",;，；"):
+    # ASCII and full-width commas and semicolons.
+    if 0 < len(words) <= 8 and not any(char in stripped for char in ",;\uff0c\uff1b"):
         return True
     return False
 

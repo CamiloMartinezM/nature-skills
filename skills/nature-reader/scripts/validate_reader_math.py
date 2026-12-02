@@ -29,8 +29,10 @@ LATEX_COMMAND_RE = re.compile(
     r"mathcal|mathrm|mathbf|operatorname|overline|underline|widetilde|hat)\b"
 )
 MARKDOWN_IMAGE_RE = re.compile(r"!\[[^\]]*]\(([^)]+)\)")
+# Translation lines: the English labels "Chinese", "Chinese note" or "Chinese caption", or the
+# escaped Chinese labels with the same meanings, followed by an ASCII or full-width colon.
 CHINESE_LINE_RE = re.compile(
-    r"^\s*\*\*中文(?:说明|图注)?[:：]\*\*.*$", re.MULTILINE
+    r"^\s*\*\*(?:Chinese(?: note| caption)?|\u4e2d\u6587(?:\u8bf4\u660e|\u56fe\u6ce8)?)[:\uff1a]\*\*.*$", re.MULTILINE
 )
 PAREN_PSEUDO_MATH_RE = re.compile(
     r"\((?:[^()\n]*\\[A-Za-z]+[^()\n]*|"
@@ -247,7 +249,8 @@ def validate_markdown(text: str) -> tuple[list[Finding], list[str], list[str]]:
                 "Display equations exist, but paper.md has no E... anchors.",
             )
         )
-    if display_count >= 3 and not re.search(r"^#{1,6}\s+(?:公式索引|Equation Index)\s*$", text, re.MULTILINE | re.IGNORECASE):
+    # The escaped Chinese heading means "Equation Index".
+    if display_count >= 3 and not re.search(r"^#{1,6}\s+(?:\u516c\u5f0f\u7d22\u5f15|Equation Index)\s*$", text, re.MULTILINE | re.IGNORECASE):
         findings.append(
             Finding(
                 "WARN",
@@ -363,6 +366,9 @@ def run_validation(paper_path: Path, source_map_path: Path | None) -> list[Findi
 
 
 def self_test() -> int:
+    # The escaped Chinese fixture lines read "**Chinese:** where $a$, $b$ and $c$ keep their original
+    # math symbols." (valid) and "**Chinese:** where (I_0) is the peak intensity." (pseudo-math in
+    # a translation line, which must be flagged).
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / "assets/equations").mkdir(parents=True)
@@ -375,7 +381,7 @@ $$
 \\frac{a}{b} = c
 $$
 
-**中文:** 其中 $a$、$b$ 和 $c$ 保持原始数学符号。
+**\u4e2d\u6587:** \u5176\u4e2d $a$\u3001$b$ \u548c $c$ \u4fdd\u6301\u539f\u59cb\u6570\u5b66\u7b26\u53f7\u3002
 
 <a id="E002"></a>
 **Source:** p.2 E002 · low confidence
@@ -402,7 +408,7 @@ $$
         bad_markdown = """# Broken
 <a id="E001"></a>
 Raw formula: \\frac{a}{b}
-**中文:** 其中 (I_0) 为峰值强度。
+**\u4e2d\u6587:** \u5176\u4e2d (I_0) \u4e3a\u5cf0\u503c\u5f3a\u5ea6\u3002
 $$
 x+y
 """

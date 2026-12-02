@@ -296,8 +296,10 @@ class PaddleHttpRegressionTests(unittest.TestCase):
             pruned = {
                 "width": 320,
                 "height": 180,
+                # The escaped Chinese OCR text means "sample text"; CJK glyphs drive the measured
+                # font size asserted below, so the fixture must stay Chinese.
                 "parsing_res_list": [
-                    {"block_label": "text", "block_content": "Sample Text", "block_bbox": [30, 50, 210, 95]},
+                    {"block_label": "text", "block_content": "\u793a\u4f8b\u6587\u672c", "block_bbox": [30, 50, 210, 95]},
                     {"block_label": "image", "block_content": "ignore", "block_bbox": [0, 0, 320, 180]},
                 ],
             }
@@ -317,7 +319,7 @@ class PaddleHttpRegressionTests(unittest.TestCase):
             get.assert_called_with(result_url, timeout=60)
             hints = paddle_text_hints.build_page_hints(page, results[0])
             self.assertEqual(hints["backend"], "paddleocr-vl")
-            self.assertEqual([line["text"] for line in hints["lines"]], ["Sample Text"])
+            self.assertEqual([line["text"] for line in hints["lines"]], ["\u793a\u4f8b\u6587\u672c"])
             self.assertIn(hints["lines"][0]["glyph_source"], {"ink-measured", "bbox-estimate"})
             self.assertIn("font_pt", hints["lines"][0])
 
@@ -344,7 +346,7 @@ class PaddleHttpRegressionTests(unittest.TestCase):
             }
             boxes = slide.findall(".//p:sp", ns)
             self.assertEqual(len(boxes), 1)
-            self.assertEqual([node.text for node in boxes[0].findall(".//a:t", ns)], ["示例文本"])
+            self.assertEqual([node.text for node in boxes[0].findall(".//a:t", ns)], ["\u793a\u4f8b\u6587\u672c"])
             self.assertEqual(boxes[0].find("p:nvSpPr/p:cNvSpPr", ns).get("txBox"), "1")
             self.assertEqual(slide.findall(".//p:pic", ns), [])
             self.assertEqual(

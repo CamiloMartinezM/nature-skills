@@ -28,9 +28,11 @@ describe("SI confirmation gate", () => {
   });
 });
 
+// The \uXXXX-escaped Chinese title fixture below means "Rural revitalization research";
+// it exercises routing of Chinese-language literature to CNKI.
 describe("literature routing", () => {
   test("routes every Chinese article only to CNKI", () => {
-    assert.equal(chooseRoute({ title: "乡村振兴研究", isOa: true, publisher: "Elsevier" }).provider, "cnki");
+    assert.equal(chooseRoute({ title: "\u4e61\u6751\u632f\u5174\u7814\u7a76", isOa: true, publisher: "Elsevier" }).provider, "cnki");
     assert.equal(chooseRoute({ language: "zh", doi: "10.1016/example", isOa: false }).provider, "cnki");
     assert.equal(chooseRoute({ sourceUrl: "https://kns.cnki.net/kcms/detail/detail.aspx?filename=x" }).provider, "cnki");
   });
@@ -38,7 +40,7 @@ describe("literature routing", () => {
   test("does not let a non-CNKI PDF URL bypass Chinese routing", () => {
     assert.deepEqual(chooseDirectUrlRoute({
       pdfUrl: "https://example.org/paper.pdf",
-      title: "乡村振兴研究",
+      title: "\u4e61\u6751\u632f\u5174\u7814\u7a76",
     }), { provider: "cnki", mode: "title_search", reason: "chinese_literature" });
     assert.deepEqual(chooseDirectUrlRoute({
       pdfUrl: "https://example.org/paper.pdf",
@@ -49,7 +51,7 @@ describe("literature routing", () => {
   test("keeps CNKI direct URLs on the direct CNKI path", () => {
     assert.deepEqual(chooseDirectUrlRoute({
       pdfUrl: "https://kns.cnki.net/kcms/detail/detail.aspx?filename=x",
-      title: "乡村振兴研究",
+      title: "\u4e61\u6751\u632f\u5174\u7814\u7a76",
     }), { provider: "cnki", mode: "direct", reason: "explicit_cnki_url" });
   });
 

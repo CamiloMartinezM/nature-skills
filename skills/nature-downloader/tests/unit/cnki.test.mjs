@@ -11,18 +11,21 @@ import {
   safeCnkiFileName,
 } from "../../scripts/lib/cnki.mjs";
 
-// The CJK strings here are fixtures for CNKI language detection and filename
-// sanitization. Replacing them with ASCII would void what these tests check.
+// The \uXXXX-escaped Chinese strings here are fixtures for CNKI language
+// detection and filename sanitization. Replacing them with ASCII would void what
+// these tests check. Meanings: "Research on digital governance in the context of
+// rural revitalization", "rural revitalization", "digital governance", "path",
+// and the download-button labels "download", "PDF download", "CAJ download".
 describe("CNKI helpers", () => {
   test("detects Chinese titles", () => {
-    assert.equal(looksChinese("乡村振兴背景下数字治理研究"), true);
+    assert.equal(looksChinese("\u4e61\u6751\u632f\u5174\u80cc\u666f\u4e0b\u6570\u5b57\u6cbb\u7406\u7814\u7a76"), true);
     assert.equal(looksChinese("Digital governance in rural China"), false);
   });
 
   test("builds a CNKI search URL with kw", () => {
-    const url = new URL(cnkiSearchUrl("乡村振兴", DEFAULT_CNKI_URL));
+    const url = new URL(cnkiSearchUrl("\u4e61\u6751\u632f\u5174", DEFAULT_CNKI_URL));
     assert.equal(url.hostname, "kns.cnki.net");
-    assert.equal(url.searchParams.get("kw"), "乡村振兴");
+    assert.equal(url.searchParams.get("kw"), "\u4e61\u6751\u632f\u5174");
   });
 
   test("recognizes CNKI hosts", () => {
@@ -33,17 +36,17 @@ describe("CNKI helpers", () => {
 
   test("creates safe CNKI filenames", () => {
     assert.equal(
-      safeCnkiFileName("乡村振兴: 数字治理/路径?", ".pdf"),
-      "乡村振兴_数字治理路径.pdf"
+      safeCnkiFileName("\u4e61\u6751\u632f\u5174: \u6570\u5b57\u6cbb\u7406/\u8def\u5f84?", ".pdf"),
+      "\u4e61\u6751\u632f\u5174_\u6570\u5b57\u6cbb\u7406\u8def\u5f84.pdf"
     );
     assert.equal(safeCnkiFileName("", ".caj"), "cnki-paper.caj");
   });
 
   test("filters CNKI candidates to PDF-only when requested", () => {
     const candidates = [
-      { text: "下载", url: "https://kns.cnki.net/kcms/download.aspx?filename=abc" },
-      { text: "PDF下载", url: "https://kns.cnki.net/kcms/download.aspx?filename=abc&dflag=pdf" },
-      { text: "CAJ下载", url: "https://kns.cnki.net/kcms/download.aspx?filename=abc&dflag=caj" },
+      { text: "\u4e0b\u8f7d", url: "https://kns.cnki.net/kcms/download.aspx?filename=abc" },
+      { text: "PDF\u4e0b\u8f7d", url: "https://kns.cnki.net/kcms/download.aspx?filename=abc&dflag=pdf" },
+      { text: "CAJ\u4e0b\u8f7d", url: "https://kns.cnki.net/kcms/download.aspx?filename=abc&dflag=caj" },
     ];
     assert.deepEqual(filterCnkiDownloadCandidates(candidates, "pdf"), [candidates[1]]);
     assert.deepEqual(filterCnkiDownloadCandidates(candidates, "any"), candidates);

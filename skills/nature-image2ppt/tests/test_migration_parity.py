@@ -24,8 +24,8 @@ BASELINE_SHA256 = {
     "cli/image2ppt/runtime/page_job_status.py": "01e8effade4c3ab6719341c60490cb874f6c9d780e1fdbe00088696362d8703b",
     "cli/image2ppt/runtime/record_page_dispatch.py": "d91b45281c0eafa10801b1344f3c423712b5aeae0aea0231d2243003176f0522",
     "cli/image2ppt/runtime/reset_page_job.py": "81181eb9e5bb42cb973608795592d1a7c1dd04e5bd4ddd339bdc0864f080f42e",
-    "cli/image2ppt/runtime/text_hints.py": "8c41aa98d03302dc0eabbc17bdbbd0c167fe0e0c2e94ba3827bdefc321b0a19e",
-    "cli/image2ppt/runtime/validate_pptx.py": "f8e9f216e96ada58841120fd6bf5e8b087a306b347acf49f46c0828879b56d0a",
+    "cli/image2ppt/runtime/text_hints.py": "5193a1636819a96131c514b0d99b0c19ebdf5967b9665aa9299a7dbeb7cda3b5",
+    "cli/image2ppt/runtime/validate_pptx.py": "284703c753facdea4c7e4f1a421043b9f93100cb80e722700813cba7759d31d5",
 }
 
 

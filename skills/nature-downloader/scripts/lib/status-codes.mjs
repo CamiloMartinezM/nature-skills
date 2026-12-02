@@ -66,20 +66,24 @@ const INSTITUTIONAL_HOST_RE =
 const ROBOT_CHECK_RE =
   /captcha|are you a robot|cloudflare|verify you are human|unusual traffic|bot verification|challenge/i;
 
-// CJK literals below are page-text matchers for CNKI and Chinese institutional
-// portals. They match remote pages, not repository text, and must stay.
+// The \uXXXX-escaped Chinese literals below are page-text matchers for CNKI and
+// Chinese institutional portals. They match remote pages, not repository text, and
+// must stay; each pattern's comment gives the English meaning of its Chinese terms.
 
 // Slider/drag CAPTCHA signals — auto-attemptable, return regular verification status.
 const SLIDER_CAPTCHA_RE =
-  /滑块验证|滑动验证|拖动滑块|拼图验证|请按住滑块|请拖动|请滑动|drag the slider|slide to verify|slide to unlock|slider verification/i;
+  // Chinese terms: "slider verification", "slide verification", "drag the slider", "puzzle verification", "please hold the slider", "please drag", "please slide".
+  /\u6ed1\u5757\u9a8c\u8bc1|\u6ed1\u52a8\u9a8c\u8bc1|\u62d6\u52a8\u6ed1\u5757|\u62fc\u56fe\u9a8c\u8bc1|\u8bf7\u6309\u4f4f\u6ed1\u5757|\u8bf7\u62d6\u52a8|\u8bf7\u6ed1\u52a8|drag the slider|slide to verify|slide to unlock|slider verification/i;
 
 // CNKI / Chinese institutional login signals.
 const CNKI_LOGIN_RE =
-  /登录|统一身份认证|机构登录|校外访问|账号登录|扫码登录|验证码/i;
+  // Chinese terms: "log in", "unified identity authentication", "institutional login", "off-campus access", "account login", "QR-code login", "verification code".
+  /\u767b\u5f55|\u7edf\u4e00\u8eab\u4efd\u8ba4\u8bc1|\u673a\u6784\u767b\u5f55|\u6821\u5916\u8bbf\u95ee|\u8d26\u53f7\u767b\u5f55|\u626b\u7801\u767b\u5f55|\u9a8c\u8bc1\u7801/i;
 
 // Publisher access-denied signals.
 const ACCESS_DENIED_RE =
-  /access denied|don't have permission|forbidden|403|无权访问|权限不足/i;
+  // Chinese terms: "no access rights", "insufficient permissions".
+  /access denied|don't have permission|forbidden|403|\u65e0\u6743\u8bbf\u95ee|\u6743\u9650\u4e0d\u8db3/i;
 
 /**
  * Classify a wall (login / verification / block) from URL + title + body hint.

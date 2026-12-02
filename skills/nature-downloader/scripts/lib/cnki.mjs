@@ -73,14 +73,17 @@ function classifyCnkiWall(url = "", title = "", body = "") {
   if (wall) return wall;
   const text = `${title} ${body}`;
   // Slider/drag/puzzle CAPTCHA — auto-attemptable
-  if (/滑块|滑动验证|拖动滑块|拼图验证|请按住滑块|请拖动|slide to verify|drag the slider|slide verification|slider captcha/i.test(text)) {
+  // Chinese terms: "slider", "slide verification", "drag the slider", "puzzle verification", "please hold the slider", "please drag".
+  if (/\u6ed1\u5757|\u6ed1\u52a8\u9a8c\u8bc1|\u62d6\u52a8\u6ed1\u5757|\u62fc\u56fe\u9a8c\u8bc1|\u8bf7\u6309\u4f4f\u6ed1\u5757|\u8bf7\u62d6\u52a8|slide to verify|drag the slider|slide verification|slider captcha/i.test(text)) {
     return { status: STATUS.PUBLISHER_VERIFICATION_WAITING_USER, reason: "CNKI slider captcha — auto-attemptable" };
   }
   // Login/auth wall
-  if (/登录|统一身份认证|机构登录|校外访问|账号登录|扫码登录|验证码|安全验证|人机验证/i.test(text)) {
+  // Chinese terms: "log in", "unified identity authentication", "institutional login", "off-campus access", "account login", "QR-code login", "verification code", "security verification", "human verification".
+  if (/\u767b\u5f55|\u7edf\u4e00\u8eab\u4efd\u8ba4\u8bc1|\u673a\u6784\u767b\u5f55|\u6821\u5916\u8bbf\u95ee|\u8d26\u53f7\u767b\u5f55|\u626b\u7801\u767b\u5f55|\u9a8c\u8bc1\u7801|\u5b89\u5168\u9a8c\u8bc1|\u4eba\u673a\u9a8c\u8bc1/i.test(text)) {
     return { status: STATUS.CARSI_WAITING_USER, reason: "CNKI or institutional login required" };
   }
-  if (/没有权限|无权访问|未订购|未购买|余额不足|下载权限|未开通|403|forbidden/i.test(text)) {
+  // No-permission wall. Chinese terms: "no permission", "no access rights", "not subscribed", "not purchased", "insufficient balance", "download permission", "not activated".
+  if (/\u6ca1\u6709\u6743\u9650|\u65e0\u6743\u8bbf\u95ee|\u672a\u8ba2\u8d2d|\u672a\u8d2d\u4e70|\u4f59\u989d\u4e0d\u8db3|\u4e0b\u8f7d\u6743\u9650|\u672a\u5f00\u901a|403|forbidden/i.test(text)) {
     return { status: STATUS.LIBRARY_NO_PERMISSION, reason: "CNKI access denied" };
   }
   return null;
@@ -97,13 +100,15 @@ async function pageSnapshot(proxy, target) {
 }
 
 async function submitSearchIfNeeded(proxy, target, query) {
+  // Browser-side matchers: the search-input regex's Chinese terms mean "subject", "title", "keywords", "search";
+  // the search-button regex's Chinese terms mean "search" (two variants) and "query".
   await evalJs(
     proxy,
     target,
     `(()=>{
       const value=${JSON.stringify(query)};
       const inputs=[...document.querySelectorAll('input[type="text"],input:not([type]),textarea')];
-      const input=inputs.find(i=>/主题|篇名|关键词|检索|search|keyword|kw/i.test([i.placeholder,i.name,i.id,i.className].join(" ")))||inputs[0];
+      const input=inputs.find(i=>/\u4e3b\u9898|\u7bc7\u540d|\u5173\u952e\u8bcd|\u68c0\u7d22|search|keyword|kw/i.test([i.placeholder,i.name,i.id,i.className].join(" ")))||inputs[0];
       if(!input)return false;
       const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input),'value')?.set;
       if(setter)setter.call(input,value);else input.value=value;
@@ -111,7 +116,7 @@ async function submitSearchIfNeeded(proxy, target, query) {
       input.dispatchEvent(new Event('change',{bubbles:true}));
       const buttons=[...document.querySelectorAll('button,input[type="button"],input[type="submit"],a')];
       const button=document.querySelector('input.search-btn,.search-btn')||
-        buttons.find(e=>/检索|搜索|查询|Search/i.test(e.innerText||e.value||e.title||""));
+        buttons.find(e=>/\u68c0\u7d22|\u641c\u7d22|\u67e5\u8be2|Search/i.test(e.innerText||e.value||e.title||""));
       if(button){button.click();return true;}
       input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',bubbles:true}));
       return true;
@@ -143,6 +148,7 @@ async function findResultUrl(proxy, target, title) {
 }
 
 async function findDownloadCandidates(proxy, target) {
+  // Browser-side matcher for download links; its Chinese terms mean "whole-issue download", "full-text download", "download", "HTML reading", "online reading".
   const raw = await evalJs(
     proxy,
     target,
@@ -153,7 +159,7 @@ async function findDownloadCandidates(proxy, target) {
         const text=(e.innerText||e.value||e.title||e.getAttribute('aria-label')||"").trim();
         const href=e.href||"";
         const onclick=e.getAttribute('onclick')||"";
-        if(/PDF|整本下载|全文下载|下载|CAJ|HTML阅读|在线阅读/i.test(text+href+onclick)){
+        if(/PDF|\u6574\u672c\u4e0b\u8f7d|\u5168\u6587\u4e0b\u8f7d|\u4e0b\u8f7d|CAJ|HTML\u9605\u8bfb|\u5728\u7ebf\u9605\u8bfb/i.test(text+href+onclick)){
           push(href,text);
           const m=onclick.match(/https?:\\/\\/[^'"\\s)]+/i);
           if(m)push(m[0],text);
@@ -167,7 +173,8 @@ async function findDownloadCandidates(proxy, target) {
   const score = (item) => {
     const s = `${item.text} ${item.url}`;
     if (/pdf/i.test(s)) return 0;
-    if (/下载|download/i.test(s)) return 1;
+    // Chinese term: "download".
+    if (/\u4e0b\u8f7d|download/i.test(s)) return 1;
     if (/caj/i.test(s)) return 2;
     return 3;
   };
@@ -175,10 +182,11 @@ async function findDownloadCandidates(proxy, target) {
 }
 
 async function downloadCnkiSupportingInformation(proxy, target, title, outDir) {
+  // Browser-side matcher for supplementary links; its Chinese terms mean "supplementary material", "attachment", "appendix".
   const raw = await evalJs(
     proxy,
     target,
-    `JSON.stringify([...new Set([...document.querySelectorAll('a[href]')].filter(a=>/补充材料|附件|supplementary|supporting information|附录/i.test((a.innerText||'')+' '+a.href)).map(a=>a.href))].slice(0,20))`
+    `JSON.stringify([...new Set([...document.querySelectorAll('a[href]')].filter(a=>/\u8865\u5145\u6750\u6599|\u9644\u4ef6|supplementary|supporting information|\u9644\u5f55/i.test((a.innerText||'')+' '+a.href)).map(a=>a.href))].slice(0,20))`
   ).catch(() => "[]");
   const links = JSON.parse(raw || "[]");
   const files = [];
@@ -241,7 +249,8 @@ export async function downloadCnkiTitle(proxy, title, outDir, { cnkiUrl = DEFAUL
     await waitForComplete(proxy, tab);
     await sleep(1500);
     snap = await pageSnapshot(proxy, tab);
-    if (/404|页面不存在|not found/i.test(`${snap.title} ${snap.body}`)) {
+    // Chinese term: "page does not exist".
+    if (/404|\u9875\u9762\u4e0d\u5b58\u5728|not found/i.test(`${snap.title} ${snap.body}`)) {
       const legacyUrl = legacyCnkiDetailUrl(hit);
       if (legacyUrl) {
         await navigate(proxy, tab, access.resolve(legacyUrl));

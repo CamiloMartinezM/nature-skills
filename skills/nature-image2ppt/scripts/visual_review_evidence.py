@@ -112,7 +112,8 @@ def observation_is_specific(value: Any) -> bool:
     if not isinstance(value, str):
         return False
     stripped = value.strip()
-    normalized = re.sub(r"[\s.!。！?？_-]+", " ", stripped.lower()).strip()
+    # Also folds CJK punctuation: ideographic full stop and full-width "!" and "?".
+    normalized = re.sub(r"[\s.!\u3002\uff01?\uff1f_-]+", " ", stripped.lower()).strip()
     if normalized in GENERIC_OBSERVATIONS:
         return False
     compact = re.sub(r"\s+", "", stripped)
