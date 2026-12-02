@@ -279,7 +279,7 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(result["output"], str(target.resolve()))
         self.assertNotIn("report", result)
         self.assertTrue(target.is_file())
-        self.assertFalse(target.with_name(target.stem + "_逐页检查说明.md").exists())
+        self.assertFalse(target.with_name(target.stem + "_page-review.md").exists())
         self.assert_pdf(target, [(240, 10, 20)])
 
     def test_assembly_preserves_mixed_source_page_sizes(self):
@@ -313,7 +313,7 @@ class PagesTests(unittest.TestCase):
         result = self.ok("assemble", "--output", self.root / "outcomes.pdf", "--allow-partial")
         text, rows = self.report_rows(result["report"])
         self.assertEqual(len(rows), 4)
-        for row, outcome in zip(rows, ("未见明显问题", "发现问题", "待确认", "未生成")):
+        for row, outcome in zip(rows, ("No obvious issues", "Issue found", "Needs confirmation", "Not generated")):
             self.assertIn(outcome, row)
         self.assertIn("ISSUE_LOCATION", rows[1])
         self.assertNotIn("<script>", text)
@@ -339,7 +339,7 @@ class PagesTests(unittest.TestCase):
         self.ok("report", "--output", report)
         _, rows = self.report_rows(report)
         self.assertEqual(len(rows), 2)
-        self.assertTrue(all("未生成" in row for row in rows))
+        self.assertTrue(all("Not generated" in row for row in rows))
 
     def test_standalone_report_requires_a_review_of_the_new_image(self):
         self.prepare()
@@ -352,7 +352,7 @@ class PagesTests(unittest.TestCase):
         self.ok("report", "--output", target)
         _, rows = self.report_rows(target)
         self.assertEqual(len(rows), 1)
-        self.assertIn("发现问题", rows[0])
+        self.assertIn("Issue found", rows[0])
 
     def test_historical_selection_drives_both_pdf_and_report(self):
         self.legacy_v2_job()
@@ -362,7 +362,7 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertIn("SECOND_PASS", text)
         self.assertNotIn("FIRST_ISSUE", text)
-        self.assertIn("未见明显问题", rows[0])
+        self.assertIn("No obvious issues", rows[0])
         self.reject_reservation()
 
     def test_unconfirmed_historical_choice_requires_explicit_selection(self):
@@ -390,7 +390,7 @@ class PagesTests(unittest.TestCase):
         self.first_result()
         module = self.page_module()
         target = self.root / "published-before-ledger.pdf"
-        report = target.with_name(target.stem + "_逐页检查说明.md")
+        report = target.with_name(target.stem + "_page-review.md")
         real_save = module.save
         def fail_after_publication(work, task):
             if target.exists() and report.exists():
@@ -410,7 +410,7 @@ class PagesTests(unittest.TestCase):
         self.first_result()
         module = self.page_module()
         target = self.root / "partial-pair.pdf"
-        report = target.with_name(target.stem + "_逐页检查说明.md")
+        report = target.with_name(target.stem + "_page-review.md")
         real_publish = module._publish_without_replace
         def fail_report_publication(source, destination):
             if Path(destination) == report:
@@ -435,7 +435,7 @@ class PagesTests(unittest.TestCase):
                 self.first_result()
                 module = self.page_module()
                 target = self.root / ("pair-" + state + ".pdf")
-                report = target.with_name(target.stem + "_逐页检查说明.md")
+                report = target.with_name(target.stem + "_page-review.md")
                 def fail_publication(source, destination):
                     raise OSError("Interrupted before publication")
                 with mock.patch.object(module, "_publish_without_replace", side_effect=fail_publication):
@@ -490,7 +490,7 @@ class PagesTests(unittest.TestCase):
         _, retained_rows = self.report_rows(retained["report"])
         self.assertIn("UPDATED_PAGE_TWO_ISSUE", retained_rows[1])
         self.assertIn("BASE_PAGE_3", retained_rows[2])
-        self.assertEqual(retained_rows[2].split("|")[2].strip(), "未见明显问题")
+        self.assertEqual(retained_rows[2].split("|")[2].strip(), "No obvious issues")
         task = json.loads((self.job / "task.json").read_text(encoding="utf-8"))
         note = next(page["update_note"] for page in task["assemblies"][-1]["page_sources"]
                     if page["source_page"] == 3)
@@ -626,15 +626,15 @@ class PagesTests(unittest.TestCase):
         self.assert_pdf(result["output"], [(240, 10, 20), (20, 40, 240)])
         _, rows = self.report_rows(result["report"])
         self.assertEqual(len(rows), 3)
-        self.assertIn("待确认", rows[0])
-        self.assertIn("待确认", rows[1])
-        self.assertIn("未生成", rows[2])
+        self.assertIn("Needs confirmation", rows[0])
+        self.assertIn("Needs confirmation", rows[1])
+        self.assertIn("Not generated", rows[2])
         standalone = self.root / "legacy-status.md"
         self.ok("report", "--output", standalone)
         _, standalone_rows = self.report_rows(standalone)
         self.assertEqual(len(standalone_rows), 3)
-        self.assertIn("待确认", standalone_rows[0])
-        self.assertIn("待确认", standalone_rows[1])
+        self.assertIn("Needs confirmation", standalone_rows[0])
+        self.assertIn("Needs confirmation", standalone_rows[1])
         self.ok("prepare", "--pdf", self.source, "--pages", "all", "--dpi", 72)
         for page in (1, 2, 3):
             self.reject_reservation(page)

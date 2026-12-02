@@ -623,7 +623,7 @@ def compose_pages(work, task, overlays, for_pdf, require_review=True):
         base_page = page_record(task, number)
         image = selected_attempt(base_page)
         chosen = (work, task, base_page, image) if image else None
-        note = "" if base_page["attempts"] else "本页尚未生成。"
+        note = "" if base_page["attempts"] else "This page has not been generated yet."
         for path, update in overlays:
             if number not in update["selected_pages"]:
                 continue
@@ -633,7 +633,7 @@ def compose_pages(work, task, overlays, for_pdf, require_review=True):
                 chosen = (path, update, page, candidate)
                 note = ""  # A later successful update supersedes earlier failure notes.
             else:
-                note = "本次更新未生成，沿用原结果" if chosen else "本次更新未取得可用生成图。"
+                note = "Not generated in this update; the previous result is retained" if chosen else "This update produced no usable generated image."
         if chosen:
             path, source, page, image = chosen
             require(len(available(page)) < 2 or page["selection_confirmed"],
@@ -649,7 +649,7 @@ def compose_pages(work, task, overlays, for_pdf, require_review=True):
             rows.append({"source_page": number, "work_dir": None, "task_id": None,
                          "attempt_id": None, "image_sha256": None, "review": None,
                          "page_size": source_page_size(task, number, base_page),
-                         "update_note": note or "本页未取得可用生成图。"})
+                         "update_note": note or "No usable generated image was obtained for this page."})
     return rows
 
 
@@ -657,21 +657,21 @@ def report_bytes(rows):
     def cell(value):
         value = str(value).replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
         return html.escape(value, quote=False).replace("\\", "\\\\").replace("|", "\\|")
-    numbers = "、".join(str(row["source_page"]) for row in rows)
-    lines = ["# 逐页检查说明", "", "范围：PDF 原页序第 " + numbers + " 页；检查版式、内容区域及可直接确认的文字问题。", "",
-             "| 原页码 | 检查结果 | 位置与说明 |", "| --- | --- | --- |"]
-    labels = {"pass": "未见明显问题", "issue": "发现问题", "unknown": "待确认"}
+    numbers = ", ".join(str(row["source_page"]) for row in rows)
+    lines = ["# Page-by-page review notes", "", "Scope: PDF physical page(s) " + numbers + "; checked layout, content regions, and text issues that can be confirmed directly.", "",
+             "| Source page | Review result | Location and notes |", "| --- | --- | --- |"]
+    labels = {"pass": "No obvious issues", "issue": "Issue found", "unknown": "Needs confirmation"}
     for row in rows:
         review = row.get("review") or {}
         if row.get("attempt_id"):
-            label = labels.get(review.get("status"), "待确认")
-            observations = review.get("observations") or ["整页：未记录具体检查说明。"]
+            label = labels.get(review.get("status"), "Needs confirmation")
+            observations = review.get("observations") or ["Whole page: no specific review notes recorded."]
         else:
-            label, observations = "未生成", []
+            label, observations = "Not generated", []
         notes = list(observations)
         if row.get("update_note"):
             notes.append(row["update_note"])
-        lines.append("| " + str(row["source_page"]) + " | " + label + " | " + cell("；".join(notes)) + " |")
+        lines.append("| " + str(row["source_page"]) + " | " + label + " | " + cell("; ".join(notes)) + " |")
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
@@ -837,7 +837,7 @@ def assemble(args, work):
                                                 if (r.get("review") or {}).get("status", "unknown") == status]
                                        for status in ("pass", "issue", "unknown")},
                     "mapping": metadata["mapping"], "missing_pages": missing, "recovered": recovered}
-        report_target = target.with_name(target.stem + "_逐页检查说明.md")
+        report_target = target.with_name(target.stem + "_page-review.md")
         check_export_target(work, task, report_target, ".md")
         recovered = publish_export(work, task, target, metadata, report_target)
         return {"output": str(target), "report": str(report_target), "pages": len(included),
@@ -886,7 +886,7 @@ def main():
                 command.add_argument("--allow-partial", action="store_true")
                 command.add_argument("--pdf-only", action="store_true")
                 command.add_argument("--a4", action="store_true",
-                                    help="适用用户明确要求时，将所有输出页统一为 A4")
+                                    help="Use only when the user explicitly requests it: convert all output pages to A4")
     args = parser.parse_args()
     work = Path(args.work_dir).expanduser().resolve()
     if args.command == "status":
