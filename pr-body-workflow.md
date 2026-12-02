@@ -12,7 +12,7 @@ python scripts/validate-skill-metadata.py
 
 It validates:
 
-- required `SKILL.md`, `README.md`, `README_EN.md`, and `manifest.yaml`
+- required `SKILL.md`, `README.md`, and `manifest.yaml`
 - matching skill names between `SKILL.md` and `manifest.yaml`
 - valid manifest YAML
 - manifest file paths that actually exist
