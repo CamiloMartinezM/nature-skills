@@ -40,7 +40,6 @@
   - [5.5 Other Agent Scenarios](#55-other-agent-scenarios)
 - [6. Skill Index](#6-skill-index)
 - [7. Contribution and Development](#7-contribution-and-development)
-- [8. Star History](#8-star-history)
 
 ## 1. Project Founder and Operations
 
@@ -123,7 +122,7 @@ or task description directly. These prompts are ready to copy:
 | Goal | Prompt |
 | --- | --- |
 | Read a paper / bilingual reader | `Turn this PDF into a figure-aware Chinese-English Markdown reader.` |
-| Generate a paper presentation | `Create a Chinese journal-club PPT from this paper, keeping key figures and source labels.` |
+| Generate a paper presentation | `Create a journal-club PPT from this paper, keeping key figures and source labels.` |
 | Polish or translate a manuscript paragraph | `Rewrite this Chinese paragraph into Nature-style academic English without changing the meaning.` |
 | Draft an abstract, introduction, or discussion | `Using these results and figures, draft a Nature-style abstract and introduction.` |
 | Simulate pre-submission review | `Evaluate this manuscript from a Nature reviewer perspective, produce three mutually blind reviewer reports, and synthesize them only after all are final.` |
@@ -421,7 +420,7 @@ Turn this paper into a full Chinese-English side-by-side Markdown reader.
 ```
 
 ```text
-Create a Chinese PPT deck from this paper.
+Create a PPT deck from this paper.
 ```
 
 For OpenClaw, OpenCode, Hermes, and other open-source agent frameworks, see the [OpenClaw / OpenCode / Hermes integration guide](docs/open-source-agent-frameworks.md).
@@ -552,7 +551,7 @@ The current `skills/` directory contains the following triggerable skills.
 | [`nature-paper-trans`](skills/nature-paper-trans/README.md) | Beta | Translate a full English paper PDF or selected pages into a Chinese image-based PDF after page comparison, preserving source sizes; A4 on request | "paper translation", "translate paper PDF", "nature paper trans" | [Details](skills/nature-paper-trans/README.md) |
 | [`nature-paper-card`](skills/nature-paper-card/README.md) | Beta | Deep-read one paper into a source-grounded Sections 01–16 Paper Card covering method logic, experiment-to-claim evidence, conclusion boundaries, critical analysis, and testable research ideas | "nature paper card", "deep-read paper", "Paper Card", "evidence chain", "conclusion boundaries" | [Details](skills/nature-paper-card/README.md) |
 | [`nature-response`](skills/nature-response/README.md) | Beta | Parse revision emails; create separate mutually blind reviewer responses, cover letters, red-marked manuscripts, LaTeX templates, and revision-package consistency checks | "response to reviewers", "rebuttal letter", "cover letter", "major revision", "revision email", "reviewer-comment response", "LaTeX template" | [Details](skills/nature-response/README.md) |
-| [`nature-paper2ppt`](skills/nature-paper2ppt/README.md) | Beta | Generate Chinese PPTX journal-club or paper-presentation decks from research papers | "paper PPT", "journal club", "paper to slides", "paper presentation" | [Details](skills/nature-paper2ppt/README.md) |
+| [`nature-paper2ppt`](skills/nature-paper2ppt/README.md) | Beta | Generate PPTX journal-club or paper-presentation decks from research papers | "paper PPT", "journal club", "paper to slides", "paper presentation" | [Details](skills/nature-paper2ppt/README.md) |
 | [`nature-paper2word`](skills/nature-paper2word/README.md) | Beta | Compile academic Markdown manuscripts into journal- or school-compliant Word: declared typography, native editable equations, three-line tables, equation numbering and cross-references, common citation styles | "paper to word", "manuscript to docx", "thesis formatting", "journal submission docx", "academic Word" | [Details](skills/nature-paper2word/README.md) |
 | [`nature-image2ppt`](skills/nature-image2ppt/README.md) | Beta | Reconstruct slide images, scanned PDFs, and image-only PPTX files as object-level editable PowerPoint with rendered QA | "image to editable PowerPoint", "reconstruct slide screenshot", "scanned PDF to PPTX", "editable PPT" | [Details](skills/nature-image2ppt/README.md) |
 | [`nature-paper-to-patent`](skills/nature-paper-to-patent/README.md) | Beta | Generate evidence-constrained invention patent drafts and support patent-point mining, prior-art search, and iterative technical disclosure drafting | "paper to patent", "Chinese patent", "paper-to-patent", "claims drafting", "technical disclosure", "patent points" | [Details](skills/nature-paper-to-patent/README.md) |
@@ -700,9 +699,3 @@ After adding a skill, update the [Skill Index](#6-skill-index) table:
 | `Draft` | Rules are defined but not yet tested on real cases |
 | `Beta` | Tested on examples, with possible edge-case issues |
 | `Stable` | Validated on real academic content and relatively stable |
-
----
-
-## 8. Star History
-
-[![Star History Chart](assets/star-history-20261201T023348Z.svg)](https://star-history.com/#Yuan1z0825/nature-skills&Date)
