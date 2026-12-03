@@ -218,6 +218,31 @@ def flatten_source_map(data: Any) -> list[dict[str, Any]]:
     return []
 
 
+def source_map_blocks(data: Any) -> list[dict[str, Any]]:
+    """Return the blocks, completed from nature-reader's `equations` list.
+
+    nature-reader may describe a display equation as a block, as an `equations`
+    entry, or as both, and its validator joins the two by ID. Join them here
+    too: an entry fills what its block leaves empty, and an entry without a
+    block becomes a block of its own.
+    """
+    blocks = flatten_source_map(data)
+    equations = data.get("equations") if isinstance(data, dict) else None
+    if not isinstance(equations, list):
+        return blocks
+    pending = {
+        item["id"]: item
+        for item in equations
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+    completed = []
+    for block in blocks:
+        entry = pending.pop(block["id"], {}) if isinstance(block.get("id"), str) else {}
+        missing = {key: value for key, value in entry.items() if block.get(key) in (None, "")}
+        completed.append({**block, **missing})
+    return completed + list(pending.values())
+
+
 def page_locator(block: dict[str, Any]) -> tuple[int | None, str, str | None, Any]:
     """Return a verified 1-based page or an explicit missing/invalid state."""
     locator_field: str | None = None
@@ -257,14 +282,24 @@ def page_locator(block: dict[str, Any]) -> tuple[int | None, str, str | None, An
 
 
 def source_block_text(block: dict[str, Any]) -> str:
+    # nature-reader writes `original_text`; its equation blocks carry `latex`
+    # instead and keep the printed number in `equation_number`.
     text = (
-        block.get("original")
+        block.get("original_text")
+        or block.get("original")
         or block.get("source_text")
         or block.get("text")
         or block.get("content")
+        or block.get("latex")
         or ""
     )
-    return clean_text(str(text)) if text else ""
+    text = clean_text(str(text)) if text else ""
+    number = block.get("equation_number")
+    label = str(number).strip().strip("()").strip() if number is not None else ""
+    if label and not text.endswith(f"({label})"):
+        # Close the equation with its printed number, as a PDF text layer does.
+        text = f"{text} ({label})".strip()
+    return text
 
 
 def unlocated_block_record(
@@ -291,7 +326,7 @@ def prepare_source_map(path: Path) -> dict[str, Any]:
     missing_locator_count = 0
     invalid_locator_count = 0
 
-    for index, block in enumerate(flatten_source_map(data), start=1):
+    for index, block in enumerate(source_map_blocks(data), start=1):
         text = source_block_text(block)
         if not text:
             continue
@@ -319,7 +354,13 @@ def prepare_source_map(path: Path) -> dict[str, Any]:
         }
         for page_number in sorted(grouped)
     ]
-    structure_units = pages + [
+    # A block is a complete structural unit. Reading headings, captions and
+    # equations block by block stops a caption from absorbing the next block.
+    structure_units = [
+        {"pdf_page": page_number, "printed_page": None, "text": text}
+        for page_number in sorted(grouped)
+        for text in grouped[page_number]
+    ] + [
         {
             "pdf_page": None,
             "printed_page": None,
@@ -339,12 +380,16 @@ def prepare_source_map(path: Path) -> dict[str, Any]:
         locator_reliability = "unavailable"
     else:
         locator_reliability = "reliable"
+    metadata = data.get("metadata", {}) if isinstance(data, dict) else {}
+    if not metadata and isinstance(data, dict) and isinstance(data.get("paper"), dict):
+        # nature-reader keeps the title, venue and source details under `paper`.
+        metadata = data["paper"]
     return {
         "schema_version": "1.1",
         "source_type": "source_map",
         "source_path": str(path.resolve()),
         "source_sha256": sha256_file(path),
-        "metadata": data.get("metadata", {}) if isinstance(data, dict) else {},
+        "metadata": metadata,
         "page_count": len(pages),
         "pages": pages,
         "unlocated_blocks": unlocated_blocks,
