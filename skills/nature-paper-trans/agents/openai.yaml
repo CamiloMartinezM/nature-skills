@@ -1,4 +1,0 @@
-interface:
-  display_name: "Paper PDF Translation"
-  short_description: "Translate English paper PDFs into image-based Chinese PDFs"
-  default_prompt: "Use $nature-paper-trans to translate the selected pages or the full text of this English paper into a Chinese PDF, preserving source page sizes, orientation, and layout by default, and deliver only the Chinese PDF."
