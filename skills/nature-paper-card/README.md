@@ -61,14 +61,14 @@ and testable follow-up ideas.
 ## Boundaries
 
 - Process one paper at a time; do not perform batch literature monitoring.
-- Do not produce full-text bilingual translation; use `nature-reader` for that output.
+- Do not produce a full-text paper reader; use `nature-reader` for that output.
 - Do not produce a formal peer-review report; use `nature-reviewer` for reviewer-style assessment.
 - Do not turn the Paper Card into a public article or add Sections 17 and 18.
 - When source material is insufficient, write `Not assessable` rather than invent unseen experiments or page numbers.
 
 ## Related Skills
 
-- `nature-reader`: generate bilingual full-text Markdown, figure-text alignment, and a stable source map.
+- `nature-reader`: generate full-text Markdown, figure-text alignment, and a stable source map.
 - `nature-academic-search`: verify field history, external knowledge connections, or related work.
 - `nature-reviewer`: produce a formal reviewer-style assessment.
 - `nature-literature-pipeline`: discover, screen, and deliver papers in batches.

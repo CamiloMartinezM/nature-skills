@@ -1559,7 +1559,7 @@ h3 { font-size: var(--fs-h3); }
 
     <div class="skills__categories" id="skillCategories">
       <button class="skills__cat-btn skills__cat-btn--active" data-category="all">All</button>
-      <button class="skills__cat-btn" data-category="reading">📖 Reading &amp; Translation</button>
+      <button class="skills__cat-btn" data-category="reading">📖 Reading &amp; Analysis</button>
       <button class="skills__cat-btn" data-category="writing">✍️ Writing &amp; Polishing</button>
       <button class="skills__cat-btn" data-category="review">🔍 Review &amp; Response</button>
       <button class="skills__cat-btn" data-category="figures">📊 Figures &amp; Data</button>
@@ -1779,8 +1779,8 @@ const strings = {
   statusBeta: 'Beta',
   statusDraft: 'Draft',
 
-  qs1Goal: 'Read a Paper / Bilingual Reader',
-  qs1Prompt: 'Turn this PDF into a figure-aware Chinese-English Markdown reader.',
+  qs1Goal: 'Read a Paper / Full-Text Reader',
+  qs1Prompt: 'Turn this PDF into a figure-aware full-text Markdown reader.',
   qs2Goal: 'Generate a Paper Presentation',
   qs2Prompt: 'Create a journal-club PPT from this paper, keeping key figures and source labels.',
   qs3Goal: 'Polish or Translate a Paragraph',
@@ -1796,7 +1796,7 @@ const strings = {
   qs8Goal: 'Create Scientific Figures',
   qs8Prompt: 'Use this method and result description to draft a publication-ready scientific figure or manuscript schematic.',
 
-  skillNatureReaderDesc: 'Generate a full-text Markdown reader with source anchors, figure-text alignment, and Chinese-English bilingual output with precise PDF translation.',
+  skillNatureReaderDesc: 'Generate a full-text Markdown reader that keeps every paragraph of the paper, with source anchors, figure-text alignment, and rendered equations.',
   skillNaturePaperCardDesc: 'Deep-read one paper into a source-grounded Sections 01–16 Paper Card covering evidence chains, conclusion boundaries, and testable research ideas.',
   skillNaturePolishingDesc: 'Polish, restructure, or translate academic text into Nature-style English while preserving academic meaning completely.',
   skillNatureWritingDesc: 'Draft Nature-style manuscript sections, reconstructing the paper\'s academic logic based on evidence and argumentation.',
@@ -1817,7 +1817,7 @@ const strings = {
   skillNatureDownloaderDesc: 'Legally access academic full-text PDFs through library portals, CARSI, and open access paths.',
   skillNatureExperimentLogDesc: 'Standardize recording of experimental materials, generate Obsidian experiment logs with YAML frontmatter, and archive raw materials.',
 
-  skillTriggerNatureReader: ['nature reader', 'full-text Markdown', 'figure-aware', 'bilingual translation'],
+  skillTriggerNatureReader: ['nature reader', 'full-text Markdown', 'figure-aware', 'source anchors'],
   skillTriggerNaturePaperCard: ['nature paper card', 'deep-read paper', 'Paper Card', 'evidence chain'],
   skillTriggerNaturePolishing: ['Nature style', 'polishing', 'academic writing', 'manuscript English'],
   skillTriggerNatureWriting: ['Nature writing', 'abstract draft', 'introduction draft', 'manuscript draft'],

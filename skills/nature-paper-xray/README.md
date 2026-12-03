@@ -50,7 +50,7 @@ One Markdown long-read, in this order:
 | Skill | Division of labor |
 |------|------|
 | `nature-reviewer` | Produces the reviewer verdict, graded comments, and scores; this skill only supplies the input |
-| `nature-reader` | Full translation and bilingual reading editions; this skill does not translate |
+| `nature-reader` | Full-text reading editions with source anchors; this skill does not reproduce the paper |
 | `nature-writing` | Drafts and restructures manuscript sections; this skill does not write prose |
 | `nature-academic-search` | Searches for related work and literature; this skill does not go looking |
 | `nature-ref-verifier` | Checks whether citations exist and whether their metadata is correct |

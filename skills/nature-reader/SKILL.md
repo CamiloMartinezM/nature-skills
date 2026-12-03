@@ -1,6 +1,6 @@
 ---
 name: nature-reader
-description: "Create source-grounded Chinese-English paper readers with aligned text, figures, tables, and equations. Use for full-text translation, Chinese-English side-by-side reading, close paper reading, or source-linked questions about a paper; respect a requested excerpt or question without generating a full reader."
+description: "Create source-grounded full-paper Markdown readers that keep the paper's full text, figures, tables, and equations. Use for full-text Markdown versions of papers, close paper reading, or source-linked questions about a paper; respect a requested excerpt or question without generating a full reader."
 metadata:
   version: "2.1.1"
   author: Community contribution, refactored into static/dynamic layers
@@ -10,12 +10,12 @@ metadata:
 
 ## Routing protocol
 
-First distinguish creating a reader from answering a question or translating an excerpt.
+First distinguish creating a reader from answering a question or reading an excerpt.
 For a source-linked question, read `references/grounding-rules.md` and inspect only the relevant
 source material; reuse existing source-map IDs when available. Do not regenerate the reader or
-require a full source map before answering. For an explicit excerpt request, apply extraction,
-translation, and grounding rules to that excerpt. The full-artifact workflow below applies when
-the user requests a reader or full-paper translation.
+require a full source map before answering. For an explicit excerpt request, apply the extraction,
+reconstruction, and grounding rules to that excerpt. The full-artifact workflow below applies when
+the user requests a reader or a full-text Markdown version of a paper.
 
 For a new task, load the core and matching resources below. Reuse already loaded guidance on follow-ups; load more only when the task needs it.
 
@@ -23,7 +23,7 @@ For a new task, load the core and matching resources below. Reuse already loaded
 
 Read [manifest.yaml](manifest.yaml). It declares the `source_format` axis, the allowed values, and the file paths each value maps to.
 
-Also read every file listed under `always_load`. These hold the core principles, the reading workflow, and the output contract that apply to every reading job, plus the shared Terminology Ledger used to build the recurring-term table.
+Also read every file listed under `always_load`. These hold the core principles, the reading workflow, and the output contract that apply to every reading job, plus the shared Terminology Ledger used to build the recurring-term glossary.
 
 ### 2. Detect the source format
 
@@ -45,14 +45,14 @@ Read the file mapped for the detected `source_format`. Do **not** read every fra
 
 Apply the loaded fragments in this priority order:
 
-1. Core principles (`core/principles.md`) — bilingual reader by default, translate for meaning, never degrade to a summary, copyright caution.
+1. Core principles (`core/principles.md`) — full-text reader by default, keep the paper's own wording, never degrade to a summary, copyright caution.
 2. Source-format fragment — how to extract text, figures, and tables for this input.
 3. Reading workflow (`core/workflow.md`) — the six-step source-map-first process.
 4. Output contract (`core/output-contract.md`) — required files and the pre-response verification checklist.
 
-Build the Terminology Ledger as you translate (`../nature-shared/core/terminology-ledger.md`); it becomes the `paper.md` recurring-term table and the `source_map.json` glossary.
+Build the Terminology Ledger as you read (`../nature-shared/core/terminology-ledger.md`); it becomes the `paper.md` recurring-term glossary (term and definition) and the `source_map.json` glossary.
 
-If constraints prevent full processing, still create a draft reader and label missing pages, figures, or low-confidence crops in `translation_notes.md`. Do not switch to summary mode.
+If constraints prevent full processing, still create a draft reader and label missing pages, figures, or low-confidence crops in `reader_notes.md`. Do not switch to summary mode.
 
 ### 5. Reach for references only when needed
 

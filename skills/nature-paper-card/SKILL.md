@@ -30,7 +30,7 @@ Identify which material is available:
 - abstract or metadata only;
 - an existing `nature-reader` artifact with stable source IDs.
 
-Prefer an existing `nature-reader` artifact when supplied. Do not repeat full bilingual translation or figure extraction. If only partial material is available, create a visibly partial card and mark every unsupported section `Not assessable from supplied material`.
+Prefer an existing `nature-reader` artifact when supplied. Do not repeat its full-text reconstruction or figure extraction. If only partial material is available, create a visibly partial card and mark every unsupported section `Not assessable from supplied material`.
 
 For a PDF or `nature-reader` source-map JSON, the bundled script is mandatory.
 
@@ -149,7 +149,7 @@ If the auditor itself cannot run, state that failure and manually apply only its
 
 ## Relationship to adjacent skills
 
-- Use `nature-reader` for full-text bilingual reading artifacts, extraction, and stable source maps.
+- Use `nature-reader` for full-text reading artifacts, extraction, and stable source maps.
 - Use `nature-academic-search` when external literature is needed to verify field history or knowledge connections.
 - Use `nature-reviewer` for formal reviewer-style manuscript assessment.
 - Use `nature-literature-pipeline` for batch discovery and lightweight monitoring notes.

@@ -3,26 +3,26 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Turn this Nature-style PDF into a full-paper side-by-side reader; do not stop at the abstract or the first few pages. Every body paragraph needs an Original block and a Chinese translation, figures and tables must be cropped out and placed near their first substantive mention, both the English and Chinese captions must be kept, and every block must link back to its source position.",
-      "expected_output": "A full-paper Markdown reader with paragraph-level Original/Chinese pairs, stable source anchors, cropped figure/table assets, figure cards near first substantive mentions, bilingual captions, and grounded follow-up pointers.",
+      "prompt": "Turn this Nature-style PDF into a full-paper Markdown reader; do not stop at the abstract or the first few pages. Every body paragraph must appear in full, in the paper's own wording, figures and tables must be cropped out and placed near their first substantive mention with their full captions, and every block must link back to its source position.",
+      "expected_output": "A full-paper Markdown reader with every body paragraph reconstructed in the source wording under a stable source anchor, cropped figure/table assets, figure cards with full captions near first substantive mentions, and grounded follow-up pointers; no summary or paraphrase stands in for source text.",
       "files": ["/Users/yuanyz/nature-read/s41586-026-10452-4.pdf"]
     },
     {
       "id": 2,
-      "prompt": "I only have a conference paper's DOI. Build a readable full-text source-and-translation Markdown reader; if the full text is unavailable, mark the gaps explicitly and tell me which parts could only be confirmed from the abstract or metadata. Body blocks must keep the Original/Chinese format rather than giving me an abstract page.",
-      "expected_output": "A full-document or draft-mode Markdown reader that clearly separates confirmed content from missing content, keeps block/page navigation, and preserves Original/Chinese alignment for every available block.",
+      "prompt": "I only have a conference paper's DOI. Build a readable full-text Markdown reader; if the full text is unavailable, mark the gaps explicitly and tell me which parts could only be confirmed from the abstract or metadata. Body blocks must reproduce the paper's text rather than giving me an abstract page.",
+      "expected_output": "A full-document or draft-mode Markdown reader that clearly separates confirmed content from missing content, keeps block/page navigation, reproduces every available block in full under its source anchor, and records the gaps in reader_notes.md without inventing body text.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "This is a scanned paper. Run OCR first, then generate the full side-by-side Markdown reader, preserving the correspondence between captions and body text; label every unstable recognition as low confidence. Crop the figures and tables into assets and place them at the matching body positions.",
-      "expected_output": "An OCR-aware full-document Markdown reader with Original/Chinese pairs, uncertainty labels, cropped figure/table assets, nearby bilingual captions, page navigation, and source-linked follow-up support.",
+      "prompt": "This is a scanned paper. Run OCR first, then generate the full Markdown reader, preserving the correspondence between captions and body text; label every unstable recognition as low confidence. Crop the figures and tables into assets and place them at the matching body positions.",
+      "expected_output": "An OCR-aware full-document Markdown reader with source-anchored text blocks, low-confidence labels instead of silent corrections, cropped figure/table assets, captions kept with their figures, page navigation, and source-linked follow-up support.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Read this searchable, formula-heavy PDF closely. Do not show raw LaTeX line by line in paper.md; render both inline and display equations directly. Every display equation needs an E number, a page number, the original paper's equation number, and a source_map record, plus an equation index once there are more than three.",
-      "expected_output": "A bilingual full-paper reader whose inline and display equations use renderable Markdown math, whose display equations have stable E IDs and source-map entries, and whose equation index links to each formula without exposing bare LaTeX in prose.",
+      "expected_output": "A full-paper reader whose inline and display equations use renderable Markdown math, whose display equations have stable E IDs and source-map entries, and whose equation index links to each formula without exposing bare LaTeX in prose.",
       "files": []
     },
     {
@@ -33,8 +33,8 @@
     },
     {
       "id": 6,
-      "prompt": "When generating the side-by-side full text, do not translate or rewrite the mathematics itself inside the Chinese paragraph. Emit a display equation once; the Chinese only explains its meaning. Inline symbols such as I_0, E_0, w_0, and tau must keep the same LaTeX and math delimiters as the English, never becoming (I_0), (tau), or plain text.",
-      "expected_output": "A bilingual reader with one shared copy of each display equation, unchanged mathematical notation in Chinese prose, valid $...$/$$...$$ delimiters, no parenthesized pseudo-math, and a strict validator pass.",
+      "prompt": "When you rebuild this PDF as a Markdown reader, keep the mathematics exactly as printed. Show each display equation once, in its own E block, and keep inline symbols such as I_0, E_0, w_0, and tau in the same LaTeX inside $...$ wherever the prose uses them, never as (I_0), (tau), I0, or plain text.",
+      "expected_output": "A reader that shows each display equation once, keeps inline symbols in $...$ with notation identical to the source, contains no parenthesized pseudo-math or bare LaTeX in prose, and passes the math validator with --strict.",
       "files": []
     }
   ]

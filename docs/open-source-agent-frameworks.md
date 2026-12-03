@@ -97,7 +97,7 @@ Older OpenCode versions may still use this shape:
 After starting OpenCode, ask it to use a skill explicitly:
 
 ```text
-Use the nature-reader skill to turn this paper into a Chinese-English Markdown reader.
+Use the nature-reader skill to turn this paper into a full-text Markdown reader.
 ```
 
 ## Hermes
@@ -119,7 +119,7 @@ skills:
 Hermes can then discover skills such as `nature-reader`, `nature-polishing`, and `nature-writing`, and use them as slash commands:
 
 ```text
-/nature-reader Turn this paper into a Chinese-English Markdown reader.
+/nature-reader Turn this paper into a full-text Markdown reader.
 ```
 
 If you do not want Hermes to scan the external repository directly, copy selected skills into Hermes' own directory:
@@ -139,7 +139,7 @@ You do not need to install every skill at first. A practical starter set is:
 
 | Task | Recommended skill |
 | --- | --- |
-| Paper reading, translation, figure-text alignment | `nature-reader` |
+| Full-text paper reading, figure-text alignment | `nature-reader` |
 | Manuscript polishing and English academic expression | `nature-polishing` |
 | Abstract, introduction, and discussion drafting | `nature-writing` |
 | Pre-submission reviewer simulation | `nature-reviewer` |

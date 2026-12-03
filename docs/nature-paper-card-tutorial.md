@@ -68,7 +68,7 @@ The result keeps the Sections 01–16 structure, but content unsupported by the 
 
 ## Relationship to Adjacent Skills
 
-- For a bilingual full-text reading artifact, use `nature-reader`.
+- For a full-text reading artifact, use `nature-reader`.
 - For external literature search and field-history verification, use `nature-academic-search`.
 - For a formal reviewer report, use `nature-reviewer`.
 - For batch paper discovery and screening, use `nature-literature-pipeline`.

@@ -29,16 +29,7 @@ LATEX_COMMAND_RE = re.compile(
     r"mathcal|mathrm|mathbf|operatorname|overline|underline|widetilde|hat)\b"
 )
 MARKDOWN_IMAGE_RE = re.compile(r"!\[[^\]]*]\(([^)]+)\)")
-# Translation lines: the English labels "Chinese", "Chinese note" or "Chinese caption", or the
-# escaped Chinese labels with the same meanings, followed by an ASCII or full-width colon.
-CHINESE_LINE_RE = re.compile(
-    r"^\s*\*\*(?:Chinese(?: note| caption)?|\u4e2d\u6587(?:\u8bf4\u660e|\u56fe\u6ce8)?)[:\uff1a]\*\*.*$", re.MULTILINE
-)
-PAREN_PSEUDO_MATH_RE = re.compile(
-    r"\((?:[^()\n]*\\[A-Za-z]+[^()\n]*|"
-    r"[A-Za-z][A-Za-z0-9]*_(?:\{[^}]+\}|[A-Za-z0-9]+)|"
-    r"[^()\n]*=[^()\n]*)\)"
-)
+EQUATION_INDEX_HEADING_RE = re.compile(r"^#{1,6}\s+Equation Index\s*$", re.MULTILINE | re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -172,7 +163,7 @@ def validate_markdown(text: str) -> tuple[list[Finding], list[str], list[str]]:
                 Finding(
                     "WARN",
                     "DUPLICATE_DISPLAY_EQUATION",
-                    "The same display equation appears more than once; use one shared E... block for the bilingual pair.",
+                    "The same display equation appears more than once; show it once in its E... block and link back to that anchor.",
                     line_number(text, offsets[1]),
                 )
             )
@@ -199,27 +190,6 @@ def validate_markdown(text: str) -> tuple[list[Finding], list[str], list[str]]:
                 line_number(text, match.start()),
             )
         )
-
-    for line_match in CHINESE_LINE_RE.finditer(plain_prose):
-        line_text = line_match.group(0)
-        if "\t" in line_text:
-            findings.append(
-                Finding(
-                    "FAIL",
-                    "TAB_IN_CHINESE_MATH_PROSE",
-                    "A tab appears in a Chinese line; this can indicate a corrupted command such as \\tau.",
-                    line_number(text, line_match.start()),
-                )
-            )
-        for pseudo_match in PAREN_PSEUDO_MATH_RE.finditer(line_text):
-            findings.append(
-                Finding(
-                    "FAIL",
-                    "PARENTHESIZED_PSEUDO_MATH",
-                    f"Use math delimiters instead of ordinary parentheses: {pseudo_match.group(0)!r}.",
-                    line_number(text, line_match.start() + pseudo_match.start()),
-                )
-            )
 
     anchors = EQUATION_ANCHOR_RE.findall(text)
     duplicates = sorted({item for item in anchors if anchors.count(item) > 1})
@@ -249,8 +219,7 @@ def validate_markdown(text: str) -> tuple[list[Finding], list[str], list[str]]:
                 "Display equations exist, but paper.md has no E... anchors.",
             )
         )
-    # The escaped Chinese heading means "Equation Index".
-    if display_count >= 3 and not re.search(r"^#{1,6}\s+(?:\u516c\u5f0f\u7d22\u5f15|Equation Index)\s*$", text, re.MULTILINE | re.IGNORECASE):
+    if display_count >= 3 and not EQUATION_INDEX_HEADING_RE.search(text):
         findings.append(
             Finding(
                 "WARN",
@@ -366,9 +335,6 @@ def run_validation(paper_path: Path, source_map_path: Path | None) -> list[Findi
 
 
 def self_test() -> int:
-    # The escaped Chinese fixture lines read "**Chinese:** where $a$, $b$ and $c$ keep their original
-    # math symbols." (valid) and "**Chinese:** where (I_0) is the peak intensity." (pseudo-math in
-    # a translation line, which must be flagged).
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / "assets/equations").mkdir(parents=True)
@@ -381,7 +347,10 @@ $$
 \\frac{a}{b} = c
 $$
 
-**\u4e2d\u6587:** \u5176\u4e2d $a$\u3001$b$ \u548c $c$ \u4fdd\u6301\u539f\u59cb\u6570\u5b66\u7b26\u53f7\u3002
+<a id="S001"></a>
+**Source:** p.1 S001
+
+where $a$, $b$ and $c$ keep the source notation.
 
 <a id="E002"></a>
 **Source:** p.2 E002 · low confidence
@@ -408,14 +377,14 @@ $$
         bad_markdown = """# Broken
 <a id="E001"></a>
 Raw formula: \\frac{a}{b}
-**\u4e2d\u6587:** \u5176\u4e2d (I_0) \u4e3a\u5cf0\u503c\u5f3a\u5ea6\u3002
+where $I_0 is the peak intensity.
 $$
 x+y
 """
         paper.write_text(bad_markdown, encoding="utf-8")
         bad_findings = run_validation(paper, None)
         bad_codes = {item.code for item in bad_findings if item.severity == "FAIL"}
-        required = {"BARE_LATEX", "UNBALANCED_DISPLAY_MATH", "PARENTHESIZED_PSEUDO_MATH"}
+        required = {"BARE_LATEX", "UNBALANCED_DISPLAY_MATH", "UNBALANCED_INLINE_MATH"}
         if not required.issubset(bad_codes):
             print(f"Self-test failed: missing expected failures {sorted(required - bad_codes)}.", file=sys.stderr)
             return 1

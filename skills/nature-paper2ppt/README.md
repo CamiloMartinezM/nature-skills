@@ -33,10 +33,10 @@
 
 - The skill does not turn paper content into generic, untraceable summaries.
 - If image quality is poor, the PDF is scanned, or figures cannot be extracted, the limitation and alternative are stated.
-- For full translation or paragraph-level reading, use `nature-reader` first.
+- For paragraph-level full-text reading, use `nature-reader` first.
 
 ## Related Skills
 
-- `nature-reader`: build full Chinese-English reading material and a figure source map first.
+- `nature-reader`: build full-text reading material and a figure source map first.
 - `nature-figure`: redraw mechanism or method diagrams for the deck.
 - `presentations`: further edit the generated PPTX layout.

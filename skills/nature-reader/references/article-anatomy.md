@@ -1,16 +1,16 @@
 # Article Anatomy — a reading aid (Nat Commun 2025 CS/AI corpus)
 
-Use this file as a **reading aid** while building the bilingual reader, to label
+Use this file as a **reading aid** while building the reader, to label
 the *argumentative function* of each block so the reader can locate the gap, the
 contribution, the decisive result, and the self-contained figure legends. It is
 distilled from a 2025 set of 20 open-access *Nature Communications* computer
 science / AI papers across genres.
 
 > This is an aid for **locating structure**, not a license to summarise. The
-> `core/principles.md` contract still holds: translate every block for meaning,
-> keep the bilingual side-by-side, and never degrade to a summary-only output.
-> Use the function labels to help a reader navigate, e.g. in a short orientation
-> note, not to replace the full translation.
+> `core/principles.md` contract still holds: reconstruct every block in full, in
+> the paper's own wording, and never degrade to a summary-only output. Use the
+> function labels to help a reader navigate, e.g. in a short orientation note,
+> not to replace the full text.
 
 ## Where each function lives
 
@@ -49,7 +49,7 @@ science / AI papers across genres.
 
 ## Critical Reading Tips
 
-- Labeling the argumentative function of each paragraph (background/gap/contribution/result/limits) helps readers quickly grasp the argumentation skeleton, but **must not** be used as a reason to omit the paragraph-by-paragraph side-by-side translation or to degrade into a summary.
+- Labeling the argumentative function of each paragraph (background/gap/contribution/result/limits) helps readers quickly grasp the argumentation skeleton, but **must not** be used as a reason to omit the paragraph-by-paragraph full text or to degrade into a summary.
 - Words like "However", "remains challenging", "scarcely studied", "lacks", "without X, Y cannot be..." signal research gaps; sentences starting with "Here we..." or "In this work..." state the author's contribution.
 - Figure captions are usually self-contained (including sample size n, error bars, and statistical tests); if the last sentence of a caption presents an inferred conclusion, label it as "Interpretation" rather than "Description".
 - First determine the genre (research article/review/perspective/comment/benchmark), then understand its organizational structure and tone accordingly.

@@ -4,10 +4,10 @@
 
 - [Goal](#goal)
 - [Portable Markdown math](#portable-markdown-math)
+- [Formula fidelity](#formula-fidelity)
 - [Display-equation block](#display-equation-block)
 - [Confidence ladder and visual fallback](#confidence-ladder-and-visual-fallback)
 - [Equation index](#equation-index)
-- [Equation Index](#equation-index)
 - [Source-map contract](#source-map-contract)
 - [Compatibility fallback](#compatibility-fallback)
 
@@ -30,14 +30,17 @@ Do not put formulas in ordinary backticks or generic code fences. Do not leave c
 
 Keep the publisher's printed equation number outside the math delimiters so the renderer cannot swallow or reposition it.
 
-## Bilingual formula preservation
+## Formula fidelity
 
-Do not translate mathematical content. Preserve formulas, symbols, indices, operators, Greek letters, and units exactly as they appear in the verified source. Translate only prose that introduces, defines, or interprets them.
+Do not rewrite mathematical content. Preserve formulas, symbols, indices, operators, Greek letters, and units exactly as they appear in the verified source, both in display equations and in the symbols the surrounding prose refers to.
 
-For a display equation, emit one shared `E...` block. Do not repeat or rewrite the equation under `**Chinese:**`:
+Show each display equation once, in its own `E...` block between the source blocks that introduce and explain it; a later mention links to its anchor instead of repeating it. Inline symbols in the prose keep the same LaTeX inside `$...$`:
 
 ```markdown
-**Original:** The peak intensity is
+<a id="S014"></a>
+**Source:** p.6 S014
+
+The peak intensity is
 
 <a id="E001"></a>
 **Source:** p.6 E001
@@ -46,10 +49,13 @@ $$
 I_0=\frac{4E_0}{\pi w_0^2\tau}\sqrt{\frac{\ln(2)}{\pi}}
 $$
 
-**Chinese:** [Chinese text: "The peak intensity is given by the equation above, where $I_0$ is the peak intensity, $E_0$ is the pulse energy, $w_0$ is the focal spot radius, and $\tau$ is the pulse duration."]
+<a id="S015"></a>
+**Source:** p.6 S015
+
+where $I_0$ is the peak intensity, $E_0$ is the pulse energy, $w_0$ is the focal spot radius, and $\tau$ is the pulse duration.
 ```
 
-Forbidden forms include `(I_0)`, `(E_0=...)`, `(tau)`, `(Delta T)`, translated variable names, Unicode approximations that change the source notation, and bare LaTeX outside math delimiters. Ordinary parentheses remain valid for prose labels such as `Fig. 2(a)`; they must not be used as a substitute for `$...$`.
+Forbidden forms include `(I_0)`, `(E_0=...)`, `(tau)`, `(Delta T)`, renamed variables, Unicode approximations that change the source notation, and bare LaTeX outside math delimiters. Ordinary parentheses remain valid for prose labels such as `Fig. 2(a)`; they must not be used as a substitute for `$...$`.
 
 ## Display-equation block
 
@@ -62,11 +68,9 @@ Assign every display equation a stable `E...` ID in reading order:
 $$
 \mathcal{L}(\theta) = \sum_{i=1}^{n} \log p(y_i \mid x_i, \theta)
 $$
-
-**Chinese note:** [Chinese text: "This equation defines the training objective; symbols and variable names are kept as in the source."]
 ```
 
-Translate or explain surrounding prose, but do not translate variable names or alter mathematical meaning. If the source has no printed equation number, omit `Eq. (...)`; never invent one.
+Keep the surrounding prose in its own source blocks; do not rename variables or alter mathematical meaning. If the source has no printed equation number, omit `Eq. (...)`; never invent one.
 
 ## Confidence ladder and visual fallback
 

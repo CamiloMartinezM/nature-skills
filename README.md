@@ -121,7 +121,7 @@ or task description directly. These prompts are ready to copy:
 
 | Goal | Prompt |
 | --- | --- |
-| Read a paper / bilingual reader | `Turn this PDF into a figure-aware Chinese-English Markdown reader.` |
+| Read a paper / full-text reader | `Turn this PDF into a figure-aware full-text Markdown reader.` |
 | Generate a paper presentation | `Create a journal-club PPT from this paper, keeping key figures and source labels.` |
 | Polish or translate a manuscript paragraph | `Rewrite this Chinese paragraph into Nature-style academic English without changing the meaning.` |
 | Draft an abstract, introduction, or discussion | `Using these results and figures, draft a Nature-style abstract and introduction.` |
@@ -230,7 +230,7 @@ mkdir -p ~/.claude/agents
 cat > ~/.claude/agents/nature-reader.md <<'EOF'
 ---
 name: nature-reader
-description: Use for Chinese-English paper reading, figure-aware translation, and source-grounded paper notes.
+description: Use for full-text paper reading, figure-aware Markdown readers, and source-grounded paper notes.
 ---
 
 When invoked, first read `~/ai-skills/nature-skills/skills/nature-reader/SKILL.md` and follow it as the governing workflow.
@@ -242,7 +242,7 @@ EOF
 Then start a new Claude Code session and ask for the subagent explicitly:
 
 ```text
-Use the nature-reader subagent to turn this paper into a Chinese-English Markdown reader.
+Use the nature-reader subagent to turn this paper into a full-text Markdown reader.
 ```
 
 If you prefer a slash command, create a command wrapper instead:
@@ -260,7 +260,7 @@ EOF
 Use it inside Claude Code:
 
 ```text
-/nature-reader Turn this paper into a full Chinese-English side-by-side Markdown reader.
+/nature-reader Turn this paper into a full-text Markdown reader.
 ```
 
 To install other skills, replace `nature-reader` with the target directory name,
@@ -416,7 +416,7 @@ After installation, start a new Codex session and describe your task naturally,
 for example:
 
 ```text
-Turn this paper into a full Chinese-English side-by-side Markdown reader.
+Turn this paper into a full-text Markdown reader.
 ```
 
 ```text
@@ -502,7 +502,7 @@ List the main changes and explain the reasons:
 For paper reading, install `nature-reader` and `nature-shared`, provide the paper file or an accessible local path, and ask:
 
 ```text
-Use nature-reader to turn this paper into a Chinese-English Markdown reader
+Use nature-reader to turn this paper into a full-text Markdown reader
 with aligned figures and text. Preserve equations and source anchors,
 and save the deliverables to my specified output directory.
 ```
@@ -546,7 +546,7 @@ The current `skills/` directory contains the following triggerable skills.
 | [`nature-citation`](skills/nature-citation/README.md) | Beta | Search support literature strictly within Nature / CNS families and export ENW, RIS, or Zotero RDF | "Nature citation", "CNS citation", "segmented citation", "supporting references", "Zotero RDF" | [Details](skills/nature-citation/README.md) |
 | [`nature-data`](skills/nature-data/README.md) | Draft | Prepare Data Availability statements, data repository plans, and FAIR checks | "Data Availability", "data availability", "repository", "FAIR metadata" | [Details](skills/nature-data/README.md) |
 | [`nature-statistics`](skills/nature-statistics/README.md) | Draft | Audit, revise, or draft statistical reporting, covering experimental units, replicates, p values, multiple comparisons, effect sizes, confidence intervals, figure statistics, and cross-section numeric consistency | "Nature statistics", "statistical analysis", "p value", "sample size", "replicates", "multiple comparisons", "figure statistics", "statistics review" | [Details](skills/nature-statistics/README.md) |
-| [`nature-reader`](skills/nature-reader/README.md) | Beta | Generate full-paper Markdown readers with source anchors, figure-text alignment, rendered equations, and Chinese-English side-by-side translation | "nature reader", "full Markdown", "source-aligned text", "figure-text alignment", "rendered equations", "full translation" | [Details](skills/nature-reader/README.md) |
+| [`nature-reader`](skills/nature-reader/README.md) | Beta | Generate full-paper Markdown readers that keep the paper's full text, with source anchors, figure-text alignment, and rendered equations | "nature reader", "full Markdown", "source-aligned text", "figure-text alignment", "rendered equations", "full-text reader" | [Details](skills/nature-reader/README.md) |
 | [`nature-paper-xray`](skills/nature-paper-xray/README.md) | Beta | Read one paper closely enough to retell the authors' reasoning: the real starting point, load-bearing versus decorative design, formulas grounded in worked examples, and the evidence boundary | "paper x-ray", "close reading", "deep read", "how did the authors get here", "explain this paper" | [Details](skills/nature-paper-xray/README.md) |
 | [`nature-paper-card`](skills/nature-paper-card/README.md) | Beta | Deep-read one paper into a source-grounded Sections 01–16 Paper Card covering method logic, experiment-to-claim evidence, conclusion boundaries, critical analysis, and testable research ideas | "nature paper card", "deep-read paper", "Paper Card", "evidence chain", "conclusion boundaries" | [Details](skills/nature-paper-card/README.md) |
 | [`nature-response`](skills/nature-response/README.md) | Beta | Parse revision emails; create separate mutually blind reviewer responses, cover letters, red-marked manuscripts, LaTeX templates, and revision-package consistency checks | "response to reviewers", "rebuttal letter", "cover letter", "major revision", "revision email", "reviewer-comment response", "LaTeX template" | [Details](skills/nature-response/README.md) |

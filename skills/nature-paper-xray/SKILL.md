@@ -50,7 +50,7 @@ Reading emphasis shifts with the paper type. Load `../nature-shared/core/paper-t
 
 - Reading sets no verdict. This skill reports what the paper does and how far its evidence reaches. It does not score, rank, or judge acceptance readiness, novelty, or significance — that is `nature-reviewer`.
 - It does not extract reusable writing patterns from a paper — that is `nature-writing` and its exemplar material.
-- It does not translate a paper or produce a bilingual reader — that is `nature-reader`.
+- It does not translate a paper, and it does not produce a full-text reader — that is `nature-reader`.
 - It does not search the literature, verify citations, or cite sources on the paper's behalf — those are `nature-academic-search`, `nature-citation`, and `nature-ref-verifier`.
 - It does not draft manuscript prose. Use the reading as input to `nature-writing` when writing related work or positioning.
 
