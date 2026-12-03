@@ -41,7 +41,19 @@ SECTION_NAMES = {
     "appendix",
 }
 
-CAPTION_RE = re.compile(r"^\s*(Figure|Fig\.|Table)\s+(\d+[A-Za-z]?)\s*:\s*(.*)$", re.I)
+# A caption opens its line with a label: "Figure 2: ...", "Fig. 2 | ...",
+# "Table 2. ...", "Extended Data Fig. 2 | ...", "Supplementary Table S2 - ...".
+# Group 5 is a colon or pipe, which running text does not put after a label.
+# Group 6 is a period or dash, which the end of a wrapped sentence gives too.
+# A label that only ends at a space is a caption when the source says it is.
+CAPTION_RE = re.compile(
+    r"^\s*(?:(Extended\s+Data|Supplement(?:ary|al))\s+)?"
+    r"(Fig(?:ure|\.)?|Table)\s+(S?\d+)([A-Za-z])?"
+    r"(?:\s*([:|])|(\.(?=\s|$)|\s*\u2014|\s+[\u2013-](?=\s))|(?=\s|$))"
+    r"\s*(.*)$",
+    re.I,
+)
+SERIES_AT_LINE_END_RE = re.compile(r"\b(?:Extended\s+Data|Supplement(?:ary|al))\s*$", re.I)
 EQUATION_RE = re.compile(r"\((\d{1,2})\)\s*$")
 PRINTED_PAGE_RE = re.compile(r"^\s*(\d{4,6})\s*$", re.M)
 PAGE_LOCATOR_FIELDS = ("page", "page_number", "pdf_page")
@@ -85,14 +97,43 @@ def heading_candidates(
     return headings
 
 
-def collect_caption(lines: list[str], start: int) -> str:
-    match = CAPTION_RE.match(lines[start])
+def caption_start(
+    line: str, previous: str = "", caption_block: bool = False
+) -> tuple[str, str, bool, str] | None:
+    """Return the inventory list, ID, certainty and text of the caption `line` opens.
+
+    `previous` is the line above. `caption_block` marks the first line of a
+    block that its source already identifies as a caption.
+    """
+    match = CAPTION_RE.match(line)
     if not match:
-        return ""
-    parts = [match.group(3).strip()]
+        return None
+    series, kind, number, panel, strong, weak, text = match.groups()
+    certain = bool(strong) or caption_block
+    # Running text also starts lines with a label: "Fig. 2 shows" has no
+    # separator, "Fig. 2a." ends a sentence about one panel, and "Fig. 2." under
+    # a line that ends in "Extended Data" is not a main figure.
+    if not certain and (not weak or panel or SERIES_AT_LINE_END_RE.search(previous)):
+        return None
+    kind = "Table" if kind.lower() == "table" else "Figure"
+    if series:
+        series = "Extended Data" if series[0] in "Ee" else "Supplementary"
+    if series == "Extended Data":
+        list_name = "extended_data"
+    elif series or number[0] in "Ss":
+        list_name = "supplementary"
+    else:
+        list_name = "tables" if kind == "Table" else "figures"
+    item_id = " ".join(filter(None, (series, kind, number + (panel or ""))))
+    return list_name, item_id, certain, text.strip()
+
+
+def collect_caption(lines: list[str], start: int, opening: str) -> str:
+    """Join the caption text that opens on line `start` with the lines it runs on to."""
+    parts = [opening]
     for line in lines[start + 1 : start + 4]:
         value = " ".join(line.split())
-        if not value or CAPTION_RE.match(value) or value.lower() in SECTION_NAMES:
+        if not value or caption_start(value) or value.lower() in SECTION_NAMES:
             break
         if re.match(r"^[A-Z][A-Za-z ]{2,40}$", value) and not value.endswith("."):
             break
@@ -101,29 +142,37 @@ def collect_caption(lines: list[str], start: int) -> str:
 
 
 def evidence_from_pages(pages: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
-    figures: list[dict[str, Any]] = []
-    tables: list[dict[str, Any]] = []
+    captions: dict[str, tuple[str, dict[str, Any]]] = {}
+    certain_ids: set[str] = set()
     equations: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
 
     for page in pages:
         lines = page["text"].splitlines()
+        # Source-map units carry the type their source gave the block; PDF pages have none.
+        block_type = page.get("block_type")
         for index, line in enumerate(lines):
-            caption_match = CAPTION_RE.match(line)
-            if caption_match:
-                kind = caption_match.group(1).lower()
-                number = caption_match.group(2)
-                canonical = "Table" if kind == "table" else "Figure"
-                key = (canonical, number)
-                if key not in seen:
-                    seen.add(key)
+            caption = None
+            # A table row can open with a figure label and a cell delimiter.
+            if block_type != "table_row" and not (block_type == "table" and index):
+                caption = caption_start(
+                    line,
+                    previous=lines[index - 1] if index else "",
+                    caption_block=block_type == "caption" and index == 0,
+                )
+            if caption:
+                list_name, item_id, certain, opening = caption
+                # The first caption of an ID wins, but a certain one replaces an uncertain one.
+                if item_id not in captions or (certain and item_id not in certain_ids):
                     item = {
-                        "id": f"{canonical} {number}",
-                        "caption": collect_caption(lines, index),
+                        "id": item_id,
+                        "caption": collect_caption(lines, index, opening),
                         "pdf_page": page["pdf_page"],
                         "printed_page": page.get("printed_page"),
                     }
-                    (tables if canonical == "Table" else figures).append(item)
+                    captions[item_id] = (list_name, item)
+                    if certain:
+                        certain_ids.add(item_id)
 
             equation_match = EQUATION_RE.search(line)
             if equation_match:
@@ -145,10 +194,20 @@ def evidence_from_pages(pages: list[dict[str, Any]]) -> dict[str, list[dict[str,
         match = re.match(r"\D+(\d+)(.*)", item["id"])
         return (int(match.group(1)), match.group(2)) if match else (999999, item["id"])
 
+    # `figures` and `tables` hold the main items. Extended Data and Supplementary
+    # items have their own lists, where figures and tables share one list.
+    inventory: dict[str, list[dict[str, Any]]] = {
+        "figures": [],
+        "tables": [],
+        "equations": equations,
+        "extended_data": [],
+        "supplementary": [],
+    }
+    for list_name, item in captions.values():
+        inventory[list_name].append(item)
     return {
-        "figures": sorted(figures, key=natural_key),
-        "tables": sorted(tables, key=natural_key),
-        "equations": sorted(equations, key=natural_key),
+        key: sorted(items, key=lambda item: (item["id"].rsplit(" ", 1)[0], natural_key(item)))
+        for key, items in inventory.items()
     }
 
 
@@ -321,6 +380,7 @@ def unlocated_block_record(
 def prepare_source_map(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     grouped: dict[int, list[str]] = defaultdict(list)
+    located_units: list[dict[str, Any]] = []
     unlocated_blocks: list[dict[str, Any]] = []
     verified_block_count = 0
     missing_locator_count = 0
@@ -334,6 +394,14 @@ def prepare_source_map(path: Path) -> dict[str, Any]:
         if locator_status == "verified" and page_number is not None:
             verified_block_count += 1
             grouped[page_number].append(text)
+            located_units.append(
+                {
+                    "pdf_page": page_number,
+                    "printed_page": None,
+                    "text": text,
+                    "block_type": block.get("type"),
+                }
+            )
             continue
         if locator_status == "missing":
             missing_locator_count += 1
@@ -356,16 +424,13 @@ def prepare_source_map(path: Path) -> dict[str, Any]:
     ]
     # A block is a complete structural unit. Reading headings, captions and
     # equations block by block stops a caption from absorbing the next block.
-    structure_units = [
-        {"pdf_page": page_number, "printed_page": None, "text": text}
-        for page_number in sorted(grouped)
-        for text in grouped[page_number]
-    ] + [
+    structure_units = sorted(located_units, key=lambda unit: unit["pdf_page"]) + [
         {
             "pdf_page": None,
             "printed_page": None,
             "text": block["text"],
             "character_count": block["character_count"],
+            "block_type": block["block_type"],
         }
         for block in unlocated_blocks
     ]
@@ -461,7 +526,8 @@ def validate_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
 
     if isinstance(inventory, dict):
         evidence_count = sum(
-            len(inventory.get(key, [])) for key in ("figures", "tables", "equations")
+            len(inventory.get(key, []))
+            for key in ("figures", "tables", "equations", "extended_data", "supplementary")
         )
         if evidence_count == 0:
             warnings.append("no figures, tables, or equations were detected")
@@ -526,6 +592,8 @@ def main() -> int:
     print(f"Figures: {len(inventory['figures'])}")
     print(f"Tables: {len(inventory['tables'])}")
     print(f"Equations: {len(inventory['equations'])}")
+    print(f"Extended Data items: {len(inventory['extended_data'])}")
+    print(f"Supplementary items: {len(inventory['supplementary'])}")
     validation = bundle["validation"]
     print(f"Bundle validation: {validation['status']}")
     print(f"Recommended locator mode: {validation['recommended_locator_mode']}")

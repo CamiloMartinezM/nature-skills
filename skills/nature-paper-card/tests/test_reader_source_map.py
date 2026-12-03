@@ -340,6 +340,32 @@ class ReaderSourceMapTests(unittest.TestCase):
             ],
         )
 
+    def test_pipe_captions_as_the_reader_prints_them_are_inventoried(self) -> None:
+        bundle = prepare(reader_source_map())
+
+        self.assertEqual(
+            bundle["evidence_inventory"]["figures"],
+            [
+                {
+                    "id": "Figure 1",
+                    "caption": FIGURE_CAPTION.split(" | ", 1)[1],
+                    "pdf_page": 2,
+                    "printed_page": None,
+                }
+            ],
+        )
+        self.assertEqual(
+            bundle["evidence_inventory"]["tables"],
+            [
+                {
+                    "id": "Table 1",
+                    "caption": TABLE_CAPTION.split(" | ", 1)[1],
+                    "pdf_page": 2,
+                    "printed_page": None,
+                }
+            ],
+        )
+
     def test_caption_stays_in_its_block_whatever_the_text_field(self) -> None:
         caption = "Figure 1: Overview of the method."
         bundle = prepare(

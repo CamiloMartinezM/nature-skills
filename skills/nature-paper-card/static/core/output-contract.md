@@ -17,6 +17,8 @@ In fallback modes, `source_bundle.json` may be unavailable, but `audit-report.js
 
 For normalized source-map input, `pages` contains only blocks with verified positive page locators. Blocks with missing or invalid locators remain in `unlocated_blocks`; `locator_summary` reports the counts and reliability. A `null` page in structural evidence means unknown location and must never be rendered as page 1.
 
+`evidence_inventory` is read from caption labels and equation numbers. `figures` and `tables` hold the main items, which the auditor requires the card to mention. Captions labelled Extended Data or Supplementary, and S-numbered ones such as `Fig. S1`, are listed apart under `extended_data` and `supplementary`, which the auditor does not check. A caption whose label is not extractable text is absent from every list.
+
 The file must contain:
 
 - title and evidence-status header;
