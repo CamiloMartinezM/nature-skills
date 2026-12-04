@@ -55,7 +55,7 @@ AI_PATTERNS = [
     ("Most valuable future direction", re.compile(r"\bMost valuable future direction\b", re.IGNORECASE)),
     ("Not just X, but Y", re.compile(r"\bNot just .* but also\b", re.IGNORECASE)),
     ("It is worth noting that", re.compile(r"\bIt is worth noting that\b", re.IGNORECASE)),
-    ("Overall", re.compile(r"\bOverall,\b", re.IGNORECASE)),
+    ("Overall", re.compile(r"\bOverall,", re.IGNORECASE)),
     ("In a sense", re.compile(r"\bIn a sense\b", re.IGNORECASE)),
     ("Provides a new perspective", re.compile(r"\bProvides a new perspective\b", re.IGNORECASE)),
     ("Of great significance", re.compile(r"\bOf great significance\b", re.IGNORECASE)),

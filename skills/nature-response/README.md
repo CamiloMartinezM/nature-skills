@@ -46,7 +46,7 @@
 - It does not use cross-reviewer phrases such as "another reviewer also noted" or "see our response to Reviewer 2" in a reviewer-facing response.
 - It does not rebuke reviewers with "we already stated this". It answers directly, clarifies the presentation, and identifies the revised location.
 - It does not turn the main text into a pre-emptive reviewer response or keep appending non-central robustness and recursive reconciliation prose to Results.
-- Information that needs author confirmation is marked in Chinese rather than written as fact.
+- Information that needs author confirmation is flagged for the author rather than written as fact.
 - For pre-submission simulated review, use `nature-reviewer`.
 
 ## Related Skills

@@ -34,5 +34,27 @@ class GenericReferenceTests(unittest.TestCase):
         self.assertNotIn("ANTECEDENT_BASIS", codes(text))
 
 
+class DependentClaimTests(unittest.TestCase):
+    def test_plural_claim_ranges_are_references(self):
+        self.assertEqual([1, 2, 3], AUDIT.references("according to any one of claims 1 to 3"))
+        self.assertEqual([1, 2], AUDIT.references("the method of claims 1-2"))
+
+    def test_forward_reference_in_a_plural_range_is_flagged(self):
+        text = (
+            "1. A detection device, comprising an electrode and a substrate.\n"
+            "2. The detection device according to any one of claims 1 to 3, wherein said electrode is a metal electrode.\n"
+        )
+        found = codes(text)
+        self.assertNotIn("NO_REFERENCE", found)
+        self.assertIn("FORWARD_REFERENCE", found)
+
+    def test_wherein_is_a_dependent_claim_transition(self):
+        text = (
+            "1. A detection device, comprising an electrode and a substrate.\n"
+            "2. The detection device of claim 1, wherein said electrode is a metal electrode.\n"
+        )
+        self.assertNotIn("TRANSITION", codes(text))
+
+
 if __name__ == "__main__":
     unittest.main()

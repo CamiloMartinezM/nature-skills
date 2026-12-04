@@ -9,9 +9,10 @@ from pathlib import Path
 
 
 CLAIM_START = re.compile(r"(?m)^\s*(\d+)\s*\.\s*")
+# "claims 1 to 3" is plural; a range can also use an en or em dash ("claims 1-3").
 REFERENCE = re.compile(
-    r"claim\s*(\d+)(?:\s*(?:to|-|through)\s*(\d+))?"
-    r"|claim\s*(\d+)\s*(?:or|,|and)\s*(\d+)",
+    r"claims?\s*(\d+)(?:\s*(?:to|-|through|\u2013|\u2014)\s*(\d+))?"
+    r"|claims?\s*(\d+)\s*(?:or|,|and)\s*(\d+)",
     re.IGNORECASE,
 )
 TERM_INTRO = re.compile(r"\b(?:said|the)\s+([a-zA-Z][a-zA-Z0-9_-]{1,30})", re.IGNORECASE)
@@ -110,7 +111,7 @@ def audit(text: str) -> list[Finding]:
                     Finding("ERROR", number, "MISSING_REFERENCE", f"Referenced claim {ref} does not exist.")
                 )
 
-        if not re.search(r"(comprising|characterized in that|comprises|including|consisting of)", compact, re.IGNORECASE):
+        if not re.search(r"(comprising|characterized in that|comprises|including|consisting of|wherein)", compact, re.IGNORECASE):
             findings.append(
                 Finding("WARNING", number, "TRANSITION", "No standard transition phrase ('comprising', 'characterized in that', etc.) detected.")
             )
