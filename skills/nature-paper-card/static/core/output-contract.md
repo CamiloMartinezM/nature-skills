@@ -17,7 +17,9 @@ In fallback modes, `source_bundle.json` may be unavailable, but `audit-report.js
 
 For normalized source-map input, `pages` contains only blocks with verified positive page locators. Blocks with missing or invalid locators remain in `unlocated_blocks`; `locator_summary` reports the counts and reliability. A `null` page in structural evidence means unknown location and must never be rendered as page 1.
 
-`evidence_inventory` is read from caption labels and equation numbers. `figures` and `tables` hold the main items, which the auditor requires the card to mention. Captions labelled Extended Data or Supplementary, and S-numbered ones such as `Fig. S1`, are listed apart under `extended_data` and `supplementary`, which the auditor does not check. A caption whose label is not extractable text is absent from every list.
+`evidence_inventory` is read from caption labels and equation numbers. `figures` and `tables` hold the main items, which the auditor requires the card to mention. An ID keeps the number the paper prints, so chapter, appendix and Roman numbering give `Table 2.1`, `Figure A1` and `Table II`. Captions labelled Extended Data or Supplementary, and S-numbered ones such as `Fig. S1`, are listed apart under `extended_data` and `supplementary`. Schemes, charts, boxes and algorithms of the main text are listed under `other_display_items`. The auditor does not check these three lists; cite their items where they carry the paper's argument.
+
+For a PDF the page layout also counts. A label that a wrapped sentence leaves at the start of a line is running text, whatever follows it. A label with no colon, pipe, period or dash after it, as in `Fig. 1 Title` or a lone `TABLE I` above its title, is a caption only where it opens a text block in another font or size than the body text. A caption whose label is not extractable text is absent from every list.
 
 The file must contain:
 

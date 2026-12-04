@@ -103,7 +103,7 @@ def section_text(card: str, number: str) -> str:
 
 
 def evidence_item_mentioned(card: str, item_id: str) -> bool:
-    match = re.match(r"^(Figure|Table|Equation)\s+(\d+[A-Za-z]?)$", item_id)
+    match = re.match(r"^(Figure|Table|Equation)\s+(\S+)$", item_id)
     if not match:
         return item_id.lower() in card.lower()
 
@@ -128,8 +128,10 @@ def evidence_item_mentioned(card: str, item_id: str) -> bool:
             f"\u516c\u5f0f {number}",
         ],
     }
-    lower = card.lower()
-    return any(alias.lower() in lower for alias in aliases[kind])
+    # A number that ends in a letter must not run on: "Table II" and "the table
+    # is" do not mention Table I.
+    end = "" if number[-1].isdigit() else r"(?![A-Za-z0-9])"
+    return any(re.search(re.escape(alias) + end, card, re.I) for alias in aliases[kind])
 
 
 def audit(

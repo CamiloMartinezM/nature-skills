@@ -13,9 +13,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 
 SECTION_NAMES = {
@@ -43,17 +43,29 @@ SECTION_NAMES = {
 
 # A caption opens its line with a label: "Figure 2: ...", "Fig. 2 | ...",
 # "Table 2. ...", "Extended Data Fig. 2 | ...", "Supplementary Table S2 - ...".
-# Group 5 is a colon or pipe, which running text does not put after a label.
-# Group 6 is a period or dash, which the end of a wrapped sentence gives too.
-# A label that only ends at a space is a caption when the source says it is.
+# The number can be a chapter's ("Table 2.1"), an appendix's ("Figure A1") or
+# an upper-case Roman numeral ("TABLE II"), and can follow its label without a
+# space ("Fig.1"). `strong` is a colon or pipe, which running text seldom puts
+# after a label. `weak` is a period or dash, which the end of a wrapped
+# sentence gives too. A label that only ends at a space is a caption when its
+# source or its layout says it is.
 CAPTION_RE = re.compile(
-    r"^\s*(?:(Extended\s+Data|Supplement(?:ary|al))\s+)?"
-    r"(Fig(?:ure|\.)?|Table)\s+(S?\d+)([A-Za-z])?"
-    r"(?:\s*([:|])|(\.(?=\s|$)|\s*\u2014|\s+[\u2013-](?=\s))|(?=\s|$))"
-    r"\s*(.*)$",
+    r"^\s*(?:(?P<series>Extended\s+Data|Supplement(?:ary|al))\s+)?"
+    r"(?P<kind>Fig(?:ure|\.)?|Table|Scheme|Chart|Box|Algorithm)"
+    r"(?:\s*(?P<number>(?:S|(?-i:[A-Z])\.?)?\d+(?:\.\d+){0,2})(?P<panel>[A-Za-z])?"
+    r"|\s+(?P<roman>(?-i:(?=[IVX])X{0,3}(?:I[XV]|V?I{0,3}))))"
+    r"(?:\s*(?P<strong>[:|])|(?P<weak>\.(?=\s|$)|\s*\u2014|\s+[\u2013-](?=\s))|(?=\s|$))"
+    r"\s*(?P<text>.*)$",
     re.I,
 )
 SERIES_AT_LINE_END_RE = re.compile(r"\b(?:Extended\s+Data|Supplement(?:ary|al))\s*$", re.I)
+SENTENCE_END_RE = re.compile(r"[.!?:][)\]'\"\u2019\u201d]*$")
+# Nature prints this under a figure whose caption did not fit on its page.
+PLACEHOLDER_RE = re.compile(r"see\s+(?:the\s+)?next\s+page\s+for\s+(?:the\s+)?caption\b", re.I)
+# How far to trust that a line opens a caption. A higher rank replaces a lower one.
+PLACEHOLDER, TENTATIVE, CERTAIN = range(3)
+CAPTION_LISTS = {"Figure": "figures", "Table": "tables"}
+ROMAN_DIGITS = {"I": 1, "V": 5, "X": 10}
 EQUATION_RE = re.compile(r"\((\d{1,2})\)\s*$")
 PRINTED_PAGE_RE = re.compile(r"^\s*(\d{4,6})\s*$", re.M)
 PAGE_LOCATOR_FIELDS = ("page", "page_number", "pdf_page")
@@ -97,25 +109,63 @@ def heading_candidates(
     return headings
 
 
+class LineLayout(NamedTuple):
+    """How a PDF page sets a line that opens with a label."""
+
+    opens_block: bool  # the line is the first of its text block
+    wrapped: bool  # the line above it stops mid-sentence at the right margin
+    restyled: bool  # the label is in another font than the body text
+    resized: bool  # the label is in another size than the body text
+    bold: bool
+
+
 def caption_start(
-    line: str, previous: str = "", caption_block: bool = False
-) -> tuple[str, str, bool, str] | None:
-    """Return the inventory list, ID, certainty and text of the caption `line` opens.
+    line: str,
+    previous: str = "",
+    caption_block: bool = False,
+    layout: LineLayout | None = None,
+) -> tuple[str, str, int, str] | None:
+    """Return the inventory list, ID, rank and text of the caption `line` opens.
 
     `previous` is the line above. `caption_block` marks the first line of a
-    block that its source already identifies as a caption.
+    block that its source already identifies as a caption. `layout` is how a
+    PDF sets the line; other sources have none.
     """
     match = CAPTION_RE.match(line)
-    if not match:
+    # A sentence that wraps in front of a label leaves it at the start of a line.
+    if not match or (layout and layout.wrapped):
         return None
-    series, kind, number, panel, strong, weak, text = match.groups()
-    certain = bool(strong) or caption_block
-    # Running text also starts lines with a label: "Fig. 2 shows" has no
-    # separator, "Fig. 2a." ends a sentence about one panel, and "Fig. 2." under
-    # a line that ends in "Extended Data" is not a main figure.
-    if not certain and (not weak or panel or SERIES_AT_LINE_END_RE.search(previous)):
-        return None
-    kind = "Table" if kind.lower() == "table" else "Figure"
+    series, kind, panel = match.group("series", "kind", "panel")
+    number = match["number"] or match["roman"]
+    text = match["text"].strip()
+    rank = CERTAIN
+    if not (match["strong"] or caption_block):
+        # "Fig. 2." under a line that ends in "Extended Data" is not a main figure.
+        if SERIES_AT_LINE_END_RE.search(previous):
+            return None
+        # A PDF opens a text block with a caption and sets its label apart from the body text.
+        typeset_as_caption = bool(
+            layout and layout.opens_block and (layout.restyled or layout.resized)
+        )
+        if match["weak"]:
+            # "Fig. 2a." also ends a sentence about one panel.
+            if panel and not typeset_as_caption:
+                return None
+            rank = CERTAIN if typeset_as_caption else TENTATIVE
+        # Without a separator, "Fig. 2 Title" is a caption only when typeset as
+        # one. A paragraph can open with a bold "Fig. 2 shows" in body size, and
+        # a table cell can hold "Fig. 2" alone, where a caption label that
+        # stands alone on its line is bold or upper case, as in "TABLE I".
+        elif (
+            not typeset_as_caption
+            or panel
+            or (text[:1].islower() and not layout.resized)
+            or not (text or layout.bold or kind.isupper())
+        ):
+            return None
+    if PLACEHOLDER_RE.match(text):
+        rank = PLACEHOLDER
+    kind = "Figure" if kind[0] in "Ff" else kind.capitalize()
     if series:
         series = "Extended Data" if series[0] in "Ee" else "Supplementary"
     if series == "Extended Data":
@@ -123,56 +173,79 @@ def caption_start(
     elif series or number[0] in "Ss":
         list_name = "supplementary"
     else:
-        list_name = "tables" if kind == "Table" else "figures"
+        list_name = CAPTION_LISTS.get(kind, "other_display_items")
     item_id = " ".join(filter(None, (series, kind, number + (panel or ""))))
-    return list_name, item_id, certain, text.strip()
+    return list_name, item_id, rank, text
 
 
-def collect_caption(lines: list[str], start: int, opening: str) -> str:
+def collect_caption(
+    lines: list[str], start: int, opening: str, layout: dict[str, LineLayout]
+) -> str:
     """Join the caption text that opens on line `start` with the lines it runs on to."""
     parts = [opening]
     for line in lines[start + 1 : start + 4]:
         value = " ".join(line.split())
-        if not value or caption_start(value) or value.lower() in SECTION_NAMES:
+        next_caption = caption_start(value, layout=layout.get(line.strip()))
+        if not value or next_caption or value.lower() in SECTION_NAMES:
             break
-        if re.match(r"^[A-Z][A-Za-z ]{2,40}$", value) and not value.endswith("."):
+        # A short capitalised line is a heading, unless it is the title under a lone label.
+        if any(parts) and re.match(r"^[A-Z][A-Za-z ]{2,40}$", value) and not value.endswith("."):
             break
         parts.append(value)
     return " ".join(part for part in parts if part)
 
 
+def natural_key(item_id: str) -> tuple[str, str, list[int], str]:
+    """Order IDs by label, then appendix letter, number and panel: 2, 2a, 10, A1; II, IX."""
+    label, number = item_id.rsplit(" ", 1)
+    match = re.match(r"(\D*?)\.?(\d+(?:\.\d+)*)(.*)", number)
+    if match:
+        return label, match[1], [int(part) for part in match[2].split(".")], match[3]
+    digits = [ROMAN_DIGITS.get(letter, 0) for letter in number]
+    value = sum(-digit if digit < after else digit for digit, after in zip(digits, digits[1:] + [0]))
+    return label, "", [value], ""
+
+
 def evidence_from_pages(pages: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     captions: dict[str, tuple[str, dict[str, Any]]] = {}
-    certain_ids: set[str] = set()
+    ranks: dict[str, int] = {}
     equations: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
 
     for page in pages:
         lines = page["text"].splitlines()
-        # Source-map units carry the type their source gave the block; PDF pages have none.
+        # A source-map unit is one block and carries the type its source gave
+        # it, if any. A PDF page carries the layout of its label lines instead.
         block_type = page.get("block_type")
+        layout = page.get("layout", {})
         for index, line in enumerate(lines):
+            # A table row can open with a figure label and a cell delimiter. An
+            # untyped block shows its rows by their three or more cells.
+            table_row = (
+                block_type == "table_row"
+                or (block_type == "table" and index > 0)
+                or ("block_type" in page and block_type != "caption" and line.count(" | ") > 1)
+            )
             caption = None
-            # A table row can open with a figure label and a cell delimiter.
-            if block_type != "table_row" and not (block_type == "table" and index):
+            if not table_row:
                 caption = caption_start(
                     line,
                     previous=lines[index - 1] if index else "",
                     caption_block=block_type == "caption" and index == 0,
+                    layout=layout.get(line.strip()),
                 )
             if caption:
-                list_name, item_id, certain, opening = caption
-                # The first caption of an ID wins, but a certain one replaces an uncertain one.
-                if item_id not in captions or (certain and item_id not in certain_ids):
+                list_name, item_id, rank, opening = caption
+                # The first caption of an ID wins, unless a later one ranks higher.
+                if rank > ranks.get(item_id, -1):
                     item = {
                         "id": item_id,
-                        "caption": collect_caption(lines, index, opening),
+                        "caption": collect_caption(lines, index, opening, layout),
                         "pdf_page": page["pdf_page"],
                         "printed_page": page.get("printed_page"),
                     }
                     captions[item_id] = (list_name, item)
-                    if certain:
-                        certain_ids.add(item_id)
+                    ranks[item_id] = rank
 
             equation_match = EQUATION_RE.search(line)
             if equation_match:
@@ -190,25 +263,81 @@ def evidence_from_pages(pages: list[dict[str, Any]]) -> dict[str, list[dict[str,
                         }
                     )
 
-    def natural_key(item: dict[str, Any]) -> tuple[int, str]:
-        match = re.match(r"\D+(\d+)(.*)", item["id"])
-        return (int(match.group(1)), match.group(2)) if match else (999999, item["id"])
-
     # `figures` and `tables` hold the main items. Extended Data and Supplementary
-    # items have their own lists, where figures and tables share one list.
+    # items have their own lists, where every kind of item shares one list.
+    # Schemes, charts, boxes and algorithms of the main text share another.
     inventory: dict[str, list[dict[str, Any]]] = {
         "figures": [],
         "tables": [],
         "equations": equations,
         "extended_data": [],
         "supplementary": [],
+        "other_display_items": [],
     }
     for list_name, item in captions.values():
         inventory[list_name].append(item)
     return {
-        key: sorted(items, key=lambda item: (item["id"].rsplit(" ", 1)[0], natural_key(item)))
+        key: sorted(items, key=lambda item: natural_key(item["id"]))
         for key, items in inventory.items()
     }
+
+
+def label_layouts(document: Any, flags: int) -> list[dict[str, LineLayout]]:
+    """Return, page by page, the layout of each line that opens with a label.
+
+    Lines are keyed by their text. The body text is the font and size that set
+    most of the document.
+    """
+    styles: Counter[tuple[str, float]] = Counter()
+    pages: list[dict[str, tuple[bool, bool, str, float, bool]]] = []
+    for page in document:
+        found: dict[str, tuple[bool, bool, str, float, bool]] = {}
+        for block in page.get_text("dict", flags=flags)["blocks"]:
+            lines = block.get("lines", [])
+            margin = max((line["bbox"][2] for line in lines), default=0.0)
+            for index, line in enumerate(lines):
+                spans = [span for span in line["spans"] if span["text"].strip()]
+                for span in spans:
+                    styles[span["font"], round(span["size"], 1)] += len(span["text"])
+                text = "".join(span["text"] for span in line["spans"]).strip()
+                match = CAPTION_RE.match(text)
+                if not match or text in found:
+                    continue
+                label = spans[0]
+                wrapped = False
+                if index:
+                    # A sentence wraps where its next word, here the label, no
+                    # longer fits: the line above is body text of the same
+                    # size and left edge that stops short of a sentence end
+                    # with less room at the right margin than the label takes.
+                    above = lines[index - 1]
+                    left, _, right, _ = line["bbox"]
+                    label_width = (right - left) * match.start("text") / len(text)
+                    above_text = "".join(span["text"] for span in above["spans"]).rstrip()
+                    wrapped = (
+                        abs(above["spans"][-1]["size"] - label["size"]) < 0.5
+                        and abs(above["bbox"][0] - left) < 2 * label["size"]
+                        and margin - above["bbox"][2] < label_width
+                        and not SENTENCE_END_RE.search(above_text)
+                    )
+                found[text] = (
+                    index == 0,
+                    wrapped,
+                    label["font"],
+                    label["size"],
+                    bool(label["flags"] & 16),
+                )
+        pages.append(found)
+    body_font, body_size = max(styles, key=styles.__getitem__, default=("", 0.0))
+    return [
+        {
+            text: LineLayout(
+                opens_block, wrapped, font != body_font, abs(size - body_size) >= 0.5, bold
+            )
+            for text, (opens_block, wrapped, font, size, bold) in found.items()
+        }
+        for found in pages
+    ]
 
 
 def prepare_pdf(path: Path, render_dir: Path | None, render_scale: float) -> dict[str, Any]:
@@ -245,7 +374,11 @@ def prepare_pdf(path: Path, render_dir: Path | None, render_scale: float) -> dic
             pixmap.save(render_dir / f"page-{pdf_page:03d}.png")
 
     metadata = {key: value for key, value in document.metadata.items() if value not in (None, "")}
-    evidence = evidence_from_pages(pages)
+    # The same text flags as `get_text("text")`, so that both give the same lines.
+    layouts = label_layouts(document, fitz.TEXTFLAGS_TEXT)
+    evidence = evidence_from_pages(
+        [{**page, "layout": layout} for page, layout in zip(pages, layouts)]
+    )
     return {
         "schema_version": "1.0",
         "source_type": "pdf",
@@ -527,7 +660,14 @@ def validate_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
     if isinstance(inventory, dict):
         evidence_count = sum(
             len(inventory.get(key, []))
-            for key in ("figures", "tables", "equations", "extended_data", "supplementary")
+            for key in (
+                "figures",
+                "tables",
+                "equations",
+                "extended_data",
+                "supplementary",
+                "other_display_items",
+            )
         )
         if evidence_count == 0:
             warnings.append("no figures, tables, or equations were detected")
@@ -594,6 +734,7 @@ def main() -> int:
     print(f"Equations: {len(inventory['equations'])}")
     print(f"Extended Data items: {len(inventory['extended_data'])}")
     print(f"Supplementary items: {len(inventory['supplementary'])}")
+    print(f"Other display items: {len(inventory['other_display_items'])}")
     validation = bundle["validation"]
     print(f"Bundle validation: {validation['status']}")
     print(f"Recommended locator mode: {validation['recommended_locator_mode']}")
