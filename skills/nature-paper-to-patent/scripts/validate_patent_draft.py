@@ -252,11 +252,12 @@ def validate(data: dict) -> list[Finding]:
         if not invention.get(field):
             add(findings, "ERROR", "INVENTION_CONTENT", f"Invention content missing: {field}.")
 
-    abstract = re.sub(r"\s+", "", str(data.get("abstract", "")))
-    if not abstract:
+    # The draft is English: count words (patent offices commonly ask for about 150).
+    abstract_words = str(data.get("abstract", "")).split()
+    if not abstract_words:
         add(findings, "ERROR", "EMPTY_ABSTRACT", "Specification abstract is empty.")
-    elif len(abstract) > 300:
-        add(findings, "WARNING", "ABSTRACT_LENGTH", f"Abstract is about {len(abstract)} characters (whitespace excluded); review its length manually.")
+    elif len(abstract_words) > 150:
+        add(findings, "WARNING", "ABSTRACT_LENGTH", f"Abstract is about {len(abstract_words)} words; review its length manually.")
 
     quality = data.get("quality_assessment", {})
     if quality.get("status") not in {"review-draft", "incomplete-draft"}:

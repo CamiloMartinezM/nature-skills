@@ -2,8 +2,7 @@
 
 > This is a template for an English technical disclosure document. The chapter headings,
 > the header block, and the fenced template snippets are the **literal content of the
-> deliverable**. If the user needs a Chinese-language filing for CNIPA, write the same
-> structure in Simplified Chinese.
+> deliverable**.
 
 ## Contents
 

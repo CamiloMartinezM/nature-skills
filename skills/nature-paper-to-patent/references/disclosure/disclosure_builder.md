@@ -2,8 +2,7 @@
 
 > The disclosure itself is an English document. The strings quoted in this file —
 > chapter headings, the header template, and the notes text — are the literal content
-> of the deliverable and must be emitted verbatim. If the user needs a Chinese-language
-> filing for CNIPA, write the same structure in Simplified Chinese.
+> of the deliverable and must be emitted verbatim.
 
 ## Contents
 
@@ -93,8 +92,7 @@ the body**, and **every finalized file delivered to disk must carry a timestamp 
 1. **Extract**: take the full invention name from the `**Case name**:` line; strip
    placeholders (`[To be filled]`, in square or any other brackets) and leading/trailing whitespace.
 2. **Normalize**: remove or replace the Windows-illegal characters `\ / : * ? " < > |`
-   and any newlines; collapse runs of spaces to one, or drop them (a title in
-   Simplified Chinese generally needs no spaces).
+   and any newlines; collapse runs of spaces to one.
 3. **Length**: keep the filename (without extension) to **≤ 80 characters**; if it is
    longer, **truncate** to roughly 80 while preserving a complete meaning (cut before a
    closing phrase such as "and system"). Never substitute a meaningless random string.

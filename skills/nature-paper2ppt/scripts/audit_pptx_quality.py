@@ -53,7 +53,9 @@ AI_PATTERNS = [
     # English template phrases
     ("In summary", re.compile(r"\bIn summary\b", re.IGNORECASE)),
     ("Most valuable future direction", re.compile(r"\bMost valuable future direction\b", re.IGNORECASE)),
-    ("Not just X, but Y", re.compile(r"\bNot just .* but also\b", re.IGNORECASE)),
+    # Both contrast forms are bounded to one clause, like the Chinese patterns above.
+    ("Not X, but Y", re.compile(r"\bnot\b[^.!?;]{1,40},\s*but\b", re.IGNORECASE)),
+    ("Not just X, but also Y", re.compile(r"\bnot (?:just|only)\b[^.!?;]{1,60}\bbut\b", re.IGNORECASE)),
     ("It is worth noting that", re.compile(r"\bIt is worth noting that\b", re.IGNORECASE)),
     ("Overall", re.compile(r"\bOverall,", re.IGNORECASE)),
     ("In a sense", re.compile(r"\bIn a sense\b", re.IGNORECASE)),

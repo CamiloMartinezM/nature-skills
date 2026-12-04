@@ -68,9 +68,6 @@ package:
 - Abstract drawing;
 - figure labels and descriptions.
 
-If the user needs a Chinese-language filing for CNIPA, write the same documents
-in Simplified Chinese under CNIPA's Chinese section headings.
-
 For `technical-disclosure` and `disclosure-iteration`, produce the English
 technical disclosure document as timestamped Markdown plus matching DOCX,
 with Mermaid system/process diagrams rendered through `scripts/disclosure/`.

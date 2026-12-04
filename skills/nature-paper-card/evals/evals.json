@@ -18,8 +18,8 @@
     },
     {
       "id": 4,
-      "prompt": "Write the Paper Card in Chinese for this algorithm paper, which also introduces a major training dataset. Distinguish PDF page indices from printed page labels and audit both the system and dataset contributions.",
-      "expected_output": "A Chinese Paper Card using a primary methods lens plus a secondary resource lens, localized headings, unambiguous PDF page pointers, complete figure/table inventory, and separate card-completeness and context-verification statuses."
+      "prompt": "Write the Paper Card for this algorithm paper, which also introduces a major training dataset. Distinguish PDF page indices from printed page labels and audit both the system and dataset contributions.",
+      "expected_output": "A Paper Card using a primary methods lens plus a secondary resource lens, unambiguous PDF page pointers, complete figure/table inventory, and separate card-completeness and context-verification statuses."
     },
     {
       "id": 5,

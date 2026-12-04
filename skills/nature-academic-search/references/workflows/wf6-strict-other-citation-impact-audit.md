@@ -168,8 +168,6 @@ for a different schema:
 |  |  |  |  |  |  |  |  |
 ```
 
-For Chinese outputs, use the same eight columns with their Chinese headers.
-
 Always include a short source note after the table:
 
 ```text

@@ -7,7 +7,7 @@
 - Set up automated literature monitoring for a fixed research topic.
 - Collect candidate papers from arXiv, OpenAlex, Crossref, Semantic Scholar, and related sources.
 - Score candidates by topic match, methodological value, journal quality, network relation, engineering value, and archive value.
-- Turn top papers into Chinese or English deep-reading digests for delivery.
+- Turn top papers into English deep-reading digests for delivery.
 - Maintain DOI, arXiv ID, topic tags, and read status to reduce duplicate reading.
 
 ## Relationship With `nature-academic-search`

@@ -46,7 +46,7 @@ When the user is working from an existing approved grant rather than composing f
 | P1 | core scientific question, existing evidence, required content, forbidden claims, target style | ask if unknown or ambiguous |
 | P2 | word count, format requirements, reference template, timeline | ask only if the user volunteers it or the task clearly requires it |
 
-**Rule**: only ask questions whose answers change the writing path. If the user says "write a proposal about corrosion" and you already know from context it's a doctoral research plan for their supervisor, don't ask "what document type" — confirm the assumption: "I assume this is a doctoral research proposal for your supervisor, in Chinese, covering the first part of the project. Correct?"
+**Rule**: only ask questions whose answers change the writing path. If the user says "write a proposal about corrosion" and you already know from context it's a doctoral research plan for their supervisor, don't ask "what document type" — confirm the assumption: "I assume this is a doctoral research proposal for your supervisor, in English, covering the first part of the project. Correct?"
 
 ---
 
