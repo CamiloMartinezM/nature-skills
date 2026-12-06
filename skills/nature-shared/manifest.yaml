@@ -48,5 +48,5 @@ journal_formats:
 quality_tools:
   consistency_script: scripts/check_consistency.py
   use_when: auditing whole-manuscript consistency, or local discrepancies indicate wider drift; a new editing round alone does not require a full sweep
-  purpose: warn about terminology variants, equivalent lengths expressed in different units, and equal numeric values reported at different precision
+  purpose: warn about terminology variants, one quantity written in different units (35 mm and 3.5 cm, or 0.25 eV and 250 meV), and equal numeric values reported at different precision
   script_resolution: resolve relative to the nature-shared package directory, never the user working directory

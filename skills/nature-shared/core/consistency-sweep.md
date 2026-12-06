@@ -38,13 +38,23 @@ python scripts/check_consistency.py manuscript.tex tables.tex \
   --term-group 'method-name=GraphNet|Graph Net'
 ```
 
-The checker reports built-in self-reference and standard-deviation variants, user-supplied term
-groups, equal numeric values printed at different precision, and equivalent lengths written in
-different units. Use `--json` for machine-readable results or `--fail-on-findings` in a local
-quality gate. Findings are warnings, not automatic corrections: identical numbers may denote
-different quantities, and two terms may represent a real conceptual distinction. Inspect every
-reported context before editing. This first pass does not replace the claim, tense, acronym,
-cross-reference, or redundancy checks below.
+The checker reports built-in self-reference and standard-deviation variants (`standard deviation`,
+`SD`, `s.d.`, `Std`), user-supplied term groups, equal numeric values printed at different
+precision, and one quantity written in two units, such as `35 mm` against `3.5 cm`, `0.25 eV`
+against `250 meV` or `1 h` against `60 min`. The unit check covers length, mass, time, volume,
+amount, concentration, energy, pressure, frequency, voltage, current, power and force. It reads
+`/atom`, `per atom` and `atom−1` as part of the unit, so `3.1 meV/atom` is compared with
+`0.0031 eV/atom` and not with a plain energy; a unit with a compound denominator, such as
+`W/m·K`, is left out. A one-letter symbol counts only after a space (`5 m`, not `5m`), so a panel
+label such as `Fig. 2m` is not read as a length. The check does not convert between unit systems,
+such as `eV` and `kJ/mol` or `°C` and `K`, and does not read quantities set with `siunitx` macros
+such as `\SI{35}{\milli\metre}`; check those by hand. In LaTeX sources (`.tex`, `.ltx`, `.latex`,
+`.sty`, `.cls`, `.bib`) a `%` starts a comment; in any other file it is ordinary text. Use `--json`
+for machine-readable results or `--fail-on-findings` in a local quality gate. Findings are
+warnings, not automatic corrections: identical numbers may denote different quantities, and two
+terms may represent a real conceptual distinction. Inspect every reported context before editing.
+This first pass does not replace the claim, tense, acronym, cross-reference, or redundancy checks
+below.
 
 ## 2. Axes
 

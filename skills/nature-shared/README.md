@@ -28,7 +28,7 @@ always_load:
 | `journal-formats/nature.md` | `nature-writing` and skills needing exact flagship `Nature Article` submission rules |
 | `journal-formats/nature-machine-intelligence.md` | Writing, polishing, figure, data, and statistics workflows for NMI submissions |
 
-`scripts/check_consistency.py` provides a mechanical first pass for terminology variants, equal values reported at different precision, and equivalent lengths expressed in different units. Its output is a set of warnings for contextual review, not automatic edits.
+`scripts/check_consistency.py` provides a mechanical first pass for terminology variants, equal values reported at different precision, and one quantity written in different units (for example `35 mm` and `3.5 cm`, or `0.25 eV` and `250 meV`). Its output is a set of warnings for contextual review, not automatic edits.
 
 ## When to Put Files Here
 
