@@ -4,7 +4,7 @@
 
 ## What To Use It For
 
-- Translate Chinese academic paragraphs into submission-ready English.
+- Translate academic paragraphs written in another language into submission-ready English.
 - Shorten long sentences and improve argument order and paragraph movement.
 - Adjust abstracts, introductions, results, discussions, or titles using Nature / Nature Communications / Nature Machine Intelligence article patterns.
 - Route NMI separately to check its 3,500-word main text, 150-word abstract, six-display budget, code-review duties, and substantial conference-paper extension without importing flagship Nature numbers.
@@ -25,7 +25,7 @@
 
 ## Typical Requests
 
-- "Translate this Chinese Results paragraph into Nature-style English, keeping it conservative."
+- "Translate this Results paragraph into Nature-style English, keeping it conservative."
 - "Polish this abstract without changing facts or citation intent."
 - "This introduction sounds too AI-written; rebuild its logic and language."
 
@@ -37,7 +37,7 @@
 
 ## Outputs
 
-- Ready-to-paste English rewrite or Chinese-English paired version.
+- Ready-to-paste English rewrite, or a side-by-side original and polished version.
 - Key change notes: logic reordering, tone tightening, terminology alignment, and claim boundaries.
 - A manuscript-wide consistency risk list, with mechanical warnings inspected in context before revision.
 - For main-text compression, an optional result-allocation table, deletion record, statistics-location record, and claim-repetition map.

@@ -20,7 +20,7 @@
 ## Typical Requests
 
 - "Here is the editor email and reviewer comments; generate a point-by-point response framework."
-- "Turn my Chinese revision notes into English reviewer responses."
+- "Turn my revision notes into English reviewer responses."
 - "Check whether this rebuttal misses anything, sounds too strong, or lacks evidence."
 
 ## What You Need To Provide

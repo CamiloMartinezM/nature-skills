@@ -123,7 +123,7 @@ or task description directly. These prompts are ready to copy:
 | --- | --- |
 | Read a paper / full-text reader | `Turn this PDF into a figure-aware full-text Markdown reader.` |
 | Generate a paper presentation | `Create a journal-club PPT from this paper, keeping key figures and source labels.` |
-| Polish or translate a manuscript paragraph | `Rewrite this Chinese paragraph into Nature-style academic English without changing the meaning.` |
+| Polish or translate a manuscript paragraph | `Rewrite this paragraph into Nature-style academic English without changing the meaning.` |
 | Draft an abstract, introduction, or discussion | `Using these results and figures, draft a Nature-style abstract and introduction.` |
 | Simulate pre-submission review | `Evaluate this manuscript from a Nature reviewer perspective, produce three mutually blind reviewer reports, and synthesize them only after all are final.` |
 | Respond to reviewer comments | `Use this revision email to draft a separate point-by-point response for each mutually blind reviewer and a cover letter, and mark redline locations in the revised manuscript.` |
@@ -492,7 +492,7 @@ skills normally take full effect in the next session.
 Create a conversation, select a model that supports tool calling, and enable **Agent Mode**. Paste your text into the conversation and name the skill explicitly. For example:
 
 ```text
-Use nature-polishing to rewrite the following Chinese paragraph in Nature-style English.
+Use nature-polishing to rewrite the following paragraph in Nature-style English.
 Preserve its academic meaning, numerical values, and limits on conclusions.
 List the main changes and explain the reasons:
 

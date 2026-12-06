@@ -1,12 +1,12 @@
 # `nature-writing` Skill
 
-`nature-writing` drafts or rebuilds Nature-style manuscript sections and prepares initial-submission packages from author-provided claims, figures, results, notes, or Chinese drafts.
+`nature-writing` drafts or rebuilds Nature-style manuscript sections and prepares initial-submission packages from author-provided claims, figures, results, notes, or drafts in another language.
 
 ## What To Use It For
 
 - Build titles, abstracts, introductions, result narratives, discussions, conclusions, or significance paragraphs.
 - Organize claim-evidence narrative from figures and data.
-- Turn Chinese research notes into English manuscript paragraphs.
+- Turn research notes written in another language into English manuscript paragraphs.
 - Build the background, gap, question, and contribution chain for an Introduction.
 - Reorder Results or Discussion at the section level rather than only polishing sentences.
 - Classify results as core discovery, necessary support, conclusion-changing qualification, robustness, heterogeneity, provenance, alternative inference, or edge case; allocate them across main text, captions, Methods/source data, and SI; and compress the main text to the shortest sufficient evidence chain.
@@ -23,7 +23,7 @@
 
 - "Write a Nature-style abstract from these figures and results."
 - "Rebuild the logic of this introduction; do not only polish the sentences."
-- "Turn these Chinese results into an English Results narrative."
+- "Turn these result notes into an English Results narrative."
 - "Prepare an initial cover letter and complete submission package from this manuscript."
 
 ## What You Need To Provide
