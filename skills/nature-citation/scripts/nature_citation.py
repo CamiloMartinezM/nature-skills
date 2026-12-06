@@ -359,6 +359,17 @@ class Candidate:
     def zotero_citation_key(self) -> str:
         return build_zotero_citation_key(self)
 
+    @property
+    def support_grade(self) -> str:
+        """What the script can say about support: nothing beyond the metadata it retrieved."""
+        return "not graded" if self.requested else "metadata-only candidate"
+
+    @property
+    def screening_note(self) -> str:
+        if self.requested:
+            return "Requested by DOI or PMID; the script did not assess what it supports."
+        return "Inspect abstract/publisher page before citing this paper as support."
+
     def as_dict(self) -> dict[str, Any]:
         return {
             "title": self.title,
@@ -383,12 +394,8 @@ class Candidate:
             "author_metadata_status": "complete" if not self.author_warnings else "incomplete",
             "author_warnings": self.author_warnings,
             "citation_marker": self.citation_marker,
-            "support_grade": "not graded" if self.requested else "metadata-only candidate",
-            "screening_note": (
-                "Requested by DOI or PMID; the script did not assess what it supports."
-                if self.requested
-                else "Inspect abstract/publisher page before citing this paper as support."
-            ),
+            "support_grade": self.support_grade,
+            "screening_note": self.screening_note,
             "enw_record": build_enw_record(self),
             "ris_record": build_ris_record(self),
             "journal_resource": self.journal_resource,
@@ -1731,7 +1738,7 @@ def write_mapping_tsv(mapping: list[dict[str, Any]], path: Path) -> None:
                         "search_query": segment.query_label,
                         "suggested_insert_text": entry["suggested_insert_text"],
                         "citation_marker": candidate.citation_marker,
-                        "support_grade": "metadata-only candidate",
+                        "support_grade": candidate.support_grade,
                         "title": candidate.title,
                         "journal": candidate.journal,
                         "family": candidate.family,
@@ -1741,7 +1748,7 @@ def write_mapping_tsv(mapping: list[dict[str, Any]], path: Path) -> None:
                         "doi_url": candidate.doi_url,
                         "authors": "; ".join(candidate.authors[:10]),
                         "score": candidate.score,
-                        "screening_note": "Inspect abstract/publisher page before citing this paper as support.",
+                        "screening_note": candidate.screening_note,
                     }
                 )
 
@@ -1764,7 +1771,12 @@ def write_report(
         f"- Unique references exported: {reference_count}",
         "- Sources: Crossref metadata search and optional PubMed PMID retrieval",
         "- Author integrity: incomplete or surname-only structured names are blocked by default.",
-        "- Support grade: all rows are `metadata-only candidate` until abstract/full text is checked.",
+        (
+            "- Support grade: a search hit stays a `metadata-only candidate` until its abstract or full "
+            "text is checked; a record requested by DOI or PMID is not graded."
+            if mapping
+            else "- Support grade: the records were requested by DOI or PMID; the script did not grade them."
+        ),
         "",
         "## Segment-to-Reference Map",
         "",
@@ -1783,7 +1795,7 @@ def write_report(
                 [
                     f"- {candidate.citation_marker} {candidate.title}. *{candidate.journal}* ({candidate.year}). {candidate.doi_url}",
                     f"  - Family: {candidate.family or 'Unclassified'}",
-                    "  - Support grade: metadata-only candidate",
+                    f"  - Support grade: {candidate.support_grade}",
                 ]
             )
         lines.append("")
@@ -1861,7 +1873,7 @@ def write_html(
                         <span class="marker">{html.escape(candidate.citation_marker)}</span>
                       </div>
                       <div class="ref-topline">
-                        <span class="grade">metadata-only</span>
+                        <span class="grade">{"not graded" if candidate.requested else "metadata-only"}</span>
                         <span>{idx} / {len(refs)}</span>
                       </div>
                       <h3>{html.escape(candidate.title)}</h3>

@@ -576,6 +576,45 @@ class ScreeningNoteTests(unittest.TestCase):
         self.assertNotIn(self.NOTE, requested)
         self.assertIn(self.NOTE, other)
 
+    def test_every_artifact_gives_a_requested_search_hit_the_same_grade(self) -> None:
+        item = crossref_item("10.1038/s41467-022-35287-1")
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [item, crossref_item("10.1038/other")]})
+        with tempfile.TemporaryDirectory() as directory:
+            argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature", "--with-artifacts"]
+            code, _ = run_main(
+                [*argv, "--doi", "10.1038/s41467-022-35287-1"],
+                directory,
+                fetch_crossref=fake,
+                fetch_crossref_doi=lambda doi, mailto=None: item,
+            )
+            self.assertEqual(code, 0)
+            payload = json.loads((Path(directory) / "references.json").read_text(encoding="utf-8"))
+            report = (Path(directory) / "references.md").read_text(encoding="utf-8")
+            page = (Path(directory) / "references.html").read_text(encoding="utf-8")
+            with (Path(directory) / "references.tsv").open(encoding="utf-8", newline="") as handle:
+                rows = {row["doi"]: row for row in csv.DictReader(handle, delimiter="\t")}
+        grades = {record["doi"]: record["support_grade"] for record in payload["segments"][0]["references"]}
+        self.assertEqual(grades, {"10.1038/s41467-022-35287-1": "not graded", "10.1038/other": "metadata-only candidate"})
+        self.assertEqual(rows["10.1038/s41467-022-35287-1"]["support_grade"], "not graded")
+        self.assertEqual(rows["10.1038/other"]["support_grade"], "metadata-only candidate")
+        self.assertEqual(report.count("Support grade: not graded"), 1)
+        self.assertEqual(report.count("Support grade: metadata-only candidate"), 1)
+        self.assertEqual(page.count('<span class="grade">not graded</span>'), 1)
+        self.assertEqual(page.count('<span class="grade">metadata-only</span>'), 1)
+
+    def test_the_report_of_a_run_without_searches_claims_no_metadata_only_rows(self) -> None:
+        item = crossref_item("10.1038/s41467-022-35287-1")
+        with tempfile.TemporaryDirectory() as directory:
+            code, _ = run_main(
+                ["--doi", "10.1038/s41467-022-35287-1", "--with-artifacts"],
+                directory,
+                fetch_crossref_doi=lambda doi, mailto=None: item,
+            )
+            self.assertEqual(code, 0)
+            report = (Path(directory) / "references.md").read_text(encoding="utf-8")
+        self.assertNotIn("metadata-only candidate", report)
+        self.assertIn("requested by DOI or PMID", report)
+
 
 class PubMedRecordTests(unittest.TestCase):
     def test_a_pubmed_record_takes_the_accepted_spelling_of_its_journal(self) -> None:
