@@ -70,7 +70,7 @@ The skill is organized in two layers:
 
 All domain-specific content is configurable:
 
-- **Keywords** — your research keywords (English + Chinese)
+- **Keywords** — your research keywords
 - **Scoring weights** — adjust the six dimensions for your field
 - **Classification rules** — define your own tier system (A-E or custom)
 - **Delivery target** — Feishu group, Telegram channel, email, etc.

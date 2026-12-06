@@ -30,7 +30,7 @@ instances of that role in B for agreement. Avoid an emphasized word when selecti
 body typography. Record deliberate exceptions separately, such as the first body
 paragraph, and do not average different roles into one rule.
 
-Write `roles.json` using engine style names from `md-to-word --contract`:
+Write `roles.json` using the English engine style names from `md-to-word --contract --lang en`:
 
 ```json
 {
@@ -46,6 +46,10 @@ Indices are zero-based IDs from `inspect`; the example numbers are illustrative.
 The helper combines the selected run and paragraph's direct formatting with their
 style inheritance, including custom styles. It reuses the engine's requirements
 vocabulary and keeps source-sample comments and unresolved extraction notes.
+The comments are in English. The rule lines are in the engine's Chinese rule
+words, the only form the engine writes; before you deliver the requirements file,
+rewrite the confirmed rules in the English spelling used by the `en-nature`
+preset. The export rejects a misspelt rule with its line number.
 
 ```bash
 python scripts/reference_layout.py build reference.docx --map roles.json -o format.txt
@@ -67,7 +71,7 @@ Compare text, numbers, equations, images, tables, notes and citations with A;
 resolve conversion losses before delivery. Do not copy B's manuscript content.
 
 ```bash
-md-to-word manuscript.md -r format.txt -o formatted.docx --json
+md-to-word manuscript.md -f format.txt --lang en -o formatted.docx --json
 ```
 
 Check the engine result, then compare the output's role styles with the sampled

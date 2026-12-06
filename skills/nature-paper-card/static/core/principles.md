@@ -24,7 +24,7 @@ Produce only one Paper Card with Sections 01-16. Do not add:
 
 ## Language
 
-Match the language of the user's request unless the user specifies another output language. Localize section headings, table headings, and explanatory prose. Keep method names, dataset names, symbols, formulas, and established technical terms in their canonical forms.
+Write the Paper Card in English: section headings, table headings, and explanatory prose, whatever language the request is in. Keep method names, dataset names, symbols, formulas, and established technical terms in their canonical forms.
 
 ## Required provenance classes
 

@@ -1,6 +1,6 @@
 # Research anti-slop
 
-Chinese proposal cleanup focused on research credibility, not generic prettiness.
+Proposal cleanup focused on research credibility, not generic prettiness.
 
 ## Empty significance
 

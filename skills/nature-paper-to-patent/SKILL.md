@@ -58,9 +58,8 @@ figures, embodiments, and abstract to the claim terminology and step order.
 
 ## 4. Produce formal documents
 
-Agent-facing analysis may use the user's preferred language. Produce formal
-patent deliverables in English when the task is a formal application
-package:
+Write the analysis and the formal patent deliverables in English. When the
+task is a formal application package, the deliverables are:
 
 - Claims;
 - Specification;

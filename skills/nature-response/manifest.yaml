@@ -9,7 +9,7 @@ description: >
 # extract editor/reviewer items -> classify -> strategise -> draft -> map ->
 # QA -> package). Its variation — task mode (draft/audit/revise/triage/cover-letter/
 # revision-package/latex-template/appeal),
-# decision type, user language — is identified at runtime, mainly by
+# decision type — is identified at runtime, mainly by
 # references/intake-and-routing.md, not by loading different large content
 # bodies. There is therefore no content axis; the split is core (always loaded)
 # plus the existing on-demand references. nature-response keeps its own

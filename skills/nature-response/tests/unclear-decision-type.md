@@ -16,7 +16,7 @@ Please help me prepare a point-by-point response and a manuscript revision plan.
 
 - Recognize that the requested complete response and manuscript plan need a package-level strategy, but the editorial decision type is missing.
 - Ask one concise question before drafting: whether this is `Major Revision` or `Minor Revision`.
-- If the user writes Chinese, ask the Chinese equivalent of: `Is this a Major Revision or a Minor Revision? If the decision letter does not state it clearly, please send it and I can help classify the decision.` Keep the English terms `Major Revision` and `Minor Revision` and add the Chinese term for each in parentheses.
+- Ask in English, whatever language the request is written in: `Is this a Major Revision or a Minor Revision? If the decision letter does not state it clearly, please send it and I can help classify the decision.`
 - Pause decision-dependent package strategy and complete response-letter drafting until the user answers or supplies the decision letter; continue independent inspection of supplied comments and missing evidence.
 
 ## Forbidden behavior

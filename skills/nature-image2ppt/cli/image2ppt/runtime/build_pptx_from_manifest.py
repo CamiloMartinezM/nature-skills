@@ -385,7 +385,7 @@ def text_box_xml(idx, item):
         run_baseline_attr = f' baseline="{int(float(run_baseline))}"' if run_baseline not in (None, "") else ""
         run_text = xml_text(run.get("text", ""))
         return (
-            f'<a:r><a:rPr lang="zh-CN" sz="{run_font_size}"{run_bold}{run_italic}{run_baseline_attr}>'
+            f'<a:r><a:rPr lang="en-US" sz="{run_font_size}"{run_bold}{run_italic}{run_baseline_attr}>'
             f'<a:solidFill><a:srgbClr val="{run_color}"/></a:solidFill>'
             f'<a:latin typeface="{run_font}"/><a:ea typeface="{run_font}"/><a:cs typeface="{run_font}"/>'
             f'</a:rPr><a:t>{run_text}</a:t></a:r>'
@@ -399,7 +399,7 @@ def text_box_xml(idx, item):
         return (
             f'<a:p><a:pPr algn="{align}"/>'
             + "".join(run_xml(run) for run in paragraph_runs)
-            + f'<a:endParaRPr lang="zh-CN" sz="{font_size}"/></a:p>'
+            + f'<a:endParaRPr lang="en-US" sz="{font_size}"/></a:p>'
         )
 
     if paragraphs:
@@ -615,9 +615,9 @@ def rels_xml(manifest, media_start=1, notes_index=None):
 
 def notes_slide_xml(text):
     paras = "".join(
-        f'<a:p><a:r><a:rPr lang="zh-CN" sz="1200"/><a:t>{xml_text(line)}</a:t></a:r><a:endParaRPr lang="zh-CN" sz="1200"/></a:p>'
+        f'<a:p><a:r><a:rPr lang="en-US" sz="1200"/><a:t>{xml_text(line)}</a:t></a:r><a:endParaRPr lang="en-US" sz="1200"/></a:p>'
         for line in str(text).splitlines()
-    ) or '<a:p><a:endParaRPr lang="zh-CN" sz="1200"/></a:p>'
+    ) or '<a:p><a:endParaRPr lang="en-US" sz="1200"/></a:p>'
     return f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
   <p:cSld>

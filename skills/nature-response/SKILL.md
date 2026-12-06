@@ -20,7 +20,7 @@ Read [manifest.yaml](manifest.yaml). Then read every file listed under `always_l
 - `static/core/stance.md` — the editor-facing purpose, the default stance, the red lines, and the source hierarchy that apply to every response job.
 - `static/core/workflow.md` — accepted inputs, the revision correspondence workflow, and the output package format.
 
-### 2. No content axis — identify mode and language inline
+### 2. No content axis — identify mode and decision type inline
 
 Unlike nature-writing or nature-figure, nature-response has no fragment axis. Its variation is identified at runtime, not by loading different content bodies:
 

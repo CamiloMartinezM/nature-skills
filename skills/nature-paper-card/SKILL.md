@@ -99,7 +99,7 @@ Read [references/evidence-and-provenance.md](references/evidence-and-provenance.
 
 Write a real Markdown artifact, defaulting to `paper-card.md`. Keep all 16 numbered sections in order, but write `Not applicable` or `Not assessable` instead of inventing content.
 
-Match the user's language by default. The skill source and schema remain English, but localize the Paper Card headings and prose when the user writes in another language. Preserve canonical technical terms and formulas.
+Write the Paper Card in English, headings and prose alike, whatever language the request is in. The audit script checks the English headings and markers. Preserve canonical technical terms and formulas.
 
 ### 6. Run groundedness QA
 

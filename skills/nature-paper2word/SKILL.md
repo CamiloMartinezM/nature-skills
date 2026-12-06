@@ -1,6 +1,6 @@
 ---
 name: nature-paper2word
-description: "Compile an academic Markdown manuscript into a journal- or school-compliant Word (.docx): declared typography, native OMML equations, three-line tables, cross-references, per-section page numbers, CSL bibliographies (GB/T 7714, APA, Nature, IEEE), and pre/post-export quality gates. Export an academic paper's Markdown manuscript to Word that complies with journal or thesis conventions: abstract, equation numbering, three-line tables, captions, cross-references, TOC fields, references. Use when the user wants a submission-ready .docx — paper-to-Word conversion, thesis typesetting, journal submission typesetting, prepare submission docx — or a readable copy of a manuscript. Not for PDF, HTML or LaTeX output, and not for slide decks or grant forms. Also use for reference-paper reformatting and format requirements supplied as PDF, Word, images or pasted text, with automatic image-text recognition. Reference-paper style extraction, reformatting to match a reference document, journal formatting requirements, image and scanned-document recognition."
+description: "Compile an academic Markdown manuscript into a journal- or school-compliant Word (.docx): declared typography, native OMML equations, three-line tables, cross-references, per-section page numbers, CSL bibliographies (APA, Nature, IEEE), and pre/post-export quality gates. Export an academic paper's Markdown manuscript to Word that complies with journal or thesis conventions: abstract, equation numbering, three-line tables, captions, cross-references, TOC fields, references. Use when the user wants a submission-ready .docx — paper-to-Word conversion, thesis typesetting, journal submission typesetting, prepare submission docx — or a readable copy of a manuscript. Not for PDF, HTML or LaTeX output, and not for slide decks or grant forms. Also use for reference-paper reformatting and format requirements supplied as PDF, Word, images or pasted text, with automatic image-text recognition. Reference-paper style extraction, reformatting to match a reference document, journal formatting requirements, image and scanned-document recognition."
 license: MIT
 ---
 
@@ -20,9 +20,14 @@ Check the capability rather than the version, since the version here would go st
 md-to-word --help | grep -- --base-template   # present = a school template can be kept as the base
 ```
 
-**The full vocabulary lives in the manual inside the package**, not here. `md-to-word --contract`
-prints its absolute path (Chinese or English, following the manuscript). Everything below is order
-of work; every spelling is looked up in the manual.
+**The full vocabulary lives in the manual inside the package**, not here.
+`md-to-word --contract --lang en` prints the absolute path of the English manual. Everything
+below is order of work; every spelling is looked up in the manual.
+
+**Work in English.** The engine also has a Chinese mode and falls into it when it has no
+manuscript to read the language from, so pass `--lang en` on every command: the messages, the
+contract and the sample files are then English. Use the `en-nature` preset and the English
+spelling of every style name and property.
 
 ## 1. Decide the scenario first
 
@@ -42,9 +47,8 @@ The host performs this intake; the paragraph-sample helper accepts DOCX only.
 
 State the chosen preset or requirements path in one line, then proceed. Without `-f` the only file
 picked up is one named exactly **`format.txt`** beside the manuscript; no other `.txt` is guessed at
-(if one is there, the run names it in a reminder). With no `format.txt`, the preset follows the
-**manuscript's language**: `zh-academic` for Chinese, `en-nature` for everything else. The run reports
-which one it used.
+(if one is there, the run names it in a reminder). With no `format.txt`, pass
+`--preset en-nature`. The run reports the preset it used.
 
 No path accepts arbitrary Markdown and returns a finished document: a preset supplies formatting,
 not missing structure. When the manuscript violates the contract, pre-flight stops with a line
@@ -62,7 +66,7 @@ objects are reconstructed by export; check their content rather than assuming na
 - **Paragraph styles**: a line starting with `%% ` sets that paragraph's style —
   `%% Abstract …`, `%% Table Caption **Table 1** …`, `%% Image Caption Figure 1 …`.
   One line is one paragraph, ended by a blank line, with no closing fence. Style names come from a
-  closed list (manual §3.4) in either language; heading levels are set by `#` only.
+  closed list (manual §3.4); use the English names. Heading levels are set by `#` only.
 - **Title, author, abstract, keywords** are style lines in the body, never YAML — their position on
   the page is the author's decision, and YAML has no position. Pre-flight blocks those keys with the
   exact line to write instead.
@@ -72,18 +76,18 @@ objects are reconstructed by export; check their content rather than assuming na
   paragraph. Suspected wrapping is reported as a grouped warning with the line numbers.
 - **YAML holds only position-independent configuration**: `bibliography:`, `csl:`, `crossref:`,
   `link-citations:`.
-- **Equations**: `$$...$$ {#eq-name}` on its own line, referenced as `@eq-name`. Chinese manuscripts
-  get the Chinese-language equation/figure/table prefixes and full-width-parenthesis numbering, English ones get Equation/Figure/Table and (1). Add
+- **Equations**: `$$...$$ {#eq-name}` on its own line, referenced as `@eq-name`. References print
+  as Equation, Figure and Table, with numbers as (1). Add
   `crossref: chapters: true` for per-chapter numbering. `\tag{}` is blocked.
 - **Citations**: `[@key]` parenthetical, `@key` narrative, from `bibliography:` + `csl:`. A `.bib` is
   mandatory once the manuscript cites: handwritten reference lists are not supported, and `[@key]`
   without `bibliography:` would be printed literally.
 - **Figures and tables**: `![](path/img.png){width=13cm}` with the caption in its own
-  `%% Image Caption` paragraph (or its Chinese-language style name); table caption above, note below. Do not put
+  `%% Image Caption` paragraph; table caption above, note below. Do not put
   `{#fig-...}` labels on images. Column widths follow the separator row's dash lengths.
 - **Block markers** (three, each on its own line with blank lines around): `{{< pagebreak >}}`,
-  `{{< toc >}}`, `{{< section page_number=lowerRoman start=1 >}}` (the Chinese-language
-  names for the page-number and start parameters also work). The section marker closes *the section above it*; never add a page break next to it.
+  `{{< toc >}}`, `{{< section page_number=lowerRoman start=1 >}}`. The section marker closes
+  *the section above it*; never add a page break next to it.
 - **Unsupported Markdown is blocked with a replacement**, never printed literally: HTML tags, `---`
   rules, `====` headings, definition lists, `- [ ]` boxes, tables without outer pipes, nested block
   quotes, `%%` typed with full-width percent signs (U+FF05), four-space code blocks, a second paragraph inside a
@@ -92,29 +96,33 @@ objects are reconstructed by export; check their content rather than assuming na
 
 ## 3. Choose or build the format requirements
 
-0. **Starting from nothing** — `md-to-word init` writes a complete preset copy plus a one-page
-   manuscript that exports as-is.
-1. **Built-in preset** — `zh-academic` or `en-nature`. Use as-is when the user gave no detailed spec.
+0. **Starting from nothing** — `md-to-word init --lang en` writes a copy of the `en-nature` preset
+   plus a one-page manuscript that exports as-is.
+1. **Built-in preset** — `en-nature`. Use as-is when the user gave no detailed spec.
 2. **Copy and edit a preset** — change only the lines the user mentioned. Field order is fixed:
    font, size, bold, italic, alignment, line spacing, space before, space after, indent. Every style
    line must be complete; missing fields are errors.
-3. **Reverse-engineer a target `.docx`** — `md-to-word-template target.docx -o format.txt`, then
-   review the "to confirm" list at the end of the draft. This reads known style definitions;
-   reference papers using custom styles or direct formatting need the paragraph-sample workflow
-   in [reference-layout](references/reference-layout.md).
+3. **Reverse-engineer a target `.docx`** — `md-to-word-template target.docx -o draft.txt --lang en`,
+   then review the "needs a human check" list at the end of the draft. This reads known style
+   definitions; reference papers using custom styles or direct formatting need the
+   paragraph-sample workflow in [reference-layout](references/reference-layout.md).
+   The engine writes the rule lines of a draft in its Chinese rule words, whatever `--lang` says.
+   Treat the draft as working material: rewrite each confirmed rule in the English spelling of
+   manual §3.1 and §3.4, as in the `en-nature` preset, and save that as `format.txt`. The export
+   rejects a misspelt rule with its line number, so a wrong rewrite cannot pass silently.
 4. **Written journal requirements** — extract the rules using
    [format-requirements](references/format-requirements.md), then translate supported properties
    into the engine vocabulary. Keep stated requirements separate from inferred sample layout.
 
-Each property has exactly one accepted spelling (two in total: the canonical Chinese and English
-forms); anything else is a hard error with a line number. Full table: manual §3.1. Style names:
-§3.4. Presets are the reference examples — `md-to-word --contract` prints their paths.
+Each property has one accepted English spelling; anything else is a hard error with a line number.
+Full table: manual §3.1. Style names: §3.4. The `en-nature` preset is the reference example —
+`md-to-word --contract --lang en` prints its path.
 
 Throughout this file, `format.txt` means *the format requirements file* — any path works, `-f` takes
 it.
 
 Citation style comes from `csl:` with a bundled file name (manual §7) or a path to the user's own
-CSL. Without `csl:`, Chinese manuscripts get GB/T 7714 numeric, others APA 7th. A user-supplied CSL
+CSL. Without `csl:` the bibliography is APA 7th. A user-supplied CSL
 is normalized on export so that one requirements file always produces one layout.
 
 ## 4. Export
@@ -122,9 +130,9 @@ is normalized on export so that one requirements file always produces one layout
 Run the installed command from the manuscript's directory:
 
 ```bash
-md-to-word manuscript.md -o manuscript.docx
-md-to-word manuscript.md -f format.txt -o manuscript.docx
-md-to-word --contract          # contract + paths to the manual and presets
+md-to-word manuscript.md --preset en-nature --lang en -o manuscript.docx
+md-to-word manuscript.md -f format.txt --lang en -o manuscript.docx
+md-to-word --contract --lang en   # contract + paths to the manual and presets
 ```
 
 The pipeline runs: pre-flight validation → style template generation → manuscript model → OOXML
@@ -144,13 +152,12 @@ Two levels, split by "would the mistake be visible afterwards":
 
 Add `--json` when the result has to be read back programmatically: stdout then carries one JSON
 object — `ok`, `returncode`, `input`, `output`, `pdf`, `lang`, `messages`, `errors` — with progress
-and reminders on stderr. The keys are fixed; the sentences inside them follow the manuscript's
-language, and the reminders are in `messages`.
+and reminders on stderr. The keys are fixed; with `--lang en` the sentences inside them are
+English, and the reminders are in `messages`.
 
 Exit codes: `0` every gate passed; `1` manuscript, gate or dependency problem; `2` a usage error
 (bad flags or a missing argument); `3` the `.docx` was written but the optional `--pdf` proof was
-skipped (non-macOS). Messages follow the manuscript's language. Add `--verbose` when a format does
-not seem to take effect.
+skipped (non-macOS). Add `--verbose` when a format does not seem to take effect.
 
 ## 6. Verify before delivery
 

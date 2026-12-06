@@ -37,7 +37,7 @@
 ## Boundaries
 
 - The skill does not invent temperature, duration, recipe, device model, or results.
-- Unconfirmed information is preserved as `AUTHOR_INPUT_NEEDED` or Chinese confirmation items.
+- Unconfirmed information is kept as an `AUTHOR_INPUT_NEEDED` item for the author to confirm.
 - The core workflow does not require Feishu or Obsidian. Their CLI, bot permissions, or vault access are needed only when those optional integrations are used.
 
 ## Related Skills

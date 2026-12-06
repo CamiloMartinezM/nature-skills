@@ -29,7 +29,7 @@
 ## What You Need To Provide
 
 - Core claim, figures, key results, experimental facts, and target reader.
-- Target section, length, language, and terminology that must be preserved.
+- Target section, length, and terminology that must be preserved.
 - Confirmed references, limitations, and conclusions that must not be added.
 
 ## Outputs

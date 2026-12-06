@@ -129,7 +129,7 @@ Gate 2: professor Convener (content layer)
   │
   ▼
 Gate 1: avoid-ai-writing in detect-only mode
-  └── effective for English only; for Chinese text, skip it or fall back to a manual scan
+  └── runs on every draft, because the proposal is written in English
   │
   ▼
 Gate 3: auto-validation (format and completeness layer)

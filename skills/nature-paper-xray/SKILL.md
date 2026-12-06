@@ -56,7 +56,7 @@ Reading emphasis shifts with the paper type. Load `../nature-shared/core/paper-t
 
 ## Output discipline
 
-- Write in the language the user is using. A Chinese request produces Chinese prose with English technical terms preserved exactly.
+- Write in English, whatever language the request is in. Keep technical terms exactly as the paper writes them.
 - Quote the source only where an anchor requires it; do not reproduce the paper at length.
 - Formulas use `$...$` inline and `$$...$$` on their own line. Never place a formula in backticks or a code block.
 - A long paper is not a reason to degrade the output into a summary. If the reading is incomplete, say where it stopped.

@@ -187,8 +187,8 @@ attempts formula rendering** (disable with `--no-math-render`).
 ## md_to_docx.py — Markdown → Word
 
 Converts the disclosure Markdown to `.docx`, mapping **`#`–`######` onto Word's built-in
-Heading 1–9**, with body text in SimSun 10.5pt and code blocks in
-Consolas, ready to hand to an attorney or revise in Word.
+Heading 1–9**, with body text in Times New Roman 10.5pt, top-level headings in Arial and code
+blocks in Consolas, ready to hand to an attorney or revise in Word.
 
 **Diagrams**: the finalized document should use **`mermaid_render.py`** to convert mermaid to
 PNG. If an individual block fell back to keeping its fence, this script writes the

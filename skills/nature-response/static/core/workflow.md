@@ -2,7 +2,7 @@
 
 ## Accepted inputs
 
-The skill may receive: pasted editorial decision or revision-invitation email; editor decision letter; reviewer comments; previous response draft; manuscript change notes; tracked-change summary; line or page numbers; figure, table, and supplement list; author notes in Chinese or English; journal name and article type; manuscript title; author list; manuscript ID; original manuscript text or LaTeX source; requested cover-letter or LaTeX output format; journal or portal instructions governing who can see each response file.
+The skill may receive: pasted editorial decision or revision-invitation email; editor decision letter; reviewer comments; previous response draft; manuscript change notes; tracked-change summary; line or page numbers; figure, table, and supplement list; author notes; journal name and article type; manuscript title; author list; manuscript ID; original manuscript text or LaTeX source; requested cover-letter or LaTeX output format; journal or portal instructions governing who can see each response file.
 
 If reviewer boundaries or comment segmentation are ambiguous, flag the ambiguity instead of inventing reviewer structure.
 
@@ -17,10 +17,8 @@ Major/Minor package strategy or establish submission readiness.
 2. Normalize informal author wording such as `major review` and `minor review` to `Major Revision`
    and `Minor Revision` when the meaning is unambiguous.
 3. If the requested work depends on the decision and it remains unclear, ask one concise question
-   in the user's language and pause only that work; continue independent inspection.
-   Chinese default: the Chinese equivalent of the English default below, keeping the English terms
-   `Major Revision` and `Minor Revision` and adding the Chinese term for each in parentheses.
-   English default: `Is this a Major Revision or a Minor Revision? If the decision letter does
+   in English and pause only that work; continue independent inspection.
+   Default wording: `Is this a Major Revision or a Minor Revision? If the decision letter does
    not state it clearly, please send it and I can help classify the decision.`
 4. Do not infer the decision type from comment count, reviewer tone, requested workload, or the
    apparent severity of individual comments.

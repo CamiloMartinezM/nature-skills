@@ -83,5 +83,5 @@ The four labels must not be mixed or omitted.
 ## 5. Language
 
 - Explanations, diagnosis, ledger: English
-- Revised body text: the target journal's language (English by default)
+- Revised body text: English
 - Terms, symbols, units, commands, logs: keep the original

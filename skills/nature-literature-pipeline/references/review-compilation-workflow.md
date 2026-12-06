@@ -18,7 +18,7 @@ pipeline: the pipeline handles ongoing discovery, this file handles concentrated
 
 ### 1.1 Extract from the vault
 
-- Search topic keywords with `gbrain_query` (once in English, once in Chinese).
+- Search topic keywords with `gbrain_query`.
 - Search the broadest keyword with `gbrain_search` (for example `corrosion`) to catch strays.
 - Read the core pages closely (a draft review chapter, say) and extract the citation list.
 
@@ -47,10 +47,10 @@ Common gap types:
 
 ### 2.2 Targeted search
 
-- Run `web_search` once in English and once in Chinese, covering different keyword combinations.
+- Run `web_search` several times, covering different keyword combinations.
 - Follow the citation chains of key papers (who cited the foundational work in the field?).
-- CNKI and Chinese-journal papers from Chinese groups add a lot of information for domestic
-  (Chinese) collaborators.
+- Papers in regional-language journals can add information for collaborators who read them;
+  search those sources only when the review is written for such readers.
 
 ### 2.3 Extract and screen
 
@@ -68,7 +68,7 @@ For a version a collaborator will review, apply audience-relevance filtering:
 | Areas the reader knows well | Cut what they already know; keep only what is genuinely new |
 | Areas the reader is unfamiliar with | Keep the quantitative-data papers in that direction — that is the information gain |
 | Too far from the mainline | Cut pure methodology, coating, inhibitor, and carbon-steel papers |
-| Low information gain | Cut Chinese-language journal papers (for international collaborators) |
+| Low information gain | Cut papers from regional-language journals (for international collaborators) |
 | Keep the reader's own group's work | Keep relevant papers from the same institution (for a given author, keep their institution's series) |
 
 A typical cut ratio: 90 papers down to 50.
@@ -137,5 +137,5 @@ given for reference:
 - Total references: 90 → 50 (audience-trimmed version)
 - Type A figures: 8 (fig1–fig8, see `outputs/figures/`)
 - Type B figures needed: 3–4 (SEM cross-section / quantitative curve / Au tracer)
-- Length: ~30,000 Chinese characters → ~36–40 typeset pages
+- Length: ~36–40 typeset pages
 - Candidate target journals: *Journal of Chinese Society for Corrosion and Protection*, *Energy Storage Science and Technology*

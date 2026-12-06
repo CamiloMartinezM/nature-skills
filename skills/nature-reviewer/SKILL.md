@@ -45,7 +45,7 @@ The skill may receive:
 - abstract, summary paragraph, or cover-summary style text
 - introduction, results, discussion, or methods excerpts
 - figure legends, selected figures, or result notes
-- author notes in Chinese or English describing the claimed contribution
+- author notes describing the claimed contribution
 - pre-submission positioning notes
 
 If the provided material is partial, perform a bounded review and mark the assessment boundary explicitly.

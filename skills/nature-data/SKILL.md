@@ -18,7 +18,7 @@ Read [manifest.yaml](manifest.yaml). Then read every file listed under `always_l
 - `static/core/stance.md` — what the data-availability package is, the default stance, and the source hierarchy.
 - `static/core/workflow.md` — the eight-step workflow and the output format.
 
-### 2. No content axis — confirm journal and language inline
+### 2. No content axis — confirm journal and access route inline
 
 Unlike nature-writing or nature-figure, nature-data has no fragment axis. Its variation is handled at runtime, not by loading different content bodies:
 

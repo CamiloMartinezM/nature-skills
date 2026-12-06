@@ -241,10 +241,15 @@ def color_value(value: Any) -> str:
     return token.upper()
 
 
+# Language tag for label text when the manifest names none. PowerPoint proofs the text in this
+# language and takes the glyph forms of quotes and dashes from it.
+DEFAULT_TEXT_LANGUAGE = "en-US"
+
+
 def add_run(paragraph: ET.Element, text: str, item: dict[str, Any]) -> None:
     run = ET.SubElement(paragraph, qname("a", "r"))
     size = int(round(float(item.get("font_size", 12)) * 100))
-    attrs = {"lang": str(item.get("lang") or "zh-CN"), "sz": str(size)}
+    attrs = {"lang": str(item.get("lang") or DEFAULT_TEXT_LANGUAGE), "sz": str(size)}
     if item.get("bold"):
         attrs["b"] = "1"
     if item.get("italic"):
@@ -286,7 +291,7 @@ def install_shape_text(obj: ET.Element, item: dict[str, Any]) -> str:
         paragraph = ET.SubElement(body, qname("a", "p"))
         ET.SubElement(paragraph, qname("a", "pPr"), {"algn": text_alignment(item.get("align"))})
         add_run(paragraph, line, item)
-        ET.SubElement(paragraph, qname("a", "endParaRPr"), {"lang": str(item.get("lang") or "zh-CN"), "sz": str(size)})
+        ET.SubElement(paragraph, qname("a", "endParaRPr"), {"lang": str(item.get("lang") or DEFAULT_TEXT_LANGUAGE), "sz": str(size)})
     return text
 
 

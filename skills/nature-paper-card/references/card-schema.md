@@ -20,7 +20,7 @@
 - [16 Research Ideas](#16-research-ideas)
 
 
-Use all headings in this order. Translate the headings and tables into the user's language when needed. Keep a section concise when the paper does not require extensive treatment.
+Use all headings in this order, in English as written here. Keep a section concise when the paper does not require extensive treatment.
 
 ## 01 Basic Information
 

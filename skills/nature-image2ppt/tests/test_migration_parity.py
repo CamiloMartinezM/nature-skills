@@ -10,17 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 # These behavior-bearing files are pinned to the reviewed migration/hardening baseline. Updating a
 # hash is an explicit behavior change and must be accompanied by real conversion
 # regression evidence, not only structural unit tests.
+# Hashes refreshed 2026-12-07: finalize_deck_run.py and paddle_text_hints.py gained the UTF-8
+# console setup of upstream commit 2bd443a, which left their hashes stale, and
+# build_pptx_from_manifest.py now tags text as en-US instead of zh-CN. A fixture deck built
+# before and after that change differs in the language tag alone (tests/test_text_language.py
+# covers the tag).
 BASELINE_SHA256 = {
     "prompts/page-worker-base.md": "b60403e94c76205d7bd2baa9b7886d820ce178671bcb8ad3fa99d0152ccb48c7",
     "prompts/page-worker.md": "bfca72b1544c08df2093f57631408e70c2e40439339f98ba7fa1d21c02306ca8",
     "cli/image2ppt/runtime/_page_artifacts.py": "3c86c1a9adead2046a5a8cdde52d142b8a846ba1fb6b7f6d690fc178fe5ef76a",
     "cli/image2ppt/runtime/split_alpha_components.py": "68f0fb4e9483a99694476e46c06f17d6d47f5e4c24f62be9e41a0eab33af5ce4",
-    "cli/image2ppt/runtime/build_pptx_from_manifest.py": "0d9c29e5ff8ffb98440d1123ac014ed6d19e36555e6ccf8ace57f86713d8b91b",
+    "cli/image2ppt/runtime/build_pptx_from_manifest.py": "6cc2dc41b4d0a2edf2bb00804d7abb6b0c3ab32c81ebc5d9b4228901f5d1b311",
     "cli/image2ppt/runtime/deck_run_state.py": "bd6bb3da7a81d9b8ee262fc606d4e77d97946d8f3de05d247cca56dba33542e6",
-    "cli/image2ppt/runtime/finalize_deck_run.py": "835fa3db0c4215c35e7cefca39c20b3879257cd07b5c93d545be230a8bc69da9",
+    "cli/image2ppt/runtime/finalize_deck_run.py": "9bc4829c23f6952eccffa548bcbefb45a395f2bba5351c2cdc92340ba1e897e4",
     # Result URL guard from PR #259; offline OCR-to-editable-PPTX evidence lives in
     # test_ocr_http.py::test_public_result_response_converts_to_editable_pptx.
-    "cli/image2ppt/runtime/paddle_text_hints.py": "fb47067dbac1c00e4ebe5168c8adad5c987287f881b09a445fa1bf11d98a2b9c",
+    "cli/image2ppt/runtime/paddle_text_hints.py": "e4842ed93dbeb6f82dcd905e9cb2a6550be5201dc5514f834b292c3aef297603",
     "cli/image2ppt/runtime/page_job_status.py": "01e8effade4c3ab6719341c60490cb874f6c9d780e1fdbe00088696362d8703b",
     "cli/image2ppt/runtime/record_page_dispatch.py": "d91b45281c0eafa10801b1344f3c423712b5aeae0aea0231d2243003176f0522",
     "cli/image2ppt/runtime/reset_page_job.py": "81181eb9e5bb42cb973608795592d1a7c1dd04e5bd4ddd339bdc0864f080f42e",

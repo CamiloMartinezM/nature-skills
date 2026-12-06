@@ -29,7 +29,7 @@ final-size checks below computable instead of a matter of eyeballing a bitmap.
 
 ## 1. Write a brief and get it confirmed
 
-Before drawing, write a short brief in the user's language and have the user
+Before drawing, write a short brief in English and have the user
 confirm it. Infer first and ask second: ask only what changes the structure and
 cannot be read from the material, at most three points in one message, each
 phrased as your guess plus the alternative.

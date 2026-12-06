@@ -20,7 +20,7 @@
 ## What You Need To Provide
 
 - A paper PDF, DOI, arXiv page, publisher article, pasted text, or an existing `nature-reader` source map.
-- When relevant, the output language, output directory, and questions that need special attention.
+- When relevant, the output directory and questions that need special attention.
 - The skill can work from an abstract or partial material, but it will explicitly mark sections that cannot be assessed.
 
 ## Workflow

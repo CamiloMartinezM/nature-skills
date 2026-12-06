@@ -41,6 +41,37 @@ class ReferenceLayoutTests(unittest.TestCase):
         return next(line.split("\uff1a", 1)[1] for line in draft.splitlines()
                     if line.startswith("\u6b63\u6587\uff1a"))
 
+    def build_draft(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reference.docx"
+            self.doc.save(path)
+            draft = reference_layout.build_reference(
+                path, {"Body Text": {"paragraph": 0, "run": 0}}
+            )
+            inspection = reference_layout.inspect_reference(path)
+        return draft, inspection
+
+    def test_the_comments_of_a_draft_are_in_english(self):
+        # Only the rule lines keep the engine's own rule words. Every comment (the banner, the
+        # source of each mapped sample, the list of points to confirm) is read by a person.
+        draft, _ = self.build_draft()
+        comments = [line for line in draft.splitlines() if line.startswith("#")]
+        self.assertIn("# Source: reference.docx", comments)
+        self.assertIn("# Body Text source: reference.docx; paragraph=0; run=0", comments)
+        from md_to_word.i18n import t
+
+        self.assertIn(f"# ── {t('extractor.notes_header', 'en')} ──", comments)
+        for line in comments:
+            # Code points from U+2E80 up are CJK scripts and full-width forms.
+            self.assertLess(max(map(ord, line)), 0x2E80, line)
+
+    def test_the_inspection_report_is_in_english(self):
+        import json
+
+        _, inspection = self.build_draft()
+        text = json.dumps(inspection, ensure_ascii=False)
+        self.assertLess(max(map(ord, text)), 0x2E80)
+
     def assert_emphasis(self, bold, italic):
         clauses = self.extract_body().split()
         # Chinese clauses: bold / not bold, italic / not italic.

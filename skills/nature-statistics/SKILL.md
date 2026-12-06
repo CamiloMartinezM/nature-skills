@@ -24,7 +24,7 @@ The skill may receive:
 - Results paragraphs containing test statistics or p values
 - figure panels, legends, captions, or source-data notes
 - reviewer comments about statistics
-- author notes in Chinese or English
+- author notes
 - tables of reported comparisons
 - raw or summary data, only when the user wants a concrete reanalysis or figure-statistics check
 

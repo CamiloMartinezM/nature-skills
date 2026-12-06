@@ -39,11 +39,11 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-# Body and heading faces, set in both Word's Latin and East Asian font slots. They
-# also cover CJK runs, as in a Simplified Chinese disclosure for a CNIPA filing;
-# Word accepts these ASCII names.
-BODY_FONT = 'SimSun'
-HEADING_FONT = 'SimHei'
+# Body and heading faces of the English disclosure, set in both Word's Latin and East
+# Asian font slots. Both ship with Windows and macOS, and Word substitutes a metric-compatible
+# face elsewhere.
+BODY_FONT = 'Times New Roman'
+HEADING_FONT = 'Arial'
 
 # Maximum figure size in inches: on A4 with default margins this keeps the whole
 # image visible, scaled proportionally so it is neither too wide nor too tall.

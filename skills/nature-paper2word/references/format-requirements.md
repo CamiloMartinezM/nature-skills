@@ -40,7 +40,7 @@ conflict remains, ask about that clause and continue extracting the other rules.
 
 Create a compact list of requirement, source location, engine setting and check
 result. Translate supported properties into `format.txt` using the vocabulary
-from `md-to-word --contract`; explicit instructions do not need a paragraph map.
+from `md-to-word --contract --lang en`; explicit instructions do not need a paragraph map.
 Mark any preset values used for missing details as defaults. Retain requirements
 outside the engine's scope, such as word limits or unsupported layouts, for a
 separate content or page check; do not count them as applied settings.

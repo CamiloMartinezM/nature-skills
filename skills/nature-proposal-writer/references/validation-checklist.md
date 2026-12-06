@@ -47,12 +47,8 @@ Automated checklist to run after the research text is drafted. Every item must p
 - Missing but quickly fixable = ⚠️ + note missing items
 - Structural missing items = ❌ → Fail, targeted rollback
 
-## Chinese vs. English differences
+## Language checks
 
-Additional checks for English papers:
 - [ ] Spelling and grammar
 - [ ] Tense consistency (Methods in past tense, Results in past tense, Discussion may mix)
-
-Additional checks for Chinese papers:
-- [ ] Redundant possessive particles (several consecutive "de" particles)
-- [ ] Europeanized sentence structure (overlong attributive clauses)
+- [ ] No overlong attributive clauses or stacked noun strings

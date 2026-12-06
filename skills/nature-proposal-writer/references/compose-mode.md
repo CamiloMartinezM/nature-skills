@@ -42,7 +42,7 @@ When the user is working from an existing approved grant rather than composing f
 
 | Priority | Must resolve | How |
 |---|---|---|
-| P0 | text type, target reader, topic/direction, output language, deliverable scope | ask if unknown |
+| P0 | text type, target reader, topic/direction, deliverable scope | ask if unknown |
 | P1 | core scientific question, existing evidence, required content, forbidden claims, target style | ask if unknown or ambiguous |
 | P2 | word count, format requirements, reference template, timeline | ask only if the user volunteers it or the task clearly requires it |
 
@@ -59,7 +59,7 @@ When the user is working from an existing approved grant rather than composing f
 
 **Input**: the user's topic or idea, plus relevant supplied materials and current-session context.
 
-**Output**: `00_scope.md` filled with at minimum: project slug, mode, text type, target reader, language, deliverable scope.
+**Output**: `00_scope.md` filled with at minimum: project slug, mode, text type, target reader, deliverable scope. The language is English.
 
 **Pitfalls**:
 - Don't ask P2 questions during intake unless the user brings them up. Scope first, details later.

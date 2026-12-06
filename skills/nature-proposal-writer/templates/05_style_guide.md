@@ -1,6 +1,6 @@
 # Style guide
 
-- Language:
+- Language: English
 - Target reader:
 - Tone: conservative / innovation-forward / engineering-feasibility / scientific-question-driven
 - Terminology:

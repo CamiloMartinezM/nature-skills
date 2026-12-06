@@ -1,4 +1,4 @@
 interface:
   display_name: "Nature Data"
-  short_description: "Draft bilingual-aware Nature data statements"
+  short_description: "Draft Nature data availability statements"
   default_prompt: "Use $nature-data to draft a Nature-ready Data Availability statement, repository plan, and FAIR checklist."

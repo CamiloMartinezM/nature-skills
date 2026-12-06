@@ -18,7 +18,7 @@ Read [manifest.yaml](manifest.yaml). Then read every file listed under `always_l
 - `static/core/principles.md` — what the skill produces, the strict journal scope, the source hierarchy, and the search-quality rules.
 - `static/core/workflow.md` — the seven-step workflow and the final report format.
 
-### 2. No content axis — confirm scope and language inline
+### 2. No content axis — confirm scope and input length inline
 
 Unlike the other nature-* skills, nature-citation has no fragment axis. Its variation is runtime parameters, not different content bodies:
 

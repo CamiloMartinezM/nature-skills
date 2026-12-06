@@ -47,7 +47,7 @@ exports/
   "project": "",
   "mode": "compose|revise|hybrid",
   "text_type": "doctoral_proposal",
-  "language": "zh|en|mixed",
+  "language": "en",
   "target_reader": "",
   "current_round": 0,
   "scores": [],

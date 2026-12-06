@@ -27,7 +27,7 @@
 
 - Research topic, target reader, submission/application type, and available materials.
 - Confirmed facts, data, figures, references, or wording that must not change.
-- Desired length, language, and file format.
+- Desired length and file format. The proposal is written in English.
 
 ## Outputs
 
@@ -48,7 +48,7 @@ The skill includes 20 references that are loaded on demand, covering:
 - the complete `compose`, `revise`, and `hybrid` workflows;
 - foundation files, project state, scope control, and writing within an approved proposal;
 - dynamic expert dispatch, scoring, stopping rules, and automated validation;
-- Chinese research-writing cleanup, review architecture, and critical synthesis;
+- research-writing cleanup, review architecture, and critical synthesis;
 - citation renumbering, revision handoffs, export and archival workflows, and a completed example.
 
 See the [reference index and loading conditions](SKILL.md#reference-file-index) in `SKILL.md`. Load only the references required by the current task rather than injecting the entire set into context.

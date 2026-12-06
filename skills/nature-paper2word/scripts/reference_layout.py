@@ -12,8 +12,13 @@ from copy import deepcopy
 from pathlib import Path
 
 from lxml import etree
-from md_to_word.spec.constants import STYLE_CN, STYLE_MAP
+from md_to_word.spec.constants import STYLE_CN, STYLE_EN, STYLE_MAP
 from md_to_word.template.extractor import Ref, _build_draft, clauses_for, q
+
+# The engine separates a role name from its rules with a full-width colon, and the names in a
+# list with an ideographic comma.
+FULL_WIDTH_COLON = chr(0xFF1A)
+IDEOGRAPHIC_COMMA = chr(0x3001)
 
 
 def paragraphs(ref):
@@ -51,7 +56,7 @@ def style_chain(ref, sid):
 
 
 def inspect_reference(source):
-    ref = Ref(source)
+    ref = Ref(source, lang="en")
     names = {sid: (node.find(q("name")).get(q("val"))
                    if node.find(q("name")) is not None else sid)
              for sid, node in ref.by_id.items()}
@@ -66,7 +71,7 @@ def inspect_reference(source):
                         "in_table": any(a.tag == q("tc") for a in paragraph.iterancestors()),
                         "runs": runs})
     return {"source": str(source.resolve()), "index_base": 0,
-            "roles": sorted(STYLE_MAP), "paragraphs": samples}
+            "roles": sorted(name for name in STYLE_MAP if name.isascii()), "paragraphs": samples}
 
 
 def merge_properties(target, source, *, style_toggles=False):
@@ -124,8 +129,35 @@ def sample_style(ref, paragraph, run):
     return synthetic
 
 
+def english_role(name):
+    """Return the English name of a role, whichever of the engine's two spellings is given."""
+    return STYLE_EN.get(STYLE_MAP.get(name, name), name)
+
+
+def english_comments(lines, source):
+    """Put the comment lines of a draft into English; rule lines are left as the engine wrote them.
+
+    The engine writes the rules of a draft in its own Chinese rule words whatever the message
+    language, and it reads them back as they are. Its comments are for a person: the two banner
+    lines, and the points to confirm, each headed by a role name and a full-width colon.
+    """
+    rewritten = [f"# Draft read from {source.name} by md-to-word-template; check every line.",
+                 f"# Source: {source.name}"]
+    body = list(lines)
+    while body and body[0].startswith("#"):
+        body.pop(0)  # the engine's banner
+    for line in body:
+        if line.startswith("#"):
+            line = line.replace(IDEOGRAPHIC_COMMA, ", ")
+            if line.startswith("# ") and FULL_WIDTH_COLON in line:
+                name, note = line[2:].split(FULL_WIDTH_COLON, 1)
+                line = f"# {english_role(name)}: {note}"
+        rewritten.append(line)
+    return rewritten
+
+
 def build_reference(source, mapping):
-    ref = Ref(source)
+    ref = Ref(source, lang="en")
     blocks = paragraphs(ref)
     selected = []
     if not isinstance(mapping, dict) or not mapping:
@@ -133,15 +165,16 @@ def build_reference(source, mapping):
     for role, sample in mapping.items():
         if role not in STYLE_MAP:
             raise ValueError(f"Use a supported role from inspect: {role}")
+        label = english_role(role)
         role = STYLE_CN[STYLE_MAP[role]]
         pi, ri = sample["paragraph"], sample["run"]
         if type(pi) is not int or type(ri) is not int or pi < 0 or ri < 0:
-            raise ValueError(f"{role}: indices must be nonnegative integers")
+            raise ValueError(f"{label}: indices must be nonnegative integers")
         if pi >= len(blocks):
-            raise ValueError(f"{role}: paragraph index out of range")
+            raise ValueError(f"{label}: paragraph index out of range")
         runs = list(blocks[pi].iter(q("r")))
         if ri >= len(runs) or not text(runs[ri]).strip():
-            raise ValueError(f"{role}: select an existing run containing sample text")
+            raise ValueError(f"{label}: select an existing run containing sample text")
         sid = STYLE_MAP[role].replace(" ", "").lower()
         # A private entry leaves the original reference style chains intact.
         synthetic_id = "_sample_" + sid
@@ -149,22 +182,22 @@ def build_reference(source, mapping):
         if sid in ref.base_borders:
             ref.base_borders.add(synthetic_id)
         clauses, notes, _ = clauses_for(ref, synthetic_id)
-        selected.append((role, pi, ri, sid, synthetic_id, clauses, notes))
+        selected.append((role, label, pi, ri, sid, synthetic_id, clauses, notes))
     # Resolve every sample against the original styles before replacing entries.
-    for _, _, _, sid, synthetic_id, _, _ in selected:
+    for _, _, _, _, sid, synthetic_id, _, _ in selected:
         ref.by_id[sid] = ref.by_id[synthetic_id]
-    draft, _, _ = _build_draft(ref, "zh")
+    draft, _, _ = _build_draft(ref, "en")
     lines, additions, doubts = draft.splitlines(), [], []
-    for role, pi, ri, _, _, clauses, notes in selected:
+    for role, label, pi, ri, _, _, clauses, notes in selected:
         aliases = {name for name, word in STYLE_MAP.items() if word == STYLE_MAP[role]}
-        # The requirements file separates a role name from its clauses with a
-        # full-width colon (U+FF1A), written as an escape.
+        # The requirements file separates a role name from its clauses with a full-width colon.
         lines = [line for line in lines
-                 if line.split("\uff1a", 1)[0] not in aliases
-                 and not any(line.startswith(f"# {name}\uff1a") for name in aliases)]
-        additions += [f"# {role} source: {source.name}; paragraph={pi}; run={ri}",
-                      f"{role}\uff1a" + " ".join(clauses)]
-        doubts += [f"# {role}\uff1a{note}" for note in notes]
+                 if line.split(FULL_WIDTH_COLON, 1)[0] not in aliases
+                 and not any(line.startswith(f"# {name}{FULL_WIDTH_COLON}") for name in aliases)]
+        additions += [f"# {label} source: {source.name}; paragraph={pi}; run={ri}",
+                      f"{role}{FULL_WIDTH_COLON}" + " ".join(clauses)]
+        doubts += [f"# {label}: {note}" for note in notes]
+    lines = english_comments(lines, source)
     # Mapped rules precede the remaining engine-generated review notes.
     split = next((i for i, line in enumerate(lines) if line.startswith("# ──")), len(lines))
     lines[split:split] = additions + [""]
