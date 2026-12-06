@@ -52,6 +52,54 @@ class ValidateFigureWidthTests(unittest.TestCase):
     def test_r_arrow_assignment_is_detected(self) -> None:
         self.assertEqual(self.module.candidate_widths_mm("width_mm <- 183", "r"), [183.0])
 
+    def test_figsize_scaled_by_a_named_inch_factor(self) -> None:
+        source = "MM_TO_IN = 1.0 / 25.4\nfig = plt.figure(figsize=(180.0 * MM_TO_IN, 78.0 * MM_TO_IN))\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [180.0])
+
+    def test_figsize_divided_by_a_named_constant(self) -> None:
+        source = "MM_PER_INCH = 25.4\nWIDTH = 183\nfig, ax = plt.subplots(figsize=(WIDTH / MM_PER_INCH, 2.4))\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [183.0])
+
+    def test_figsize_in_centimetres_is_converted(self) -> None:
+        source = "cm = 1 / 2.54\nfig, ax = plt.subplots(figsize=(18.3 * cm, 9 * cm))\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [183.0])
+        self.assertEqual(self.module.candidate_widths_mm("plt.figure(figsize=(8.9 / 2.54, 3))", "python"), [89.0])
+
+    def test_figsize_given_as_a_named_tuple(self) -> None:
+        source = "mm = 1 / 25.4\nsize = (89 * mm, 60 * mm)\nfig = plt.figure(figsize=size)\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [89.0])
+
+    def test_figsize_with_an_unknown_name_is_not_guessed(self) -> None:
+        source = "from layout import MM\nfig = plt.figure(figsize=(183 * MM, 86 * MM))\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [])
+
+    def test_figsize_with_a_rebound_name_is_not_guessed(self) -> None:
+        source = "scale = 1 / 25.4\nscale = 1\nfig = plt.figure(figsize=(183 * scale, 86 * scale))\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [])
+
+    def test_figsize_widths_keep_source_order(self) -> None:
+        source = (
+            "MM = 1 / 25.4\n"
+            "def panel():\n"
+            "    return plt.figure(figsize=(89 * MM, 60 * MM))\n"
+            "overview = plt.figure(figsize=(183 * MM, 90 * MM))\n"
+        )
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [89.0, 183.0])
+
+    def test_figsize_parameter_default_is_read(self) -> None:
+        source = "def panel(data, figsize=(3.5, 2.6)):\n    return plt.subplots(figsize=figsize)\n"
+        widths = self.module.candidate_widths_mm(source, "python")
+        self.assertEqual(len(widths), 1)
+        self.assertAlmostEqual(widths[0], 88.9)
+        keyword_only = "def panel(data, *, figsize=(183 / 25.4, 4)):\n    return plt.subplots(figsize=figsize)\n"
+        self.assertEqual(self.module.candidate_widths_mm(keyword_only, "python"), [183.0])
+
+    def test_named_millimetre_width_passes_the_dimension_check(self) -> None:
+        source = "MM_TO_IN = 1.0 / 25.4\nfig = plt.figure(figsize=(180.0 * MM_TO_IN, 78.0 * MM_TO_IN))\n"
+        result = self.module.check_dimensions(source, "python")
+        self.assertEqual(result.level, "PASS")
+        self.assertIn("180.0 mm", result.message)
+
 
 class BackendConfigTests(unittest.TestCase):
     def test_non_string_backend_is_treated_as_unset(self) -> None:

@@ -14,6 +14,8 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import math
+import operator
 import re
 import sys
 
@@ -470,16 +472,127 @@ def check_resolution(source: str, _backend: str) -> Finding:
     return finding("RASTER-DPI", "PASS", "A raster export of at least 600 dpi is configured", [str(max(values))])
 
 
+_ARITHMETIC: dict[type, Callable[[float, float], float]] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+}
+
+
+def _single_bindings(tree: ast.AST) -> dict[str, ast.expr]:
+    """Map every name the source binds exactly once, by plain assignment, to its value.
+
+    A name that is rebound, imported, looped over or taken as a parameter has no single
+    static value, so it is left out and anything that depends on it stays unknown.
+    """
+    bound: dict[str, int] = {}
+    values: dict[str, ast.expr] = {}
+
+    def count(name: str) -> None:
+        bound[name] = bound.get(name, 0) + 1
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            count(node.id)
+        elif isinstance(node, ast.arg):
+            count(node.arg)
+        elif isinstance(node, ast.alias):
+            count((node.asname or node.name).split(".")[0])
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            count(node.name)
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            values[node.targets[0].id] = node.value
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
+            values[node.target.id] = node.value
+    return {name: value for name, value in values.items() if bound.get(name) == 1}
+
+
+def _evaluate_number(
+    node: ast.expr, bindings: dict[str, ast.expr], resolving: frozenset[str] = frozenset()
+) -> float | None:
+    """Evaluate arithmetic over numeric literals and singly-bound names; ``None`` when unknown."""
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
+            return None
+        return float(node.value)
+    if isinstance(node, ast.Name):
+        if node.id in resolving or node.id not in bindings:
+            return None
+        return _evaluate_number(bindings[node.id], bindings, resolving | {node.id})
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        operand = _evaluate_number(node.operand, bindings, resolving)
+        if operand is None:
+            return None
+        return -operand if isinstance(node.op, ast.USub) else operand
+    if isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC:
+        left = _evaluate_number(node.left, bindings, resolving)
+        right = _evaluate_number(node.right, bindings, resolving)
+        if left is None or right is None:
+            return None
+        try:
+            return _ARITHMETIC[type(node.op)](left, right)
+        except (ZeroDivisionError, OverflowError):
+            return None
+    return None
+
+
+def _names_figsize(name: str | None) -> bool:
+    return bool(name) and name.lower().endswith("figsize")
+
+
+def python_figsize_widths_mm(source: str) -> list[float]:
+    """Return the width of every ``figsize`` in the source, in millimetres and in source order.
+
+    Matplotlib reads ``figsize`` in inches, so the width expression is evaluated rather than
+    pattern-matched: ``183 / 25.4``, ``180 * MM_TO_IN`` and ``18.3 * cm`` all give the millimetre
+    width they state, and a bare ``7.2`` is converted from inches. A width that depends on a
+    value unknown before the script runs (an import, an argument, a function call) is skipped
+    instead of guessed.
+    """
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []
+    bindings = _single_bindings(tree)
+    sizes: list[ast.expr] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.keyword) and _names_figsize(node.arg):
+            sizes.append(node.value)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if any(
+                _names_figsize(target.id if isinstance(target, ast.Name) else getattr(target, "attr", None))
+                for target in targets
+            ):
+                sizes.append(node.value)
+        elif isinstance(node, ast.arguments):
+            # ``def panel(data, figsize=(3.5, 2.6))``: the default is the size the function draws at.
+            positional = [*node.posonlyargs, *node.args]
+            defaults = list(zip(positional[len(positional) - len(node.defaults) :], node.defaults))
+            defaults += [pair for pair in zip(node.kwonlyargs, node.kw_defaults) if pair[1] is not None]
+            sizes.extend(default for parameter, default in defaults if _names_figsize(parameter.arg))
+    widths: list[float] = []
+    evaluated: set[int] = set()
+    for size in sorted(sizes, key=lambda item: (item.lineno, item.col_offset)):
+        if isinstance(size, ast.Name) and size.id in bindings:
+            size = bindings[size.id]
+        if not isinstance(size, (ast.Tuple, ast.List)) or not size.elts or id(size) in evaluated:
+            continue
+        evaluated.add(id(size))
+        inches = _evaluate_number(size.elts[0], bindings)
+        if inches is None or not math.isfinite(inches) or inches <= 0:
+            continue
+        widths.append(round(inches * 25.4, 6))
+    return widths
+
+
 def candidate_widths_mm(source: str, backend: str) -> list[float]:
     widths: list[float] = []
     for value in re.findall(r"(?:fig_)?width_mm\s*(?:[:=]|<-)\s*(\d+(?:\.\d+)?)", source, re.IGNORECASE):
         widths.append(float(value))
     if backend == "python":
-        # ``figsize=(183 / 25.4, ...)`` already states millimetres; a bare number is inches.
-        for value, per_mm in re.findall(
-            r"figsize\s*=\s*\(\s*(\d+(?:\.\d+)?)(\s*/\s*25\.4)?", source, re.IGNORECASE
-        ):
-            widths.append(float(value) if per_mm else float(value) * 25.4)
+        widths.extend(python_figsize_widths_mm(source))
     else:
         mm_calls = re.findall(
             r"(?:ggsave|agg_tiff|svglite|cairo_pdf)\s*\([^)]*?width\s*=\s*(\d+(?:\.\d+)?)[^)]*?units\s*=\s*['\"]mm['\"]",
@@ -775,6 +888,10 @@ ax.text(0.5, 0.5, "$R^2$", fontsize=7, rotation=45,
         bbox=dict(facecolor="white", edgecolor="none"))
 LABEL_Y = 96.4
 '''
+
+    named_factor = "MM_TO_IN = 1 / 25.4\nfig = plt.figure(figsize=(180 * MM_TO_IN, 80 * MM_TO_IN))\n"
+    assert candidate_widths_mm(named_factor, "python") == [180.0], candidate_widths_mm(named_factor, "python")
+    assert candidate_widths_mm("from layout import MM\nplt.figure(figsize=(180 * MM, 80 * MM))\n", "python") == []
 
     good_py_findings = validate_source(good_python, "python")
     good_py_failures = [row for row in good_py_findings if row.level == "FAIL"]
