@@ -1249,7 +1249,8 @@ class MultiAgentBackendTest(unittest.TestCase):
             )
             self.assertEqual(0, prompt.returncode, prompt.stderr)
             prompt_text = prompt_path.read_text(encoding="utf-8")
-            self.assertIn(str(run_dir), prompt_text)
+            # The prompt names the resolved run directory; see test_isolated_lifecycle.py.
+            self.assertIn(str(Path(run_dir).resolve()), prompt_text)
             normalized_prompt = prompt_text.replace("\\", "/")
             expected_reference = str(ROOT / "references/page-decision-tree.md").replace("\\", "/")
             self.assertIn(expected_reference, normalized_prompt)

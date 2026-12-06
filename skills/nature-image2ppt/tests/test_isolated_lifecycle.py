@@ -102,7 +102,11 @@ class IsolatedLifecycleTests(unittest.TestCase):
                 env=env,
                 cwd=isolated,
             )
-            self.assertIn(str(isolated / "cli/image2ppt/cli.py"), prompt.read_text(encoding="utf-8"))
+            # The prompt names the resolved path. On Windows the temporary folder may be given in
+            # its 8.3 short form (NAME~1), so resolve it before comparing.
+            self.assertIn(
+                str((isolated / "cli/image2ppt/cli.py").resolve()), prompt.read_text(encoding="utf-8")
+            )
             self.run_ok(
                 [
                     *cli,

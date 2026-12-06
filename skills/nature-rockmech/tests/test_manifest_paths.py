@@ -98,6 +98,13 @@ def check_names() -> list[str]:
     return errors
 
 
+def test_manifest_paths_evidence_ids_and_names_are_consistent() -> None:
+    """The same three checks for pytest, which collects no test from a script that only has main()."""
+    assert check_paths() == []
+    assert check_citations() == []
+    assert check_names() == []
+
+
 def main() -> int:
     errors = check_paths() + check_citations() + check_names()
     if errors:

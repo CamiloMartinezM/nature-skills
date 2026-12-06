@@ -14,6 +14,7 @@ on:
       - 'skills/nature-paper2word/**'
       - 'skills/nature-response/**'
       - 'skills/nature-reviewer/**'
+      - 'skills/nature-rockmech/**'
       - 'skills/nature-shared/**'
       - 'scripts/update-codex-skills.sh'
       - 'scripts/autoupdate-skills.sh'
@@ -38,6 +39,7 @@ on:
       - 'skills/nature-paper2word/**'
       - 'skills/nature-response/**'
       - 'skills/nature-reviewer/**'
+      - 'skills/nature-rockmech/**'
       - 'skills/nature-shared/**'
       - 'scripts/update-codex-skills.sh'
       - 'scripts/autoupdate-skills.sh'
@@ -128,6 +130,10 @@ jobs:
 
       - name: Test nature-reviewer instruction contracts
         working-directory: skills/nature-reviewer
+        run: python -m pytest -q tests
+
+      - name: Test nature-rockmech manifest paths and evidence IDs
+        working-directory: skills/nature-rockmech
         run: python -m pytest -q tests
 
       - name: Test nature-shared consistency tooling

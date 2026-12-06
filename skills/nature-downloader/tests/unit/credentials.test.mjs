@@ -20,7 +20,10 @@ describe("publisher credential storage", () => {
     saveProviderCredentials("elsevier", { api_key: "secret-12345678", insttoken: "inst-87654321" }, env);
 
     assert.equal(file, path.join(dir, "credentials.json"));
-    assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+    // Windows has no POSIX permission bits, so chmod cannot make a file owner-only there.
+    if (process.platform !== "win32") {
+      assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+    }
     assert.deepEqual(loadCredentials(env).elsevier, {
       api_key: "secret-12345678",
       insttoken: "inst-87654321",
