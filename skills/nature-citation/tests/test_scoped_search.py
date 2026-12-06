@@ -173,6 +173,88 @@ class SearchSegmentTests(unittest.TestCase):
         fake = FakeCrossref(by_query={SENTENCE_QUERY: [news, crossref_item("10.1038/a")]})
         self.assertEqual(run_search(fake, segment(), search_args()), ["10.1038/a"])
 
+    def test_a_notice_that_updates_another_article_is_not_a_candidate(self) -> None:
+        notice = crossref_item("10.1038/s41467-019-13860-5", journal="Nature Communications", title="A study of X")
+        notice["update-to"] = [{"DOI": "10.1038/s41467-019-11818-1", "type": "correction", "label": "Correction"}]
+        fake = FakeCrossref(by_query={SENTENCE_QUERY: [notice, crossref_item("10.1038/a")]})
+        self.assertEqual(run_search(fake, segment(), search_args()), ["10.1038/a"])
+
+    def test_a_notice_is_recognised_by_its_title_when_crossref_has_no_update_record(self) -> None:
+        titles = [
+            "Author Correction: Scalable machine learning approach",
+            "Publisher Correction: Scalable machine learning approach",
+            "Correction: Scalable machine learning approach",
+            "Correction to: Scalable machine learning approach",
+            "Erratum: Scalable machine learning approach",
+            "Erratum for the Report 'Scalable machine learning approach' by A. Smith et al.",
+            "Corrigendum: Scalable machine learning approach",
+            "Addendum: Scalable machine learning approach",
+            "Retraction Note: Scalable machine learning approach",
+            "Retraction: Scalable machine learning approach",
+            "Editorial Expression of Concern: Scalable machine learning approach",
+            "Expression of Concern: Scalable machine learning approach",
+            "RETRACTED ARTICLE: Scalable machine learning approach",
+            "RETRACTED: Scalable machine learning approach",
+            "Retraction Notice to: Scalable machine learning approach",
+            "WITHDRAWN: Scalable machine learning approach",
+            "Corrigendum to 'Scalable machine learning approach' [Joule 9 (2025) 101]",
+            "Author Correction",
+            "Erratum",
+        ]
+        for index, title in enumerate(titles):
+            with self.subTest(title=title):
+                notice = crossref_item(f"10.1038/n{index}", title=title)
+                fake = FakeCrossref(by_query={SENTENCE_QUERY: [notice, crossref_item("10.1038/a")]})
+                self.assertEqual(run_search(fake, segment(), search_args()), ["10.1038/a"])
+
+    def test_research_titles_that_only_resemble_a_notice_stay_candidates(self) -> None:
+        titles = [
+            "Retraction of axonal branches during cortical development",
+            "Correction of a pathogenic mutation by base editing",
+            "Error correction in a surface-code logical qubit",
+            "Erratum-free decoding of quantum low-density parity-check codes",
+            "Expression of concern genes in ageing tissue",
+        ]
+        for index, title in enumerate(titles):
+            with self.subTest(title=title):
+                fake = FakeCrossref(by_query={SENTENCE_QUERY: [crossref_item(f"10.1038/r{index}", title=title)]})
+                self.assertEqual(run_search(fake, segment(), search_args()), [f"10.1038/r{index}"])
+
+    def test_a_retracted_article_is_not_a_candidate(self) -> None:
+        for kind in ("retraction", "withdrawal", "removal"):
+            with self.subTest(kind=kind):
+                retracted = crossref_item("10.1126/science.retracted", journal="Science")
+                retracted["updated-by"] = [{"DOI": "10.1126/science.notice", "type": kind}]
+                fake = FakeCrossref(by_query={SENTENCE_QUERY: [retracted, crossref_item("10.1038/a")]})
+                self.assertEqual(run_search(fake, segment(), search_args(scope="cns")), ["10.1038/a"])
+
+    def test_a_corrected_article_stays_a_candidate(self) -> None:
+        corrected = crossref_item("10.1038/s41467-019-11818-1", journal="Nature Communications")
+        corrected["updated-by"] = [{"DOI": "10.1038/s41467-019-13860-5", "type": "correction"}]
+        fake = FakeCrossref(by_query={SENTENCE_QUERY: [corrected]})
+        self.assertEqual(run_search(fake, segment(), search_args()), ["10.1038/s41467-019-11818-1"])
+
+    def test_the_search_asks_crossref_for_the_update_record(self) -> None:
+        captured: dict[str, str] = {}
+
+        def fake_urlopen(request, timeout=0):
+            captured["url"] = request.full_url
+            return Response(b'{"message": {"items": []}}')
+
+        with mock.patch.object(MODULE, "urlopen", fake_urlopen):
+            MODULE.fetch_crossref("garnet solid electrolyte", rows=5)
+        selected = parse_qs(urlsplit(captured["url"]).query)["select"][0].split(",")
+        self.assertIn("update-to", selected)
+        self.assertIn("updated-by", selected)
+
+    def test_a_notice_requested_by_doi_is_still_exported(self) -> None:
+        notice = crossref_item("10.1038/s41467-019-13860-5", journal="Nature Communications", title="Author Correction: X")
+        notice["update-to"] = [{"DOI": "10.1038/s41467-019-11818-1", "type": "correction"}]
+        with mock.patch.object(MODULE, "fetch_crossref_doi", lambda doi, mailto=None: notice):
+            candidates, errors = MODULE.fetch_doi_candidates(["10.1038/s41467-019-13860-5"], search_args())
+        self.assertEqual(errors, [])
+        self.assertEqual([candidate.doi for candidate in candidates], ["10.1038/s41467-019-13860-5"])
+
     def test_explicit_queries_are_searched_instead_of_the_sentence(self) -> None:
         fake = FakeCrossref(by_query={"LLZO lithium-ion conductor": [crossref_item("10.1038/b")]})
         item = segment(["garnet Li7La3Zr2O12 solid electrolyte", "LLZO lithium-ion conductor"])
@@ -355,6 +437,167 @@ class ArtifactTests(unittest.TestCase):
         workflow = (SKILL_ROOT / "static" / "core" / "workflow.md").read_text(encoding="utf-8")
         self.assertNotIn("citation_visualization", workflow)
         self.assertIn("references.html", workflow)
+
+
+PUBMED_RECORD = """
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID>36539423</PMID>
+    <Article>
+      <Journal>
+        <ISSN>2041-1723</ISSN>
+        <JournalIssue><Volume>13</Volume><Issue>1</Issue><PubDate><Year>2022</Year></PubDate></JournalIssue>
+        <Title>Nature communications</Title>
+      </Journal>
+      <ArticleTitle>Grain boundaries in a garnet solid electrolyte.</ArticleTitle>
+      <Pagination><MedlinePgn>7822</MedlinePgn></Pagination>
+      <AuthorList><Author><LastName>Smith</LastName><ForeName>Alfred</ForeName></Author></AuthorList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1038/s41467-022-35287-1</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+"""
+
+
+def run_main(argv: list[str], directory: str, **patches) -> tuple[int, str]:
+    """Run the script against stand-ins for its network calls; return the exit code and stderr."""
+    stderr = io.StringIO()
+    with contextlib.ExitStack() as stack:
+        for name, replacement in patches.items():
+            stack.enter_context(mock.patch.object(MODULE, name, replacement))
+        stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+        stack.enter_context(contextlib.redirect_stderr(stderr))
+        code = MODULE.main([*argv, "--outdir", directory, "--sleep", "0"])
+    return code, stderr.getvalue()
+
+
+class CheckpointTests(unittest.TestCase):
+    def test_no_checkpoint_file_is_left_beside_a_finished_export(self) -> None:
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [crossref_item("10.1038/s41467-022-35287-1")]})
+        for export_format, name in (("ris", "references.ris"), ("enw", "references.enw"), ("rdf", "references.rdf")):
+            with self.subTest(export_format=export_format), tempfile.TemporaryDirectory() as directory:
+                argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature"]
+                code, _ = run_main([*argv, "--format", export_format], directory, fetch_crossref=fake)
+                self.assertEqual(code, 0)
+                self.assertEqual(sorted(path.name for path in Path(directory).iterdir()), [name])
+
+    def test_the_checkpoint_is_kept_when_the_final_export_is_stopped(self) -> None:
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [crossref_item("10.1038/s41467-022-35287-1")]})
+        incomplete = crossref_item("10.1038/incomplete")
+        incomplete["author"] = [{"family": "Smith"}]
+        with tempfile.TemporaryDirectory() as directory:
+            argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature"]
+            code, _ = run_main(
+                [*argv, "--doi", "10.1038/incomplete"],
+                directory,
+                fetch_crossref=fake,
+                fetch_crossref_doi=lambda doi, mailto=None: incomplete,
+            )
+            self.assertEqual(code, 3)
+            self.assertEqual(sorted(path.name for path in Path(directory).iterdir()), ["references.partial.ris"])
+
+    def test_a_checkpoint_of_an_earlier_interrupted_run_is_cleared_too(self) -> None:
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [crossref_item("10.1038/s41467-022-35287-1")]})
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "references.partial.ris").write_text("TY  - JOUR\nER  -\n", encoding="utf-8")
+            argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature"]
+            code, _ = run_main(argv, directory, fetch_crossref=fake)
+            self.assertEqual(code, 0)
+            self.assertEqual(sorted(path.name for path in Path(directory).iterdir()), ["references.ris"])
+
+    def test_a_run_without_searches_leaves_the_checkpoint_of_another_run_alone(self) -> None:
+        item = crossref_item("10.1038/s41467-022-35287-1")
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "references.partial.ris").write_text("TY  - JOUR\nER  -\n", encoding="utf-8")
+            code, _ = run_main(
+                ["--doi", "10.1038/s41467-022-35287-1"], directory, fetch_crossref_doi=lambda doi, mailto=None: item
+            )
+            self.assertEqual(code, 0)
+            self.assertEqual(
+                sorted(path.name for path in Path(directory).iterdir()), ["references.partial.ris", "references.ris"]
+            )
+
+
+class ScreeningNoteTests(unittest.TestCase):
+    NOTE = "Metadata-only candidate"
+
+    def test_a_search_hit_is_marked_as_a_metadata_only_candidate(self) -> None:
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [crossref_item("10.1038/s41467-022-35287-1")]})
+        with tempfile.TemporaryDirectory() as directory:
+            argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature", "--with-artifacts"]
+            code, _ = run_main(argv, directory, fetch_crossref=fake)
+            self.assertEqual(code, 0)
+            self.assertIn(self.NOTE, (Path(directory) / "references.ris").read_text(encoding="utf-8"))
+            payload = json.loads((Path(directory) / "references.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["references"][0]["support_grade"], "metadata-only candidate")
+
+    def test_a_record_requested_by_doi_carries_no_screening_note(self) -> None:
+        item = crossref_item("10.1038/s41467-022-35287-1")
+        with tempfile.TemporaryDirectory() as directory:
+            code, _ = run_main(
+                ["--doi", "10.1038/s41467-022-35287-1", "--with-artifacts"],
+                directory,
+                fetch_crossref_doi=lambda doi, mailto=None: item,
+            )
+            self.assertEqual(code, 0)
+            record = (Path(directory) / "references.ris").read_text(encoding="utf-8")
+            payload = json.loads((Path(directory) / "references.json").read_text(encoding="utf-8"))
+        self.assertIn("DO  - 10.1038/s41467-022-35287-1", record)
+        self.assertNotIn(self.NOTE, record)
+        self.assertEqual(payload["references"][0]["support_grade"], "not graded")
+        self.assertNotIn(self.NOTE, payload["references"][0]["ris_record"])
+
+    def test_a_record_requested_by_pmid_carries_no_screening_note(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        article = ET.fromstring(PUBMED_RECORD)
+        with tempfile.TemporaryDirectory() as directory:
+            code, _ = run_main(["--pmid", "36539423"], directory, fetch_pubmed=lambda pmids, email=None: [article])
+            self.assertEqual(code, 0)
+            record = (Path(directory) / "references.ris").read_text(encoding="utf-8")
+        self.assertIn("AN  - PMID:36539423", record)
+        self.assertNotIn(self.NOTE, record)
+
+    def test_a_search_hit_that_was_also_requested_by_doi_carries_no_screening_note(self) -> None:
+        item = crossref_item("10.1038/s41467-022-35287-1")
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [item, crossref_item("10.1038/other")]})
+        with tempfile.TemporaryDirectory() as directory:
+            argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature"]
+            code, _ = run_main(
+                [*argv, "--doi", "10.1038/s41467-022-35287-1"],
+                directory,
+                fetch_crossref=fake,
+                fetch_crossref_doi=lambda doi, mailto=None: item,
+            )
+            self.assertEqual(code, 0)
+            records = (Path(directory) / "references.ris").read_text(encoding="utf-8").split("ER  -")
+        requested = next(record for record in records if "10.1038/s41467-022-35287-1" in record)
+        other = next(record for record in records if "10.1038/other" in record)
+        self.assertNotIn(self.NOTE, requested)
+        self.assertIn(self.NOTE, other)
+
+
+class PubMedRecordTests(unittest.TestCase):
+    def test_a_pubmed_record_takes_the_accepted_spelling_of_its_journal(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        candidate = MODULE.candidate_from_pubmed(ET.fromstring(PUBMED_RECORD))
+        self.assertEqual(candidate.journal, "Nature Communications")
+        self.assertEqual(candidate.family, "Nature Portfolio")
+
+    def test_a_pubmed_title_loses_the_full_stop_pubmed_adds(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        candidate = MODULE.candidate_from_pubmed(ET.fromstring(PUBMED_RECORD))
+        self.assertEqual(candidate.title, "Grain boundaries in a garnet solid electrolyte")
+
+    def test_a_pubmed_title_keeps_other_closing_punctuation(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        for ending in ("Is garnet stable?", "Garnet, grain by grain...", "Stable at last!"):
+            with self.subTest(ending=ending):
+                xml = PUBMED_RECORD.replace("Grain boundaries in a garnet solid electrolyte.", ending)
+                self.assertEqual(MODULE.candidate_from_pubmed(ET.fromstring(xml)).title, ending)
 
 
 if __name__ == "__main__":

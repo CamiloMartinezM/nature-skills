@@ -47,6 +47,11 @@ ZOTERO_RDF_NS = {
 }
 
 
+# Nature Portfolio titles, by the series of the publisher's "About our journals" pages
+# (https://www.nature.com/nature-portfolio/about-journals), checked 2026-12-06: Nature, the Nature
+# research journals, the Nature Reviews journals with Nature Protocols, Nature Communications, the
+# Nature Progress journals and the Scientific series. The Communications journals and the npj
+# Series have their own lists below.
 NATURE_EXACT = {
     "Nature",
     # Research titles verified against the publisher's research-journals directory.
@@ -91,18 +96,29 @@ NATURE_EXACT = {
     "Nature Photonics",
     "Nature Physics",
     "Nature Plants",
+    "Nature Progress Brain Health",
+    "Nature Progress Oncology",
+    "Nature Progress Optics & Photonics",
+    "Nature Progress Sustainable Chemistry",
     "Nature Protocols",
+    "Nature Reviews Biodiversity",
+    "Nature Reviews Bioengineering",
     "Nature Reviews Cancer",
     "Nature Reviews Cardiology",
     "Nature Reviews Chemistry",
+    "Nature Reviews Clean Technology",
     "Nature Reviews Clinical Oncology",
+    "Nature Reviews Computing",
+    "Nature Reviews Disease Primers",
     "Nature Reviews Drug Discovery",
     "Nature Reviews Earth & Environment",
+    "Nature Reviews Electrical Engineering",
     "Nature Reviews Endocrinology",
     "Nature Reviews Gastroenterology & Hepatology",
     "Nature Reviews Genetics",
     "Nature Reviews Immunology",
     "Nature Reviews Materials",
+    "Nature Reviews Methods Primers",
     "Nature Reviews Microbiology",
     "Nature Reviews Molecular Cell Biology",
     "Nature Reviews Nephrology",
@@ -111,12 +127,34 @@ NATURE_EXACT = {
     "Nature Reviews Physics",
     "Nature Reviews Psychology",
     "Nature Reviews Rheumatology",
+    "Nature Reviews Urology",
     "Nature Structural & Molecular Biology",
+    "Scientific Data",
     "Scientific Reports",
+    "Scientific Reviews",
 }
 
 
-# Explicit names from the publisher's npj Series directory, checked 2026-10-16.
+# The publisher's Communications journals directory, checked 2026-12-06.
+# https://www.nature.com/nature-portfolio/about-journals/communications-journals
+# A title that merely contains the word (ISME Communications, Humanities and Social Sciences
+# Communications) belongs to another publisher programme and stays out.
+COMMUNICATIONS_EXACT = {
+    "Communications AI & Computing",
+    "Communications Biology",
+    "Communications Chemistry",
+    "Communications Earth & Environment",
+    "Communications Engineering",
+    "Communications Health",
+    "Communications Materials",
+    "Communications Medicine",
+    "Communications Physics",
+    "Communications Psychology",
+    "Communications Sustainability",
+}
+
+
+# Explicit names from the publisher's npj Series directory, checked 2026-12-06.
 # https://www.nature.com/nature-portfolio/about-journals/npj-series
 NPJ_EXACT = set(json.loads((Path(__file__).resolve().parents[1] / "data" / "npj-journals.json").read_text(encoding="utf-8")))
 
@@ -131,29 +169,40 @@ SCIENCE_EXACT = {
 }
 
 
+# Cell Press research journals, each checked against its Crossref records on 2026-12-06. Partner
+# and society journals stay out, except The Innovation; so does the broad-scope Heliyon.
 CELL_EXACT = {
     "Cell",
     "Cancer Cell",
+    "Cell Biomaterials",
     "Cell Chemical Biology",
     "Cell Genomics",
     "Cell Host & Microbe",
     "Cell Metabolism",
+    "Cell Press Blue",
     "Cell Reports",
     "Cell Reports Medicine",
     "Cell Reports Methods",
     "Cell Reports Physical Science",
+    "Cell Reports Sustainability",
     "Cell Stem Cell",
     "Cell Systems",
     "Chem",
+    "Chem Catalysis",
     "Current Biology",
     "Developmental Cell",
+    "Device",
     "Immunity",
+    "iScience",
     "Joule",
+    "Matter",
     "Med",
     "Molecular Cell",
     "Neuron",
+    "Newton",
     "One Earth",
     "Patterns",
+    "STAR Protocols",
     "Structure",
     "The Innovation",
 }
@@ -180,6 +229,38 @@ CELL_TRENDS_EXACT = {
 
 
 FLAGSHIP = {"Nature", "Science", "Cell"}
+
+ACCEPTED_TITLES = NATURE_EXACT | COMMUNICATIONS_EXACT | NPJ_EXACT | SCIENCE_EXACT | CELL_EXACT | CELL_TRENDS_EXACT
+
+# PubMed writes these accepted journals with a place or an abbreviation attached; the keys are its
+# spellings, read from PubMed on 2026-12-06. The place tells same-named journals apart, so only
+# the full spelling is an alias: "Structure (London, England : 1993)" is Structure, another
+# "Structure (...)" is not.
+PUBMED_TITLE_ALIASES = {
+    "Current biology : CB": "Current Biology",
+    "Innovation (Cambridge (Mass.))": "The Innovation",
+    "Med (New York, N.Y.)": "Med",
+    "Newton (New York, N.Y.)": "Newton",
+    "One earth (Cambridge, Mass.)": "One Earth",
+    "Patterns (New York, N.Y.)": "Patterns",
+    "Science (New York, N.Y.)": "Science",
+    "Structure (London, England : 1993)": "Structure",
+    "Trends in endocrinology and metabolism: TEM": "Trends in Endocrinology & Metabolism",
+    "Trends in genetics : TIG": "Trends in Genetics",
+}
+
+
+def journal_key(title: str) -> str:
+    """Reduce a journal title to its letters and digits.
+
+    Crossref writes "Nature Reviews Cancer" and PubMed "Nature reviews. Cancer"; "&" and "and"
+    alternate too. Titles that differ only in case, spacing or punctuation share a key.
+    """
+    return re.sub(r"[^0-9a-z]+", "", (title or "").casefold().replace("&", " and "))
+
+
+CANONICAL_TITLES = {journal_key(title): title for title in ACCEPTED_TITLES}
+CANONICAL_TITLES.update({journal_key(alias): title for alias, title in PUBMED_TITLE_ALIASES.items()})
 
 
 @dataclass
@@ -229,6 +310,8 @@ class Candidate:
     pmid: str = ""
     source_catalog: str = "Crossref"
     author_warnings: list[str] = field(default_factory=list)
+    # True for a record the caller asked for with --doi or --pmid; a search hit stays False.
+    requested: bool = False
 
     @property
     def doi_url(self) -> str:
@@ -300,8 +383,12 @@ class Candidate:
             "author_metadata_status": "complete" if not self.author_warnings else "incomplete",
             "author_warnings": self.author_warnings,
             "citation_marker": self.citation_marker,
-            "support_grade": "metadata-only candidate",
-            "screening_note": "Inspect abstract/publisher page before citing this paper as support.",
+            "support_grade": "not graded" if self.requested else "metadata-only candidate",
+            "screening_note": (
+                "Requested by DOI or PMID; the script did not assess what it supports."
+                if self.requested
+                else "Inspect abstract/publisher page before citing this paper as support."
+            ),
             "enw_record": build_enw_record(self),
             "ris_record": build_ris_record(self),
             "journal_resource": self.journal_resource,
@@ -461,11 +548,17 @@ def build_zotero_citation_key(item: Candidate) -> str:
     return f"{first_author}{title_part}{year}"
 
 
+def canonical_journal(journal: str) -> str:
+    """Return the accepted spelling of a journal title, or the title as given when it is not accepted."""
+    cleaned = normalize_title(journal)
+    return CANONICAL_TITLES.get(journal_key(cleaned), cleaned)
+
+
 def journal_family(journal: str) -> str | None:
-    journal = normalize_title(journal)
+    journal = canonical_journal(journal)
     if not journal:
         return None
-    if journal in NATURE_EXACT or journal in NPJ_EXACT:
+    if journal in NATURE_EXACT or journal in COMMUNICATIONS_EXACT or journal in NPJ_EXACT:
         return "Nature Portfolio"
     if journal in SCIENCE_EXACT:
         return "Science family"
@@ -475,7 +568,7 @@ def journal_family(journal: str) -> str | None:
 
 
 def in_scope(journal: str, scope: str) -> bool:
-    journal = normalize_title(journal)
+    journal = canonical_journal(journal)
     if not journal:
         return False
     if scope == "flagship":
@@ -718,9 +811,42 @@ def segment_text(text: str, max_chars: int = 700) -> list[Segment]:
     return segments
 
 
+# Titles of correction, erratum and retraction notices, and of retracted or withdrawn articles, for
+# records without a Crossref update link. The keyword must be followed by a colon, "to" or "for"
+# (or end the title), so a research title such as "Retraction of axonal branches during
+# development" or "Correction of a pathogenic mutation by base editing" is not caught.
+NOTICE_TITLE = re.compile(
+    r"""^\W*(?:
+        (?:author|publisher|editorial)\s+correction\b
+      | correction\s*(?:(?:to\s*)?:|$)
+      | (?:erratum|corrigendum|addendum)\s*(?::|to\b|for\b|$)
+      | retraction\s*(?:note|notice)?\s*(?::|to\b|for\b|$)
+      | (?:editorial\s+)?expression\s+of\s+concern\s*(?::|to\b|for\b|regarding\b|$)
+      | (?:retracted|withdrawn)(?:\s+article)?\s*:
+    )""",
+    re.IGNORECASE | re.VERBOSE,
+)
+WITHDRAWING_UPDATES = {"retraction", "withdrawal", "removal"}
+
+
+def is_update_notice(item: dict[str, Any]) -> bool:
+    """Tell whether a Crossref record is a notice about another article, or an article taken back.
+
+    Crossref lists a correction, erratum or retraction notice as a journal article with the authors
+    of the paper it updates, so neither the type filter nor the author check removes it. The record
+    links to that paper in "update-to"; a retracted or withdrawn paper names its notice in
+    "updated-by". Records older than those links are recognised by their title.
+    """
+    if item.get("update-to"):
+        return True
+    if any((update or {}).get("type") in WITHDRAWING_UPDATES for update in item.get("updated-by") or []):
+        return True
+    return bool(NOTICE_TITLE.match(clean_text(first(item.get("title")))))
+
+
 def candidate_from_crossref(item: dict[str, Any], source_query: str) -> Candidate | None:
     # Crossref stores "&" in a journal title as "&amp;"; decode it so the title lists match.
-    journal = html.unescape(first(item.get("container-title")))
+    journal = canonical_journal(html.unescape(first(item.get("container-title"))))
     if not journal:
         return None
     family = journal_family(journal) or ""
@@ -730,7 +856,7 @@ def candidate_from_crossref(item: dict[str, Any], source_query: str) -> Candidat
     authors = [author for author in authors if author]
     return Candidate(
         title=clean_text(first(item.get("title"))),
-        journal=normalize_title(journal),
+        journal=journal,
         family=family,
         year=year_from_item(item),
         y1=y1_from_item(item),
@@ -799,7 +925,7 @@ def fetch_crossref(
     params = {
         "query.bibliographic": query,
         "rows": str(rows),
-        "select": "DOI,title,container-title,published,published-print,published-online,issued,author,volume,issue,page,article-number,ISSN,URL,abstract,type,score",
+        "select": "DOI,title,container-title,published,published-print,published-online,issued,author,volume,issue,page,article-number,ISSN,URL,abstract,type,score,update-to,updated-by",
         "filter": ",".join(terms),
         "sort": "relevance",
         "order": "desc",
@@ -942,9 +1068,14 @@ def candidate_from_pubmed(article: ET.Element) -> Candidate | None:
     abstract = " ".join(
         xml_text(node) for node in article_node.findall("Abstract/AbstractText") if xml_text(node)
     )
+    # PubMed closes every article title with a full stop and writes journal titles in sentence
+    # case; give both the form the Crossref records have. An ellipsis keeps its dots.
+    if title.endswith(".") and not title.endswith(".."):
+        title = title[:-1].rstrip()
+    journal = canonical_journal(journal)
     return Candidate(
         title=title,
-        journal=normalize_title(journal),
+        journal=journal,
         family=journal_family(journal) or "",
         year=year,
         y1=y1,
@@ -998,8 +1129,11 @@ def dedupe(candidates: list[Candidate]) -> list[Candidate]:
         existing = output[existing_index]
         existing_quality = (not existing.author_warnings, len(existing.authors), bool(existing.doi))
         candidate_quality = (not candidate.author_warnings, len(candidate.authors), bool(candidate.doi))
+        # A paper found by a search and also asked for by DOI or PMID counts as asked for.
+        requested = existing.requested or candidate.requested
         if candidate_quality > existing_quality:
             output[existing_index] = candidate
+        output[existing_index].requested = requested
     return output
 
 
@@ -1067,7 +1201,10 @@ def build_ris_record(item: Candidate) -> str:
         lines.append(f"SN  - {ris_escape(item.issn)}")
     for warning in item.author_warnings:
         lines.append(f"N1  - Author metadata warning: {ris_escape(warning)}")
-    lines.append("N1  - Metadata-only candidate. Inspect abstract or publisher page before citing as support.")
+    # The note marks a search hit nobody has read yet. A record the caller asked for by DOI or PMID
+    # was chosen by the caller, and the note would follow it into the reference manager.
+    if not item.requested:
+        lines.append("N1  - Metadata-only candidate. Inspect abstract or publisher page before citing as support.")
     lines.append("ER  -")
     return "\n".join(lines)
 
@@ -1314,6 +1451,9 @@ def search_query_in_scope(
             errors.append({"segment_id": segment.id, "query": query, "error": str(exc)})
             continue
         for item in items:
+            # A correction or retraction notice, or a retracted article, is no support for a claim.
+            if is_update_notice(item):
+                continue
             candidate = candidate_from_crossref(item, source_query=query)
             # A hit with no author list is a news item, erratum or research highlight; it is not
             # citable research and would stop the export at the author-integrity gate.
@@ -1482,6 +1622,7 @@ def fetch_doi_candidates(dois: list[str], args: argparse.Namespace) -> tuple[lis
             continue
         candidate = candidate_from_crossref(item, source_query=f"doi:{doi}")
         if candidate:
+            candidate.requested = True
             candidates.append(candidate)
         pause = request_interval(args, LOOKUP_INTERVAL)
         if pause:
@@ -1506,6 +1647,7 @@ def fetch_pubmed_candidates(pmids: list[str], args: argparse.Namespace) -> tuple
         for article in articles:
             candidate = candidate_from_pubmed(article)
             if candidate:
+                candidate.requested = True
                 candidates.append(candidate)
                 if candidate.pmid:
                     returned.add(candidate.pmid)
@@ -2521,6 +2663,10 @@ def main(argv: list[str]) -> int:
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 3
+    # The checkpoint this run wrote after every batch has served its purpose once the export exists.
+    # A run without searches wrote none, so a checkpoint found there belongs to another run.
+    if segments:
+        make_partial_path(output_path).unlink(missing_ok=True)
 
     if args.with_artifacts:
         artifact_base = outdir / name_base if name_base else outdir / "citation"

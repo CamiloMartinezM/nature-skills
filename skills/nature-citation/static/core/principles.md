@@ -10,7 +10,7 @@ Use this skill to turn manuscript text into a defensible citation export:
 
 Interpret journal scope from the user's wording, but keep the filter strict:
 
-- `Nature series`: search Nature Portfolio first. Include `Nature`, `Nature [field]`, `Nature Communications`, `Communications [field]`, `Scientific Reports`, and `npj` journals.
+- `Nature series`: search Nature Portfolio first. Include `Nature`, `Nature [field]`, `Nature Reviews [field]`, `Nature Protocols`, `Nature Communications`, `Communications [field]`, `Nature Progress [field]`, the `npj` journals, and `Scientific Reports`, `Scientific Data` and `Scientific Reviews`.
 - `CNS`: search `Cell`, `Nature`, and `Science` plus their major sister journals.
 - `CNS and sister journals`: search only accepted flagship and subjournal titles in Nature Portfolio, the AAAS Science family, and Cell Press.
 - `Flagship only`: restrict to the flagship journals `Nature`, `Science`, and `Cell`.
@@ -28,7 +28,7 @@ Use sources in this order:
 
 Prefer structured APIs for metadata and publisher pages for claim verification. If metadata and publisher page disagree, preserve the DOI and journal-page facts and flag the discrepancy.
 
-If a publisher page returns no article text to the built-in fetch tools because it needs JavaScript, Firecrawl can read it when available: the `firecrawl_scrape` MCP tool, or `firecrawl scrape <url> --only-main-content` from the Firecrawl CLI with `FIRECRAWL_API_KEY` set. Check that the result holds the abstract or article body; if it does not, use the browser tools and record the gap.
+If a publisher page gives the built-in fetch tools no article text (`nature.com` sends automated requests to a login page), read the abstract from PubMed or Europe PMC first; both are free and need no key. For the full text, or when the paper is in neither, Firecrawl can read a page that needs JavaScript when available: the `firecrawl_scrape` MCP tool, or `firecrawl scrape <url> --only-main-content` from the Firecrawl CLI with `FIRECRAWL_API_KEY` set. Check that the result holds the abstract or article body; if it does not, use the browser tools and record the gap.
 
 With `SPECSTREAM_API_KEY` set, SpecStream Extract can read the same pages and open-access PDFs: `POST https://api.specstream.ai/v1/extract` with `{"urls": ["<url>"]}`, text in `data.results[].text`. Use the text only when `status` is `ok`, and run the same abstract or body check. If `read_from` is `archive`, the text is a stored copy dated by `captured_at`: cite that date or confirm the claim on the live page.
 
@@ -38,7 +38,7 @@ With `SPECSTREAM_API_KEY` set, SpecStream Extract can read the same pages and op
 - Use exact phrase searches only for distinctive terms; otherwise use concept terms and synonyms.
 - Check journal identity. Many journals contain the word "nature" but are not Nature Portfolio journals.
 - Treat citation count as a tie-breaker, not evidence of support.
-- Capture retractions, corrections, and expressions of concern when visible in Crossref or publisher metadata.
+- Capture retractions, corrections, and expressions of concern when visible in Crossref or publisher metadata. The script already leaves correction and retraction notices and retracted articles out of its search results; a corrected paper, or one under an expression of concern, still appears, so check the publisher page.
 - Date-sensitive topics require current searching and an explicit search date.
 - For medical, clinical, or safety claims, search current literature and state that citations do not replace clinical guidance or systematic review.
 
