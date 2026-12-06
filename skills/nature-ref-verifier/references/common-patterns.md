@@ -9,7 +9,7 @@ This document records common metadata error patterns in academic references as a
 | Pattern | Description | Example |
 |---|---|---|
 | DOI year < Volume year | Manuscript assigned prior to official publication | DOI contains 2024, Vol is 2025 → Cite **2025** |
-| DOI year > Volume year | Cross-year processing | DOI contains 2025, published in 2026 → Cite **2026** |
+| DOI year > Volume year | The volume ran late, so the paper was registered the year after | DOI contains 2025, Vol is 2024 → Cite **2024** |
 | Online year ≠ Volume year | Online at year-end, assigned to next year's volume | Online 2024-12-31, Vol is 2025 → Cite **2025** |
 
 **Rule:** Prioritize the official journal volume year; if no volume number exists, use the online publication year.

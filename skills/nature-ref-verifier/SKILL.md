@@ -48,12 +48,16 @@ Three input formats are supported:
 ### Step 2: Query sources in parallel
 
 **Step 2.0 (cheapest, do it first): DOI resolvability check.** For every entry that
-has a DOI, request `https://api.crossref.org/works/<DOI>` first: 404 means the DOI
-itself is wrong (very likely a mistyped identifier); 200 means you should compare the
-returned record's title, authors, volume, issue, and pages against the entry, and any
-mismatch is a "DOI pointing at the wrong paper". A single request catches the most
-common class of error in practice (7 of 9 errors in one 35-entry audit were of this
-kind).
+has a DOI, request `https://api.crossref.org/works/<DOI>` first: 200 means you should
+compare the returned record's title, authors, volume, issue, and pages against the
+entry, and any mismatch is a "DOI pointing at the wrong paper". A 404 means only that
+Crossref does not hold the DOI, so ask the DOI system itself at
+`https://doi.org/api/handles/<DOI>`. If that also answers 404, the DOI does not exist
+and is very likely mistyped. If it answers 200, the DOI is registered with another
+agency, which `https://api.crossref.org/works/<DOI>/agency` names (`datacite` for arXiv
+and Zenodo, for example); verify the entry against that agency or the publisher page.
+A single request catches the most common class of error in practice (7 of 9 errors in
+one 35-entry audit were of this kind).
 
 For each entry, query the following sources in parallel (availability depends on the
 environment configuration):
@@ -87,6 +91,8 @@ Run the following comparison matrix over each entry, graded into three severitie
 | **Page** difference ≥5 | Pages do not match at all | Noon: 1309-1319→1444-1449 |
 | **Article-number letter misread** | A letter in an article number transcribed as a look-alike digit (T/7, l/1, O/0) | SPIE 101880T recorded as 1018807 |
 | **Title keyword** mismatch | Beyond case or punctuation differences | Iwasaki T→Wu K H, Zhang W→Zhu M H |
+| **Publication year** wrong | The entry's year matches neither the volume year nor the online year of the publisher record (the 🟡 volume-year and Early Access rows cover the cases where it matches one of them) | Entry says 1966; the record says 1965 |
+| **DOI does not resolve** | `https://doi.org/api/handles/<DOI>` answers 404, so the DOI is registered nowhere: it is mistyped or invented. A Crossref 404 alone does not show this; DOIs registered with DataCite (arXiv, Zenodo) or CNKI and some older IEEE DOIs are valid but missing from Crossref (see "Known limitations and responses") | 10.1103/PhysRevLett.77.3866→10.1103/PhysRevLett.77.3865 |
 | DOI points at a different paper | The DOI exists but its title and authors do not match | Abidi 1995: 10.1109/4.482157→10.1109/4.482187 |
 | DOI mismatched to the wrong record | The DOI resolves, but to **another** paper (comparing title and authors reveals it) | JAG 2017 SVD paper's DOI points at an ERT paper in the same volume; AST 2022 rotor paper's DOI points at a turbine-noise paper |
 
@@ -205,6 +211,7 @@ a Zotero library. Note the write-path limitations (measured in 2026):
 |------|------|
 | **Chinese DOIs are not in Crossref** | Fall back to CNKI / Wanfang (via webbridge or WebSearch) |
 | **Older IEEE entries return 404 for their DOI** | Search IEEE Xplore directly (those DOIs are not registered with Crossref) |
+| **DataCite DOIs (arXiv, Zenodo, Figshare, Dryad) are not in Crossref** | Read the record at `https://api.datacite.org/dois/<DOI>` and compare title, creators, and year |
 | **Theses have no DOI** | Verify title, author, and year via CNKI / Wanfang / ProQuest |
 | **Product manuals and patents** | Do not verify metadata; only confirm the source is reachable |
 | **Google Scholar cannot find some entries** | Switch search engines (Bing, Baidu Scholar, Semantic Scholar) |
