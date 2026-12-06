@@ -88,13 +88,12 @@ Run the following comparison matrix over each entry, graded into three severitie
 |--------|------|---------|
 | Author **name or order** mismatch | Different first author, reversed order, or fabricated names | Smogavec→Leckebusch, Vainikainen→Mikhnev |
 | **Missing authors** | Entry lists fewer authors than the publisher record (common when a 5+ author paper records only the first 3–4) | TGRS 2019 PCA paper missing 5th author Ge; TAES 2021 UAV paper missing 5th author Kim |
-| **Page** difference ≥5 | Pages do not match at all | Noon: 1309-1319→1444-1449 |
+| **Page** difference ≥5 | Compare first page with first page and last page with last page; the larger of the two differences decides. At 5 or more the pages belong to another article or are badly mistyped | Noon: 1309-1319→1444-1449 |
 | **Article-number letter misread** | A letter in an article number transcribed as a look-alike digit (T/7, l/1, O/0) | SPIE 101880T recorded as 1018807 |
 | **Title keyword** mismatch | Beyond case or punctuation differences | Iwasaki T→Wu K H, Zhang W→Zhu M H |
 | **Publication year** wrong | The entry's year matches neither the volume year nor the online year of the publisher record (the 🟡 volume-year and Early Access rows cover the cases where it matches one of them) | Entry says 1966; the record says 1965 |
 | **DOI does not resolve** | `https://doi.org/api/handles/<DOI>` answers 404, so the DOI is registered nowhere: it is mistyped or invented. A Crossref 404 alone does not show this; DOIs registered with DataCite (arXiv, Zenodo) or CNKI and some older IEEE DOIs are valid but missing from Crossref (see "Known limitations and responses") | 10.1103/PhysRevLett.77.3866→10.1103/PhysRevLett.77.3865 |
-| DOI points at a different paper | The DOI exists but its title and authors do not match | Abidi 1995: 10.1109/4.482157→10.1109/4.482187 |
-| DOI mismatched to the wrong record | The DOI resolves, but to **another** paper (comparing title and authors reveals it) | JAG 2017 SVD paper's DOI points at an ERT paper in the same volume; AST 2022 rotor paper's DOI points at a turbine-noise paper |
+| **DOI points at a different paper** | The DOI resolves, but the record it leads to has another title and other authors. A single wrong digit is enough | Abidi 1995: 10.1109/4.482157→10.1109/4.482187; JAG 2017 SVD paper's DOI points at an ERT paper in the same volume; AST 2022 rotor paper's DOI points at a turbine-noise paper |
 
 #### 🟡 Warning (worth confirming)
 
@@ -103,8 +102,8 @@ Run the following comparison matrix over each entry, graded into three severitie
 | **Volume year** ≠ DOI year | The volume's year does not match the year encoded in the DOI | Dadrass volume 2025 / online 2024; Ni volume 2022 / DOI contains 2020 |
 | **Early Access metadata drift** | When IEEE and similar journals move an Early Access paper to formal publication, volume, issue, pages, and year change; **take the current CrossRef values as authoritative** | TGRS autoencoder paper 59(12):10437-10449,2021 → 60:1-13,2022 |
 | **Middle name** missing or extra | "Rabiner L" vs "Rabiner L R" | Usually does not affect retrieval |
-| **Issue number** missing | The script has a volume but no issue | Smogavec 2025: 17→17(10) |
-| Page difference ≤4 | Minor discrepancy | Leckebusch 15-24→15-25 |
+| **Issue number** missing | The entry has a volume but no issue, in a citation style that prints issue numbers (IEEE, APA, GB/T 7714). In a style that leaves them out, such as Nature's `Journal volume, pages (year)`, a missing issue is not a finding | Smogavec 2025: 17→17(10) |
+| Page difference ≤4 | Minor discrepancy, measured as in the 🔴 page row. An article number is not a page range and must match exactly | Leckebusch 15-24→15-25 |
 | Publisher name spelled differently | "IET" vs "IEE" | Historical name change |
 
 #### 🟢 Info (for reference only)

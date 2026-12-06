@@ -1,6 +1,6 @@
 # Output format (overlay)
 
-> Specifies the shape of this skill's replies. Isomorphic with upstream `nature-polishing/static/core/output-format.md`; the only difference is that this layer requires **every judgment to carry an evidence ID**.
+> Specifies the shape of this skill's replies. Isomorphic with upstream `../../../nature-polishing/static/core/output-format.md`; the only difference is that this layer requires **every judgment to carry an evidence ID**.
 
 ---
 

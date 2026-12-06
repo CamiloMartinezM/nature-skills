@@ -9,7 +9,7 @@
 - [5. Journal-side terminology differences](#5-journal-side-terminology-differences)
 - [6. Ledger initialization template](#6-ledger-initialization-template)
 
-> Role: `nature-shared/core/terminology-ledger.md` prescribes only the **process** (build the ledger first, lock it, keep it consistent throughout) and gives no **content**. This file supplies the domain defaults.
+> Role: `../../nature-shared/core/terminology-ledger.md` prescribes only the **process** (build the ledger first, lock it, keep it consistent throughout) and gives no **content**. This file supplies the domain defaults.
 > Usage: when you first handle a manuscript, use this file to initialize the ledger instead of judging from scratch each time. When the manuscript's actual usage conflicts with this file, **follow the manuscript and record it in the ledger**; this file provides default recommendations only.
 > Each conclusion carries an evidence ID, and IDs resolve in `evidence-matrix.md`. `[Inferred]` = a general convention with no sample support.
 

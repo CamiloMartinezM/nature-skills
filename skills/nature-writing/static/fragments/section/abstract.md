@@ -25,6 +25,11 @@ For ML, CV, materials, or method-heavy manuscripts, choose one variant from `ref
 
 Open `references/abstract.md` for templates and examples.
 
+A variant decides how the contribution is introduced, nothing more. Its templates end on an
+experiment summary; for a Nature Portfolio journal the default pattern above still sets the order
+and the ending, so the abstract closes on the discovery and its bounded implication. The detail is
+in `../../../../nature-shared/core/nature-abstract.md`.
+
 ## Diagnostics before submitting the draft
 
 - Beginning with `Here, we` may signal missing context.

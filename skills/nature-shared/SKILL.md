@@ -8,6 +8,8 @@ description: Internal shared-reference support package for installed Nature Skil
 Use this package only as a dependency of another installed Nature skill.
 
 - Load the exact referenced file; do not preload the whole package.
+- `manifest.yaml` is the index: it lists every shared file with the condition under which a
+  skill loads it, and the quality tool below. The bullets here describe the same files.
 - Treat `core/` and `journal-formats/` as shared definitions, not standalone workflows.
 - Use `journal-formats/nature.md` only for the flagship journal Nature and
   `core/research-compliance.md` only when its specialist applicability gate is
@@ -30,4 +32,15 @@ Use this package only as a dependency of another installed Nature skill.
 - Use `core/nature-abstract.md` for corpus-derived Nature-style
   discovery-centred abstract compression, claim hierarchy, selective numeric
   support, and field-level payoff; do not present it as official journal policy.
+- Use `core/consistency-sweep.md` to audit a whole manuscript, or one revised over several
+  rounds, for drift: term variants, one quantity written in two units, numbers that no longer
+  agree. Its checker is `scripts/check_consistency.py`; resolve that path from this package
+  folder, not from the user's working directory.
+- Use `core/terminology-ledger.md` to keep terms consistent across reading, polishing, writing
+  and slides, and `core/paper-type-taxonomy.md` to classify the paper type before a writing or
+  reader workflow.
+- Use `core/ethics.md` for the shared ethics, authorship, disclosure and non-invention
+  guardrails, and `core/reader-workflow.md` only when another Nature skill asks for the shared
+  reader workflow.
+- Use `journal-formats/nat-comms.md` for Nature Communications conventions.
 - Return to the requesting skill for task logic, output format, and final QA.
