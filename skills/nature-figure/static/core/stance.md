@@ -4,7 +4,7 @@ The older Python/matplotlib rules in this skill remain valid. The skill also sup
 
 ## Color policy
 
-Prefer **unified method families across all panels** over maximal hue separation. For dense Nature Machine Intelligence-style figure pages, use the low-saturation `NMI pastel` family described in `references/api.md` and reserve green/red mainly for gains, drops, and other directional cues.
+Prefer **unified method families across all panels** over maximal hue separation. For dense Nature Machine Intelligence-style figure pages, use the low-saturation `PALETTE_NMI_PASTEL` family (`DEFAULT_COLORS_NMI_PASTEL`) defined in `references/api.md` and reserve green/red mainly for gains, drops, and other directional cues.
 
 ## Stance
 

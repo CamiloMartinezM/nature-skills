@@ -32,12 +32,22 @@ def save_pub_py(fig, filename, dpi=600):
         overlay_svg=f"{filename}.alignment.svg",
         tolerance_pt=1.5,
         gutter_tolerance_pt=1.5,
+        require_panel_labels=True,
         strict=True,
     )
     fig.savefig(f"{filename}.svg", bbox_inches="tight")
     fig.savefig(f"{filename}.pdf", bbox_inches="tight")
-    fig.savefig(f"{filename}.tiff", dpi=dpi, bbox_inches="tight")
+    # LZW is lossless: the same pixels in a file some tens of times smaller.
+    fig.savefig(f"{filename}.tiff", dpi=dpi, bbox_inches="tight",
+                pil_kwargs={"compression": "tiff_lzw"})
 ```
+
+`bbox_inches="tight"` trims the page to the drawn content, so nothing outside the axes is cut off,
+but the exported page is then a little narrower or wider than `figsize`: a figure drawn at 183 mm
+can come out at 178 mm. `validate_figure.py` reads the width from the source, not from the file.
+When the exported width must equal the drawn width (the figure is placed at its natural size, or
+its printed font size is checked against the caption), lay the figure out with `layout="constrained"`
+and save without `bbox_inches`; the collision audit then reports any text cut by the page edge.
 
 Use `text.usetex = True` only when LaTeX is installed and math-rich labels are required.
 

@@ -91,7 +91,7 @@ Start with a figure contract rather than a template:
 The automatic collision audit requires PyMuPDF:
 
 ```bash
-python -m pip install -r skills/nature-figure/requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Related Skills

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import sys
 import tempfile
@@ -171,6 +173,38 @@ class CollisionPdfEndToEndTests(unittest.TestCase):
             self.assertGreater(overlay.stat().st_size, source.stat().st_size)
             self.assertEqual(overlay.stat().st_size, first_overlay_size)
             self.assertTrue(json.loads(report.read_text(encoding="utf-8"))["findings"])
+
+    @unittest.skipUnless(PYMUPDF_AVAILABLE, "PyMuPDF is required for the PDF overlay")
+    def test_a_requested_overlay_is_rewritten_when_the_figure_is_clean(self) -> None:
+        try:
+            import pymupdf as fitz
+        except ImportError:
+            import fitz
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "clean.pdf"
+            overlay = root / "clean.collision-audit.pdf"
+
+            document = fitz.open()
+            page = document.new_page(width=200, height=120)
+            page.insert_text((50, 60), "Clear", fontsize=12)
+            document.save(source)
+            document.close()
+            # The overlay of an earlier, failing render of the same figure.
+            stale = b"%PDF-1.4 stale overlay of a failing render"
+            overlay.write_bytes(stale)
+
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = AUDIT.main([str(source), "--overlay-pdf", str(overlay)])
+
+            self.assertEqual(code, 0)
+            self.assertNotEqual(overlay.read_bytes(), stale)
+            check = fitz.open(overlay)
+            try:
+                self.assertEqual(len(check), 1)
+            finally:
+                check.close()
 
 
 class CollisionWorkflowIntegrationTests(unittest.TestCase):

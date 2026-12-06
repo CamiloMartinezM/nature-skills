@@ -231,13 +231,20 @@ def literal_legend_labels(source: str, backend: str) -> list[str]:
     return labels
 
 
+# A legend label needs a capital only when it opens with an ordinary lowercase word. A symbol
+# ("y = x", "n = 300"), a formula in math mode and a name with its own capitalisation or
+# punctuation ("t-SNE", "mRNA", "pH", "scikit-learn") are written as they are.
+PLAIN_LOWERCASE_WORD = re.compile(r"[a-z]{2,}[,.:;]?")
+
+
+def opens_with_lowercase_word(label: str) -> bool:
+    words = re.sub(r"^\s*\+\s*", "", label).split()
+    return bool(words) and bool(PLAIN_LOWERCASE_WORD.fullmatch(words[0]))
+
+
 def check_legend_label_case(source: str, backend: str) -> Finding:
     labels = [label for label in literal_legend_labels(source, backend) if label and label != "_nolegend_"]
-    lower_initial = []
-    for label in labels:
-        first_alpha = re.search(r"[A-Za-z]", re.sub(r"^\s*\+\s*", "", label))
-        if first_alpha and first_alpha.group(0).islower():
-            lower_initial.append(label)
+    lower_initial = [label for label in labels if opens_with_lowercase_word(label)]
     if lower_initial:
         return finding(
             "LEGEND-LABEL-CASE",
@@ -681,6 +688,15 @@ def check_log_guards(source: str, _backend: str) -> Finding:
             r"pmax\s*\(",
             r"not\s+0\s*<[^\n]{0,80}",
             r"np\.any\s*\([^)]*<=\s*0",
+            # Checks on the plotted values themselves: (x > 0).all(), (x <= 0).any(), all(x > 0),
+            # any(x <= 0), x.min() > 0, a filter such as table[table["n"] > 0], and np.clip.
+            r">\s*0\s*\)\s*\.all\s*\(",
+            r"<=\s*0\s*\)\s*\.any\s*\(",
+            r"\ball\s*\(\s*[\w.\[\]\"']+\s*>\s*0",
+            r"\bany\s*\(\s*[\w.\[\]\"']+\s*<=\s*0",
+            r"\.min\s*\(\s*\)\s*>\s*0",
+            r"\[[^\n]*?>\s*0\s*\]",
+            r"np\.clip\s*\(",
             r"(?:padj|pval|p_value|pvalue)[^\n]{0,50}<=\s*0",
             r"non.?positive",
             r"strictly\s+positive|pseudocount|epsilon|eps\b",

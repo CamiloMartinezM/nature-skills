@@ -101,6 +101,67 @@ class ValidateFigureWidthTests(unittest.TestCase):
         self.assertIn("180.0 mm", result.message)
 
 
+class ValidateFigureLegendTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.module = load_module("validate_figure_legend", "validate_figure.py")
+
+    def level(self, label: str) -> str:
+        source = f"ax.plot(x, y, label={label!r})\nax.legend()\n"
+        return self.module.check_legend_label_case(source, "python").level
+
+    def test_a_label_that_opens_with_a_lowercase_word_is_flagged(self) -> None:
+        for label in ("train loss", "model prediction", "+ semantic guidance", "in vivo", "mean of five seeds"):
+            with self.subTest(label=label):
+                self.assertEqual(self.level(label), "WARN")
+
+    def test_a_capitalised_label_passes(self) -> None:
+        for label in ("Train loss", "+ Semantic guidance", "DFT reference", "MACE (this work)"):
+            with self.subTest(label=label):
+                self.assertEqual(self.level(label), "PASS")
+
+    def test_a_mathematical_label_is_not_flagged(self) -> None:
+        for label in ("y = x", "$y = x$", "n = 300", "p < 0.01", "x", "k = 5 neighbours", "$\\alpha$ = 0.1"):
+            with self.subTest(label=label):
+                self.assertEqual(self.level(label), "PASS")
+
+    def test_a_name_with_its_own_capitalisation_is_not_flagged(self) -> None:
+        for label in ("t-SNE", "mRNA level", "pH 7.4", "k-means", "scikit-learn", "eV per atom", "iPSC-derived", "qPCR"):
+            with self.subTest(label=label):
+                self.assertEqual(self.level(label), "PASS")
+
+
+class ValidateFigureLogGuardTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.module = load_module("validate_figure_log_guard", "validate_figure.py")
+
+    def level(self, *lines: str) -> str:
+        return self.module.check_log_guards("\n".join(lines) + "\n", "python").level
+
+    def test_a_log_axis_with_no_check_on_the_data_is_flagged(self) -> None:
+        self.assertEqual(self.level('x = table["n_train"].to_numpy()', 'ax.set_xscale("log")'), "WARN")
+
+    def test_a_check_that_is_not_about_the_plotted_values_is_no_guard(self) -> None:
+        for line in ("assert len(table) > 0", "assert fig.get_figwidth() > 0", "assert np.all(np.diff(x) > 0)"):
+            with self.subTest(line=line):
+                self.assertEqual(self.level(line, 'ax.set_xscale("log")'), "WARN")
+
+    def test_a_positivity_check_on_the_data_is_a_guard(self) -> None:
+        guards = (
+            'assert (summary["n_train"].to_numpy() > 0).all()',
+            "assert np.all(x > 0)",
+            "assert x.min() > 0",
+            "if (x <= 0).any(): raise ValueError('a log axis needs positive values')",
+            "if np.any(x <= 0): raise ValueError('a log axis needs positive values')",
+            'table = table[table["n_train"] > 0]',
+            "x = np.clip(x, 1e-12, None)",
+            "stopifnot(all(x > 0))",
+        )
+        for line in guards:
+            with self.subTest(line=line):
+                self.assertEqual(self.level(line, 'ax.set_xscale("log")'), "PASS")
+                self.assertEqual(self.level(line, "y = np.log10(x)"), "PASS")
+
+
 class BackendConfigTests(unittest.TestCase):
     def test_non_string_backend_is_treated_as_unset(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

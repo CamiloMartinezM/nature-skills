@@ -113,36 +113,40 @@ normalizing it away.
 
 ## Automated source preflight
 
-Run the dependency-free validator on the final plotting source before rendering the delivery bundle:
+Run the dependency-free validator on the final plotting source before rendering the delivery bundle.
+The script paths are relative to the skill folder:
 
 ```bash
 # Python source
-python skills/nature-figure/scripts/validate_figure.py path/to/figure.py
+python scripts/validate_figure.py path/to/figure.py
 
 # R, R Markdown, or Quarto source
-python skills/nature-figure/scripts/validate_figure.py path/to/figure.R
+python scripts/validate_figure.py path/to/figure.R
 
 # Machine-readable report or stricter warning gate
-python skills/nature-figure/scripts/validate_figure.py path/to/figure.py --json
-python skills/nature-figure/scripts/validate_figure.py path/to/figure.py --strict
+python scripts/validate_figure.py path/to/figure.py --json
+python scripts/validate_figure.py path/to/figure.py --strict
 
 # Exported-PDF glyph-size audit
-python skills/nature-figure/scripts/audit_pdf_text.py path/to/figure.pdf --min-pt 5
-python skills/nature-figure/scripts/audit_pdf_text.py path/to/figure.pdf --min-pt 5 --json
+python scripts/audit_pdf_text.py path/to/figure.pdf --min-pt 5
+python scripts/audit_pdf_text.py path/to/figure.pdf --min-pt 5 --json
 
 # Backend-neutral audit of the render-time Python/R panel-layout manifest
-python skills/nature-figure/scripts/audit_panel_alignment.py path/to/figure.alignment-layout.json \
+python scripts/audit_panel_alignment.py path/to/figure.alignment-layout.json \
   --json-out path/to/figure.alignment.json \
   --overlay-svg path/to/figure.alignment.svg \
   --strict
 
 # Mandatory rendered collision audit for Python and R figures
-python skills/nature-figure/scripts/audit_figure_collisions.py path/to/figure.pdf \
+python scripts/audit_figure_collisions.py path/to/figure.pdf \
   --json-out path/to/figure.collision-audit.json \
   --overlay-pdf path/to/figure.collision-audit.pdf
 
+# The overlay is written on every run: a copy of the PDF with a box round each finding,
+# and with no boxes when the figure is clean.
+
 # Optional: make ambiguous WARN findings blocking
-python skills/nature-figure/scripts/audit_figure_collisions.py path/to/figure.pdf --strict
+python scripts/audit_figure_collisions.py path/to/figure.pdf --strict
 ```
 
 The source preflight checks syntax, font configuration and size floor, mathtext shrinkage risk, literal legend-label capitalization, unsafe color maps, editable-text settings, vector/raster exports, DPI, common journal widths, potential sampling or unreported missing-data exclusion, simulated-data leakage, log guards, interpolation monotonicity, stochastic uncertainty encoding, rotated-text anchoring, risky annotation workarounds, and obvious cross-backend plotting references. The panel-alignment gate reads final axes/grob rectangles measured by the selected backend and applies one physical-point contract to Python and R. The PDF text audit scans supported content streams for actual `Tf` font-size operators and catches reduced script glyphs that source-level `fontsize` checks miss. The rendered collision audit uses PyMuPDF geometry from the final PDF and therefore applies equally to Python- and R-generated figures.
@@ -255,7 +259,7 @@ and record the reason, or use `--strict` to make WARN blocking. PyMuPDF is
 declared in `requirements.txt`; install it with:
 
 ```bash
-python -m pip install -r skills/nature-figure/requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 The detector deliberately separates reliable geometry failures from ambiguous
@@ -294,8 +298,9 @@ The size that matters is the size a reader sees on the typeset page, not the
 - Three things change the printed size without changing the source number:
   1. **Rescaling on placement.** A tight bounding box crops the drawing narrower than
      it was drawn; `\includegraphics[width=\textwidth]` then enlarges it, and every
-     glyph with it. Draw at the text width, save with zero padding, and place the
-     figure at its natural size (`\includegraphics{...}` without a width).
+     glyph with it. Draw at the text width, save without `bbox_inches="tight"` (use
+     `layout="constrained"` so nothing is cut off), and place the figure at its natural
+     size (`\includegraphics{...}` without a width).
   2. **Units.** TeX's point is 1/72.27 in; PDF and Matplotlib use 1/72 in. A 390 pt
      text width is 388.5 PDF points. Convert before drawing at the text width.
   3. **Typeface.** Fonts of one family differ in x-height: Times New Roman at 10 pt
@@ -375,6 +380,9 @@ fig.savefig("figure.svg", bbox_inches="tight")
 fig.savefig("figure.pdf", bbox_inches="tight")
 fig.savefig("figure.tiff", dpi=600, bbox_inches="tight")
 ```
+
+Drop `bbox_inches="tight"` when the exported width must equal `figsize`; see
+"Rescaling on placement" above.
 
 ### R
 

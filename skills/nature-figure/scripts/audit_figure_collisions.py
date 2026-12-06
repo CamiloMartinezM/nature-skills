@@ -695,7 +695,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("pdf", nargs="?", type=Path, help="final exported PDF figure")
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
     parser.add_argument("--json-out", type=Path, help="write a machine-readable JSON report")
-    parser.add_argument("--overlay-pdf", type=Path, help="write a QA-only PDF with collision boxes")
+    parser.add_argument(
+        "--overlay-pdf",
+        type=Path,
+        help="write a QA-only copy of the PDF with a box round every finding; a clean figure gives a copy with no boxes",
+    )
     parser.add_argument("--strict", action="store_true", help="treat WARN findings as blocking")
     parser.add_argument("--text-inset-pt", type=float, default=0.6)
     parser.add_argument("--min-overlap-ratio", type=float, default=0.05)
@@ -743,7 +747,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)
             args.json_out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        if args.overlay_pdf and result["findings"]:
+        # Written on every run, so the overlay of an earlier failing render cannot outlive the
+        # fix: a clean figure gives an overlay with no boxes.
+        if args.overlay_pdf:
             write_overlay_pdf(args.pdf, args.overlay_pdf, result["findings"])
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
