@@ -44,7 +44,7 @@ Read the file mapped for each detected workflow (under `references/workflows/`).
 
 Apply the loaded material in this order:
 
-1. Core tools and routing (`core/tools.md`, `core/routing-and-ops.md`) — which MCP tool for which need, and the T1→T2→T3 fallback chain for source retrieval.
+1. Core tools and routing (`static/core/tools.md`, `static/core/routing-and-ops.md`) — which MCP tool for which need, and the T1→T2→T3 fallback chain for source retrieval.
 2. The workflow fragment — its specific steps.
 3. Shared modules and scripts on demand (dedup, citation parser, search strategy, RIS/BibTeX format, format converter).
 

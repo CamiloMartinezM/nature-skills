@@ -7,7 +7,7 @@ distilled from a 2025 set of 20 open-access *Nature Communications* computer
 science / AI papers across genres.
 
 > This is an aid for **locating structure**, not a license to summarise. The
-> `core/principles.md` contract still holds: reconstruct every block in full, in
+> `static/core/principles.md` contract still holds: reconstruct every block in full, in
 > the paper's own wording, and never degrade to a summary-only output. Use the
 > function labels to help a reader navigate, e.g. in a short orientation note,
 > not to replace the full text.

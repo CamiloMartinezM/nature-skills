@@ -12,7 +12,7 @@ It should answer:
 3. What was found?
 4. Why should anyone care?
 
-Some journals require a strict abstract format. Follow the journal if it conflicts with the generic pattern. (See the loaded `journal/*.md` fragment for journal-specific constraints.)
+Some journals require a strict abstract format. Follow the journal if it conflicts with the generic pattern. (See the loaded `static/fragments/journal/*.md` fragment for journal-specific constraints.)
 
 ## Polishing priorities
 

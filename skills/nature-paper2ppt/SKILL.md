@@ -42,11 +42,11 @@ Read the file mapped for the detected `paper_type`. It gives the presentation ar
 
 Apply the loaded fragments in this priority order:
 
-1. Core principles (`core/principles.md`) — the argument is the spine; lean operating mode; accepted inputs; English language rule.
-2. Toolchain policy and fast path (`core/toolchain.md`) — cross-platform Python-first stack, default fast path.
+1. Core principles (`static/core/principles.md`) — the argument is the spine; lean operating mode; accepted inputs; English language rule.
+2. Toolchain policy and fast path (`static/core/toolchain.md`) — cross-platform Python-first stack, default fast path.
 3. Paper-type arc (the loaded `paper_type` fragment) — narrative order and slide structure for this paper.
-4. Workflow (`core/workflow.md`) — run the 9 steps end to end.
-5. Output and quality rules (`core/output-and-quality.md`) — deliverables, quality gates, fallbacks.
+4. Workflow (`static/core/workflow.md`) — run the 9 steps end to end.
+5. Output and quality rules (`static/core/output-and-quality.md`) — deliverables, quality gates, fallbacks.
 
 Build the Terminology Ledger (`../nature-shared/core/terminology-ledger.md`) while reading the source, so model names, gene/protein names, datasets, metrics, and abbreviations stay identical across every slide and speaker note.
 

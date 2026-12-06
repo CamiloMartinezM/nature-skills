@@ -5,7 +5,7 @@ Used when the user has not named a target journal, or the journal is not specifi
 ## Defaults
 
 - Apply Nature-leaning style without enforcing Nature's strictest length or significance-framing demands.
-- Keep the em-dash and hedging defaults from `core/stance.md`.
+- Keep the em-dash and hedging defaults from `static/core/stance.md`.
 - If the user later names a journal, apply that journal's fragment to the ongoing request; ask only if the intended scope of revision remains materially ambiguous.
 
 ## Optional context

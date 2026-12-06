@@ -14,7 +14,7 @@ On first contact with the material, extract the recurring terms, abbreviations, 
 
 ## 2. Choose section architecture
 
-Pick the section structure from the relevant `section/*.md` fragment and, if needed, deeper patterns from `references/article-architecture.md`.
+Pick the section structure from the relevant `static/fragments/section/*.md` fragment and, if needed, deeper patterns from `references/article-architecture.md`.
 
 ## 3. Map each paragraph to one job
 

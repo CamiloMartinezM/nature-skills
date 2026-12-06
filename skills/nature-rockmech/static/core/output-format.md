@@ -54,7 +54,7 @@ State explicitly which parts could not be fixed and why (missing data, missing s
 | Technical assertions without an ID | Untraceable, i.e. impression-based |
 | Fabricated values (filling `[X]` with 23.4%) | Academic dishonesty |
 | Rewriting a whole paragraph in one go without a comparison | The author cannot tell what changed |
-| Using framing such as "we reveal for the first time" | Engineering journals have zero tolerance (see `journal/elsevier-rockmech.md`) |
+| Using framing such as "we reveal for the first time" | Engineering journals have zero tolerance (see `static/fragments/journal/elsevier-rockmech.md`) |
 | Treating Nature-style writing as high quality | Conflicting stance; wrong journal |
 
 ---
