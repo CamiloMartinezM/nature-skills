@@ -23,7 +23,7 @@ if hasattr(sys.stderr, "reconfigure"):
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable, Iterator, Sequence
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 import defusedxml.ElementTree as ET
@@ -188,6 +188,13 @@ class Segment:
     text: str
     search_query: str
     order: int
+    queries: list[str] = field(default_factory=list)
+    searched: list[str] = field(default_factory=list)
+
+    @property
+    def query_label(self) -> str:
+        """The search terms to show for the segment: the queries sent for it, once it was searched."""
+        return " | ".join(self.searched or self.queries) or self.search_query
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -195,6 +202,8 @@ class Segment:
             "order": self.order,
             "text": self.text,
             "search_query": self.search_query,
+            "queries": list(self.queries),
+            "searched_queries": list(self.searched),
         }
 
 
@@ -481,6 +490,38 @@ def in_scope(journal: str, scope: str) -> bool:
     return family in {"Nature Portfolio", "Science family", "Cell Press"}
 
 
+# DOI prefixes registered to Nature Portfolio and to AAAS. A prefix confines a Crossref search to
+# the publisher; in_scope() still decides which of its journals are accepted.
+NATURE_DOI_PREFIX = "10.1038"
+SCIENCE_DOI_PREFIX = "10.1126"
+
+
+def crossref_scope_filters(scope: str) -> list[list[str]]:
+    """Return the Crossref filters that confine a search to the scope, one request per list.
+
+    Without them a search ranks the articles of every publisher together, and the journals in
+    scope seldom reach the first rows. Crossref joins filters of one name with OR and filters of
+    different names with AND, so DOI prefixes and journal titles cannot share a request. Cell
+    Press has no DOI prefix of its own (it publishes under Elsevier's), so it is filtered by exact
+    title, with "&" written as "&amp;" because that is how Crossref stores journal titles.
+    """
+    nature = [f"prefix:{NATURE_DOI_PREFIX}"]
+    science = [f"prefix:{SCIENCE_DOI_PREFIX}"]
+    cell = [
+        f"container-title:{html.escape(title, quote=False)}"
+        for title in sorted(CELL_EXACT | CELL_TRENDS_EXACT)
+    ]
+    if scope == "nature":
+        return [nature]
+    if scope == "science":
+        return [science]
+    if scope == "cell":
+        return [cell]
+    if scope == "flagship":
+        return [[f"container-title:{title}" for title in sorted(FLAGSHIP)]]
+    return [nature + science, cell]
+
+
 def first(values: list[Any] | None, default: str = "") -> str:
     if not values:
         return default
@@ -678,7 +719,8 @@ def segment_text(text: str, max_chars: int = 700) -> list[Segment]:
 
 
 def candidate_from_crossref(item: dict[str, Any], source_query: str) -> Candidate | None:
-    journal = first(item.get("container-title"))
+    # Crossref stores "&" in a journal title as "&amp;"; decode it so the title lists match.
+    journal = html.unescape(first(item.get("container-title")))
     if not journal:
         return None
     family = journal_family(journal) or ""
@@ -713,17 +755,52 @@ def crossref_headers(mailto: str | None = None) -> dict[str, str]:
     return {"User-Agent": USER_AGENT if not mailto else f"codex-nature-citation/1.0 (mailto:{mailto})"}
 
 
-def fetch_crossref(query: str, rows: int, mailto: str | None = None, from_year: int | None = None, to_year: int | None = None, retries: int = 2) -> list[dict[str, Any]]:
-    filters = ["type:journal-article"]
+# Crossref's limits, read from its x-rate-limit response headers on 2026-12-06: searches, one
+# request per second in the public pool and three in the polite pool; single-DOI lookups, five
+# and ten. The default search interval stays within the public limit whichever pool answers.
+SEARCH_INTERVAL = 1.1
+LOOKUP_INTERVAL = 0.3
+_last_crossref_request: float | None = None
+
+
+def request_interval(args: argparse.Namespace, default: float) -> float:
+    """Seconds to leave between requests: --sleep when it was given, else the default."""
+    chosen = getattr(args, "sleep", None)
+    return default if chosen is None else max(0.0, chosen)
+
+
+def wait_for_crossref(interval: float) -> None:
+    """Hold the next Crossref request until `interval` seconds have passed since the last one."""
+    global _last_crossref_request
+    now = time.monotonic()
+    if interval and _last_crossref_request is not None:
+        remaining = _last_crossref_request + interval - now
+        if remaining > 0:
+            time.sleep(remaining)
+            now += remaining
+    _last_crossref_request = now
+
+
+def fetch_crossref(
+    query: str,
+    rows: int,
+    mailto: str | None = None,
+    from_year: int | None = None,
+    to_year: int | None = None,
+    retries: int = 2,
+    filters: Sequence[str] = (),
+    min_interval: float = 0.0,
+) -> list[dict[str, Any]]:
+    terms = ["type:journal-article", *filters]
     if from_year is not None:
-        filters.append(f"from-pub-date:{from_year}-01-01")
+        terms.append(f"from-pub-date:{from_year}-01-01")
     if to_year is not None:
-        filters.append(f"until-pub-date:{to_year}-12-31")
+        terms.append(f"until-pub-date:{to_year}-12-31")
     params = {
         "query.bibliographic": query,
         "rows": str(rows),
         "select": "DOI,title,container-title,published,published-print,published-online,issued,author,volume,issue,page,article-number,ISSN,URL,abstract,type,score",
-        "filter": ",".join(filters),
+        "filter": ",".join(terms),
         "sort": "relevance",
         "order": "desc",
     }
@@ -733,6 +810,7 @@ def fetch_crossref(query: str, rows: int, mailto: str | None = None, from_year: 
     req = Request(url, headers=crossref_headers(mailto))
     last_exc: Exception | None = None
     for attempt in range(1, retries + 2):
+        wait_for_crossref(min_interval)
         try:
             with urlopen(req, timeout=30) as response:
                 payload = json.loads(response.read().decode("utf-8"))
@@ -1127,15 +1205,29 @@ def read_text_inputs(args: argparse.Namespace) -> str:
     return "\n\n".join(part for part in parts if part.strip())
 
 
-def read_claims(args: argparse.Namespace) -> list[str]:
-    claims: list[str] = []
-    if args.claim:
-        claims.extend(args.claim)
+def read_claims(args: argparse.Namespace) -> list[tuple[str, list[str]]]:
+    """Return every claim with the search queries given for it.
+
+    On the command line a --query belongs to the --claim before it. In a claim file a line that
+    starts with "query:" belongs to the claim line above it.
+    """
+    claims: list[tuple[str, list[str]]] = [(claim, []) for claim in args.claim or []]
+    for index, query in getattr(args, "query", None) or []:
+        claims[index][1].append(query)
     if args.claim_file:
+        in_file = 0
         for line in Path(args.claim_file).read_text(encoding="utf-8").splitlines():
             line = line.strip()
-            if line:
-                claims.append(line)
+            if not line:
+                continue
+            query_line = re.match(r"query\s*:\s*(.*)", line, flags=re.IGNORECASE)
+            if not query_line:
+                claims.append((line, []))
+                in_file += 1
+            elif not in_file:
+                raise ValueError(f"{args.claim_file}: a 'query:' line must follow the claim it belongs to.")
+            elif query_line.group(1):
+                claims[-1][1].append(query_line.group(1))
     return claims
 
 
@@ -1183,8 +1275,7 @@ def read_pmids(args: argparse.Namespace) -> list[str]:
 def build_segments(args: argparse.Namespace) -> list[Segment]:
     text = read_text_inputs(args)
     segments = segment_text(text, max_chars=args.segment_chars) if text else []
-    claims = read_claims(args)
-    for claim in claims:
+    for claim, queries in read_claims(args):
         cleaned = clean_text(claim)
         if cleaned:
             segments.append(
@@ -1193,21 +1284,18 @@ def build_segments(args: argparse.Namespace) -> list[Segment]:
                     text=cleaned,
                     search_query=query_from_segment(cleaned),
                     order=len(segments) + 1,
+                    queries=[query for query in (clean_text(item) for item in queries) if query],
                 )
             )
     return segments
 
 
-def search_segment(segment: Segment, args: argparse.Namespace) -> tuple[list[Candidate], list[dict[str, str]]]:
-    errors: list[dict[str, str]] = []
+def search_query_in_scope(
+    query: str, segment: Segment, args: argparse.Namespace, errors: list[dict[str, str]]
+) -> list[Candidate]:
+    """Send one query once per scope filter group and return its in-scope hits, best score first."""
     candidates: list[Candidate] = []
-    queries = [segment.search_query, *fallback_queries_from_segment(segment.text)]
-    seen_queries: set[str] = set()
-    for query in queries:
-        normalized_query = query.strip().lower()
-        if not normalized_query or normalized_query in seen_queries:
-            continue
-        seen_queries.add(normalized_query)
+    for filters in crossref_scope_filters(args.scope):
         try:
             items = retry_with_backoff(
                 lambda: fetch_crossref(
@@ -1216,6 +1304,9 @@ def search_segment(segment: Segment, args: argparse.Namespace) -> tuple[list[Can
                     mailto=args.mailto,
                     from_year=args.from_year,
                     to_year=args.to_year,
+                    retries=0,  # --max-retries alone decides how often a request is repeated
+                    filters=filters,
+                    min_interval=request_interval(args, SEARCH_INTERVAL),
                 ),
                 max_retries=args.max_retries,
             )
@@ -1224,11 +1315,48 @@ def search_segment(segment: Segment, args: argparse.Namespace) -> tuple[list[Can
             continue
         for item in items:
             candidate = candidate_from_crossref(item, source_query=query)
-            if candidate and in_scope(candidate.journal, args.scope):
+            # A hit with no author list is a news item, erratum or research highlight; it is not
+            # citable research and would stop the export at the author-integrity gate.
+            if candidate and candidate.authors and in_scope(candidate.journal, args.scope):
                 candidates.append(candidate)
-        if dedupe(candidates):
-            break
-    return dedupe(candidates)[: args.per_segment], errors
+    # One query scores alike in every request, so the requests of a scope merge by score.
+    candidates.sort(key=lambda candidate: candidate.score, reverse=True)
+    return dedupe(candidates)
+
+
+def interleave(ranked: list[list[Candidate]]) -> list[Candidate]:
+    """Take the first hit of every list, then the second of every list, and so on.
+
+    Scores of different queries are not comparable, so hits of several queries merge by rank.
+    """
+    merged: list[Candidate] = []
+    for position in range(max((len(hits) for hits in ranked), default=0)):
+        merged.extend(hits[position] for hits in ranked if position < len(hits))
+    return merged
+
+
+def search_segment(segment: Segment, args: argparse.Namespace) -> tuple[list[Candidate], list[dict[str, str]]]:
+    """Find candidates for a segment: every explicit query first, the sentence itself as fallback."""
+    errors: list[dict[str, str]] = []
+    seen_queries: set[str] = set()
+    segment.searched = []
+
+    def unseen(queries: Iterable[str]) -> Iterator[str]:
+        for query in queries:
+            normalized_query = query.strip().lower()
+            if normalized_query and normalized_query not in seen_queries:
+                seen_queries.add(normalized_query)
+                segment.searched.append(query)
+                yield query
+
+    ranked = [search_query_in_scope(query, segment, args, errors) for query in unseen(segment.queries)]
+    candidates = dedupe(interleave(ranked))
+    if not candidates:
+        for query in unseen([segment.search_query, *fallback_queries_from_segment(segment.text)]):
+            candidates = search_query_in_scope(query, segment, args, errors)
+            if candidates:
+                break
+    return candidates[: args.per_segment], errors
 
 
 def build_mapping(segments: list[Segment], args: argparse.Namespace) -> tuple[list[dict[str, Any]], list[Candidate], list[dict[str, str]]]:
@@ -1246,8 +1374,6 @@ def build_mapping(segments: list[Segment], args: argparse.Namespace) -> tuple[li
                 "suggested_insert_text": " ".join(candidate.citation_marker for candidate in candidates[: args.citations_per_segment]),
             }
         )
-        if args.sleep:
-            time.sleep(args.sleep)
     return mapping, dedupe(all_candidates), errors
 
 
@@ -1357,8 +1483,9 @@ def fetch_doi_candidates(dois: list[str], args: argparse.Namespace) -> tuple[lis
         candidate = candidate_from_crossref(item, source_query=f"doi:{doi}")
         if candidate:
             candidates.append(candidate)
-        if args.sleep:
-            time.sleep(args.sleep)
+        pause = request_interval(args, LOOKUP_INTERVAL)
+        if pause:
+            time.sleep(pause)
     return dedupe(candidates), errors
 
 
@@ -1384,8 +1511,9 @@ def fetch_pubmed_candidates(pmids: list[str], args: argparse.Namespace) -> tuple
                     returned.add(candidate.pmid)
         for missing in set(batch) - returned:
             errors.append({"pmid": missing, "error": "PubMed returned no usable journal-article metadata."})
-        if args.sleep and offset + 100 < len(pmids):
-            time.sleep(args.sleep)
+        pause = request_interval(args, LOOKUP_INTERVAL)
+        if pause and offset + 100 < len(pmids):
+            time.sleep(pause)
     return dedupe(candidates), errors
 
 
@@ -1446,7 +1574,7 @@ def write_mapping_tsv(mapping: list[dict[str, Any]], path: Path) -> None:
                         "segment_id": segment.id,
                         "segment_order": segment.order,
                         "segment_text": segment.text,
-                        "search_query": segment.search_query,
+                        "search_query": segment.query_label,
                         "suggested_insert_text": "",
                         "support_grade": "no candidate",
                         "screening_note": "No in-scope candidate found in Crossref metadata search.",
@@ -1458,7 +1586,7 @@ def write_mapping_tsv(mapping: list[dict[str, Any]], path: Path) -> None:
                         "segment_id": segment.id,
                         "segment_order": segment.order,
                         "segment_text": segment.text,
-                        "search_query": segment.search_query,
+                        "search_query": segment.query_label,
                         "suggested_insert_text": entry["suggested_insert_text"],
                         "citation_marker": candidate.citation_marker,
                         "support_grade": "metadata-only candidate",
@@ -1557,7 +1685,7 @@ def write_html(
                 "id": entry["segment"].id,
                 "order": entry["segment"].order,
                 "text": entry["segment"].text,
-                "query": entry["segment"].search_query,
+                "query": entry["segment"].query_label,
                 "suggestedInsertText": entry["suggested_insert_text"],
                 "references": [candidate.as_dict() for candidate in entry["references"]],
             }
@@ -1609,7 +1737,7 @@ def write_html(
             <section class="segment-card" id="{html.escape(segment.id)}">
               <div class="segment-head">
                 <span class="segment-id">{html.escape(segment.id)} · Sentence {segment.order}</span>
-                <span class="query">Query: {html.escape(segment.search_query)}</span>
+                <span class="query">Query: {html.escape(segment.query_label)}</span>
               </div>
               <p class="segment-text">{html.escape(segment.text)}</p>
               <div class="insert-row">
@@ -2271,12 +2399,33 @@ def write_html(
     path.write_text(doc, encoding="utf-8")
 
 
+class QueryAction(argparse.Action):
+    """Record each --query with the position of the --claim it follows."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        claims = getattr(namespace, "claim", None) or []
+        if not claims:
+            parser.error("--query must come after the --claim it belongs to")
+        queries = getattr(namespace, self.dest, None) or []
+        queries.append((len(claims) - 1, values))
+        setattr(namespace, self.dest, queries)
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Segment text and export strict Nature/CNS-family citations for EndNote or Zotero.")
     parser.add_argument("--text", action="append", help="Manuscript text to segment and cite. Can be repeated.")
     parser.add_argument("--text-file", help="UTF-8 manuscript text file.")
     parser.add_argument("--claim", action="append", help="Single claim to treat as one segment. Can be repeated.")
-    parser.add_argument("--claim-file", help="UTF-8 text file with one claim per line.")
+    parser.add_argument(
+        "--query",
+        action=QueryAction,
+        metavar="TERMS",
+        help="Search terms for the --claim before it, used in place of the claim sentence. Repeat for several queries per claim.",
+    )
+    parser.add_argument(
+        "--claim-file",
+        help="UTF-8 text file with one claim per line. A line starting with 'query:' gives search terms for the claim above it.",
+    )
     parser.add_argument("--doi", action="append", help="Known DOI to fetch and export. Can be repeated.")
     parser.add_argument("--doi-file", help="UTF-8 text file with one DOI per line.")
     parser.add_argument("--pmid", action="append", help="Known PubMed PMID to fetch and export. Can be repeated.")
@@ -2286,7 +2435,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--outdir", help="Optional directory for outputs. If omitted, uses the output file parent or current directory.")
     parser.add_argument("--format", choices=EXPORT_FORMAT_CHOICES, help="Reference export format: enw, ris, or zotero-rdf. Inferred from --output-file when omitted.")
     parser.add_argument("--with-artifacts", action="store_true", help="Also generate JSON/TSV/report/HTML review artifacts.")
-    parser.add_argument("--rows", type=int, default=30, help="Crossref rows per segment before journal-scope filtering.")
+    parser.add_argument("--rows", type=int, default=30, help="Rows per Crossref request. Requests are already confined to the journal scope.")
     parser.add_argument("--per-segment", type=int, default=3, help="Maximum candidates to keep per segment.")
     parser.add_argument("--citations-per-segment", type=int, default=2, help="Markers to include in suggested insert text.")
     parser.add_argument("--segment-chars", type=int, default=700, help="Split paragraphs longer than this many characters.")
@@ -2303,13 +2452,21 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Export despite missing/surname-only author metadata. Disabled by default to protect EndNote imports.",
     )
-    parser.add_argument("--sleep", type=float, default=0.3, help="Seconds between Crossref requests.")
+    parser.add_argument(
+        "--sleep",
+        type=float,
+        help=f"Seconds between requests. Default: {SEARCH_INTERVAL} for Crossref searches, {LOOKUP_INTERVAL} for DOI and PMID lookups.",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str]) -> int:
     args = parse_args(argv)
-    segments = build_segments(args)
+    try:
+        segments = build_segments(args)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     dois = read_dois(args)
     try:
         pmids = read_pmids(args)

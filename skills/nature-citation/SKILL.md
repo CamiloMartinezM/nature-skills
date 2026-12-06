@@ -22,14 +22,14 @@ Read [manifest.yaml](manifest.yaml). Then read every file listed under `always_l
 
 Unlike the other nature-* skills, nature-citation has no fragment axis. Its variation is runtime parameters, not different content bodies:
 
-- **journal scope** — Nature-series / CNS / CNS-and-subjournals / flagship-only. Read it from the user's wording (see `core/principles.md`) and pass it to the script as `--scope`.
+- **journal scope** — Nature-series / CNS / CNS-and-subjournals / flagship-only. Read it from the user's wording (see `static/core/principles.md`) and pass it to the script as `--scope`.
 - **input length** — if there are more than ~10 segments, switch to the batched long-article strategy in `references/script-usage.md`.
 
 State the detected scope and date limits in one short line before searching.
 
 ### 3. Run the workflow
 
-Follow the seven steps in `core/workflow.md`: segment, parse, search, evaluate support conservatively, validate complete structured author metadata, export one reference-manager file, and generate review artifacts when useful. Put the HTML browser path first only when it was generated. Prefer `scripts/nature_citation.py` for the search/export when internet access is available; open `references/script-usage.md` for its full flag list and the long-article batch strategy. When DOI metadata lacks given names, refetch the record by PMID or verify it against the publisher rather than exporting surname-only `AU` fields.
+Follow the seven steps in `static/core/workflow.md`: segment, parse, search, evaluate support conservatively, validate complete structured author metadata, export one reference-manager file, and generate review artifacts when useful. Put the HTML browser path first only when it was generated. Prefer `scripts/nature_citation.py` for the search/export when internet access is available, and give it the search queries you wrote for each claim with `--query`; open `references/script-usage.md` for its full flag list and the long-article batch strategy. When DOI metadata lacks given names, refetch the record by PMID or verify it against the publisher rather than exporting surname-only `AU` fields.
 
 Never present a paper as support merely because its title is related, and never cite a metadata-only candidate without checking the abstract or publisher page. Do not invent missing bibliographic fields.
 

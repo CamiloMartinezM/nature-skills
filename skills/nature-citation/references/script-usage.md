@@ -15,16 +15,27 @@ python scripts/nature_citation.py \
   --with-artifacts
 ```
 
+The script confines every Crossref request to the scope: Nature Portfolio and the Science family by DOI prefix (`10.1038`, `10.1126`), Cell Press and `--scope flagship` by exact journal title. It then keeps only the titles in its own lists, and leaves out hits that have no author list in Crossref (news items, errata, research highlights), which are not citable research. `--scope cns`, the default, needs two requests per query: one for Nature Portfolio and the Science family, one for Cell Press.
+
+With `--text`, each sentence is searched as written. For claims, supply the search terms yourself. A claim file holds one claim per line, with its queries on the lines below it:
+
+```text
+Garnet-type Li7La3Zr2O12 is a promising solid electrolyte for all-solid-state lithium batteries.
+query: garnet Li7La3Zr2O12 solid electrolyte lithium battery
+query: LLZO lithium-ion conductor
+```
+
 ### Useful options
 
 - `--text-file manuscript.txt`: read long text from a file.
 - `--claim "CLAIM TEXT"` or `--claim-file claims.txt`: treat each claim as a segment.
+- `--query "SEARCH TERMS"`: search these terms for the `--claim` before it, in place of the claim sentence. Repeat it for 2-4 queries per claim. Hits of the queries are merged by rank; the sentence is searched only when they find nothing in scope.
 - `--doi 10.xxxx/xxxxx` or `--doi-file dois.txt`: export known DOI records after screening.
 - `--pmid 12345678` or `--pmid-file pmids.txt`: fetch the complete ordered author list and journal metadata directly from PubMed. Prefer this route for biomedical records when Crossref lacks given names or a consortium author.
 - `--scope nature`: Nature Portfolio-style journals only.
 - `--scope flagship`: Nature, Science, and Cell only.
 - `--from-year 2018 --to-year 2026`: constrain publication dates.
-- `--rows 40`: raise for broad searches; keep top candidates manageable.
+- `--rows 40`: rows per Crossref request; the default is 30. Raise it only for very broad topics.
 - `--per-segment 3`: number of citation candidates to keep per segment.
 - `--max-retries 2`: retry transient Crossref failures before skipping a query.
 - `--format ris|enw|zotero-rdf`: export format. RIS is the default. If omitted and `--output-file` is set, infer from suffix.
@@ -33,7 +44,7 @@ python scripts/nature_citation.py \
 - `--allow-incomplete-authors`: bypass the default author-integrity block. Use only when an incomplete record is intentional; warning notes remain in the export.
 - `--batch-size 10`: process segments in batches of N. Each batch writes an incremental export file.
 - `--max-segments 20`: only process the first N segments. Useful for testing or section-by-section workflows.
-- `--sleep 0.3`: seconds between Crossref requests. Default is 0.3; raise to 1.0 if rate-limited.
+- `--sleep 2`: seconds between requests, retries included. By default a search waits 1.1 s, which stays within the one search request per second that Crossref's public pool accepts, and a DOI or PMID lookup waits 0.3 s. Crossref's polite pool accepts three searches per second, so `--sleep 0.4` is enough with `--mailto`. Raise the value if requests fail with HTTP 429.
 
 ## Long-article strategy
 

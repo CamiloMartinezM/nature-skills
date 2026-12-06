@@ -19,22 +19,28 @@ For each citable segment:
 - Extract the core claim in one sentence.
 - Identify claim type: `mechanism`, `association`, `method`, `clinical`, `epidemiology`, `background`, `definition`, or `review-context`.
 - Identify entities, intervention/exposure, outcome, population/model, directionality, and boundary.
-- Convert the claim into 2-4 English search queries: one precise query with all key terms; one synonym query; one broader background query; one methods or model query if relevant.
+- Convert the claim into 2-4 English search queries: one precise query with all key terms; one synonym query; one broader background query; one methods or model query if relevant. In step 3, give these queries to the script with `--query`.
 
 If the claim is too broad, split it into citable subclaims rather than searching the whole sentence. For deeper help turning a claim into queries and support grades, open `references/search-strategy.md`.
 
 ## 3. Search candidate papers
 
-Prefer `scripts/nature_citation.py` when internet access is available. The full flag list, polite-pool/rate-limit options, and the long-article batch strategy are in `references/script-usage.md`. A minimal run:
+Prefer `scripts/nature_citation.py` when internet access is available. It restricts every Crossref request to the publishers or journals of the chosen scope, so the rows that come back are not crowded out by other publishers. The full flag list, rate-limit options, and the long-article batch strategy are in `references/script-usage.md`.
+
+Give each claim the queries from step 2. The script searches them in place of the claim sentence, and searches the sentence itself only when they find nothing in scope:
 
 ```bash
 python scripts/nature_citation.py \
-  --text "PASTE MANUSCRIPT TEXT HERE" \
+  --claim "PASTE ONE CLAIM HERE" \
+  --query "precise query with all key terms" \
+  --query "synonym or abbreviation query" \
   --scope cns \
   --outdir /tmp/nature-citation \
   --format ris \
   --with-artifacts
 ```
+
+Repeat `--claim` with its `--query` options for more claims, or list them in a file for `--claim-file`: one claim per line, with `query: ...` lines under it. To have the script segment a whole text and search every sentence as written, pass `--text` or `--text-file` instead; expect weaker matches than with explicit queries.
 
 When the topic is biomedical or PubMed-indexed, also search PubMed with journal filters and compare results against Crossref. Use NCBI E-utilities rate limits and include `tool`/`email` parameters if running repeated searches.
 
@@ -76,7 +82,7 @@ Unless the user asks for a different format, return:
 
 ```text
 Interactive citation browser
-- [absolute path to citation_visualization.html]  ← open this file in a browser to filter, select, and download citations
+- [absolute path to the `.html` file the script listed after `Artifacts:`; it is `references.html` unless the export file has another name]  ← open this file in a browser to filter, select, and download citations
 
 Search scope
 - [Nature Portfolio / Science family / Cell Press / flagship only, plus date limits]

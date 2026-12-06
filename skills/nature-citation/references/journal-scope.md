@@ -39,8 +39,8 @@ journals or broader AAAS coverage.
 ### Cell Press
 
 Include the flagship `Cell`, major primary-research Cell Press journals, Cell Reports titles, and
-Trends review journals. The local script recognizes common Cell Press titles and any title beginning
-with `Trends in `.
+Trends review journals. The local script recognizes the Cell Press and `Trends in ...` titles in its
+exact-title lists; other titles stay out of scope until they are added.
 
 Because Cell Press launches and reorganizes titles over time, verify official pages for exhaustive
 coverage or a current journal list.

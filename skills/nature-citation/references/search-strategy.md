@@ -19,6 +19,9 @@ Create search queries at three levels:
 When formulating queries from complex claims, extract the core scientific concepts into search terms, not the sentence literally. Keep acronyms and
 standard nomenclature unchanged.
 
+Pass each query to `scripts/nature_citation.py` with `--query`, after the `--claim` it belongs to. Without a query, the script
+searches the first words of the sentence as written.
+
 ## Support grading
 
 Use the smallest support grade that is defensible:
