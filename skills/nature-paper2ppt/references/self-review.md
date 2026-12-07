@@ -7,7 +7,7 @@
 - [Severity rules](#severity-rules)
 - [Programmatic checks when using python-pptx](#programmatic-checks-when-using-python-pptx)
 - [Rendered preview policy](#rendered-preview-policy)
-- [Step 9 — final verification](#step-9-final-verification)
+- [Step 9 — final verification](#step-9--final-verification)
 
 
 Open this reference for step 8 (self-review/corrective revision loop) and step 9 (final verification).
