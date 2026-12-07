@@ -21,6 +21,7 @@ on:
       - 'scripts/tests/test-autoupdate-state-isolation.sh'
       - 'scripts/tests/test-update-codex-skills-safety.sh'
       - 'scripts/tests/test-update-codex-skills-dest-tilde.sh'
+      - 'scripts/tests/test-update-codex-skills-without-rsync.sh'
       - 'scripts/tests/test-autoupdate-dest-tilde.sh'
       - '.github/requirements-ci.txt'
       - '.github/workflows/test-skill-tooling.yml'
@@ -46,6 +47,7 @@ on:
       - 'scripts/tests/test-autoupdate-state-isolation.sh'
       - 'scripts/tests/test-update-codex-skills-safety.sh'
       - 'scripts/tests/test-update-codex-skills-dest-tilde.sh'
+      - 'scripts/tests/test-update-codex-skills-without-rsync.sh'
       - 'scripts/tests/test-autoupdate-dest-tilde.sh'
       - '.github/requirements-ci.txt'
       - '.github/workflows/test-skill-tooling.yml'
@@ -214,6 +216,7 @@ jobs:
           bash scripts/tests/test-autoupdate-state-isolation.sh
           bash scripts/tests/test-update-codex-skills-safety.sh
           bash scripts/tests/test-update-codex-skills-dest-tilde.sh
+          bash scripts/tests/test-update-codex-skills-without-rsync.sh
           bash scripts/tests/test-autoupdate-dest-tilde.sh
           bash scripts/update-codex-skills.sh --dest "$TEST_DEST"
           bash scripts/update-codex-skills.sh --dest "$TEST_DEST" --check

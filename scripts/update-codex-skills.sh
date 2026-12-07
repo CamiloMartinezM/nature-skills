@@ -38,6 +38,7 @@ DIFF_EXCLUDES=(
   -x '.pytest_cache'
   -x '*.pyc'
   -x '*.pyo'
+  -x '*.pyd'
 )
 RSYNC_EXCLUDES=(
   --exclude='.DS_Store'
@@ -128,7 +129,21 @@ if [ "$PULL" = "1" ]; then
 fi
 
 need_cmd diff
-[ "$CHECK_ONLY" = "1" ] || need_cmd rsync
+
+# Copy one skill directory into a new, empty staging directory, leaving out RSYNC_EXCLUDES.
+copy_skill() {
+  local src="$1" staged="$2" exclude
+  if rsync --version >/dev/null 2>&1; then
+    rsync -a --delete "${RSYNC_EXCLUDES[@]}" "$src/" "$staged/"
+    return
+  fi
+  # No rsync that runs (Git for Windows ships none): copy the whole tree, then remove what
+  # rsync would have left out. The staging directory is new, so nothing stale needs deleting.
+  cp -a "$src/." "$staged/"
+  for exclude in "${RSYNC_EXCLUDES[@]}"; do
+    find "$staged" -name "${exclude#--exclude=}" -prune -exec rm -rf {} +
+  done
+}
 
 SKILL_LIST="$(mktemp "${TMPDIR:-/tmp}/nature-skills-list.XXXXXX")"
 DIFF_OUT="$(mktemp "${TMPDIR:-/tmp}/nature-skills-diff.XXXXXX")"
@@ -278,7 +293,7 @@ echo "==> Staging skills from $SRC"
 echo "    for $DST"
 while IFS= read -r name; do
   mkdir -p "$STAGE_ROOT/$name"
-  rsync -a --delete "${RSYNC_EXCLUDES[@]}" "$SRC/$name/" "$STAGE_ROOT/$name/"
+  copy_skill "$SRC/$name" "$STAGE_ROOT/$name"
   if ! diff -qr "${DIFF_EXCLUDES[@]}" "$SRC/$name" "$STAGE_ROOT/$name" >"$DIFF_OUT"; then
     sed 's/^/         /' "$DIFF_OUT" >&2
     die "staged copy of $name failed verification"

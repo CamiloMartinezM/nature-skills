@@ -17,9 +17,13 @@ printf '%s\n' \
   '../victim' \
   "$SAFE_STALE" >"$DEST/.nature-skills-install.txt"
 
-bash "$REPO_ROOT/scripts/update-codex-skills.sh" \
-  --dest "$DEST" \
-  --prune >"$TMP_DIR/stdout" 2>"$TMP_DIR/stderr"
+if ! bash "$REPO_ROOT/scripts/update-codex-skills.sh" \
+    --dest "$DEST" \
+    --prune >"$TMP_DIR/stdout" 2>"$TMP_DIR/stderr"; then
+  echo "The installer failed:" >&2
+  cat "$TMP_DIR/stderr" >&2
+  exit 1
+fi
 
 if [ ! -f "$VICTIM/must-survive" ]; then
   echo "Unsafe manifest entry escaped the destination directory." >&2
