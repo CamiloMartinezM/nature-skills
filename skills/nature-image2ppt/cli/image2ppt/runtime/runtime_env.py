@@ -236,16 +236,29 @@ def renderer_status() -> dict:
     }
 
 
+# Font files the preview can draw with (the lists of build_pptx_from_manifest.py), Latin first,
+# and one more that only shows a usable system font is present.
+FONT_FILES = [
+    Path("C:/Windows/Fonts/arial.ttf"),
+    Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
+    Path("/Library/Fonts/Arial.ttf"),
+    Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"),
+    Path("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+    Path("/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf"),
+    Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    Path("C:/Windows/Fonts/msyh.ttc"),
+    Path("/System/Library/Fonts/STHeiti Medium.ttc"),
+    Path("/System/Library/Fonts/STHeiti Light.ttc"),
+    Path("/System/Library/Fonts/Supplemental/Arial Unicode.ttf"),
+    Path("/Library/Fonts/Arial Unicode.ttf"),
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf"),
+    Path("/System/Library/Fonts/PingFang.ttc"),
+]
+
+
 def font_status() -> dict:
-    candidates = [
-        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
-        Path("/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-        Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"),
-        Path("/System/Library/Fonts/PingFang.ttc"),
-        Path("C:/Windows/Fonts/msyh.ttc"),
-    ]
-    existing = [str(path) for path in candidates if path.is_file()]
+    existing = [str(path) for path in FONT_FILES if path.is_file()]
     fc_match = shutil.which("fc-match")
     matched = ""
     if fc_match:

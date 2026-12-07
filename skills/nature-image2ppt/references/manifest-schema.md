@@ -283,6 +283,11 @@ Text-size fitting:
 - `text_boxes[].box_px` should describe the source text bounds plus modest padding. Do not use an entire card, chart, table cell group, or unrelated container as the text box, because the fitter can only infer size from the box it receives.
 - Optional tuning fields are `min_font_size`, `max_font_size`, `text_fit_safety`, and `line_height`.
 
+Typeface:
+
+- `text_boxes[].font`, or `font` on a single run, names the typeface. Without it the text is set in Arial, which is also the theme font of the deck. Name a typeface only when the source clearly uses another one that the reader's computer will have.
+- The preview image draws text in Arial (Liberation Sans on Linux), whatever typeface the manifest names. A text with characters Arial lacks, such as CJK characters or some symbols, is drawn whole in the installed font that has the most of its characters. Set `preview_font` to a font file path when a box needs another font in the preview.
+
 Text alignment:
 
 - `text_boxes[].align` accepts `left`, `center`, or `right` (default `left`). The equivalent DrawingML tokens `l`, `ctr`, and `r` are also accepted.

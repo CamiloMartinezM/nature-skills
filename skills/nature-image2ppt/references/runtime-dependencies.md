@@ -38,8 +38,10 @@ image2ppt --help
 - Windows: PowerPoint automation plus PowerShell is preferred for rendered QA.
 - Linux/macOS: LibreOffice/`soffice` is required for Office input conversion and
   rendered QA.
-- Fonts: install a usable sans font; Noto Sans CJK or Microsoft YaHei is strongly
-  recommended for Chinese pages.
+- Fonts: text is set in Arial unless the manifest names a typeface. Windows and macOS
+  ship Arial; on Linux install Liberation Sans, which LibreOffice draws in its place
+  at the same widths. A page with CJK text also needs a CJK font, such as Noto Sans
+  CJK.
 - ImageMagick is optional for formula PNG conversion and unusual image formats;
   Pillow is the primary image processor.
 - Formula rendering optionally uses a TeX engine plus `dvisvgm`, `pdf2svg`, or
@@ -49,7 +51,7 @@ image2ppt --help
 Ubuntu/Debian example:
 
 ```bash
-sudo apt-get install libreoffice-impress fonts-noto-cjk imagemagick
+sudo apt-get install libreoffice-impress fonts-liberation fonts-noto-cjk imagemagick
 ```
 
 ## Configuration

@@ -187,6 +187,8 @@ jobs:
           tests/test_migration_parity.py
           tests/test_ocr_http.py
           tests/test_paddle_result_url_safety.py
+          tests/test_text_language.py
+          tests/test_default_fonts.py
 
   javascript-tests:
     runs-on: ubuntu-latest

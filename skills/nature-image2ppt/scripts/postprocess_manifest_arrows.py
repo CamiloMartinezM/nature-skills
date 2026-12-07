@@ -244,6 +244,8 @@ def color_value(value: Any) -> str:
 # Language tag for label text when the manifest names none. PowerPoint proofs the text in this
 # language and takes the glyph forms of quotes and dashes from it.
 DEFAULT_TEXT_LANGUAGE = "en-US"
+# Typeface of label text when the manifest names none: the default of the deck builder.
+DEFAULT_TEXT_FONT = "Arial"
 
 
 def add_run(paragraph: ET.Element, text: str, item: dict[str, Any]) -> None:
@@ -257,7 +259,7 @@ def add_run(paragraph: ET.Element, text: str, item: dict[str, Any]) -> None:
     props = ET.SubElement(run, qname("a", "rPr"), attrs)
     solid = ET.SubElement(props, qname("a", "solidFill"))
     ET.SubElement(solid, qname("a", "srgbClr"), {"val": color_value(item.get("text_color") or item.get("color"))})
-    font = str(item.get("font") or item.get("font_face") or "Microsoft YaHei")
+    font = str(item.get("font") or item.get("font_face") or DEFAULT_TEXT_FONT)
     ET.SubElement(props, qname("a", "latin"), {"typeface": font})
     ET.SubElement(props, qname("a", "ea"), {"typeface": font})
     ET.SubElement(props, qname("a", "cs"), {"typeface": font})

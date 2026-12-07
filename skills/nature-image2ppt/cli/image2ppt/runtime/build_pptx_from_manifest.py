@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 import argparse
+import functools
 import html
 import json
 import math
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,6 +25,34 @@ ASPECT_TOLERANCE = 0.03
 DEFAULT_TEXT_FIT_SAFETY = 0.9
 DEFAULT_TEXT_LINE_HEIGHT = 1.22
 DEFAULT_MIN_FONT_SIZE = 4.0
+# Typeface of text whose manifest item names none. Windows and macOS ship Arial, and LibreOffice
+# draws it with the metric-compatible Liberation Sans, so a deck looks the same wherever it opens.
+DEFAULT_FONT = "Arial"
+# Font files for the preview image, in order of preference; choose_preview_font() picks among the
+# installed ones. Arial comes first, then Liberation Sans, which has the same widths, so that the
+# preview shows what the deck will show.
+LATIN_PREVIEW_FONTS = [
+    "C:/Windows/Fonts/arial.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "/Library/Fonts/Arial.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
+]
+# A Latin font of other widths, tried after the font fontconfig gives for the default typeface.
+OTHER_LATIN_PREVIEW_FONTS = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+]
+# Fonts with CJK glyphs and many symbols, for text the Latin fonts cannot draw in full.
+CJK_PREVIEW_FONTS = [
+    "C:/Windows/Fonts/msyh.ttc",
+    "/System/Library/Fonts/STHeiti Medium.ttc",
+    "/System/Library/Fonts/STHeiti Light.ttc",
+    "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+    "/Library/Fonts/Arial Unicode.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
+]
 TEXT_ALIGNMENTS = {
     "left": ("l", "left"),
     "center": ("ctr", "center"),
@@ -366,7 +397,7 @@ def text_box_xml(idx, item):
     rotation = item.get("rotation")
     rotation_attr = f' rot="{int(float(rotation) * 60000)}"' if rotation not in (None, "") else ""
     font_size = int(float(item.get("font_size", 18)) * 100)
-    font = xml_text(item.get("font", "PingFang SC"))
+    font = xml_text(item.get("font") or DEFAULT_FONT)
     align = text_alignment(item.get("align", "left"))[0]
     anchor = text_vertical_alignment(item.get("valign", "top"))[0]
     wrap = item.get("wrap", "none")
@@ -377,7 +408,7 @@ def text_box_xml(idx, item):
 
     def run_xml(run):
         run_font_size = int(float(run.get("font_size", item.get("font_size", 18))) * 100)
-        run_font = xml_text(run.get("font", item.get("font", "PingFang SC")))
+        run_font = xml_text(run.get("font") or item.get("font") or DEFAULT_FONT)
         run_color = hex_color(run.get("color", item.get("color", "#111111")))
         run_bold = ' b="1"' if run.get("bold", item.get("bold")) else ""
         run_italic = ' i="1"' if run.get("italic", item.get("italic")) else ""
@@ -743,9 +774,9 @@ def write_common_parts(z, slide_count, width, height, notes_count):
       <a:hlink><a:srgbClr val="0563C1"/></a:hlink>
       <a:folHlink><a:srgbClr val="954F72"/></a:folHlink>
     </a:clrScheme>
-    <a:fontScheme name="Microsoft YaHei">
-      <a:majorFont><a:latin typeface="Microsoft YaHei"/><a:ea typeface="Microsoft YaHei"/><a:cs typeface="Microsoft YaHei"/></a:majorFont>
-      <a:minorFont><a:latin typeface="Microsoft YaHei"/><a:ea typeface="Microsoft YaHei"/><a:cs typeface="Microsoft YaHei"/></a:minorFont>
+    <a:fontScheme name="Arial">
+      <a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
+      <a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
     </a:fontScheme>
     <a:fmtScheme name="Office">
       <a:fillStyleLst>
@@ -969,11 +1000,6 @@ def render_preview(manifest, manifest_path, out_path):
     def render_text(item):
         preview_font_scale = float(item.get("preview_font_scale", manifest.get("preview_font_scale", 1.0)))
         size = max(1, int(float(item.get("font_size", 18)) * scale / 72 * preview_font_scale))
-        font_path = choose_preview_font(item.get("preview_font"))
-        try:
-            font = ImageFont.truetype(font_path, size=size) if font_path else ImageFont.load_default()
-        except Exception:
-            font = ImageFont.load_default()
         if item.get("paragraphs"):
             lines = []
             for paragraph in item["paragraphs"]:
@@ -986,6 +1012,11 @@ def render_preview(manifest, manifest_path, out_path):
             preview_text = "".join(str(run.get("text", "")) for run in item["runs"])
         else:
             preview_text = item.get("text", "")
+        font_path = choose_preview_font(item.get("preview_font"), preview_text)
+        try:
+            font = ImageFont.truetype(font_path, size=size) if font_path else ImageFont.load_default()
+        except Exception:
+            font = ImageFont.load_default()
         fill = preview_color(item.get("color", "#111111"))
         align = text_alignment(item.get("align", "left"))[1]
         valign = text_vertical_alignment(item.get("valign", "top"))[1]
@@ -1018,7 +1049,8 @@ def render_preview(manifest, manifest_path, out_path):
             base_size = size
             for run in item["runs"]:
                 run_size = max(1, int(float(run.get("font_size", item.get("font_size", 18))) * scale / 72 * preview_font_scale))
-                run_font_path = choose_preview_font(run.get("preview_font") or item.get("preview_font"))
+                run_text = str(run.get("text", ""))
+                run_font_path = choose_preview_font(run.get("preview_font") or item.get("preview_font"), run_text)
                 try:
                     run_font = ImageFont.truetype(run_font_path, size=run_size) if run_font_path else ImageFont.load_default()
                 except Exception:
@@ -1026,7 +1058,6 @@ def render_preview(manifest, manifest_path, out_path):
                 run_fill = preview_color(run.get("color", item.get("color", "#111111")))
                 baseline = float(run.get("baseline", 0) or 0)
                 run_y = int(-baseline / 100000 * base_size)
-                run_text = str(run.get("text", ""))
                 run_specs.append((cursor_x, run_y, run_text, run_fill, run_font, run_font.getbbox(run_text)))
                 cursor_x += int(round(draw.textlength(run_text, font=run_font)))
 
@@ -1071,19 +1102,105 @@ def render_preview(manifest, manifest_path, out_path):
         canvas.save(staged)
 
 
-def choose_preview_font(preferred):
-    candidates = [
-        preferred,
-        "C:/Windows/Fonts/msyh.ttc",
-        "/System/Library/Fonts/STHeiti Medium.ttc",
-        "/System/Library/Fonts/STHeiti Light.ttc",
-        "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-        "/Library/Fonts/Arial Unicode.ttf",
-    ]
-    for candidate in candidates:
-        if candidate and Path(candidate).exists():
+def _glyph_picture(font, char):
+    from PIL import Image, ImageDraw
+
+    image = Image.new("L", (64, 64), 0)
+    ImageDraw.Draw(image).text((8, 8), char, font=font, fill=255)
+    return image.tobytes()
+
+
+@functools.lru_cache(maxsize=None)
+def _glyph_probe(font_path):
+    """Load a font for glyph checks, with the picture it draws for a character it does not have.
+
+    None when Pillow cannot read the file as a font.
+    """
+    from PIL import ImageFont
+
+    try:
+        font = ImageFont.truetype(font_path, size=24)
+        # U+10FFFF is a noncharacter: no font maps it, so every font draws its missing-glyph box.
+        return font, _glyph_picture(font, chr(0x10FFFF))
+    except Exception:
+        return None
+
+
+@functools.lru_cache(maxsize=None)
+def _font_has_glyph(font_path, char):
+    font, missing = _glyph_probe(font_path)
+    return _glyph_picture(font, char) != missing
+
+
+def visible_characters(text):
+    """Return the distinct characters of a text that leave ink: all but white space."""
+    return {char for char in str(text or "") if not char.isspace()}
+
+
+def font_coverage(font_path, text):
+    """Return for how many visible characters of the text the font file has a glyph.
+
+    None when Pillow cannot read the file as a font, so that the caller passes it over.
+    """
+    if _glyph_probe(font_path) is None:
+        return None
+    return sum(_font_has_glyph(font_path, char) for char in visible_characters(text))
+
+
+@functools.lru_cache(maxsize=None)
+def fontconfig_file(family):
+    """Return the font file fontconfig would use for the family, or None.
+
+    Linux distributions keep fonts in different folders; fontconfig knows them and gives Liberation
+    Sans for Arial. The call starts a process, so it is made once and only when it is needed.
+    """
+    fc_match = shutil.which("fc-match")
+    if not fc_match:
+        return None
+    try:
+        result = subprocess.run([fc_match, "-f", "%{file}", family], capture_output=True, timeout=10, check=False)
+        path = os.fsdecode(result.stdout).strip()
+        return path if result.returncode == 0 and path and Path(path).is_file() else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        # fontconfig could not run, or printed something that is not a path.
+        return None
+
+
+def preview_font_files():
+    """Return the installed font files the preview may draw with, in order of preference."""
+    latin = [path for path in LATIN_PREVIEW_FONTS if Path(path).exists()]
+    if not latin:
+        match = fontconfig_file(DEFAULT_FONT)
+        latin = [match] if match else []
+    others = [path for path in [*OTHER_LATIN_PREVIEW_FONTS, *CJK_PREVIEW_FONTS] if Path(path).exists()]
+    files = {}
+    for path in [*latin, *others]:
+        # fontconfig may spell a listed file differently ("C:/WINDOWS/..."); keep the first.
+        files.setdefault(os.path.normcase(os.path.normpath(path)), path)
+    return list(files.values())
+
+
+def choose_preview_font(preferred, text=""):
+    """Return the font file to draw `text` with in the preview, or None when there is none.
+
+    A file the manifest names comes first. Otherwise the first installed font with a glyph for
+    every character wins: the default typeface or its stand-in for English text, a font with CJK
+    glyphs and more symbols for text those cannot draw. When no font has every glyph, the one with
+    the most draws the text, so that one odd character does not turn a whole line into boxes.
+    """
+    if preferred and Path(preferred).exists():
+        return preferred
+    wanted = len(visible_characters(text))
+    best, most = None, -1
+    for candidate in preview_font_files():
+        covered = font_coverage(candidate, text)
+        if covered is None:
+            continue
+        if covered == wanted:
             return candidate
-    return None
+        if covered > most:
+            best, most = candidate, covered
+    return best
 
 
 def draw_dashed_line(draw, box, fill, width):

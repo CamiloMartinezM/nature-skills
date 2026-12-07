@@ -146,7 +146,7 @@ def filled_arrow_manifest(page_dir: Path, text: str = "Next Stage") -> Path:
             "fill": "#2563EB",
             "stroke": "none",
             "text": text,
-            "font": "Microsoft YaHei",
+            "font": "Arial",
             "font_size": 16,
             "text_color": "#FFFFFF",
             "align": "center",

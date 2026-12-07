@@ -15,12 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 # build_pptx_from_manifest.py now tags text as en-US instead of zh-CN. A fixture deck built
 # before and after that change differs in the language tag alone (tests/test_text_language.py
 # covers the tag).
+# The same day build_pptx_from_manifest.py took Arial as the default typeface in place of
+# PingFang SC and Microsoft YaHei, and its preview began to draw with Arial. Decks of ten English
+# lines at 24 pt were rendered by PowerPoint on Windows before and after. Before, PowerPoint drew
+# the default as Calibri and the preview showed each line 13 to 25 per cent wider than the slide.
+# After, PowerPoint draws Arial and the preview is within 1.5 per cent of the slide. Text with CJK
+# characters renders in both (tests/test_default_fonts.py covers the defaults and the choice of
+# preview font).
 BASELINE_SHA256 = {
     "prompts/page-worker-base.md": "b60403e94c76205d7bd2baa9b7886d820ce178671bcb8ad3fa99d0152ccb48c7",
     "prompts/page-worker.md": "bfca72b1544c08df2093f57631408e70c2e40439339f98ba7fa1d21c02306ca8",
     "cli/image2ppt/runtime/_page_artifacts.py": "3c86c1a9adead2046a5a8cdde52d142b8a846ba1fb6b7f6d690fc178fe5ef76a",
     "cli/image2ppt/runtime/split_alpha_components.py": "68f0fb4e9483a99694476e46c06f17d6d47f5e4c24f62be9e41a0eab33af5ce4",
-    "cli/image2ppt/runtime/build_pptx_from_manifest.py": "6cc2dc41b4d0a2edf2bb00804d7abb6b0c3ab32c81ebc5d9b4228901f5d1b311",
+    "cli/image2ppt/runtime/build_pptx_from_manifest.py": "6645213b22794a9e0079cf55a9256f6fcf533d92ad3cdf202aedf180016936e2",
     "cli/image2ppt/runtime/deck_run_state.py": "bd6bb3da7a81d9b8ee262fc606d4e77d97946d8f3de05d247cca56dba33542e6",
     "cli/image2ppt/runtime/finalize_deck_run.py": "9bc4829c23f6952eccffa548bcbefb45a395f2bba5351c2cdc92340ba1e897e4",
     # Result URL guard from PR #259; offline OCR-to-editable-PPTX evidence lives in
