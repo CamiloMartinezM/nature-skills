@@ -401,6 +401,8 @@ The installer does not install Python dependencies automatically. Install them
 only when you need the corresponding scripts or MCP services:
 
 ```bash
+python -m pip install -r skills/nature-citation/requirements.txt  # search script of nature-citation
+python -m pip install -r skills/nature-figure/requirements.txt  # Python backend and collision QA of nature-figure
 python -m pip install -r skills/nature-paper-to-patent/requirements.txt
 python -m pip install -r skills/nature-paper-to-patent/scripts/disclosure/requirements-cnipa.txt  # optional CNIPA published-patent search
 python -m pip install -r skills/nature-academic-search/mcp-server/requirements.txt

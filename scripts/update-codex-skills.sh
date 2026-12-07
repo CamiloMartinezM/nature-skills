@@ -250,9 +250,14 @@ verify_install() {
 
 print_dependency_notes() {
   notes=0
+  if [ -f "$SRC/nature-citation/requirements.txt" ]; then
+    notes=1
+    echo "    # required by the search script of nature-citation"
+    echo "    python -m pip install -r $SRC/nature-citation/requirements.txt"
+  fi
   if [ -f "$SRC/nature-figure/requirements.txt" ]; then
     notes=1
-    echo "    # required for automatic rendered collision QA in nature-figure"
+    echo "    # Python backend and rendered collision QA of nature-figure"
     echo "    python -m pip install -r $SRC/nature-figure/requirements.txt"
   fi
   if [ -f "$SRC/nature-image2ppt/requirements.txt" ]; then
