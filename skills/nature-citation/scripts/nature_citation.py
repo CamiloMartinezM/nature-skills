@@ -230,37 +230,100 @@ CELL_TRENDS_EXACT = {
 
 FLAGSHIP = {"Nature", "Science", "Cell"}
 
-ACCEPTED_TITLES = NATURE_EXACT | COMMUNICATIONS_EXACT | NPJ_EXACT | SCIENCE_EXACT | CELL_EXACT | CELL_TRENDS_EXACT
 
-# PubMed writes these accepted journals with a place or an abbreviation attached; the keys are its
-# spellings, read from PubMed on 2026-12-06. The place tells same-named journals apart, so only
-# the full spelling is an alias: "Structure (London, England : 1993)" is Structure, another
-# "Structure (...)" is not.
+# Titles under which journals of the lists above appeared earlier, with their papers registered
+# under the family's DOI prefix. A paper keeps the title it was published under, so these are
+# accepted beside the current titles and never rewritten to them.
+# Read on 2026-12-07 from the predecessor links of Springer Nature's KBART title list for
+# nature.com (https://metadata.springernature.com/metadata/kbart) and the "Preceding" titles of
+# the NLM Catalog; every title occurs in Crossref records under the publisher's DOI prefix.
+NATURE_FORMER = {
+    "Bio/Technology",  # 1983-1996, now Nature Biotechnology
+    "Nature Clinical Practice Cardiovascular Medicine",  # 2004-2009, now Nature Reviews Cardiology
+    "Nature Clinical Practice Endocrinology & Metabolism",  # 2005-2009, now Nature Reviews Endocrinology
+    "Nature Clinical Practice Gastroenterology & Hepatology",  # 2004-2009, now the Nature Reviews title
+    "Nature Clinical Practice Nephrology",  # 2005-2009, now Nature Reviews Nephrology
+    "Nature Clinical Practice Neurology",  # 2005-2009, now Nature Reviews Neurology
+    "Nature Clinical Practice Oncology",  # 2004-2009, now Nature Reviews Clinical Oncology
+    "Nature Clinical Practice Rheumatology",  # 2005-2009, now Nature Reviews Rheumatology
+    "Nature Clinical Practice Urology",  # 2004-2009, now Nature Reviews Urology
+    # From 1971 to 1973 Nature was issued in three parts; these are the other two, which Nature
+    # absorbed again.
+    "Nature New Biology",
+    "Nature Physical Science",
+    "Nature Structural Biology",  # 1994-2003, now Nature Structural & Molecular Biology
+    "npj Aging and Mechanisms of Disease",  # 2015-2021, now npj Aging
+    # An npj journal from 2015 to 2021. It continues as "Schizophrenia", which the npj Series
+    # directory does not list, so only the npj years are in scope.
+    "npj Schizophrenia",
+}
+SCIENCE_FORMER = {
+    "Science's STKE",  # 1999-2007, now Science Signaling
+}
+CELL_FORMER = {
+    "Chemistry & Biology",  # 1994-2015, now Cell Chemical Biology
+    "Immunology Today",  # 1980-2000, now Trends in Immunology
+    "Molecular Medicine Today",  # 1995-2000, now Trends in Molecular Medicine
+    "Parasitology Today",  # 1985-2000, now Trends in Parasitology
+}
+FORMER_TITLES = NATURE_FORMER | SCIENCE_FORMER | CELL_FORMER
+
+ACCEPTED_TITLES = (
+    NATURE_EXACT | COMMUNICATIONS_EXACT | NPJ_EXACT | SCIENCE_EXACT | CELL_EXACT | CELL_TRENDS_EXACT | FORMER_TITLES
+)
+
+# PubMed writes these accepted journals with a place, an abbreviation or another addition; the
+# keys are its spellings, read from PubMed on 2026-12-06 and 2026-12-07. The place tells
+# same-named journals apart, so only the full spelling is an alias: "Structure (London, England :
+# 1993)" is Structure, another "Structure (...)" is not.
 PUBMED_TITLE_ALIASES = {
+    "Bio/technology (Nature Publishing Company)": "Bio/Technology",
     "Current biology : CB": "Current Biology",
     "Innovation (Cambridge (Mass.))": "The Innovation",
     "Med (New York, N.Y.)": "Med",
     "Newton (New York, N.Y.)": "Newton",
     "One earth (Cambridge, Mass.)": "One Earth",
+    "Parasitology today (Personal ed.)": "Parasitology Today",
     "Patterns (New York, N.Y.)": "Patterns",
     "Science (New York, N.Y.)": "Science",
+    "Science's STKE : signal transduction knowledge environment": "Science's STKE",
     "Structure (London, England : 1993)": "Structure",
     "Trends in endocrinology and metabolism: TEM": "Trends in Endocrinology & Metabolism",
     "Trends in genetics : TIG": "Trends in Genetics",
 }
 
+# Journal titles that some Crossref records misspell: thirteen records of 1997 and one of 1995.
+CROSSREF_TITLE_MISSPELLINGS = {
+    "Bio/Tecnology": "Bio/Technology",
+    "Natural Structural Biology": "Nature Structural Biology",
+}
+
+
+# An apostrophe between two letters, in the forms records write it: the plain one, the left and
+# right quotation marks, the acute and grave accents, the prime and the modifier letter.
+APOSTROPHE_IN_A_WORD = re.compile(
+    r"(?<=[^\W\d_])"
+    r"['`\N{LEFT SINGLE QUOTATION MARK}\N{RIGHT SINGLE QUOTATION MARK}\N{ACUTE ACCENT}\N{PRIME}"
+    r"\N{MODIFIER LETTER APOSTROPHE}]"
+    r"(?=[^\W\d_])"
+)
+
 
 def journal_key(title: str) -> str:
-    """Reduce a journal title to its letters and digits, of whatever script.
+    """Reduce a journal title to its words: letters and digits of whatever script, in lower case.
 
     Crossref writes "Nature Reviews Cancer" and PubMed "Nature reviews. Cancer"; "&" and "and"
-    alternate too. Titles that differ only in case, spacing or punctuation share a key.
+    alternate too. Titles that differ only in case, punctuation or the space between words share
+    a key. The words themselves stay apart, so "Biotechnology" is not "Bio/Technology"; an
+    apostrophe inside a word, in whatever form or left out, does not split it.
     """
-    return re.sub(r"[\W_]+", "", (title or "").casefold().replace("&", " and "))
+    spelled = APOSTROPHE_IN_A_WORD.sub("", (title or "").casefold().replace("&", " and "))
+    return " ".join(re.findall(r"[^\W_]+", spelled))
 
 
 CANONICAL_TITLES = {journal_key(title): title for title in ACCEPTED_TITLES}
 CANONICAL_TITLES.update({journal_key(alias): title for alias, title in PUBMED_TITLE_ALIASES.items()})
+CANONICAL_TITLES.update({journal_key(alias): title for alias, title in CROSSREF_TITLE_MISSPELLINGS.items()})
 
 
 @dataclass
@@ -588,7 +651,7 @@ FAMILY_DOI_PREFIX = {
 
 
 def journal_family(journal: str, doi: str = "") -> str | None:
-    """Return the publisher family of an accepted title.
+    """Return the publisher family of an accepted title, current or earlier.
 
     A title alone does not identify a journal: other publishers run a "Device" and a "Structure".
     When the DOI is known and belongs to another publisher, the record is not of the family.
@@ -596,11 +659,11 @@ def journal_family(journal: str, doi: str = "") -> str | None:
     journal = canonical_journal(journal)
     if not journal:
         return None
-    if journal in NATURE_EXACT or journal in COMMUNICATIONS_EXACT or journal in NPJ_EXACT:
+    if journal in NATURE_EXACT or journal in COMMUNICATIONS_EXACT or journal in NPJ_EXACT or journal in NATURE_FORMER:
         family = "Nature Portfolio"
-    elif journal in SCIENCE_EXACT:
+    elif journal in SCIENCE_EXACT or journal in SCIENCE_FORMER:
         family = "Science family"
-    elif journal in CELL_EXACT or journal in CELL_TRENDS_EXACT:
+    elif journal in CELL_EXACT or journal in CELL_TRENDS_EXACT or journal in CELL_FORMER:
         family = "Cell Press"
     else:
         return None
@@ -640,7 +703,7 @@ def crossref_scope_filters(scope: str) -> list[list[str]]:
     science = [f"prefix:{SCIENCE_DOI_PREFIX}"]
     cell = [
         f"container-title:{html.escape(title, quote=False)}"
-        for title in sorted(CELL_EXACT | CELL_TRENDS_EXACT)
+        for title in sorted(CELL_EXACT | CELL_TRENDS_EXACT | CELL_FORMER)
     ]
     cell.append(f"prefix:{CELL_DOI_PREFIX}")
     if scope == "nature":

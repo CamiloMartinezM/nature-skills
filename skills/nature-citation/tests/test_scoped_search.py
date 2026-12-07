@@ -104,11 +104,16 @@ class ScopeFilterTests(unittest.TestCase):
     def test_cell_scope_lists_every_accepted_title_the_way_crossref_stores_it(self) -> None:
         (filters,) = MODULE.crossref_scope_filters("cell")
         titles = [item for item in filters if item.startswith("container-title:")]
-        self.assertEqual(len(titles), len(MODULE.CELL_EXACT | MODULE.CELL_TRENDS_EXACT))
+        self.assertEqual(len(titles), len(MODULE.CELL_EXACT | MODULE.CELL_TRENDS_EXACT | MODULE.CELL_FORMER))
         self.assertIn("container-title:Cell", filters)
         self.assertIn("container-title:Trends in Chemistry", filters)
         self.assertIn("container-title:Cell Host &amp; Microbe", filters)
         self.assertNotIn("container-title:Cell Host & Microbe", filters)
+
+    def test_cell_scope_also_lists_the_earlier_titles_of_cell_press_journals(self) -> None:
+        (filters,) = MODULE.crossref_scope_filters("cell")
+        for title in ("Chemistry &amp; Biology", "Immunology Today", "Molecular Medicine Today", "Parasitology Today"):
+            self.assertIn(f"container-title:{title}", filters)
 
     def test_flagship_scope_names_the_three_flagship_titles(self) -> None:
         self.assertEqual(
@@ -153,6 +158,26 @@ class CrossrefTextTests(unittest.TestCase):
         self.assertEqual(result.family, "Cell Press")
         self.assertTrue(MODULE.in_scope(result.journal, "cell"))
 
+    def test_a_record_keeps_the_earlier_title_it_was_published_under(self) -> None:
+        item = crossref_item("10.1016/s0167-5699(00)01783-7", journal="Immunology Today")
+        result = MODULE.candidate_from_crossref(item, "q")
+        self.assertEqual(result.journal, "Immunology Today")
+        self.assertEqual(result.family, "Cell Press")
+        self.assertIn("Immunology Today", MODULE.build_ris_record(result))
+        self.assertNotIn("Trends in Immunology", MODULE.build_ris_record(result))
+
+    def test_a_misspelt_journal_title_is_exported_with_the_right_name(self) -> None:
+        item = crossref_item("10.1038/nsb0697-490", journal="Natural Structural Biology")
+        result = MODULE.candidate_from_crossref(item, "q")
+        self.assertEqual(result.journal, "Nature Structural Biology")
+        self.assertEqual(result.family, "Nature Portfolio")
+
+    def test_another_publishers_journal_is_not_renamed_to_a_similar_accepted_title(self) -> None:
+        item = crossref_item("10.3923/biotech.2010.1.8", journal="Biotechnology")
+        result = MODULE.candidate_from_crossref(item, "q")
+        self.assertEqual(result.journal, "Biotechnology")
+        self.assertEqual(result.family, "")
+
     def test_escaped_comparison_signs_in_an_article_title_survive_the_export(self) -> None:
         item = crossref_item("10.1038/x", title="Leakage below &lt;1 nA and gain &gt;20 dB")
         record = MODULE.build_ris_record(MODULE.candidate_from_crossref(item, "q"))
@@ -176,6 +201,23 @@ class SearchSegmentTests(unittest.TestCase):
             }
         )
         self.assertEqual(run_search(fake, segment(), search_args()), ["10.1038/a"])
+
+    def test_a_hit_under_an_earlier_journal_title_is_a_candidate(self) -> None:
+        hits = [
+            crossref_item("10.1038/nsb0394-129", journal="Nature Structural Biology"),
+            crossref_item("10.1038/ncponc0002", journal="Nature Clinical Practice Oncology"),
+            crossref_item("10.1038/newbio229099b0", journal="Nature New Biology"),
+        ]
+        fake = FakeCrossref(by_query={SENTENCE_QUERY: hits})
+        self.assertEqual(
+            run_search(fake, segment(), search_args(per_segment=5)),
+            ["10.1038/nsb0394-129", "10.1038/ncponc0002", "10.1038/newbio229099b0"],
+        )
+
+    def test_a_cell_press_hit_under_an_earlier_title_is_a_candidate(self) -> None:
+        hit = crossref_item("10.1016/1074-5521(94)90021-3", journal="Chemistry &amp; Biology")
+        fake = FakeCrossref(by_query={SENTENCE_QUERY: [hit]})
+        self.assertEqual(run_search(fake, segment(), search_args(scope="cell")), ["10.1016/1074-5521(94)90021-3"])
 
     def test_hits_without_an_author_list_are_not_candidates(self) -> None:
         news = crossref_item("10.1038/d41586-022-03150-4", journal="Nature", title="A news item")
@@ -655,6 +697,16 @@ class PubMedRecordTests(unittest.TestCase):
         candidate = MODULE.candidate_from_pubmed(ET.fromstring(PUBMED_RECORD))
         self.assertEqual(candidate.journal, "Nature Communications")
         self.assertEqual(candidate.family, "Nature Portfolio")
+
+    def test_a_pubmed_record_of_an_earlier_title_keeps_that_title(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        xml = PUBMED_RECORD.replace(
+            "Nature communications", "Science's STKE : signal transduction knowledge environment"
+        ).replace("10.1038/s41467-022-35287-1", "10.1126/stke.4172007pl8")
+        candidate = MODULE.candidate_from_pubmed(ET.fromstring(xml))
+        self.assertEqual(candidate.journal, "Science's STKE")
+        self.assertEqual(candidate.family, "Science family")
 
     def test_a_pubmed_title_loses_the_full_stop_pubmed_adds(self) -> None:
         import xml.etree.ElementTree as ET
