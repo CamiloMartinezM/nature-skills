@@ -290,7 +290,7 @@ The current official NMI pages reviewed for this contract do not publish:
 - a separate numeric Methods word limit
 - a current separate numeric per-figure-legend word limit; the older official 2018 guide's below-300-word instruction is retained only as an advisory preflight ceiling
 
-Do not borrow numbers from flagship *Nature*, *Nature Communications* or a third-party checklist. Do not present NMI's historical below-300-word figure- legend instruction as a current hard limit. Write concisely, then follow any new editor- or submission-system instruction at the active stage.
+Do not borrow numbers from flagship *Nature*, *Nature Communications* or a third-party checklist. Do not present NMI's historical below-300-word figure-legend instruction as a current hard limit. Write concisely, then follow any new editor- or submission-system instruction at the active stage.
 
 Open-access article-processing charges and currencies can change. If the author asks for cost planning, check the live Publishing Options page instead of treating a stored price as a submission rule.
 

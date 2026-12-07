@@ -133,7 +133,7 @@ Audit the manuscript in this order:
 - keep acknowledgements brief; do not thank anonymous referees or editors and avoid effusive praise
 - declare funding separately only when the work is within scope of, and arose directly from, the named grant
 - include an individual author-contribution statement and a competing-interests statement
-- identify equal contributors directly below the address list when there are up to three; describe larger equal-contribution groups in the author- contributions statement
+- identify equal contributors directly below the address list when there are up to three; describe larger equal-contribution groups in the author-contributions statement
 - place present addresses immediately below the author list
 
 ## 5. Administrative and authorship checks
@@ -196,7 +196,7 @@ When SI is present, audit:
 - up to 30 MB per sound/video or combined PDF and no more than 150 MB total
 - every SI item is cited in the manuscript and every file uses an accepted format
 
-Current accepted SI formats include PDF, Word, plain text, RTF, WordPerfect, PostScript/EPS, HTML, Excel, QuickTime, WAV, MPEG/MP4/MP3 and supported systems- biology markup formats such as SBML/XML/OWL. Keep SI images at or below 640 × 480 pixels. If a required item cannot meet the format or size contract, contact the handling editor rather than silently converting or omitting it.
+Current accepted SI formats include PDF, Word, plain text, RTF, WordPerfect, PostScript/EPS, HTML, Excel, QuickTime, WAV, MPEG/MP4/MP3 and supported systems-biology markup formats such as SBML/XML/OWL. Keep SI images at or below 640 × 480 pixels. If a required item cannot meet the format or size contract, contact the handling editor rather than silently converting or omitting it.
 
 ## 7. Reporting, availability and specialist routing
 

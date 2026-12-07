@@ -78,7 +78,7 @@ For third-party or proprietary data, identify the provider to editors, disclose 
 
 ## Structure-data submission files
 
-When small-molecule crystallography applies, coordinate with the shared research-compliance checklist for `.cif`, structure factors, probability- ellipsoid artwork and CheckCIF output. For macromolecular structures, confirm the required validation report and release-on-publication status.
+When small-molecule crystallography applies, coordinate with the shared research-compliance checklist for `.cif`, structure factors, probability-ellipsoid artwork and CheckCIF output. For macromolecular structures, confirm the required validation report and release-on-publication status.
 
 ## Nature readiness output
 
