@@ -199,3 +199,9 @@ def test_the_npj_snapshot_is_sorted_and_free_of_duplicates():
     titles = json.loads((SCRIPT.parents[1] / "data" / "npj-journals.json").read_text(encoding="utf-8"))
     assert titles == sorted(titles, key=str.casefold)
     assert len(titles) == len(set(titles))
+
+def test_a_title_with_other_letters_is_another_journal():
+    # Letters outside ASCII are part of the name: they must not be dropped before the comparison.
+    for journal in ("Nature" + chr(0xE9), "Cell " + chr(0x3B1)):
+        assert citation.canonical_journal(journal) == journal
+        assert citation.journal_family(journal) is None

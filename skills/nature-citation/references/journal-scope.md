@@ -31,9 +31,12 @@ Include:
 - the Scientific series: `Scientific Reports`, `Scientific Data`, `Scientific Reviews`
 
 Be careful with unrelated titles that include the common word "nature" or "communications".
-Regional editions such as `Nature India`, and society or partner journals that share the
-`10.1038` DOI prefix (`ISME Communications`, `Humanities and Social Sciences Communications`,
-`Leukemia`, `British Dental Journal`), are not in scope.
+Regional editions such as `Nature India` are not in scope. Neither are titles that only contain
+the word (`ISME Communications`, `Humanities and Social Sciences Communications`), nor society
+or partner journals that share the `10.1038` DOI prefix (`Leukemia`, `British Dental Journal`).
+Former titles are not in the lists either, for example `Nature Structural Biology`,
+`Nature Clinical Practice Oncology` and `npj Aging and Mechanisms of Disease`: a paper
+published under one of them is not returned.
 
 ### Science family
 

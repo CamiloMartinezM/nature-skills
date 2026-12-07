@@ -103,7 +103,8 @@ class ScopeFilterTests(unittest.TestCase):
 
     def test_cell_scope_lists_every_accepted_title_the_way_crossref_stores_it(self) -> None:
         (filters,) = MODULE.crossref_scope_filters("cell")
-        self.assertEqual(len(filters), len(MODULE.CELL_EXACT | MODULE.CELL_TRENDS_EXACT))
+        titles = [item for item in filters if item.startswith("container-title:")]
+        self.assertEqual(len(titles), len(MODULE.CELL_EXACT | MODULE.CELL_TRENDS_EXACT))
         self.assertIn("container-title:Cell", filters)
         self.assertIn("container-title:Trends in Chemistry", filters)
         self.assertIn("container-title:Cell Host &amp; Microbe", filters)
@@ -112,7 +113,16 @@ class ScopeFilterTests(unittest.TestCase):
     def test_flagship_scope_names_the_three_flagship_titles(self) -> None:
         self.assertEqual(
             MODULE.crossref_scope_filters("flagship"),
-            [["container-title:Cell", "container-title:Nature", "container-title:Science"]],
+            [
+                [
+                    "container-title:Cell",
+                    "container-title:Nature",
+                    "container-title:Science",
+                    "prefix:10.1016",
+                    "prefix:10.1038",
+                    "prefix:10.1126",
+                ]
+            ],
         )
 
     def test_cns_scope_uses_one_request_for_the_prefixes_and_one_for_cell_press(self) -> None:
@@ -200,6 +210,19 @@ class SearchSegmentTests(unittest.TestCase):
             "Corrigendum to 'Scalable machine learning approach' [Joule 9 (2025) 101]",
             "Author Correction",
             "Erratum",
+            "Corrections",
+            "Corrections and Clarifications",
+            "Errata",
+            "Corrigenda",
+            "Retractions",
+            "Editorial Retraction",
+            "Partial Retraction: Scalable machine learning approach",
+            "Notice of Retraction",
+            "Retraction of: Scalable machine learning approach",
+            "Correction to " + chr(0x201C) + "Scalable machine learning approach" + chr(0x201D),
+            "Withdrawal: Scalable machine learning approach",
+            "Withdrawn",
+            "<i>Author Correction</i>: Scalable machine learning approach",
         ]
         for index, title in enumerate(titles):
             with self.subTest(title=title):
@@ -214,6 +237,15 @@ class SearchSegmentTests(unittest.TestCase):
             "Error correction in a surface-code logical qubit",
             "Erratum-free decoding of quantum low-density parity-check codes",
             "Expression of concern genes in ageing tissue",
+            "Author correction behaviour in open peer review",
+            "Editorial correction of misinformation in science reporting",
+            "Publisher correction rates across disciplines",
+            "Retraction to the cell body follows axon injury",
+            "Addendum to the theory of elastic rods",
+            "Erratum for a genome",
+            "Withdrawal of life support in intensive care",
+            "Retractions rise with journal impact",
+            "Corrections to scaling in the two-dimensional Ising model",
         ]
         for index, title in enumerate(titles):
             with self.subTest(title=title):
@@ -637,6 +669,231 @@ class PubMedRecordTests(unittest.TestCase):
             with self.subTest(ending=ending):
                 xml = PUBMED_RECORD.replace("Grain boundaries in a garnet solid electrolyte.", ending)
                 self.assertEqual(MODULE.candidate_from_pubmed(ET.fromstring(xml)).title, ending)
+
+
+class PublisherPrefixTests(unittest.TestCase):
+    """A title alone does not identify a journal: other publishers run a "Device" and a "Structure"."""
+
+    def test_cell_press_titles_are_confined_to_the_elsevier_prefix(self) -> None:
+        (filters,) = MODULE.crossref_scope_filters("cell")
+        self.assertEqual([item for item in filters if item.startswith("prefix:")], ["prefix:10.1016"])
+
+    def test_flagship_titles_are_confined_to_the_three_publisher_prefixes(self) -> None:
+        (filters,) = MODULE.crossref_scope_filters("flagship")
+        self.assertEqual(
+            sorted(item for item in filters if item.startswith("prefix:")),
+            ["prefix:10.1016", "prefix:10.1038", "prefix:10.1126"],
+        )
+
+    def test_a_same_named_journal_of_another_publisher_gets_no_family(self) -> None:
+        foreign = MODULE.candidate_from_crossref(crossref_item("10.32699/device.v9i2.3524", journal="Device"), "q")
+        cell_press = MODULE.candidate_from_crossref(crossref_item("10.1016/j.device.2026.101367", journal="Device"), "q")
+        self.assertEqual(foreign.family, "")
+        self.assertEqual(cell_press.family, "Cell Press")
+
+    def test_a_same_named_journal_of_another_publisher_is_not_a_search_hit(self) -> None:
+        foreign = crossref_item("10.32699/device.v9i2.3524", journal="Device")
+        fake = FakeCrossref(
+            by_query={SENTENCE_QUERY: [foreign, crossref_item("10.1016/j.device.2026.101367", journal="Device")]}
+        )
+        for scope in ("cell", "cns"):
+            with self.subTest(scope=scope):
+                self.assertEqual(run_search(fake, segment(), search_args(scope=scope)), ["10.1016/j.device.2026.101367"])
+
+    def test_a_flagship_title_of_another_publisher_is_not_a_search_hit(self) -> None:
+        foreign = crossref_item("10.1093/science/abc123", journal="Science")
+        fake = FakeCrossref(
+            by_query={SENTENCE_QUERY: [foreign, crossref_item("10.1126/science.abc1234", journal="Science")]}
+        )
+        self.assertEqual(run_search(fake, segment(), search_args(scope="flagship")), ["10.1126/science.abc1234"])
+
+    def test_a_pubmed_record_of_a_same_named_journal_gets_no_family(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        xml = PUBMED_RECORD.replace("Nature communications", "Structure").replace(
+            "10.1038/s41467-022-35287-1", "10.31000/structure.v1i1.1"
+        )
+        self.assertEqual(MODULE.candidate_from_pubmed(ET.fromstring(xml)).family, "")
+
+    def test_a_record_without_a_doi_keeps_the_family_of_its_title(self) -> None:
+        item = crossref_item("", journal="Structure")
+        self.assertEqual(MODULE.candidate_from_crossref(item, "q").family, "Cell Press")
+
+
+class OneRecordPerPaperTests(unittest.TestCase):
+    def read_artifacts(self, directory: str) -> tuple[dict, list[dict], str, str]:
+        payload = json.loads((Path(directory) / "references.json").read_text(encoding="utf-8"))
+        with (Path(directory) / "references.tsv").open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        report = (Path(directory) / "references.md").read_text(encoding="utf-8")
+        page = (Path(directory) / "references.html").read_text(encoding="utf-8")
+        return payload, rows, report, page
+
+    def test_a_requested_paper_found_for_two_claims_is_ungraded_under_both(self) -> None:
+        fake = FakeCrossref(
+            by_query={
+                "garnet solid electrolyte": [crossref_item("10.1038/s41467-022-35287-1")],
+                "garnet lithium conductor": [crossref_item("10.1038/s41467-022-35287-1")],
+            }
+        )
+        argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte"]
+        argv += ["--claim", "Garnets conduct lithium ions.", "--query", "garnet lithium conductor"]
+        argv += ["--scope", "nature", "--with-artifacts", "--doi", "10.1038/s41467-022-35287-1"]
+        with tempfile.TemporaryDirectory() as directory:
+            code, _ = run_main(
+                argv,
+                directory,
+                fetch_crossref=fake,
+                fetch_crossref_doi=lambda doi, mailto=None: crossref_item("10.1038/s41467-022-35287-1"),
+            )
+            self.assertEqual(code, 0)
+            payload, rows, report, page = self.read_artifacts(directory)
+        grades = [entry["references"][0]["support_grade"] for entry in payload["segments"]]
+        self.assertEqual(grades, ["not graded", "not graded"])
+        self.assertEqual([row["support_grade"] for row in rows], ["not graded", "not graded"])
+        self.assertEqual(report.count("Support grade: not graded"), 2)
+        self.assertNotIn("Support grade: metadata-only candidate", report)
+        self.assertEqual(page.count('<span class="grade">not graded</span>'), 2)
+
+    def test_a_search_hit_refetched_from_pubmed_shows_the_pubmed_record_everywhere(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        incomplete = crossref_item("10.1038/s41467-022-35287-1")
+        incomplete["author"] = [{"family": "Smith"}]
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [incomplete]})
+        article = ET.fromstring(PUBMED_RECORD)
+        argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature", "--with-artifacts"]
+        with tempfile.TemporaryDirectory() as directory:
+            code, _ = run_main(
+                [*argv, "--pmid", "36539423"],
+                directory,
+                fetch_crossref=fake,
+                fetch_pubmed=lambda pmids, email=None: [article],
+            )
+            self.assertEqual(code, 0)
+            payload, rows, report, _ = self.read_artifacts(directory)
+        mapped = payload["segments"][0]["references"][0]
+        self.assertEqual(mapped["authors"], ["Smith, Alfred"])
+        self.assertEqual(mapped["pmid"], "36539423")
+        self.assertEqual(mapped["support_grade"], "not graded")
+        self.assertEqual(rows[0]["authors"], "Smith, Alfred")
+        self.assertEqual(rows[0]["support_grade"], "not graded")
+        self.assertIn("Support grade: not graded", report)
+
+    def test_the_cap_on_references_never_drops_a_requested_record(self) -> None:
+        hits = [crossref_item("10.1038/hit1"), crossref_item("10.1038/hit2"), crossref_item("10.1038/hit3")]
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": hits})
+        argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature"]
+        argv += ["--per-segment", "3", "--max-candidates", "2", "--doi", "10.1038/requested"]
+        with tempfile.TemporaryDirectory() as directory:
+            code, _ = run_main(
+                argv,
+                directory,
+                fetch_crossref=fake,
+                fetch_crossref_doi=lambda doi, mailto=None: crossref_item("10.1038/requested"),
+            )
+            self.assertEqual(code, 0)
+            record = (Path(directory) / "references.ris").read_text(encoding="utf-8")
+        self.assertIn("DO  - 10.1038/requested", record)
+        self.assertEqual(record.count("TY  - JOUR"), 2)
+
+    def test_a_requested_doi_without_a_journal_title_is_reported(self) -> None:
+        bare = crossref_item("10.5555/dataset.1", journal="")
+        with tempfile.TemporaryDirectory() as directory:
+            code, stderr = run_main(
+                ["--doi", "10.5555/dataset.1"], directory, fetch_crossref_doi=lambda doi, mailto=None: bare
+            )
+        self.assertEqual(code, 4)
+        self.assertIn("10.5555/dataset.1", stderr)
+        self.assertIn("no journal title", stderr)
+
+
+class PostPublicationNoticeTests(unittest.TestCase):
+    def test_a_requested_retracted_paper_is_exported_with_a_note_and_a_warning(self) -> None:
+        item = crossref_item("10.1126/science.1256151", journal="Science")
+        item["updated-by"] = [{"DOI": "10.1126/science.aaa1234", "type": "retraction", "label": "Retraction"}]
+        with tempfile.TemporaryDirectory() as directory:
+            code, stderr = run_main(
+                ["--doi", "10.1126/science.1256151", "--with-artifacts"],
+                directory,
+                fetch_crossref_doi=lambda doi, mailto=None: item,
+            )
+            self.assertEqual(code, 0)
+            record = (Path(directory) / "references.ris").read_text(encoding="utf-8")
+            payload = json.loads((Path(directory) / "references.json").read_text(encoding="utf-8"))
+        self.assertIn("N1  - Post-publication notice: retraction, https://doi.org/10.1126/science.aaa1234", record)
+        self.assertIn("10.1126/science.1256151", stderr)
+        self.assertIn("retraction", stderr)
+        self.assertEqual(
+            payload["references"][0]["update_notices"], [{"type": "retraction", "doi": "10.1126/science.aaa1234"}]
+        )
+
+    def test_a_correction_is_recorded_but_adds_no_note_to_the_ris_record(self) -> None:
+        item = crossref_item("10.1038/s41467-019-11818-1", journal="Nature Communications")
+        item["updated-by"] = [{"DOI": "10.1038/s41467-019-13860-5", "type": "correction"}]
+        with tempfile.TemporaryDirectory() as directory:
+            code, stderr = run_main(
+                ["--doi", "10.1038/s41467-019-11818-1", "--with-artifacts"],
+                directory,
+                fetch_crossref_doi=lambda doi, mailto=None: item,
+            )
+            self.assertEqual(code, 0)
+            record = (Path(directory) / "references.ris").read_text(encoding="utf-8")
+            payload = json.loads((Path(directory) / "references.json").read_text(encoding="utf-8"))
+        self.assertNotIn("Post-publication notice", record)
+        self.assertNotIn("Warning", stderr)
+        self.assertEqual(
+            payload["references"][0]["update_notices"], [{"type": "correction", "doi": "10.1038/s41467-019-13860-5"}]
+        )
+
+    def test_a_search_hit_under_an_expression_of_concern_is_kept_and_flagged(self) -> None:
+        item = crossref_item("10.1038/concern")
+        item["updated-by"] = [{"DOI": "10.1038/concern-notice", "type": "expression_of_concern"}]
+        fake = FakeCrossref(by_query={"garnet solid electrolyte": [item]})
+        argv = ["--claim", CLAIM, "--query", "garnet solid electrolyte", "--scope", "nature", "--with-artifacts"]
+        with tempfile.TemporaryDirectory() as directory:
+            code, stderr = run_main(argv, directory, fetch_crossref=fake)
+            self.assertEqual(code, 0)
+            record = (Path(directory) / "references.ris").read_text(encoding="utf-8")
+            report = (Path(directory) / "references.md").read_text(encoding="utf-8")
+        self.assertIn("N1  - Post-publication notice: expression of concern, https://doi.org/10.1038/concern-notice", record)
+        self.assertIn("Post-publication notice: expression of concern", report)
+        self.assertIn("10.1038/concern", stderr)
+
+    def test_a_pubmed_record_marked_retracted_carries_the_note(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        xml = PUBMED_RECORD.replace(
+            "</Article>",
+            "<PublicationTypeList><PublicationType>Journal Article</PublicationType>"
+            "<PublicationType>Retracted Publication</PublicationType></PublicationTypeList></Article>",
+        )
+        candidate = MODULE.candidate_from_pubmed(ET.fromstring(xml))
+        self.assertEqual(candidate.update_notices, [{"type": "retraction", "doi": ""}])
+        self.assertIn("N1  - Post-publication notice: retraction", MODULE.build_ris_record(candidate))
+
+
+class PubMedTitleTests(unittest.TestCase):
+    def title_of(self, title: str) -> str:
+        import xml.etree.ElementTree as ET
+
+        xml = PUBMED_RECORD.replace("Grain boundaries in a garnet solid electrolyte.", title)
+        return MODULE.candidate_from_pubmed(ET.fromstring(xml)).title
+
+    def test_an_abbreviation_at_the_end_of_a_title_keeps_its_full_stop(self) -> None:
+        for title in (
+            "Protosuchus novus gen. et sp. nov.",
+            "Antifungal resistance in Candida spp.",
+            "Vaccine uptake in the U.S.",
+            "Yield of Triticum aestivum var.",
+            "Trial design by Smith et al.",
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(self.title_of(title), title)
+
+    def test_an_ordinary_last_word_loses_the_full_stop(self) -> None:
+        self.assertEqual(self.title_of("Uptake of vitamin A."), "Uptake of vitamin A")
+        self.assertEqual(self.title_of("Garnets conduct lithium."), "Garnets conduct lithium")
 
 
 if __name__ == "__main__":

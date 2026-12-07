@@ -38,7 +38,7 @@ With `SPECSTREAM_API_KEY` set, SpecStream Extract can read the same pages and op
 - Use exact phrase searches only for distinctive terms; otherwise use concept terms and synonyms.
 - Check journal identity. Many journals contain the word "nature" but are not Nature Portfolio journals.
 - Treat citation count as a tie-breaker, not evidence of support.
-- Capture retractions, corrections, and expressions of concern when visible in Crossref or publisher metadata. The script already leaves correction and retraction notices and retracted articles out of its search results; a corrected paper, or one under an expression of concern, still appears, so check the publisher page.
+- Capture retractions, corrections, and expressions of concern when visible in Crossref or publisher metadata. The script already leaves correction and retraction notices and retracted articles out of its search results; a corrected paper, or one under an expression of concern, still appears, with the notices Crossref links to it listed in the JSON and the report, so check the publisher page. A retracted paper you ask for by DOI is exported with a warning.
 - Date-sensitive topics require current searching and an explicit search date.
 - For medical, clinical, or safety claims, search current literature and state that citations do not replace clinical guidance or systematic review.
 

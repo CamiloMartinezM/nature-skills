@@ -251,12 +251,12 @@ PUBMED_TITLE_ALIASES = {
 
 
 def journal_key(title: str) -> str:
-    """Reduce a journal title to its letters and digits.
+    """Reduce a journal title to its letters and digits, of whatever script.
 
     Crossref writes "Nature Reviews Cancer" and PubMed "Nature reviews. Cancer"; "&" and "and"
     alternate too. Titles that differ only in case, spacing or punctuation share a key.
     """
-    return re.sub(r"[^0-9a-z]+", "", (title or "").casefold().replace("&", " and "))
+    return re.sub(r"[\W_]+", "", (title or "").casefold().replace("&", " and "))
 
 
 CANONICAL_TITLES = {journal_key(title): title for title in ACCEPTED_TITLES}
@@ -312,6 +312,9 @@ class Candidate:
     author_warnings: list[str] = field(default_factory=list)
     # True for a record the caller asked for with --doi or --pmid; a search hit stays False.
     requested: bool = False
+    # Corrections, retractions and the like that the source lists for this paper:
+    # [{"type": "retraction", "doi": "10.xxxx/notice"}]. The DOI is empty when the source gives none.
+    update_notices: list[dict[str, str]] = field(default_factory=list)
 
     @property
     def doi_url(self) -> str:
@@ -359,6 +362,16 @@ class Candidate:
     def zotero_citation_key(self) -> str:
         return build_zotero_citation_key(self)
 
+    def notice_lines(self, serious_only: bool = False) -> list[str]:
+        """One line per post-publication notice, for notes and reports."""
+        lines = []
+        for notice in self.update_notices:
+            if serious_only and notice["type"] not in SERIOUS_UPDATES:
+                continue
+            line = f"Post-publication notice: {notice['type'].replace('_', ' ')}"
+            lines.append(f"{line}, https://doi.org/{notice['doi']}" if notice["doi"] else line)
+        return lines
+
     @property
     def support_grade(self) -> str:
         """What the script can say about support: nothing beyond the metadata it retrieved."""
@@ -396,6 +409,7 @@ class Candidate:
             "citation_marker": self.citation_marker,
             "support_grade": self.support_grade,
             "screening_note": self.screening_note,
+            "update_notices": [dict(notice) for notice in self.update_notices],
             "enw_record": build_enw_record(self),
             "ris_record": build_ris_record(self),
             "journal_resource": self.journal_resource,
@@ -561,26 +575,47 @@ def canonical_journal(journal: str) -> str:
     return CANONICAL_TITLES.get(journal_key(cleaned), cleaned)
 
 
-def journal_family(journal: str) -> str | None:
+# DOI prefixes of the three publishers. Cell Press has none of its own; it publishes under
+# Elsevier's.
+NATURE_DOI_PREFIX = "10.1038"
+SCIENCE_DOI_PREFIX = "10.1126"
+CELL_DOI_PREFIX = "10.1016"
+FAMILY_DOI_PREFIX = {
+    "Nature Portfolio": NATURE_DOI_PREFIX,
+    "Science family": SCIENCE_DOI_PREFIX,
+    "Cell Press": CELL_DOI_PREFIX,
+}
+
+
+def journal_family(journal: str, doi: str = "") -> str | None:
+    """Return the publisher family of an accepted title.
+
+    A title alone does not identify a journal: other publishers run a "Device" and a "Structure".
+    When the DOI is known and belongs to another publisher, the record is not of the family.
+    """
     journal = canonical_journal(journal)
     if not journal:
         return None
     if journal in NATURE_EXACT or journal in COMMUNICATIONS_EXACT or journal in NPJ_EXACT:
-        return "Nature Portfolio"
-    if journal in SCIENCE_EXACT:
-        return "Science family"
-    if journal in CELL_EXACT or journal in CELL_TRENDS_EXACT:
-        return "Cell Press"
-    return None
+        family = "Nature Portfolio"
+    elif journal in SCIENCE_EXACT:
+        family = "Science family"
+    elif journal in CELL_EXACT or journal in CELL_TRENDS_EXACT:
+        family = "Cell Press"
+    else:
+        return None
+    if doi and not doi.strip().lower().startswith(FAMILY_DOI_PREFIX[family] + "/"):
+        return None
+    return family
 
 
-def in_scope(journal: str, scope: str) -> bool:
+def in_scope(journal: str, scope: str, doi: str = "") -> bool:
     journal = canonical_journal(journal)
     if not journal:
         return False
+    family = journal_family(journal, doi)
     if scope == "flagship":
-        return journal in FLAGSHIP
-    family = journal_family(journal)
+        return journal in FLAGSHIP and family is not None
     if scope == "nature":
         return family == "Nature Portfolio"
     if scope == "science":
@@ -590,20 +625,16 @@ def in_scope(journal: str, scope: str) -> bool:
     return family in {"Nature Portfolio", "Science family", "Cell Press"}
 
 
-# DOI prefixes registered to Nature Portfolio and to AAAS. A prefix confines a Crossref search to
-# the publisher; in_scope() still decides which of its journals are accepted.
-NATURE_DOI_PREFIX = "10.1038"
-SCIENCE_DOI_PREFIX = "10.1126"
-
-
 def crossref_scope_filters(scope: str) -> list[list[str]]:
     """Return the Crossref filters that confine a search to the scope, one request per list.
 
     Without them a search ranks the articles of every publisher together, and the journals in
     scope seldom reach the first rows. Crossref joins filters of one name with OR and filters of
-    different names with AND, so DOI prefixes and journal titles cannot share a request. Cell
-    Press has no DOI prefix of its own (it publishes under Elsevier's), so it is filtered by exact
-    title, with "&" written as "&amp;" because that is how Crossref stores journal titles.
+    different names with AND. A DOI prefix confines a search to the publisher; in_scope() still
+    decides which of its journals are accepted. Cell Press shares Elsevier's prefix with thousands
+    of journals, so it is filtered by exact title as well, with "&" written as "&amp;" because
+    that is how Crossref stores journal titles. The prefix stays in that request: it keeps out
+    the journals of other publishers that carry the same title.
     """
     nature = [f"prefix:{NATURE_DOI_PREFIX}"]
     science = [f"prefix:{SCIENCE_DOI_PREFIX}"]
@@ -611,6 +642,7 @@ def crossref_scope_filters(scope: str) -> list[list[str]]:
         f"container-title:{html.escape(title, quote=False)}"
         for title in sorted(CELL_EXACT | CELL_TRENDS_EXACT)
     ]
+    cell.append(f"prefix:{CELL_DOI_PREFIX}")
     if scope == "nature":
         return [nature]
     if scope == "science":
@@ -618,7 +650,9 @@ def crossref_scope_filters(scope: str) -> list[list[str]]:
     if scope == "cell":
         return [cell]
     if scope == "flagship":
-        return [[f"container-title:{title}" for title in sorted(FLAGSHIP)]]
+        titles = [f"container-title:{title}" for title in sorted(FLAGSHIP)]
+        prefixes = [f"prefix:{prefix}" for prefix in sorted(FAMILY_DOI_PREFIX.values())]
+        return [titles + prefixes]
     return [nature + science, cell]
 
 
@@ -819,21 +853,46 @@ def segment_text(text: str, max_chars: int = 700) -> list[Segment]:
 
 
 # Titles of correction, erratum and retraction notices, and of retracted or withdrawn articles, for
-# records without a Crossref update link. The keyword must be followed by a colon, "to" or "for"
-# (or end the title), so a research title such as "Retraction of axonal branches during
-# development" or "Correction of a pathogenic mutation by base editing" is not caught.
+# records without a Crossref update link. A keyword counts only when the title ends there or goes
+# on with a colon, or with "to", "for" or "of" before a colon, a quotation mark or "the article",
+# "the Report" and the like. A research title that merely opens with the word is left alone:
+# "Retraction of axonal branches during development", "Addendum to the theory of elastic rods",
+# "Author correction behaviour in open peer review".
 NOTICE_TITLE = re.compile(
     r"""^\W*(?:
-        (?:author|publisher|editorial)\s+correction\b
-      | correction\s*(?:(?:to\s*)?:|$)
-      | (?:erratum|corrigendum|addendum)\s*(?::|to\b|for\b|$)
-      | retraction\s*(?:note|notice)?\s*(?::|to\b|for\b|$)
-      | (?:editorial\s+)?expression\s+of\s+concern\s*(?::|to\b|for\b|regarding\b|$)
-      | (?:retracted|withdrawn)(?:\s+article)?\s*:
+        (?:author|publisher|editorial)\s+(?:corrections?|retractions?)\s*(?::|$)
+      | corrections\s+and\s+clarifications\b
+      | (?:partial\s+)?
+        (?:corrections?|corrigend(?:um|a)|errat(?:um|a)|addend(?:um|a)|retractions?|withdrawals?)
+        (?:\s+(?:note|notice))?
+        \s*(?:
+            :
+          | $
+          | (?:to|for|of)\s*(?:
+                :
+              | ["'\N{LEFT DOUBLE QUOTATION MARK}\N{LEFT SINGLE QUOTATION MARK}]
+              | the\s+(?:article|paper|report|letter|review|perspective|research\s+article)\b
+            )
+        )
+      | notice\s+of\s+(?:retraction|withdrawal)\b
+      | (?:editorial\s+)?expression\s+of\s+concern\s*(?::|$|(?:to|for|regarding)\b)
+      | (?:retracted|withdrawn)(?:\s+article)?\s*(?::|$)
     )""",
     re.IGNORECASE | re.VERBOSE,
 )
 WITHDRAWING_UPDATES = {"retraction", "withdrawal", "removal"}
+# Notices a reader must know about before citing the paper.
+SERIOUS_UPDATES = WITHDRAWING_UPDATES | {"expression_of_concern"}
+
+
+def update_notices(item: dict[str, Any]) -> list[dict[str, str]]:
+    """List the notices Crossref links to a paper in "updated-by"."""
+    notices = []
+    for update in item.get("updated-by") or []:
+        kind = str((update or {}).get("type") or "").strip().lower()
+        if kind:
+            notices.append({"type": kind, "doi": str(update.get("DOI") or "")})
+    return notices
 
 
 def is_update_notice(item: dict[str, Any]) -> bool:
@@ -856,7 +915,7 @@ def candidate_from_crossref(item: dict[str, Any], source_query: str) -> Candidat
     journal = canonical_journal(html.unescape(first(item.get("container-title"))))
     if not journal:
         return None
-    family = journal_family(journal) or ""
+    family = journal_family(journal, item.get("DOI", "")) or ""
     start, end = pages(item)
     raw_authors = item.get("author", [])
     authors = [author_name(author) for author in raw_authors]
@@ -881,6 +940,7 @@ def candidate_from_crossref(item: dict[str, Any], source_query: str) -> Candidat
         source_query=source_query,
         source_catalog="Crossref",
         author_warnings=crossref_author_warnings(raw_authors, authors),
+        update_notices=update_notices(item),
     )
 
 
@@ -1048,6 +1108,25 @@ def pubmed_authors(article: ET.Element) -> tuple[list[str], list[str]]:
     return authors, warnings
 
 
+# Words that end with a full stop of their own, after which PubMed adds none.
+TITLE_END_ABBREVIATIONS = {"al", "cf", "etc", "gen", "inc", "jr", "ltd", "nov", "sp", "spp", "sr", "st", "subsp", "var"}
+
+
+def pubmed_title(title: str) -> str:
+    """Drop the full stop PubMed adds to an article title; one that belongs to the last word stays.
+
+    An ellipsis keeps its dots, and so does a closing abbreviation such as "sp. nov.", "spp." or
+    "U.S.". A title that ends with a single capital letter ("vitamin A.") loses the stop.
+    """
+    if not title.endswith(".") or title.endswith(".."):
+        return title
+    words = title[:-1].split()
+    last = words[-1] if words else ""
+    if "." in last or last.lower() in TITLE_END_ABBREVIATIONS:
+        return title
+    return title[:-1].rstrip()
+
+
 def candidate_from_pubmed(article: ET.Element) -> Candidate | None:
     article_node = article.find("MedlineCitation/Article")
     if article_node is None:
@@ -1076,14 +1155,15 @@ def candidate_from_pubmed(article: ET.Element) -> Candidate | None:
         xml_text(node) for node in article_node.findall("Abstract/AbstractText") if xml_text(node)
     )
     # PubMed closes every article title with a full stop and writes journal titles in sentence
-    # case; give both the form the Crossref records have. An ellipsis keeps its dots.
-    if title.endswith(".") and not title.endswith(".."):
-        title = title[:-1].rstrip()
+    # case; give both the form the Crossref records have.
+    title = pubmed_title(title)
     journal = canonical_journal(journal)
+    publication_types = [xml_text(node) for node in article_node.findall("PublicationTypeList/PublicationType")]
+    notices = [{"type": "retraction", "doi": ""}] if "Retracted Publication" in publication_types else []
     return Candidate(
         title=title,
         journal=journal,
-        family=journal_family(journal) or "",
+        family=journal_family(journal, doi) or "",
         year=year,
         y1=y1,
         doi=doi,
@@ -1101,6 +1181,7 @@ def candidate_from_pubmed(article: ET.Element) -> Candidate | None:
         pmid=pmid,
         source_catalog="PubMed",
         author_warnings=warnings,
+        update_notices=notices,
     )
 
 
@@ -1136,11 +1217,8 @@ def dedupe(candidates: list[Candidate]) -> list[Candidate]:
         existing = output[existing_index]
         existing_quality = (not existing.author_warnings, len(existing.authors), bool(existing.doi))
         candidate_quality = (not candidate.author_warnings, len(candidate.authors), bool(candidate.doi))
-        # A paper found by a search and also asked for by DOI or PMID counts as asked for.
-        requested = existing.requested or candidate.requested
         if candidate_quality > existing_quality:
             output[existing_index] = candidate
-        output[existing_index].requested = requested
     return output
 
 
@@ -1208,6 +1286,9 @@ def build_ris_record(item: Candidate) -> str:
         lines.append(f"SN  - {ris_escape(item.issn)}")
     for warning in item.author_warnings:
         lines.append(f"N1  - Author metadata warning: {ris_escape(warning)}")
+    # A retraction, withdrawal or expression of concern follows the record into the library.
+    for line in item.notice_lines(serious_only=True):
+        lines.append(f"N1  - {ris_escape(line)}")
     # The note marks a search hit nobody has read yet. A record the caller asked for by DOI or PMID
     # was chosen by the caller, and the note would follow it into the reference manager.
     if not item.requested:
@@ -1464,7 +1545,7 @@ def search_query_in_scope(
             candidate = candidate_from_crossref(item, source_query=query)
             # A hit with no author list is a news item, erratum or research highlight; it is not
             # citable research and would stop the export at the author-integrity gate.
-            if candidate and candidate.authors and in_scope(candidate.journal, args.scope):
+            if candidate and candidate.authors and in_scope(candidate.journal, args.scope, candidate.doi):
                 candidates.append(candidate)
     # One query scores alike in every request, so the requests of a scope merge by score.
     candidates.sort(key=lambda candidate: candidate.score, reverse=True)
@@ -1530,6 +1611,41 @@ def summarize_mapping(mapping: list[dict[str, Any]], references: list[Candidate]
         f"references={len(references)} "
         f"errors={len(errors)}"
     )
+
+
+def select_references(merged: list[Candidate], requested_keys: set[str], limit: int) -> list[Candidate]:
+    """Apply --max-candidates to the search hits; a record the caller asked for is always kept."""
+    room = max(limit - sum(1 for candidate in merged if candidate.key in requested_keys), 0)
+    selected = []
+    for candidate in merged:
+        if candidate.key in requested_keys:
+            selected.append(candidate)
+        elif room > 0:
+            selected.append(candidate)
+            room -= 1
+    return selected
+
+
+def unify_records(mapping: list[dict[str, Any]], references: list[Candidate], requested_keys: set[str]) -> None:
+    """Make every artifact show one record per paper.
+
+    A paper can be found for several segments and asked for by DOI or PMID as well, each time as
+    its own object. The segment map takes the record kept for the export, and every copy of a
+    requested paper is marked as requested, so the table, the report, the page and the export agree.
+    """
+    kept = {candidate.key: candidate for candidate in references}
+    for entry in mapping:
+        entry["references"] = [kept.get(candidate.key, candidate) for candidate in entry["references"]]
+    for candidate in [*references, *(candidate for entry in mapping for candidate in entry["references"])]:
+        candidate.requested = candidate.key in requested_keys
+
+
+def warn_about_notices(references: list[Candidate]) -> None:
+    """Tell the caller about every exported paper that was retracted, withdrawn or is under concern."""
+    for candidate in references:
+        identifier = candidate.doi or (f"PMID {candidate.pmid}" if candidate.pmid else candidate.title)
+        for line in candidate.notice_lines(serious_only=True):
+            print(f"Warning: {identifier}: {line[0].lower()}{line[1:]}. Check it before citing.", file=sys.stderr)
 
 
 def write_export_checkpoint(
@@ -1631,6 +1747,8 @@ def fetch_doi_candidates(dois: list[str], args: argparse.Namespace) -> tuple[lis
         if candidate:
             candidate.requested = True
             candidates.append(candidate)
+        else:
+            errors.append({"doi": doi, "error": "The Crossref record has no journal title; it is not a journal article."})
         pause = request_interval(args, LOOKUP_INTERVAL)
         if pause:
             time.sleep(pause)
@@ -1796,6 +1914,7 @@ def write_report(
                     f"- {candidate.citation_marker} {candidate.title}. *{candidate.journal}* ({candidate.year}). {candidate.doi_url}",
                     f"  - Family: {candidate.family or 'Unclassified'}",
                     f"  - Support grade: {candidate.support_grade}",
+                    *(f"  - {line}" for line in candidate.notice_lines()),
                 ]
             )
         lines.append("")
@@ -2593,7 +2712,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--per-segment", type=int, default=3, help="Maximum candidates to keep per segment.")
     parser.add_argument("--citations-per-segment", type=int, default=2, help="Markers to include in suggested insert text.")
     parser.add_argument("--segment-chars", type=int, default=700, help="Split paragraphs longer than this many characters.")
-    parser.add_argument("--max-candidates", type=int, default=80, help="Maximum deduplicated references to export.")
+    parser.add_argument(
+        "--max-candidates",
+        type=int,
+        default=80,
+        help="Maximum deduplicated references to export. Records requested with --doi or --pmid are always kept; search hits fill the rest.",
+    )
     parser.add_argument("--max-segments", type=int, help="Limit the number of segments processed in a single run.")
     parser.add_argument("--batch-size", type=int, help="Process segments in batches of this size.")
     parser.add_argument("--max-retries", type=int, default=2, help="Maximum retry count for Crossref requests.")
@@ -2657,7 +2781,9 @@ def main(argv: list[str]) -> int:
     errors.extend(doi_errors)
     pubmed_candidates, pubmed_errors = fetch_pubmed_candidates(pmids, args)
     errors.extend(pubmed_errors)
-    references = dedupe([*references, *doi_candidates, *pubmed_candidates])[: args.max_candidates]
+    requested_keys = {candidate.key for candidate in [*doi_candidates, *pubmed_candidates]}
+    references = select_references(dedupe([*references, *doi_candidates, *pubmed_candidates]), requested_keys, args.max_candidates)
+    unify_records(mapping, references, requested_keys)
 
     if (dois or pmids) and not references:
         print("No requested DOI/PMID records could be retrieved; no export was written.", file=sys.stderr)
@@ -2675,6 +2801,7 @@ def main(argv: list[str]) -> int:
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 3
+    warn_about_notices(references)
     # The checkpoint this run wrote after every batch has served its purpose once the export exists.
     # A run without searches wrote none, so a checkpoint found there belongs to another run.
     if segments:
