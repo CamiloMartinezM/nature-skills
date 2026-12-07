@@ -8,20 +8,12 @@ If reviewer boundaries or comment segmentation are ambiguous, flag the ambiguity
 
 ## Decision-type gate and revision strategy
 
-Determine the editorial decision before selecting a new package-level revision strategy or
-drafting a complete response package. Local wording edits, audits of existing replies, and
-comment-level triage can proceed with decision type marked unknown; they do not select a
-Major/Minor package strategy or establish submission readiness.
+Determine the editorial decision before selecting a new package-level revision strategy or drafting a complete response package. Local wording edits, audits of existing replies, and comment-level triage can proceed with decision type marked unknown; they do not select a Major/Minor package strategy or establish submission readiness.
 
 1. Use an explicit label in the editor decision letter or revision invitation when supplied.
-2. Normalize informal author wording such as `major review` and `minor review` to `Major Revision`
-   and `Minor Revision` when the meaning is unambiguous.
-3. If the requested work depends on the decision and it remains unclear, ask one concise question
-   in English and pause only that work; continue independent inspection.
-   Default wording: `Is this a Major Revision or a Minor Revision? If the decision letter does
-   not state it clearly, please send it and I can help classify the decision.`
-4. Do not infer the decision type from comment count, reviewer tone, requested workload, or the
-   apparent severity of individual comments.
+2. Normalize informal author wording such as `major review` and `minor review` to `Major Revision` and `Minor Revision` when the meaning is unambiguous.
+3. If the requested work depends on the decision and it remains unclear, ask one concise question in English and pause only that work; continue independent inspection. Default wording: `Is this a Major Revision or a Minor Revision? If the decision letter does not state it clearly, please send it and I can help classify the decision.`
+4. Do not infer the decision type from comment count, reviewer tone, requested workload, or the apparent severity of individual comments.
 
 After the gate is resolved, use the corresponding default strategy:
 
@@ -30,15 +22,11 @@ After the gate is resolved, use the corresponding default strategy:
 | `Major Revision` | Build an evidence-first work plan. Prioritize central-claim support, experiments or analyses, methods and statistics, validation, figures, limitations, and any structural rewriting. Treat unresolved central evidence or integrity/compliance items as finalization blockers. Responses should explain both the action and the evidence that resolves each concern. |
 | `Minor Revision` | Use a bounded correction plan. Prioritize precise wording, definitions, citations, reporting details, figure/table presentation, and localized clarifications. Keep replies concise and avoid unnecessary redesign of the study or expansion of claims unless an editor or reviewer request genuinely requires it. |
 
-The decision label sets the package-level posture, not the severity of every comment. A substantive
-evidence, statistics, ethics, or data-integrity concern remains major or blocking even inside a
-Minor Revision. Journal instructions and explicit editor directions override these defaults.
+The decision label sets the package-level posture, not the severity of every comment. A substantive evidence, statistics, ethics, or data-integrity concern remains major or blocking even inside a Minor Revision. Journal instructions and explicit editor directions override these defaults.
 
 ## Workflow
 
-For local edits or bounded audits, apply only the relevant item-level steps and return the
-requested passage or findings with factual gaps flagged. The complete tracker, cover letter,
-reviewer file set, and package readiness assessment apply when a package is requested.
+For local edits or bounded audits, apply only the relevant item-level steps and return the requested passage or findings with factual gaps flagged. The complete tracker, cover letter, reviewer file set, and package readiness assessment apply when a package is requested.
 
 1. Identify task mode and input readiness: `draft`, `audit`, `revise`, `triage-only`, `cover-letter`, `revision-package`, `latex-template`, or `appeal-like`.
 2. If the input is a pasted journal email, automatically extract manuscript title, manuscript ID, journal, decision type, editor instructions, reviewer-report boundaries, required revision files, deadline, reviewer-visibility rules, and portal-specific constraints before drafting.

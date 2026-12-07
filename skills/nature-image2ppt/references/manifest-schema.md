@@ -169,8 +169,7 @@ Minimal required shape (paths are relative to the page directory):
 }
 ```
 
-Every path in this object must resolve inside the owning page directory. Absolute
-paths, `..` traversal, and symlink escapes are rejected even if the target exists.
+Every path in this object must resolve inside the owning page directory. Absolute paths, `..` traversal, and symlink escapes are rejected even if the target exists.
 
 The `manifest` artifact is the authoritative page source for final assembly. `image2ppt run finalize` rebuilds the final deck from recorded page manifests in page order. The `page_pptx` artifact remains a page-level deliverability artifact and is validated by `image2ppt run record`, but it is not the final assembly input.
 
@@ -192,9 +191,7 @@ Must contain at top level:
 
 ## `pages/page_NNN/manifest.json`
 
-Owner: page reconstructor. New manifests use `schema_version: 2`; schema version 1
-remains readable for existing runs. The machine-readable v2 contract is
-`schemas/page-manifest-v2.schema.json`.
+Owner: page reconstructor. New manifests use `schema_version: 2`; schema version 1 remains readable for existing runs. The machine-readable v2 contract is `schemas/page-manifest-v2.schema.json`.
 
 Purpose: source of truth for page-level PPTX construction.
 
@@ -217,19 +214,13 @@ Must contain:
 - `asset_provenance`
 - page strategy
 
-All paths referenced by the manifest, including `source`, `images`, provenance
-sources, formula files, reports, and build overrides, must resolve inside the page
-directory. Page build output is staged in the same directory and published
-atomically; a failed build must not leave a new partial PPTX at the requested path.
+All paths referenced by the manifest, including `source`, `images`, provenance sources, formula files, reports, and build overrides, must resolve inside the page directory. Page build output is staged in the same directory and published atomically; a failed build must not leave a new partial PPTX at the requested path.
 
 `slide`, `content_box`, and `source.width_px/source.height_px` must come from `page_request.json`. All `box_px`, `points_px`, and `polygon_px` values use `source.png` pixel coordinates; the runtime maps these coordinates into `content_box` instead of stretching them to the whole slide. Coordinate layouts:
 
 - `box_px: [x, y, width, height]`
 - `points_px: [x1, y1, x2, y2]`
-- `bezier_px`: one or more contiguous cubic segments, each encoded as
-  `[x1, y1, c1x, c1y, c2x, c2y, x2, y2]` in source pixels. Use
-  `type: "bezier"` plus `box_px` to create one editable PowerPoint freeform
-  curve; do not approximate a smooth chart curve with many straight shapes.
+- `bezier_px`: one or more contiguous cubic segments, each encoded as `[x1, y1, c1x, c1y, c2x, c2y, x2, y2]` in source pixels. Use `type: "bezier"` plus `box_px` to create one editable PowerPoint freeform curve; do not approximate a smooth chart curve with many straight shapes.
 
 Positioned build object requirements:
 
@@ -237,9 +228,7 @@ Positioned build object requirements:
 - Every `images[]` item must have `box_px`.
 - Every non-line `shapes[]` item must have `box_px`.
 - Every line shape must have `points_px`.
-- Every Bézier shape must have `box_px` and at least one valid `bezier_px`
-  segment. Consecutive segments should share endpoints so the rendered path has
-  continuous geometry.
+- Every Bézier shape must have `box_px` and at least one valid `bezier_px` segment. Consecutive segments should share endpoints so the rendered path has continuous geometry.
 
 `text_inventory` and `visual_inventory` are only inventories; they do not substitute for positioned `text_boxes`, `images`, and `shapes`. The manifest must be sufficient to rebuild the page without reading any custom page script.
 
@@ -255,24 +244,16 @@ In schema v2, every `visual_inventory` item is structured:
 }
 ```
 
-Allowed `kind` values are `background`, `foreground-asset`,
-`native-structure`, and `formula`. Allowed `representation` values are `native`,
-`asset-sheet-separated`, `source-preserving-local-cleanup`, `imagegen`, and
-`latex-rendered-formula`. Valid pairs are:
+Allowed `kind` values are `background`, `foreground-asset`, `native-structure`, and `formula`. Allowed `representation` values are `native`, `asset-sheet-separated`, `source-preserving-local-cleanup`, `imagegen`, and `latex-rendered-formula`. Valid pairs are:
 
 - background: `native`, `source-preserving-local-cleanup`, or `imagegen`;
 - foreground-asset: `asset-sheet-separated` with a path and matching provenance;
 - native-structure: `native`;
 - formula: `latex-rendered-formula`.
 
-Every structured formula item must match a `formula_inventory` entry by id or
-rendered image path; merely classifying a visual as a formula does not prove it was
-rendered or explicitly approved for omission.
+Every structured formula item must match a `formula_inventory` entry by id or rendered image path; merely classifying a visual as a formula does not prove it was rendered or explicitly approved for omission.
 
-These fields, rather than substring matches in prose, determine the object-source
-contract. This avoids false matches such as `benchmark` containing `mark`, and it
-prevents a foreground icon from being excused merely because its description also
-contains the word `background`.
+These fields, rather than substring matches in prose, determine the object-source contract. This avoids false matches such as `benchmark` containing `mark`, and it prevents a foreground icon from being excused merely because its description also contains the word `background`.
 
 Missing coordinates are page-contract violations. The runtime must reject them during `image2ppt run record` and deck validation because otherwise missing values fall back to default positions such as the top-left corner.
 
@@ -314,9 +295,7 @@ Text alignment:
 }
 ```
 
-Schema v2 also requires matching `quality_evidence`. Every required check has an
-object with a concrete `observation` of at least 12 characters and may identify the
-inspected `artifact`:
+Schema v2 also requires matching `quality_evidence`. Every required check has an object with a concrete `observation` of at least 12 characters and may identify the inspected `artifact`:
 
 ```json
 {
@@ -350,9 +329,7 @@ inspected `artifact`:
 - `source_type`: exactly one of `asset-sheet-separated`, `imagegen`, `latex-rendered-formula`, `user-provided`, `user-approved-rasterization`. No other value passes validation.
 - `provenance_note`: a non-empty explanation of how the asset was produced.
 
-Legacy schema-v1 manifests use conservative free-text checks for backward
-compatibility. Schema-v2 manifests use the structured fields above and do not use
-substring classification. In legacy manifests:
+Legacy schema-v1 manifests use conservative free-text checks for backward compatibility. Schema-v2 manifests use the structured fields above and do not use substring classification. In legacy manifests:
 
 - An item whose description names a foreground object (icon, photo, logo, screenshot, badge, ...) must state its separation method in its text — include a term like "asset-sheet separated" or "image edit" — unless the text marks it as background, formula, or native structure. Matching is substring-level, so words like "benchmark" or "trademark" also trigger the foreground check ("mark"); give native structural items an explicit "native structural" marker in their description to exempt them.
 - Terms naming forbidden fallbacks — "crop", "approximation", "fallback", "emoji", and similar — fail validation wherever they appear in these texts, even inside negations such as "no crop". Describe what was done ("asset-sheet separated from source"), not what was avoided.
@@ -409,10 +386,7 @@ Allowed `corner_category` values: `straight`, `small-radius`, `large-radius`, `p
 
 Formula images must be generated by `image2ppt formula render-latex`. Do not use source-image formula snippets, and do not assemble complex formulas from hand-written native text boxes.
 
-Every `formula_inventory` item is a hard validation contract. A formula marked
-`failed`, `missing`, or `blocked`, or one without a rendered image/provenance pair,
-fails the page. The only exception is explicit approval from the user for that
-exact formula, recorded as:
+Every `formula_inventory` item is a hard validation contract. A formula marked `failed`, `missing`, or `blocked`, or one without a rendered image/provenance pair, fails the page. The only exception is explicit approval from the user for that exact formula, recorded as:
 
 ```json
 {
@@ -423,8 +397,7 @@ exact formula, recorded as:
 }
 ```
 
-An internal decision, generic warning, or `validation.json.passed=true` cannot
-create this exception.
+An internal decision, generic warning, or `validation.json.passed=true` cannot create this exception.
 
 ## `pages/page_NNN/imagegen-jobs.json`
 
@@ -455,8 +428,7 @@ Each imported job records at least the selected output and the backend that actu
 
 `backend` is the actual producer: `builtin-imagegen`, `codex-oauth`, or `openai-compatible-api`; `unknown` is reserved for legacy page directories that have no `image_backend` contract. `model` is the optional exact provider model id requested or reported for that output. `image2ppt image import` requires an explicit producer, rejects files that are not readable images, and checks `backend`/`fallback_reason` against the page contract. `fallback_reason` is `null` when the preferred backend succeeded or the run selected a CLI contract directly; when a built-in contract enters its CLI fallback, it records the matching event from `image_backend.fallback_policy.on`.
 
-State and provenance record rules are described under "Preserve the single source
-of truth" in `SKILL.md` and in the asset processing examples in `cli-helper.md`.
+State and provenance record rules are described under "Preserve the single source of truth" in `SKILL.md` and in the asset processing examples in `cli-helper.md`.
 
 ## `notes_manifest.json`
 

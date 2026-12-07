@@ -2,9 +2,7 @@
 
 ## Purpose
 
-Narrow the case boundary with **a small number of questions** before starting patent
-mining and disclosure drafting. Skip this when information is incomplete: the agent can
-infer the rest later and **state its assumptions**.
+Narrow the case boundary with **a small number of questions** before starting patent mining and disclosure drafting. Skip this when information is incomplete: the agent can infer the rest later and **state its assumptions**.
 
 ## Optional opener
 
@@ -34,5 +32,4 @@ Should the technical contact in the disclosure header be filled in? If so, provi
 
 ## Summary
 
-Read the confirmed items back to the user as 3–6 bullets, then move to the scanning stage
-in `project_scan.md`.
+Read the confirmed items back to the user as 3–6 bullets, then move to the scanning stage in `project_scan.md`.

@@ -17,8 +17,7 @@ Use this file when comments cannot be handled with straightforward acceptance an
 
 ## Impossible or out-of-scope experiment
 
-Use when the requested work requires a new cohort, long follow-up, new animal model, new clinical
-trial, new platform, or different study design.
+Use when the requested work requires a new cohort, long follow-up, new animal model, new clinical trial, new platform, or different study design.
 
 Strategy:
 
@@ -72,9 +71,7 @@ Strategy:
 5. Draft each reviewer-facing response independently using only that reviewer's concern and the manuscript evidence.
 6. Do not tell either reviewer what another reviewer requested, recommended, or received in response.
 
-The internal/editor master may explain the conflict. A reviewer-facing response must not. For
-example, do not write "Reviewer 2 requested the opposite" or "as noted in our response to Reviewer
-1". Explain the same scientifically coherent manuscript decision separately to each reviewer.
+The internal/editor master may explain the conflict. A reviewer-facing response must not. For example, do not write "Reviewer 2 requested the opposite" or "as noted in our response to Reviewer 1". Explain the same scientifically coherent manuscript decision separately to each reviewer.
 
 ## Repeated concerns across reviewers
 

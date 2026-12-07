@@ -56,9 +56,7 @@ Keep these dimensions separate:
 - `work_status`: how far the concrete task has progressed and whether completion is verified;
 - `package_readiness`: whether the complete response package can be submitted safely.
 
-The IDs in this tracker belong to the internal/editor master. In each reviewer-facing response,
-map only that reviewer's IDs to neutral local labels such as `Comment 1`. Never expose another
-reviewer's IDs in the outward-facing file.
+The IDs in this tracker belong to the internal/editor master. In each reviewer-facing response, map only that reviewer's IDs to neutral local labels such as `Comment 1`. Never expose another reviewer's IDs in the outward-facing file.
 
 ## Work status
 

@@ -1,7 +1,6 @@
 # Example: conflicting reviewers
 
-This synthetic example shows how editor instructions and evidence limits control the response when
-reviewers request incompatible claim strength.
+This synthetic example shows how editor instructions and evidence limits control the response when reviewers request incompatible claim strength.
 
 ## Input
 
@@ -47,6 +46,4 @@ the abstract and Discussion to state that the findings support an association be
 rather than a causal relationship.
 ```
 
-The response must not promise both stronger causal language and softened causal language. The
-Reviewer 1 file must not mention Reviewer 2 or the conflicting request, and the Reviewer 2 file
-must not mention Reviewer 1.
+The response must not promise both stronger causal language and softened causal language. The Reviewer 1 file must not mention Reviewer 2 or the conflicting request, and the Reviewer 2 file must not mention Reviewer 1.

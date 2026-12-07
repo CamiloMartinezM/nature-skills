@@ -1,8 +1,6 @@
 # Region Decomposition and Mixed Reconstruction
 
-This local contract defines semantic-region routing, measured compound diagrams,
-and protected visual anchors. The local `page_jobs.json` remains the only page
-state, and the page `manifest.json` remains the only build source.
+This local contract defines semantic-region routing, measured compound diagrams, and protected visual anchors. The local `page_jobs.json` remains the only page state, and the page `manifest.json` remains the only build source.
 
 ## Contents
 
@@ -14,50 +12,36 @@ state, and the page `manifest.json` remains the only build source.
 
 ## Two-level routing
 
-Do not route a whole page object-by-object without first understanding its
-semantic modules.
+Do not route a whole page object-by-object without first understanding its semantic modules.
 
-1. Divide a structured page into 3-5 semantic regions.  A genuinely simple
-   page may use 1-2 regions.
+1. Divide a structured page into 3-5 semantic regions.  A genuinely simple page may use 1-2 regions.
 2. Inventory every meaningful object inside each region before authoring it.
 3. Route the region and its objects:
    - native text for readable content;
    - measured native shapes for simple circles, cards, boxes, rules, and dots;
    - one native connector for each simple straight/elbow/curved relationship;
-   - a bounded source-faithful or textless asset for complex, dense,
-     style-bearing visual material that would drift when redrawn;
-   - mixed reconstruction when a complex local visual needs native editable
-     text or simple measured objects above or around it.
-4. Write the chosen objects to the normal `text_boxes[]`, `shapes[]`, and
-   `images[]` arrays.  Do not create `source_reconstruction_plan.json` or a
-   second assembly path.
+   - a bounded source-faithful or textless asset for complex, dense, style-bearing visual material that would drift when redrawn;
+   - mixed reconstruction when a complex local visual needs native editable text or simple measured objects above or around it.
+4. Write the chosen objects to the normal `text_boxes[]`, `shapes[]`, and `images[]` arrays.  Do not create `source_reconstruction_plan.json` or a second assembly path.
 
 Region planning changes reconstruction reasoning, not lifecycle ownership.
 
 ## Compound diagrams
 
-Knowledge graphs, node-link diagrams, workflows, matrices, and other compound
-regions require an object inventory in source-pixel coordinates.
+Knowledge graphs, node-link diagrams, workflows, matrices, and other compound regions require an object inventory in source-pixel coordinates.
 
 For a knowledge graph, record at least:
 
 - every circle/node center and measured width/height;
 - whether it is a true circle, ellipse, document node, or complex pictogram;
-- every relationship's measured endpoints, direction, line style, and
-  arrowhead ownership;
+- every relationship's measured endpoints, direction, line style, and arrowhead ownership;
 - labels and their anchor objects;
 - z-order and overlap ownership;
 - the exact manifest id that implements every native node and relationship.
 
-Do not infer a node layout from an attractive graph template.  Measure each
-node independently from the source.  A repeated row or column is useful as a
-cross-check, never as a substitute for measurements.
+Do not infer a node layout from an attractive graph template.  Measure each node independently from the source.  A repeated row or column is useful as a cross-check, never as a substitute for measurements.
 
-Simple regular graph objects remain native and editable when they can be
-measured accurately.  Do not replace an entire knowledge-graph region with one
-bitmap merely because the region is dense.  Use a local asset only for the
-specific complex or style-bearing subpart that cannot be represented faithfully
-with normal shapes/connectors.
+Simple regular graph objects remain native and editable when they can be measured accurately.  Do not replace an entire knowledge-graph region with one bitmap merely because the region is dense.  Use a local asset only for the specific complex or style-bearing subpart that cannot be represented faithfully with normal shapes/connectors.
 
 ## Protected visual anchors
 
@@ -68,15 +52,11 @@ Preserve and review non-text structure explicitly:
 - dashed relationships and their dash rhythm;
 - card edges, dividers, markers, icons, and label anchors.
 
-Every node and edge in a compound diagram must appear in
-`protected_visual_anchors`.  Textless cleanup must not erase, clip, shift, or
-duplicate these anchors.
+Every node and edge in a compound diagram must appear in `protected_visual_anchors`.  Textless cleanup must not erase, clip, shift, or duplicate these anchors.
 
 ## Manifest extension
 
-Add this evidence directly to the standard `manifest.json`.  The deterministic
-builder may ignore the extension, while Image2PPT QA validates it against the
-normal manifest objects.
+Add this evidence directly to the standard `manifest.json`.  The deterministic builder may ignore the extension, while Image2PPT QA validates it against the normal manifest objects.
 
 ```json
 {
@@ -150,14 +130,9 @@ Allowed region strategies are:
 - `bounded-local-asset` for a complex non-compound visual region;
 - `native-text-layout` for a simple text/layout region.
 
-A compound diagram may not use `bounded-local-asset` as its whole-region
-strategy.  In a mixed compound diagram, retain every measurable simple node and
-connector as native objects and bound each asset to its actual subpart.
+A compound diagram may not use `bounded-local-asset` as its whole-region strategy.  In a mixed compound diagram, retain every measurable simple node and connector as native objects and bound each asset to its actual subpart.
 
-`source_bbox_px` uses `[x, y, width, height]` in the unchanged source-image
-coordinate system.  `source_points_px` uses `[x1, y1, x2, y2]`.  Manifest
-`box_px` and `points_px` must match the reviewed measurements within the stated
-tolerance.
+`source_bbox_px` uses `[x, y, width, height]` in the unchanged source-image coordinate system.  `source_points_px` uses `[x1, y1, x2, y2]`.  Manifest `box_px` and `points_px` must match the reviewed measurements within the stated tolerance.
 
 ## Review gate
 
@@ -165,9 +140,7 @@ Before page acceptance:
 
 1. Run `inspect_region_decomposition.py` through the Image2PPT page QA.
 2. Compare the source and render at useful zoom, region by region.
-3. For compound diagrams, check node count, node centers, node sizes, edge
-   endpoints, direction, dash style, label anchors, and z-order.
+3. For compound diagrams, check node count, node centers, node sizes, edge endpoints, direction, dash style, label anchors, and z-order.
 4. Correct the standard manifest and rebuild.  Do not patch a separate plan.
 
-The supplemental report is evidence only.  It is not controller state and is
-never consumed as an alternative build source.
+The supplemental report is evidence only.  It is not controller state and is never consumed as an alternative build source.

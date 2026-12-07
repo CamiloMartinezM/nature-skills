@@ -76,8 +76,7 @@ Rules:
 
 ### 5. confining pressure vs lateral pressure
 
-Occurrences of `confining pressure`: E02 79, E01 54, E20 14, E16 9, E13 4.
-Occurrences of `lateral pressure`: E30 12, E36 1.
+Occurrences of `confining pressure`: E02 79, E01 54, E20 14, E16 9, E13 4. Occurrences of `lateral pressure`: E30 12, E36 1.
 
 Rules:
 - Use `confining pressure` by default.

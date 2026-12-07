@@ -5,11 +5,9 @@ description: "Provide evidence-grounded mock peer review of scientific manuscrip
 
 # Nature Reviewer Assessment Skill
 
-Use this skill to simulate a `Nature`-style reviewer assessment package from the referee
-side.
+Use this skill to simulate a `Nature`-style reviewer assessment package from the referee side.
 
-This skill is for reviewer-style manuscript evaluation, not for drafting the authors'
-response. If the user wants rebuttal writing, route to `nature-response`.
+This skill is for reviewer-style manuscript evaluation, not for drafting the authors' response. If the user wants rebuttal writing, route to `nature-response`.
 
 ## Default stance
 
@@ -25,13 +23,9 @@ response. If the user wants rebuttal writing, route to `nature-response`.
 - Identify who would be interested in the results and why.
 - Identify technical failings that must be addressed before the authors' case is established.
 - Give every substantive concern a stable ID, a faithful `claim_pointer`, and a verifiable `evidence_pointer`; mark missing locations instead of inventing them.
-- Separate user-visible concerns into `Major Concerns` and `Minor Comments`. Mark a Major Concern
-  `Blocking Yes` only when the current manuscript cannot establish its central case until that
-  concern is resolved; Minor Comments are never blocking.
-- Do not impose a concern quota. If no grounded concern exists at a level, state that explicitly
-  instead of inventing one.
-- Keep the critique intellectually sharp but professionally phrased; severity comes from impact
-  on the manuscript's case, not from hostile wording.
+- Separate user-visible concerns into `Major Concerns` and `Minor Comments`. Mark a Major Concern `Blocking Yes` only when the current manuscript cannot establish its central case until that concern is resolved; Minor Comments are never blocking.
+- Do not impose a concern quota. If no grounded concern exists at a level, state that explicitly instead of inventing one.
+- Keep the critique intellectually sharp but professionally phrased; severity comes from impact on the manuscript's case, not from hostile wording.
 - Avoid em dashes, en dashes, and colons as routine prose punctuation throughout reviewer reports and synthesis. Prefer a new sentence, comma, semicolon, parentheses, or a short heading followed by a new line. Retain ordinary hyphens in standard compound terms and stable IDs such as `R1-M1`. Preserve punctuation in source-faithful titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax when changing it would be inaccurate.
 - Distinguish clearly between what is supported, what is weak, and what is not assessable from the provided material.
 - When the manuscript has a clear technical domain, use claim-dependent domain gates as supporting checks, but keep the output inside the same 3-reviewer `nature-reviewer` structure.
@@ -139,8 +133,7 @@ Risk / unsupported claims
 - Do not state that the manuscript belongs in `Nature` as a settled fact.
 - Do not omit technical failings when the provided evidence does not establish the authors' case.
 - Do not create Major or Minor concerns merely to fill a quota or make reviewer reports look balanced.
-- Do not downgrade a core evidence, validity, ethics, or integrity problem to Minor because it is
-  easy to describe, and do not upgrade a local presentation issue merely to sound severe.
+- Do not downgrade a core evidence, validity, ethics, or integrity problem to Minor because it is easy to describe, and do not upgrade a local presentation issue merely to sound severe.
 - Do not label a numerical anomaly a confirmed error without arithmetic proof or source data.
 - Do not hide confirmed internal contradictions merely because no reviewer identified them.
 - Do not present an audit finding as reviewer consensus unless at least two frozen reports independently raised the same underlying concern.

@@ -29,11 +29,7 @@ Return the response in this order unless the user asks for another format:
 7. Manuscript change checklist.
 8. Missing information / risk flags.
 
-Reviewer reports are mutually blind by default. The master summary and tracker may contain all
-reviewers for author/editor coordination, but they must never be passed off as reviewer-facing
-documents. If explicit current journal or submission-portal instructions require one combined
-response file, follow that requirement and flag the resulting visibility constraint. Otherwise,
-produce separate outward-facing files.
+Reviewer reports are mutually blind by default. The master summary and tracker may contain all reviewers for author/editor coordination, but they must never be passed off as reviewer-facing documents. If explicit current journal or submission-portal instructions require one combined response file, follow that requirement and flag the resulting visibility constraint. Otherwise, produce separate outward-facing files.
 
 ## Response strategy summary
 
@@ -87,19 +83,11 @@ Use a compact table:
 | R1.1 | Missing validation cohort | Evidence / validation | Major | ACCEPT_ANALYSIS | TODO_ANALYSIS | Validation result and location | Results text plus validation table | Yes |
 ```
 
-Keep reviewer concern text short in the tracker. Preserve the full wording in the letter when available.
-Label the tracker `Internal/editor master (not reviewer-facing)`. It may record cross-reviewer
-duplicates and conflicts because it is used for coordination and consistency checks.
-Use `E.1`, `E.2`, etc. for editor instructions and list them before reviewer comments.
-When the input is a pasted editorial email, use the tracker to preserve all extracted required
-revision items rather than only the reviewer comments.
-Do not use `Work status` as a synonym for `Proposed action`: the former reports progress and verification, while the latter states the response strategy.
-If the table becomes too wide for the requested medium, keep the same fields in a per-item block rather than dropping status, expected output, or blocking state.
+Keep reviewer concern text short in the tracker. Preserve the full wording in the letter when available. Label the tracker `Internal/editor master (not reviewer-facing)`. It may record cross-reviewer duplicates and conflicts because it is used for coordination and consistency checks. Use `E.1`, `E.2`, etc. for editor instructions and list them before reviewer comments. When the input is a pasted editorial email, use the tracker to preserve all extracted required revision items rather than only the reviewer comments. Do not use `Work status` as a synonym for `Proposed action`: the former reports progress and verification, while the latter states the response strategy. If the table becomes too wide for the requested medium, keep the same fields in a per-item block rather than dropping status, expected output, or blocking state.
 
 ## Reviewer-specific point-by-point letter anatomy
 
-Create one file per reviewer. Use neutral local numbering so the outward-facing file does not
-leak the internal reviewer index or another reviewer's IDs:
+Create one file per reviewer. Use neutral local numbering so the outward-facing file does not leak the internal reviewer index or another reviewer's IDs:
 
 ```markdown
 Dear Reviewer,
@@ -121,10 +109,7 @@ To address this concern, we have [specific action]. This change appears in [sect
 *[Paste revised manuscript text here.]*
 ```
 
-Each reviewer-specific file must contain only that reviewer's comments and responses. It must not
-mention another reviewer, quote another report, disclose another recommendation, use another
-reviewer's IDs, or refer the reader to another response file. If multiple reviewers raise the same
-concern, repeat the complete answer in each relevant file.
+Each reviewer-specific file must contain only that reviewer's comments and responses. It must not mention another reviewer, quote another report, disclose another recommendation, use another reviewer's IDs, or refer the reader to another response file. If multiple reviewers raise the same concern, repeat the complete answer in each relevant file.
 
 ## Revision cover letter anatomy
 
@@ -163,8 +148,7 @@ When the user asks for LaTeX, use the templates in `templates/`:
 - `templates/response-to-reviewers.tex` for point-by-point responses.
 - `templates/revised-manuscript-redline.tex` for a red-marked manuscript-copy skeleton.
 
-Fill one copy of `templates/response-to-reviewers.tex` per reviewer. Never place multiple mutually
-blind reviewer reports into the same outward-facing `.tex` file.
+Fill one copy of `templates/response-to-reviewers.tex` per reviewer. Never place multiple mutually blind reviewer reports into the same outward-facing `.tex` file.
 
 Preserve visible placeholders for unknown manuscript ID, editor name, line numbers, figure panels, dates, or author information. Do not hide missing facts in comments.
 
@@ -179,8 +163,7 @@ Manuscript change checklist
 - R2.1: Soften causal claim in Abstract and Discussion.
 ```
 
-The checklist uses master IDs and therefore belongs in the internal/editor package, not in a
-reviewer-facing file.
+The checklist uses master IDs and therefore belongs in the internal/editor package, not in a reviewer-facing file.
 
 ## Missing information / risk flags
 

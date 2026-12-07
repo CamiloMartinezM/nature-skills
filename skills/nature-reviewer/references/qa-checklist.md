@@ -57,18 +57,12 @@
 
 ## Severity and blocking checks
 
-- Every emitted concern is classified as Major or Minor from its impact on the manuscript's case,
-  not from tone, difficulty, cost, or a desired quota.
-- Every Major Concern displays `Blocking Yes` or `Blocking No` and gives a rationale consistent
-  with the concern and resolution test.
-- `Blocking Yes` is used only when the current manuscript cannot establish its central case until
-  the concern is resolved.
-- No Minor Comment is blocking, and no core evidence, validity, ethics, or integrity problem is
-  downgraded to Minor merely because it can be described briefly.
-- Localized presentation, terminology, citation, and reporting issues remain Minor unless they
-  materially affect inference or reproducibility.
-- Empty tiers say `None identified from the supplied material`; concerns are never invented to fill
-  Major/Minor sections or equalize reviewer counts.
+- Every emitted concern is classified as Major or Minor from its impact on the manuscript's case, not from tone, difficulty, cost, or a desired quota.
+- Every Major Concern displays `Blocking Yes` or `Blocking No` and gives a rationale consistent with the concern and resolution test.
+- `Blocking Yes` is used only when the current manuscript cannot establish its central case until the concern is resolved.
+- No Minor Comment is blocking, and no core evidence, validity, ethics, or integrity problem is downgraded to Minor merely because it can be described briefly.
+- Localized presentation, terminology, citation, and reporting issues remain Minor unless they materially affect inference or reproducibility.
+- Empty tiers say `None identified from the supplied material`; concerns are never invented to fill Major/Minor sections or equalize reviewer counts.
 
 ## Coverage checks
 
@@ -103,8 +97,7 @@
 - Divergence may reflect weighting or interpretation of the same evidence, not access to different or invented facts.
 - Technical failings listed in the synthesis should match issues already raised in at least one individual report.
 - Consensus issues were raised by at least two reviewer reports and map to the same underlying issue key.
-- Consensus blocking and other consensus major concerns preserve the original severity and
-  blocking status of the source concerns.
+- Consensus blocking and other consensus major concerns preserve the original severity and blocking status of the source concerns.
 - The minor-revision checklist contains only supported Minor Comments and cross-references their IDs.
 - Preserve important single-reviewer concerns as weighting differences instead of deleting them.
 
@@ -119,8 +112,7 @@
 
 - If the skill cannot produce a grounded three-reviewer package without major invention, it should return a bounded draft review with explicit missing-information flags rather than pretending certainty.
 - If the skill cannot isolate reviewer contexts, it must not label a multi-reviewer package mutually blind; use separate invocations or state the technical limitation.
-- Do not release the report when Major/Minor labels or Blocking flags conflict with their stated
-  rationale, manuscript impact, or resolution test.
+- Do not release the report when Major/Minor labels or Blocking flags conflict with their stated rationale, manuscript impact, or resolution test.
 - Do not release habitual dash-heavy or colon-heavy prose without first rewriting it with clearer sentence structure.
 - Do not release a report that omits a confirmed central arithmetic, bounds, aggregation, provenance, or reproduction contradiction found by the forensic audit.
 - Do not report an audit anomaly as a confirmed error unless arithmetic proof or source data supports it.

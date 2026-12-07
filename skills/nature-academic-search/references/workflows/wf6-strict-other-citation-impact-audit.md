@@ -9,16 +9,9 @@
 - [Red Lines](#red-lines)
 
 
-**Purpose:** Audit who cites a target paper, distinguish strict independent
-other-citations from self/team citations, build article-level citation metric
-tables, identify high-profile independent citers, and extract how those citers
-discuss the target paper.
+**Purpose:** Audit who cites a target paper, distinguish strict independent other-citations from self/team citations, build article-level citation metric tables, identify high-profile independent citers, and extract how those citers discuss the target paper.
 
-**Use when the user asks:** `strict independent citation`, `independent citation audit`, `self-citation exclusion`,
-`who cited my paper`, `high-profile citers`, `academy member citations`,
-`Distinguished Young Scholar citations`, `Changjiang Scholar citations`, `Fellow citation`, `influential citer`,
-`citation context`, `article citation table`, `article citation count`, `strict independent citation count`,
-`compile into table`, or similar citation-impact questions.
+**Use when the user asks:** `strict independent citation`, `independent citation audit`, `self-citation exclusion`, `who cited my paper`, `high-profile citers`, `academy member citations`, `Distinguished Young Scholar citations`, `Changjiang Scholar citations`, `Fellow citation`, `influential citer`, `citation context`, `article citation table`, `article citation count`, `strict independent citation count`, `compile into table`, or similar citation-impact questions.
 
 **Uses:**
 - [Search Strategy](../search-strategy.md) — construct title/DOI/cited-by queries.
@@ -27,8 +20,7 @@ discuss the target paper.
 
 ## Definitions
 
-Use conservative labels. Do not upgrade a citation to strict independent status
-unless the evidence supports it.
+Use conservative labels. Do not upgrade a citation to strict independent status unless the evidence supports it.
 
 | Label | Meaning |
 |---|---|
@@ -38,100 +30,58 @@ unless the evidence supports it.
 | `collaborator_or_affiliation_overlap` | No direct author overlap, but there is a same-institution, same-center, advisor/student, project, or recent coauthorship tie strong enough to make strict independence doubtful. |
 | `unknown_metadata` | Metadata is insufficient to classify independence. |
 
-For strict independent citations, the default bar is stricter than a simple non-self-citation:
-exclude direct self-citations, same-team citations, and obvious close
-collaboration-network citations. If the user wants a looser bibliometric
-definition, state the changed rule explicitly.
+For strict independent citations, the default bar is stricter than a simple non-self-citation: exclude direct self-citations, same-team citations, and obvious close collaboration-network citations. If the user wants a looser bibliometric definition, state the changed rule explicitly.
 
 ## Procedure
 
 1. **Identify the target paper.**
-   - Resolve title, DOI, PMID/arXiv ID if any, publication year, journal, author
-     list, corresponding authors, affiliations, and author identifiers
-     (ORCID/Scopus Author ID/Semantic Scholar author ID when available).
-   - If the target is ambiguous, list the candidate records and ask for the DOI
-     or exact title before auditing.
+   - Resolve title, DOI, PMID/arXiv ID if any, publication year, journal, author list, corresponding authors, affiliations, and author identifiers (ORCID/Scopus Author ID/Semantic Scholar author ID when available).
+   - If the target is ambiguous, list the candidate records and ask for the DOI or exact title before auditing.
 
 2. **Retrieve citing papers with source coverage stated.**
-   - Prefer citation-graph sources when available: Scopus, Web of Science,
-     Semantic Scholar, OpenAlex, CrossRef cited-by, publisher cited-by pages.
-   - Use multiple sources when possible, then deduplicate with
-     [Dedup Engine](../dedup-engine.md).
-   - Report which sources were checked and which were unavailable. Do not imply
-     an exhaustive citation count when only partial sources were available.
+   - Prefer citation-graph sources when available: Scopus, Web of Science, Semantic Scholar, OpenAlex, CrossRef cited-by, publisher cited-by pages.
+   - Use multiple sources when possible, then deduplicate with [Dedup Engine](../dedup-engine.md).
+   - Report which sources were checked and which were unavailable. Do not imply an exhaustive citation count when only partial sources were available.
 
 3. **Classify strict other-citation status.**
-   - Compare citing-paper authors against target-paper authors by normalized
-     name plus ORCID/author IDs when available.
-   - Check affiliations, lab/center names, corresponding-author groups, and
-     recent coauthorship ties when source metadata allows.
-   - Classify each citing paper using the labels above. Include the specific
-     evidence for exclusions, such as shared author, shared lab, shared center,
-     or missing metadata.
+   - Compare citing-paper authors against target-paper authors by normalized name plus ORCID/author IDs when available.
+   - Check affiliations, lab/center names, corresponding-author groups, and recent coauthorship ties when source metadata allows.
+   - Classify each citing paper using the labels above. Include the specific evidence for exclusions, such as shared author, shared lab, shared center, or missing metadata.
 
 4. **Extract citation context.**
-   - Prefer full text: PubMed Central JATS, ScienceDirect metadata/full text,
-     publisher HTML, or legally available PDF text.
-   - If publisher HTML needs JavaScript or the text is in a PDF, see
-     [Publisher pages and PDF text](../../static/core/routing-and-ops.md#publisher-pages-and-pdf-text-optional).
-   - Locate the target reference in the bibliography, map it to in-text citation
-     markers (numeric or author-year), then extract the citing sentence plus one
-     adjacent sentence before/after when available.
-   - If only abstract/metadata is available, set `citation_context:
-     unavailable` and do not infer wording from title similarity.
-   - Preserve exact citation-context snippets only when short; otherwise
-     paraphrase and identify where the citation appeared.
+   - Prefer full text: PubMed Central JATS, ScienceDirect metadata/full text, publisher HTML, or legally available PDF text.
+   - If publisher HTML needs JavaScript or the text is in a PDF, see [Publisher pages and PDF text](../../static/core/routing-and-ops.md#publisher-pages-and-pdf-text-optional).
+   - Locate the target reference in the bibliography, map it to in-text citation markers (numeric or author-year), then extract the citing sentence plus one adjacent sentence before/after when available.
+   - If only abstract/metadata is available, set `citation_context: unavailable` and do not infer wording from title similarity.
+   - Preserve exact citation-context snippets only when short; otherwise paraphrase and identify where the citation appeared.
 
 5. **Identify high-profile independent citers.**
-   - Run this step only on `confirmed_strict_other_citation` and
-     `probable_external_citation` papers unless the user asks for all citing
-     papers.
+   - Run this step only on `confirmed_strict_other_citation` and `probable_external_citation` papers unless the user asks for all citing papers.
    - Check identity evidence in this order:
-     1. official university, academy, government, funding-agency, or learned
-        society pages;
-     2. official fellow/member lists, talent-program lists, editorial-board
-        pages, or institutional appointment announcements;
-     3. stable researcher profiles such as ORCID, Scopus, Semantic Scholar, or
-        Google Scholar;
-     4. news, personal pages, or third-party biographies only as secondary
-        support.
-   - Recognized profile signals include academy member, university
-     president or vice president, dean or department chair, national talent
-     awards such as Distinguished Young Scholars / Changjiang Scholars / Excellent Young Scientists, society fellow status such as IEEE
-     Fellow / AAAS Fellow / RSC Fellow / ASCE Fellow, highly cited researcher
-     status, major editor roles, or clearly field-leading citation/profile
-     evidence.
-   - Disambiguate names using affiliation, field, ORCID/author IDs, coauthors,
-     and publication topics. If the evidence does not identify the same person,
-     mark the profile `unverified`.
+     1. official university, academy, government, funding-agency, or learned society pages;
+     2. official fellow/member lists, talent-program lists, editorial-board pages, or institutional appointment announcements;
+     3. stable researcher profiles such as ORCID, Scopus, Semantic Scholar, or Google Scholar;
+     4. news, personal pages, or third-party biographies only as secondary support.
+   - Recognized profile signals include academy member, university president or vice president, dean or department chair, national talent awards such as Distinguished Young Scholars / Changjiang Scholars / Excellent Young Scientists, society fellow status such as IEEE Fellow / AAAS Fellow / RSC Fellow / ASCE Fellow, highly cited researcher status, major editor roles, or clearly field-leading citation/profile evidence.
+   - Disambiguate names using affiliation, field, ORCID/author IDs, coauthors, and publication topics. If the evidence does not identify the same person, mark the profile `unverified`.
 
 6. **Assess how the target paper was cited.**
-   - Classify citation function as one or more of:
-     `background_support`, `method_used`, `data_or_code_used`,
-     `benchmark_or_comparison`, `direct_extension`, `replication_or_validation`,
-     `limitation_or_critique`, `review_summary`, or `incidental_mention`.
-   - Classify stance as `positive`, `neutral`, `critical`, `mixed`, or
-     `not_assessable`.
-   - Explain the classification from the citation context. Do not infer praise
-     merely from the fact that the paper was cited.
+   - Classify citation function as one or more of: `background_support`, `method_used`, `data_or_code_used`, `benchmark_or_comparison`, `direct_extension`, `replication_or_validation`, `limitation_or_critique`, `review_summary`, or `incidental_mention`.
+   - Classify stance as `positive`, `neutral`, `critical`, `mixed`, or `not_assessable`.
+   - Explain the classification from the citation context. Do not infer praise merely from the fact that the paper was cited.
 
 7. **Generate the audit report.**
    - Start with coverage and limitations.
    - Separate high-profile independent citers from ordinary citing papers.
-   - Keep every identity claim tied to evidence. Unsupported "field leader" labels are
-     not allowed.
+   - Keep every identity claim tied to evidence. Unsupported "field leader" labels are not allowed.
 
 ## Article Summary Table Mode
 
-Use this compact mode when the user asks to organize one or more specified
-papers into a table, especially when they ask for fields such as article title,
-publication date, authors, affiliations, citation count, strict other-citation
-count, and DOI.
+Use this compact mode when the user asks to organize one or more specified papers into a table, especially when they ask for fields such as article title, publication date, authors, affiliations, citation count, strict other-citation count, and DOI.
 
 ### Required fields
 
-For each specified paper, return a table with these columns unless the user asks
-for a different schema:
+For each specified paper, return a table with these columns unless the user asks for a different schema:
 
 | Column | Required handling |
 |---|---|
@@ -145,20 +95,12 @@ for a different schema:
 
 ### Counting rules
 
-1. Resolve the target paper first; do not count citations against an ambiguous
-   title match.
-2. Retrieve citing records as in the main procedure, deduplicate them, then
-   classify strict other-citation status.
-3. Set `Citation count` to one source-specific count, preferably Scopus, Web of
-   Science, Semantic Scholar, OpenAlex, or publisher/CrossRef in that order when
-   available. If multiple counts are available, include them in `Evidence /
-   notes` instead of collapsing them.
-4. Set `Strict other-citation count` to the number of deduplicated citing papers
-   with label `confirmed_strict_other_citation`.
-5. If the audit cannot inspect enough metadata to classify strict independence,
-   use `not_assessable` for the strict count and state the missing sources.
-6. For batches, keep one row per target paper and put source limitations in a
-   short notes column or a separate evidence section.
+1. Resolve the target paper first; do not count citations against an ambiguous title match.
+2. Retrieve citing records as in the main procedure, deduplicate them, then classify strict other-citation status.
+3. Set `Citation count` to one source-specific count, preferably Scopus, Web of Science, Semantic Scholar, OpenAlex, or publisher/CrossRef in that order when available. If multiple counts are available, include them in `Evidence / notes` instead of collapsing them.
+4. Set `Strict other-citation count` to the number of deduplicated citing papers with label `confirmed_strict_other_citation`.
+5. If the audit cannot inspect enough metadata to classify strict independence, use `not_assessable` for the strict count and state the missing sources.
+6. For batches, keep one row per target paper and put source limitations in a short notes column or a separate evidence section.
 
 ### Table format
 
@@ -224,13 +166,8 @@ Evidence gaps / next checks
 
 ## Red Lines
 
-- Do not call someone an academy member, fellow, dean, president, Distinguished Young Scholar,
-  Changjiang Scholar, or similar without evidence for the same person.
-- Do not treat same-name matches as identity matches without affiliation or
-  author-ID support.
-- Do not treat citation count or h-index alone as proof that the citer is a
-  "field leader"; present it as bibliometric context only.
-- Do not infer citation context from abstracts, titles, or reference-list
-  presence when full text is unavailable.
-- Do not hide source coverage limits. If Scopus/WoS/Semantic Scholar/OpenAlex
-  are unavailable or incomplete, say so before reporting counts.
+- Do not call someone an academy member, fellow, dean, president, Distinguished Young Scholar, Changjiang Scholar, or similar without evidence for the same person.
+- Do not treat same-name matches as identity matches without affiliation or author-ID support.
+- Do not treat citation count or h-index alone as proof that the citer is a "field leader"; present it as bibliometric context only.
+- Do not infer citation context from abstracts, titles, or reference-list presence when full text is unavailable.
+- Do not hide source coverage limits. If Scopus/WoS/Semantic Scholar/OpenAlex are unavailable or incomplete, say so before reporting counts.

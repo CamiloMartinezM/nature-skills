@@ -7,11 +7,7 @@ description: Create or improve an academic PPTX from a scientific paper or resea
 
 ## Routing protocol
 
-For an edit to an existing deck, reuse its paper source, narrative, terminology, and assets.
-Change the requested slides and any affected cross-slide references; do not rerun paper intake
-or rebuild the deck's story unless the request requires it. Inspect changed slides and run the
-existing final PPTX audit before delivery. A requested outline or explanation alone does not
-require creating a deck.
+For an edit to an existing deck, reuse its paper source, narrative, terminology, and assets. Change the requested slides and any affected cross-slide references; do not rerun paper intake or rebuild the deck's story unless the request requires it. Inspect changed slides and run the existing final PPTX audit before delivery. A requested outline or explanation alone does not require creating a deck.
 
 For a new task, load the core and matching resources below. Reuse already loaded guidance on follow-ups; load more only when the task needs it.
 

@@ -58,12 +58,9 @@ This was already explained in the original submission...
 As clearly described in the original manuscript...
 ```
 
-It is acceptable to thank reviewers, but thanks cannot be the response. Each reply still needs a
-direct answer, action, location, or unresolved flag.
+It is acceptable to thank reviewers, but thanks cannot be the response. Each reply still needs a direct answer, action, location, or unresolved flag.
 
-Cross-reviewer phrasing is forbidden in reviewer-facing files. If reviewers repeat or conflict on
-an issue, coordinate the shared manuscript action in the internal/editor master and explain it
-independently to each reviewer.
+Cross-reviewer phrasing is forbidden in reviewer-facing files. If reviewers repeat or conflict on an issue, coordinate the shared manuscript action in the internal/editor master and explain it independently to each reviewer.
 
 ## Disagreement pattern
 
@@ -85,10 +82,7 @@ that [revised text or placeholder].
 
 ## Reviewer misunderstanding pattern
 
-Do not write that the reviewer misunderstood or should have noticed existing text. Treat the
-missed point as a presentation signal. Answer the question directly, acknowledge that the original
-presentation was not sufficiently clear, revise the wording or placement when supported, and give
-the final manuscript location.
+Do not write that the reviewer misunderstood or should have noticed existing text. Treat the missed point as a presentation signal. Answer the question directly, acknowledge that the original presentation was not sufficiently clear, revise the wording or placement when supported, and give the final manuscript location.
 
 ```text
 We appreciate the reviewer raising this point. We agree that the original presentation did not
@@ -96,9 +90,7 @@ make [specific point] sufficiently clear. We have therefore revised [section or 
 that [revised text or faithful summary].
 ```
 
-If the author has not supplied a revised passage or approved a change, keep the proposed
-clarification visible as `AUTHOR_INPUT_NEEDED`. Do not convert existing text into an invented
-claim that the manuscript has already been revised.
+If the author has not supplied a revised passage or approved a change, keep the proposed clarification visible as `AUTHOR_INPUT_NEEDED`. Do not convert existing text into an invented claim that the manuscript has already been revised.
 
 ## Out-of-scope pattern
 

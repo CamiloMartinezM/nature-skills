@@ -89,9 +89,7 @@ reviewer_id: Reviewer 1
 - Use section headings and supplied figure/table identifiers before page or line numbers.
 - Use `location not provided` or `not assessable from supplied material` when an exact pointer cannot be verified.
 - Never infer an absent figure, analysis, control, or manuscript location.
-- Use `blocking: yes` only for a grounded Major Concern that prevents the current manuscript from
-  establishing its central case. Minor Comments always use `blocking: no` internally and do not
-  need to display the field in the final report.
+- Use `blocking: yes` only for a grounded Major Concern that prevents the current manuscript from establishing its central case. Minor Comments always use `blocking: no` internally and do not need to display the field in the final report.
 
 ## Forensic consistency audit
 

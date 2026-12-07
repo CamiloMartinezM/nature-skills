@@ -1,7 +1,6 @@
 # Source Basis
 
-Use this file when a user asks why a rule exists, wants primary-source justification, or needs to
-audit the `nature-data` skill against real policy sources.
+Use this file when a user asks why a rule exists, wants primary-source justification, or needs to audit the `nature-data` skill against real policy sources.
 
 ## Source map
 
@@ -23,32 +22,19 @@ audit the `nature-data` skill against real policy sources.
 
 ## Official sources
 
-- Springer Nature, Research data policy:
-  <https://www.springernature.com/gp/journal-policies/15369670>
-- Springer Nature, Data availability statements:
-  <https://www.springernature.com/gp/authors/research-data-policy/data-availability-statements>
-- Springer Nature, Data repository guidance:
-  <https://www.springernature.com/gp/authors/research-data-policy/recommended-repositories>
-- Springer Nature, Sensitive data:
-  <https://www.springernature.com/gp/authors/research-data-policy/sensitive-data>
-- Nature Portfolio, Reporting standards and availability of data, materials, code and protocols:
-  <https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards>
-- Example Nature Portfolio journal reporting standards page:
-  <https://www.nature.com/npj2dmaterials/editorial-policies/reporting-standards>
-- Nature Research, Data availability statements and data citations policy FAQ:
-  <https://www.nature.com/documents/nr-data-availability-statements-data-citations-faqs.pdf>
-- Scientific Data, Data policies:
-  <https://www.nature.com/sdata/policies/data-policies>
-- Wilkinson et al. 2016, The FAIR Guiding Principles for scientific data management and stewardship:
-  <https://www.nature.com/articles/sdata201618>
-- DataCite Metadata Schema:
-  <https://schema.datacite.org/>
+- Springer Nature, Research data policy: <https://www.springernature.com/gp/journal-policies/15369670>
+- Springer Nature, Data availability statements: <https://www.springernature.com/gp/authors/research-data-policy/data-availability-statements>
+- Springer Nature, Data repository guidance: <https://www.springernature.com/gp/authors/research-data-policy/recommended-repositories>
+- Springer Nature, Sensitive data: <https://www.springernature.com/gp/authors/research-data-policy/sensitive-data>
+- Nature Portfolio, Reporting standards and availability of data, materials, code and protocols: <https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards>
+- Example Nature Portfolio journal reporting standards page: <https://www.nature.com/npj2dmaterials/editorial-policies/reporting-standards>
+- Nature Research, Data availability statements and data citations policy FAQ: <https://www.nature.com/documents/nr-data-availability-statements-data-citations-faqs.pdf>
+- Scientific Data, Data policies: <https://www.nature.com/sdata/policies/data-policies>
+- Wilkinson et al. 2016, The FAIR Guiding Principles for scientific data management and stewardship: <https://www.nature.com/articles/sdata201618>
+- DataCite Metadata Schema: <https://schema.datacite.org/>
 
 ## Notes for future updates
 
-- Check target journal instructions first because Nature Portfolio journals can add field-specific
-  requirements.
-- Check DataCite's latest schema before naming version-specific fields. As of 2026-05-01, the
-  DataCite schema landing page lists Metadata Schema 4.7 as the latest release.
-- Keep this file as a source map, not a long policy mirror. Link to official pages rather than
-  copying full policy text.
+- Check target journal instructions first because Nature Portfolio journals can add field-specific requirements.
+- Check DataCite's latest schema before naming version-specific fields. As of 2026-05-01, the DataCite schema landing page lists Metadata Schema 4.7 as the latest release.
+- Keep this file as a source map, not a long policy mirror. Link to official pages rather than copying full policy text.

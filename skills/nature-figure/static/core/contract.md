@@ -18,13 +18,7 @@ Only recommend a backend when the user explicitly asks you to choose or recommen
 
 Once Python or R is selected, every plotting script, preview image, SVG/PDF/TIFF/PNG export, QA render, and visual workaround must be produced by that same backend. Do not use Python to draw a preview for an R figure, and do not use R to draw a preview for a Python figure, even if the selected runtime or packages are missing locally. The non-selected language may only be used for non-visual file inspection or data conversion when it does not open a graphics device, import plotting libraries, create image/vector files, or change the final visual appearance.
 
-The backend-neutral `audit_panel_alignment.py`, `audit_pdf_text.py` and
-`audit_figure_collisions.py` tools may inspect a layout manifest or final PDF
-from either backend. They do not redraw the scientific content. The selected
-backend must measure its own final axes/grob geometry before the alignment JSON
-is audited. Alignment and collision overlays are QA-only, not previews,
-substitute exports or submission assets; keep the original selected-backend
-figure authoritative.
+The backend-neutral `audit_panel_alignment.py`, `audit_pdf_text.py` and `audit_figure_collisions.py` tools may inspect a layout manifest or final PDF from either backend. They do not redraw the scientific content. The selected backend must measure its own final axes/grob geometry before the alignment JSON is audited. Alignment and collision overlays are QA-only, not previews, substitute exports or submission assets; keep the original selected-backend figure authoritative.
 
 ## Missing runtime/package rule
 
@@ -48,8 +42,4 @@ Plan figures by scientific claims, not by source tables. Do not turn each table 
 
 The highest-priority rule is: **the chart serves the scientific logic**. Aesthetic polish, template matching, and complex layout are subordinate to making the core conclusion clear, defensible, and reviewable.
 
-For the full method to convert a request into core conclusion, evidence hierarchy, panel map, and review-risk checks, open `references/figure-contract.md`.
-For a labelled multi-panel figure or a manuscript-level figure sequence, also
-open `references/multipanel-evidence-architecture.md`: use one figure-level
-claim as the planning default, give panels complementary evidence roles, and
-align successive figures with the Results claim escalation.
+For the full method to convert a request into core conclusion, evidence hierarchy, panel map, and review-risk checks, open `references/figure-contract.md`. For a labelled multi-panel figure or a manuscript-level figure sequence, also open `references/multipanel-evidence-architecture.md`: use one figure-level claim as the planning default, give panels complementary evidence roles, and align successive figures with the Results claim escalation.

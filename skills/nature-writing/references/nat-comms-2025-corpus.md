@@ -1,17 +1,8 @@
 # Nature Communications 2025 — Empirical Drafting Patterns (CS/AI corpus)
 
-Use this file when drafting or restructuring a manuscript and you want
-**genre-aware, evidence-backed structure calibration** beyond the generic
-section fragments. The patterns below are distilled from a 2025 reading set of
-20 open-access *Nature Communications* articles in computer science / AI
-(research articles plus Perspective, Comment, Review, and benchmark/framework
-papers). **Do not copy their wording.** Use the patterns to decide structure,
-move order, and signal words; the short quoted fragments are pattern markers,
-not text to reuse.
+Use this file when drafting or restructuring a manuscript and you want **genre-aware, evidence-backed structure calibration** beyond the generic section fragments. The patterns below are distilled from a 2025 reading set of 20 open-access *Nature Communications* articles in computer science / AI (research articles plus Perspective, Comment, Review, and benchmark/framework papers). **Do not copy their wording.** Use the patterns to decide structure, move order, and signal words; the short quoted fragments are pattern markers, not text to reuse.
 
-> Companion of `references/article-architecture.md` (generic move orders) and
-> `../../nature-polishing/references/published-article-patterns.md`. This file adds
-> the 2025 CS/AI evidence layer, quantified word preferences, and genre splits.
+> Companion of `references/article-architecture.md` (generic move orders) and `../../nature-polishing/references/published-article-patterns.md`. This file adds the 2025 CS/AI evidence layer, quantified word preferences, and genre splits.
 
 ## 0. Decide the genre first — it picks the skeleton
 
@@ -23,8 +14,7 @@ not text to reuse.
 | Perspective | History/era hook → numbered argument points → normative `X should…` advice → roadmap close |
 | Comment | First-person singular, rhetorical question opening, analogy/history, no IMRaD, no abstract/figures |
 
-State the detected genre before drafting; the rest of this file assumes a
-research article unless noted.
+State the detected genre before drafting; the rest of this file assumes a research article unless noted.
 
 ## 1. Title
 

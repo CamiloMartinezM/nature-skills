@@ -22,10 +22,7 @@ For each axis in the manifest, decide the value using the manifest's `detect:` h
 - `paper_type` — research / methods / hypothesis / algorithmic / review. Default: research.
 - `section` — abstract / intro / results / discussion / conclusion / title / methods. May be multiple. Ask the user if it is ambiguous and matters for the polish.
 - `language` — en. All drafting and polishing output is English.
-- `journal` — nature / nat-comms / nat-mach-intell / generic. Default:
-  generic. Use `nature` only for flagship Nature, `nat-comms` for Nature
-  Communications and `nat-mach-intell` for Nature Machine Intelligence (NMI).
-  Do not route another Nature Portfolio title through flagship Nature rules.
+- `journal` — nature / nat-comms / nat-mach-intell / generic. Default: generic. Use `nature` only for flagship Nature, `nat-comms` for Nature Communications and `nat-mach-intell` for Nature Machine Intelligence (NMI). Do not route another Nature Portfolio title through flagship Nature rules.
 
 State the detected axis values in one short line to the user before proceeding, so they can correct you cheaply. This is a progress update, not an approval gate; continue unless a necessary decision remains unresolved.
 
@@ -47,52 +44,24 @@ Apply the loaded fragments in this priority order, matching the `paper type -> s
 
 If a paragraph's structural problem cannot be fixed without inventing content, flag it instead of papering over it.
 
-For Results, full-main-text compression, main-versus-SI allocation, or prose
-added during revision, load `../nature-shared/core/main-text-discipline.md`
-before sentence polishing. Classify each result, retain the shortest sufficient
-evidence chain, and require every addition to trigger a deletion or replacement
-check across the affected paragraph.
+For Results, full-main-text compression, main-versus-SI allocation, or prose added during revision, load `../nature-shared/core/main-text-discipline.md` before sentence polishing. Classify each result, retain the shortest sufficient evidence chain, and require every addition to trigger a deletion or replacement check across the affected paragraph.
 
-For flagship Nature, Nature Communications, Nature Machine Intelligence, or
-another Nature Portfolio title, load the matching shared Nature-style corpus
-guidance:
+For flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title, load the matching shared Nature-style corpus guidance:
 
-- Results or Discussion →
-  `../nature-shared/core/nature-results-discussion.md`
-- Introduction or whole-manuscript narrative →
-  `../nature-shared/core/nature-introduction.md`
+- Results or Discussion → `../nature-shared/core/nature-results-discussion.md`
+- Introduction or whole-manuscript narrative → `../nature-shared/core/nature-introduction.md`
 - Abstract → `../nature-shared/core/nature-abstract.md`
 
-Preserve claim escalation, the fast question funnel, Introduction–Results
-alignment, discovery-centred abstract compression, evidence-bound local
-interpretation, and cross-Results synthesis. These defaults were initially
-distilled from published NMI papers; treat them as corpus-derived guidance, not
-official policy, and obey the target journal's current rules when they differ.
+Preserve claim escalation, the fast question funnel, Introduction–Results alignment, discovery-centred abstract compression, evidence-bound local interpretation, and cross-Results synthesis. These defaults were initially distilled from published NMI papers; treat them as corpus-derived guidance, not official policy, and obey the target journal's current rules when they differ.
 
-For any Discussion polish or restructuring job, also load
-`../nature-shared/core/discussion-argument-language.md`. Use its function labels
-to remove Results replay, repair the movement from specific findings to bounded
-implications, calibrate modal and reporting verbs to evidence strength, and make
-limitations and future work resolve named claim boundaries. Treat it as general
-writing guidance, not journal policy.
+For any Discussion polish or restructuring job, also load `../nature-shared/core/discussion-argument-language.md`. Use its function labels to remove Results replay, repair the movement from specific findings to bounded implications, calibrate modal and reporting verbs to evidence strength, and make limitations and future work resolve named claim boundaries. Treat it as general writing guidance, not journal policy.
 
 ### 5. Reach for references only when needed
 
 The files under `references/` are deep references, not defaults. Open them on demand per the `references.on_demand` table in the manifest, for example when the user explicitly asks for phrasebank-style alternatives or a stricter style audit.
 
-When the target is Nature Machine Intelligence and exact limits, availability
-sections, conference-extension disclosure or production checks affect the
-revision, load
-`../nature-shared/journal-formats/nature-machine-intelligence.md`.
+When the target is Nature Machine Intelligence and exact limits, availability sections, conference-extension disclosure or production checks affect the revision, load `../nature-shared/journal-formats/nature-machine-intelligence.md`.
 
 For a whole-manuscript consistency audit or evidence of drift across passages, load `../nature-shared/core/consistency-sweep.md`. Local follow-up edits require checking the affected terms, numbers, and claims, not restarting a full audit solely because this is another editing round. After corrections, recheck affected occurrences and dependent claims; broaden the sweep when new discrepancies warrant it.
 
-**Layout and typesetting requests are different.** If the user asks to fix
-*placement* rather than wording — loose/sparse pages, stranded headings, figures
-that don't fill the page or split across pages, "Float too large", multi-panel
-arrangement, sparse Supplementary Information — skip the prose axes (paper_type,
-section, language, journal) and load `references/latex-layout.md` directly. That
-file is self-contained: it carries the diagnosis workflow (render → contact-sheet →
-read the log), the float-glue and `[H]`/`\clearpage`/`placeins` patterns, and the
-"regenerate wide figures taller at the source" rule. Always compile and visually
-inspect rendered pages before and after — never judge layout from the `.tex` alone.
+**Layout and typesetting requests are different.** If the user asks to fix *placement* rather than wording — loose/sparse pages, stranded headings, figures that don't fill the page or split across pages, "Float too large", multi-panel arrangement, sparse Supplementary Information — skip the prose axes (paper_type, section, language, journal) and load `references/latex-layout.md` directly. That file is self-contained: it carries the diagnosis workflow (render → contact-sheet → read the log), the float-glue and `[H]`/`\clearpage`/`placeins` patterns, and the "regenerate wide figures taller at the source" rule. Always compile and visually inspect rendered pages before and after — never judge layout from the `.tex` alone.

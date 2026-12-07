@@ -17,11 +17,9 @@
 - [Audit questions](#audit-questions)
 
 
-Use these patterns as starting points. Replace bracketed fields with verified information. Delete
-any sentence that does not apply.
+Use these patterns as starting points. Replace bracketed fields with verified information. Delete any sentence that does not apply.
 
-Treat the Note under each pattern as author-facing guidance, not as
-submission text. Submit the English statement unless the journal explicitly asks otherwise.
+Treat the Note under each pattern as author-facing guidance, not as submission text. Submit the English statement unless the journal explicitly asks otherwise.
 
 ## Public repository, single dataset
 
@@ -46,8 +44,7 @@ Note: When different dataset types are stored in different repositories or files
 
 ## Data in paper and supplementary files only
 
-Use only when the supporting dataset is genuinely small and fully represented in the article,
-source data, or supplementary files.
+Use only when the supporting dataset is genuinely small and fully represented in the article, source data, or supplementary files.
 
 ```text
 All data supporting the findings of this study are included in the paper, its Supplementary

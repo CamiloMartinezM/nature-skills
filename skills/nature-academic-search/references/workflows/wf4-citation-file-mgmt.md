@@ -6,11 +6,7 @@
 
 ## Procedure
 
-If the user supplied complete citation records and requests only local format conversion, read
-[RIS and BibTeX Format](../ris-bibtex-format.md), convert those records, and check record count,
-author order, identifiers, and escaping. Do not fetch metadata or run network preflight unless
-verification or missing fields require it. The downloader examples below apply to retrieval by
-identifier or query; `--input refs.txt` accepts identifier/query lines, not arbitrary citation files.
+If the user supplied complete citation records and requests only local format conversion, read [RIS and BibTeX Format](../ris-bibtex-format.md), convert those records, and check record count, author order, identifiers, and escaping. Do not fetch metadata or run network preflight unless verification or missing fields require it. The downloader examples below apply to retrieval by identifier or query; `--input refs.txt` accepts identifier/query lines, not arbitrary citation files.
 
 1. **Identify papers** — by PMID, DOI, arXiv ID, or search query.
 2. **Download** via format-converter:
@@ -27,8 +23,7 @@ identifier or query; `--input refs.txt` accepts identifier/query lines, not arbi
    # Batch from file
    python scripts/format-converter.py --input refs.txt --format ris
    ```
-3. **Convert format** as needed: `.nbib` (MEDLINE), `.ris` (EndNote/Zotero), `.bib` (BibTeX/LaTeX).
-   Format specifications: [RIS and BibTeX Format](../ris-bibtex-format.md).
+3. **Convert format** as needed: `.nbib` (MEDLINE), `.ris` (EndNote/Zotero), `.bib` (BibTeX/LaTeX). Format specifications: [RIS and BibTeX Format](../ris-bibtex-format.md).
 4. Save to `./references/` directory.
 5. Verify output count matches input.
 

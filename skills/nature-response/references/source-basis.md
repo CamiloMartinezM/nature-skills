@@ -1,8 +1,6 @@
 # Source basis
 
-Use this file to keep `nature-response` grounded in primary or near-primary publication
-process sources. Source labels distinguish formal policy from journal instructions and editorial
-advice.
+Use this file to keep `nature-response` grounded in primary or near-primary publication process sources. Source labels distinguish formal policy from journal instructions and editorial advice.
 
 ## Source hierarchy
 

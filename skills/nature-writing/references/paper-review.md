@@ -35,8 +35,7 @@ If a claim is not supported, either add evidence or weaken/remove the claim.
 
 ## End-of-Paper Self-Review Question List
 
-Add this checklist near the end of the draft while revising.
-Use each question to trigger concrete edits before submission.
+Add this checklist near the end of the draft while revising. Use each question to trigger concrete edits before submission.
 
 ### 1. Contribution
 

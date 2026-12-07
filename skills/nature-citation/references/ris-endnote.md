@@ -1,7 +1,6 @@
 # RIS, EndNote, and Zotero RDF Output
 
-EndNote can import RIS files using the `Reference Manager (RIS)` import option. Use `.ris` as the
-default exchange format because it is plain text, widely supported, and easy to inspect.
+EndNote can import RIS files using the `Reference Manager (RIS)` import option. Use `.ris` as the default exchange format because it is plain text, widely supported, and easy to inspect.
 
 ## Contents
 
@@ -83,8 +82,7 @@ In EndNote: File > Import > File, choose the `.ris` file, set Import Option to
 Reference Manager (RIS), then import.
 ```
 
-Menu labels vary slightly by EndNote version and operating system, so avoid over-specific UI claims
-unless the user gives their exact EndNote version.
+Menu labels vary slightly by EndNote version and operating system, so avoid over-specific UI claims unless the user gives their exact EndNote version.
 
 ## Zotero RDF guidance
 

@@ -1,8 +1,6 @@
 # Post-Generation Self-Check (Step 8, run internally)
 
-The self-check results are used to **revise the body**. By default **no separate
-self-check report is emitted**; provide one only if the user asks. The checklist must
-**never** be written into the disclosure as a chapter.
+The self-check results are used to **revise the body**. By default **no separate self-check report is emitted**; provide one only if the user asks. The checklist must **never** be written into the disclosure as a chapter.
 
 ## 8.1 Logic and closure
 
@@ -14,11 +12,7 @@ self-check report is emitted**; provide one only if the user asks. The checklist
 
 ## 8.2 Formula and parameter consistency
 
-**Mandatory in Step 8 when formulas are present**: beyond symbol conventions and
-cross-section consistency, **actively verify that the formulas are correct and that their
-logic matches the chapter three narrative** — the equivalent of a user asking you to check
-the formulas and their logic for errors and fix what you find. When you find a problem,
-**edit the draft directly**; do not merely tell the user to fix it themselves.
+**Mandatory in Step 8 when formulas are present**: beyond symbol conventions and cross-section consistency, **actively verify that the formulas are correct and that their logic matches the chapter three narrative** — the equivalent of a user asking you to check the formulas and their logic for errors and fix what you find. When you find a problem, **edit the draft directly**; do not merely tell the user to fix it themselves.
 
 ### Symbols and conventions
 
@@ -56,8 +50,4 @@ the formulas and their logic for errors and fix what you find. When you find a p
 ## Handling principle
 
 When you find a problem, **revise the body directly** and then deliver.
-**For formulas**: Step 8 must complete the §8.2 "formula correctness and logic" verification.
-Where there is an error, fix the formula and revise the related chapters together. **Do not**
-merely report the problem to the user without editing the draft — unless a necessary
-technical fact is missing and the correct form cannot be inferred from the body and the
-source material.
+**For formulas**: Step 8 must complete the §8.2 "formula correctness and logic" verification. Where there is an error, fix the formula and revise the related chapters together. **Do not** merely report the problem to the user without editing the draft — unless a necessary technical fact is missing and the correct form cannot be inferred from the body and the source material.

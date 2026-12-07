@@ -37,13 +37,7 @@ If the input is partial, run a bounded audit and state which parts cannot be ass
 3. **Define `n` and replication.** Separate independent experimental units, biological replicates, technical replicates, repeated measures, cells/fields/subsamples, simulations, and pooled observations.
 4. **Map claims to analyses.** For each result claim, record the comparison/model, test family, assumptions, correction strategy, effect estimate, uncertainty, and exact p-value policy.
 5. **Check common failure modes.** Use `references/common-failure-modes.md` when the text involves nested data, many comparisons, cell-level measurements, interaction claims, correlations, regression, outliers, small samples, or significance-only reasoning.
-6. **Check reporting completeness.** Use `references/statistical-reporting.md` to verify that Methods and Results give enough information for readers and reviewers to understand the analysis.
-   If the target is the flagship journal Nature, also use
-   `references/nature-article-requirements.md` for its exact tail, `n`, repeat,
-   P-value, test-statistic and degrees-of-freedom requirements.
-   If the target is Nature Machine Intelligence, also use
-   `../nature-shared/journal-formats/nature-machine-intelligence.md` for its
-   legend-statistics, source-data, reporting-summary and stage-specific checks.
+6. **Check reporting completeness.** Use `references/statistical-reporting.md` to verify that Methods and Results give enough information for readers and reviewers to understand the analysis. If the target is the flagship journal Nature, also use `references/nature-article-requirements.md` for its exact tail, `n`, repeat, P-value, test-statistic and degrees-of-freedom requirements. If the target is Nature Machine Intelligence, also use `../nature-shared/journal-formats/nature-machine-intelligence.md` for its legend-statistics, source-data, reporting-summary and stage-specific checks.
 7. **Align figure statistics.** Use `references/figure-statistics.md` when figure legends, panel labels, stars, error bars, box plots, violin plots, source data, or supplementary figure notes are involved.
 8. **Draft or revise.** Produce conservative, ready-to-paste text. Keep claims within the supplied design and evidence. Do not upgrade statistical association into mechanism or causality.
 9. **Run final QA.** Use `references/reviewer-checklist.md` before final delivery for severity labels, unresolved author questions, and reviewer-facing risk.

@@ -2,11 +2,9 @@
 
 ## Purpose
 
-Reduce rework before emitting the full long-form document: show a structured summary
-first and ask the user to **confirm or adjust the direction**.
+Reduce rework before emitting the full long-form document: show a structured summary first and ask the user to **confirm or adjust the direction**.
 
-If the user explicitly asks to skip the preview, go straight to `disclosure_builder.md`
-and generate the full text.
+If the user explicitly asks to skip the preview, go straight to `disclosure_builder.md` and generate the full text.
 
 ## The summary must contain
 
@@ -23,6 +21,4 @@ Do you confirm the direction above? Once confirmed, I will output the full techn
 
 ## Do not write
 
-The summary Markdown must **not** end with the skill's repository name, an `examples/`
-path, or footers such as "teaching example", "fictional", or "constitutes no legal
-commitment" — the same rule `disclosure_builder.md` applies to a finalized document.
+The summary Markdown must **not** end with the skill's repository name, an `examples/` path, or footers such as "teaching example", "fictional", or "constitutes no legal commitment" — the same rule `disclosure_builder.md` applies to a finalized document.

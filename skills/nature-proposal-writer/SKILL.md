@@ -10,15 +10,9 @@ metadata:
 
 # researchwrite — proposal-first research writing pipeline
 
-A research-writing state machine inspired by autonovel (state machine + scoring),
-professor (dynamic specialists), brainstorming (intake questioning), and
-anti-AI-writing (language cleanup). **This is not a generic "write my paper" prompt.**
+A research-writing state machine inspired by autonovel (state machine + scoring), professor (dynamic specialists), brainstorming (intake questioning), and anti-AI-writing (language cleanup). **This is not a generic "write my paper" prompt.**
 
-`researchwrite` is the trigger name kept for compatibility with existing installs;
-the repository directory is still `nature-proposal-writer`. Do not change the
-frontmatter name without a migration plan. When you need to initialize templates,
-conditionally load references, or run export scripts, read `manifest.yaml` first and
-load only the paths matching the current condition.
+`researchwrite` is the trigger name kept for compatibility with existing installs; the repository directory is still `nature-proposal-writer`. Do not change the frontmatter name without a migration plan. When you need to initialize templates, conditionally load references, or run export scripts, read `manifest.yaml` first and load only the paths matching the current condition.
 
 ## Core principles
 
@@ -40,8 +34,7 @@ load only the paths matching the current condition.
 | An existing paragraph, section, or complete proposal | `revise` — load `references/revise-mode.md` |
 | An existing draft plus expansion, infill, or restructuring | `hybrid` — load `references/hybrid-mode.md` |
 
-Infer the default mode when it is ambiguous. Ask the user only when the choice
-changes the workflow.
+Infer the default mode when it is ambiguous. Ask the user only when the choice changes the workflow.
 
 ## Project structure
 
@@ -64,10 +57,7 @@ qa_logs/                 diagnosis, specialist review, anti-slop, and scoring re
 exports/                 final output (.md + .docx)
 ```
 
-When creating a project, take blank templates from `templates/` through the
-`templates.on_demand` routing in `manifest.yaml`.
-`references/worked-example-quaternary-proposal.md` gives a complete filled-in example
-grounded in a general materials-science setting.
+When creating a project, take blank templates from `templates/` through the `templates.on_demand` routing in `manifest.yaml`. `references/worked-example-quaternary-proposal.md` gives a complete filled-in example grounded in a general materials-science setting.
 
 ## Reference file index
 
@@ -107,8 +97,7 @@ At the end of every run, output:
 
 ## QA Mode — the four-layer quality pipeline
 
-Enter QA mode when the user says "review this passage", "run QA", "check the plan",
-or "put it through the pipeline".
+Enter QA mode when the user says "review this passage", "run QA", "check the plan", or "put it through the pipeline".
 
 ### Context tiers
 
@@ -141,8 +130,7 @@ Gate 4: score threshold (scored per dimension)
   └── total <  threshold -> targeted rollback on the low-scoring dimensions (at most 3 rounds)
 ```
 
-**Gate 2 runs before Gate 1** — so a specialist does not send back sentences you have
-already rewritten.
+**Gate 2 runs before Gate 1** — so a specialist does not send back sentences you have already rewritten.
 
 ### How to use it
 
@@ -157,5 +145,4 @@ User: "Give this email a quick scan"
 
 ## Configuring your research domain
 
-On first use, tell the agent your research background; it calls `professor` to build
-domain-specialist knowledge. Specialist review in later writing is grounded in that domain.
+On first use, tell the agent your research background; it calls `professor` to build domain-specialist knowledge. Specialist review in later writing is grounded in that domain.

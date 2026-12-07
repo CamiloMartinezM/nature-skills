@@ -76,8 +76,7 @@ Use this checklist before finalizing a response package or when auditing an exis
 
 ## Tone
 
-- No avoidable em dash, en dash, or colon is used as a routine sentence connector. Source-faithful
-  reviewer quotations and required identifiers or syntax are unchanged.
+- No avoidable em dash, en dash, or colon is used as a routine sentence connector. Source-faithful reviewer quotations and required identifiers or syntax are unchanged.
 - No accusations of reviewer incompetence, bias, or misunderstanding unless the user is explicitly preparing an appeal and supplies evidence.
 - No excessive apologies.
 - No repetitive empty thanks.

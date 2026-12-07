@@ -17,8 +17,7 @@
 1. DOI → `search_crossref` → format as BibTeX.
 2. PMID → `pubmed_fetch_articles` → format as BibTeX.
 3. Batch: process multiple IDs via `scripts/format-converter.py`.
-4. Clean: deduplicate by citation key, sort, validate required fields.
-   See [BibTeX Format](../ris-bibtex-format.md#bibtex-format) for field requirements.
+4. Clean: deduplicate by citation key, sort, validate required fields. See [BibTeX Format](../ris-bibtex-format.md#bibtex-format) for field requirements.
 
 ## 5c. ID Conversion
 

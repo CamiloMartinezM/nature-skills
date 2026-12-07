@@ -18,8 +18,7 @@
 - [Final audit](#final-audit)
 
 
-Use this file to audit whether a dataset deposit is findable, accessible, interoperable, and
-reusable enough for a Nature-style submission.
+Use this file to audit whether a dataset deposit is findable, accessible, interoperable, and reusable enough for a Nature-style submission.
 
 ## Quick FAIR test
 
@@ -106,8 +105,7 @@ Ask the author:
 - Prefer a standard open licence when data can be public.
 - Use the repository's licence field rather than only writing licence text in the manuscript.
 - Use CC0 or CC-BY-style terms only when appropriate for the data and institution.
-- Do not apply an open licence to third-party or participant data unless the authors hold the right
-  to do so.
+- Do not apply an open licence to third-party or participant data unless the authors hold the right to do so.
 - For code, use a software licence and archive a release when possible.
 
 ## Final audit

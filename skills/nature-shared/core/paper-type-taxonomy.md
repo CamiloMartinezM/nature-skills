@@ -27,9 +27,7 @@ Some older notes use a longer taxonomy (mechanism / method / resource / device /
 
 - mechanism, clinical, materials → **research** or **hypothesis** depending on whether a causal claim is central
 - method → **methods**
-- model, device, computational → **algorithmic** when the model, code or procedure is itself the
-  contribution. A study that uses computation (a screen, a simulation, an existing model) to find
-  or explain something follows the line above: **research** or **hypothesis**
+- model, device, computational → **algorithmic** when the model, code or procedure is itself the contribution. A study that uses computation (a screen, a simulation, an existing model) to find or explain something follows the line above: **research** or **hypothesis**
 - resource → usually **methods** (a dataset/benchmark paper) or **research**
 - interdisciplinary → use the dominant argument structure, not the field label
 

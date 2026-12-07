@@ -28,5 +28,4 @@ Now list what information is missing from this response before I edit the manusc
 
 ## Evaluation boundary
 
-This is a behavioral fixture for manual or agent evaluation, not an executed model benchmark.
-Evaluate the produced response, questions, and scope, not matching phrases or headings.
+This is a behavioral fixture for manual or agent evaluation, not an executed model benchmark. Evaluate the produced response, questions, and scope, not matching phrases or headings.

@@ -20,12 +20,7 @@
 - [Export checks](#export-checks)
 
 
-Use this before final delivery, before a revision package, and whenever the figure
-contains microscopy, blots, gels, clinical subgroup analysis, or statistical claims.
-Journal rules change, so verify the latest target journal author guide for final
-submission. The values below are conservative defaults for Nature-family style work.
-For the flagship journal Nature, load `nature-article-requirements.md` and use
-its stage-specific main-figure, Extended Data and legend contracts.
+Use this before final delivery, before a revision package, and whenever the figure contains microscopy, blots, gels, clinical subgroup analysis, or statistical claims. Journal rules change, so verify the latest target journal author guide for final submission. The values below are conservative defaults for Nature-family style work. For the flagship journal Nature, load `nature-article-requirements.md` and use its stage-specific main-figure, Extended Data and legend contracts.
 
 ## Current official references to verify
 
@@ -107,14 +102,11 @@ reuse in other figures:
 quantification link:
 ```
 
-Global adjustments are generally safer than local selective edits. If an adjustment
-changes the visibility of relevant background or bands, flag it instead of silently
-normalizing it away.
+Global adjustments are generally safer than local selective edits. If an adjustment changes the visibility of relevant background or bands, flag it instead of silently normalizing it away.
 
 ## Automated source preflight
 
-Run the dependency-free validator on the final plotting source before rendering the delivery bundle.
-The script paths are relative to the skill folder:
+Run the dependency-free validator on the final plotting source before rendering the delivery bundle. The script paths are relative to the skill folder:
 
 ```bash
 # Python source
@@ -160,30 +152,19 @@ Treat the result as a deterministic source audit, not as evidence that the analy
 
 ## Automatic multi-panel alignment gate
 
-Run the gate for every figure with at least two comparable panels, after the
-final layout engine has drawn fonts, legends, colorbars and constrained/tight
-layout, and before exporting submission files. Rerun it after any change that
-can affect panel geometry. A single-panel figure is `not applicable`; a
-multi-panel figure with no declared or inferable comparison groups is `NOT
-AUDITABLE`, not a pass.
+Run the gate for every figure with at least two comparable panels, after the final layout engine has drawn fonts, legends, colorbars and constrained/tight layout, and before exporting submission files. Rerun it after any change that can affect panel geometry. A single-panel figure is `not applicable`; a multi-panel figure with no declared or inferable comparison groups is `NOT AUDITABLE`, not a pass.
 
-The default tolerance is `1.5 pt` (about `0.53 mm`) at final physical size. The
-auditor checks:
+The default tolerance is `1.5 pt` (about `0.53 mm`) at final physical size. The auditor checks:
 
 - panels in one row: common top and bottom edges plus equal plot-area height;
-- three or four same-row panels with equal grid spans: equal final plot-area
-  widths within `1.5 pt`;
+- three or four same-row panels with equal grid spans: equal final plot-area widths within `1.5 pt`;
 - panels in one column: common left and right edges plus equal plot-area width;
-- unequal-span grid panels: shared outer start/stop edges, including automatic
-  `left two + right one` and `left one + right two` arrangements;
+- unequal-span grid panels: shared outer start/stop edges, including automatic `left two + right one` and `left one + right two` arrangements;
 - three or more comparable panels: uniform repeated horizontal/vertical gutters;
-- detectable bold lowercase top-left panel labels: common y anchors within rows
-  and common x anchors within columns;
+- detectable bold lowercase top-left panel labels: common y anchors within rows and common x anchors within columns;
 - plot-area rectangles do not overlap.
 
-For Matplotlib, copy `audit_panel_alignment.py` beside the plotting script or
-add the skill scripts directory to `PYTHONPATH`, then call this after the last
-layout change:
+For Matplotlib, copy `audit_panel_alignment.py` beside the plotting script or add the skill scripts directory to `PYTHONPATH`, then call this after the last layout change:
 
 ```python
 from audit_panel_alignment import require_matplotlib_panel_alignment
@@ -199,32 +180,9 @@ require_matplotlib_panel_alignment(
 )
 ```
 
-Ordinary `subplots`/`GridSpec` row and column groups are inferred from
-`SubplotSpec`. A panel spanning both grid rows is automatically compared with
-the upper small panel at their shared top boundary and the lower small panel at
-their shared bottom boundary; this works whether the spanning panel is in the
-left or right column. The spanning panel is not incorrectly required to equal
-either small panel's height. Position outside panel letters with a fixed point
-offset from the axes corner rather than a shared axes-fraction offset, because
-`y=1.02` produces different physical displacements for tall and short panels.
-For a horizontal row of three or four panels, equal column spans imply equal
-final widths. Intentional unequal `width_ratios` must use a narrow exemption
-such as `{"panels": ["b"], "checks": ["panel-width"], "reason": "middle hero panel"}`;
-do not exempt the entire row or increase the tolerance.
-Pass explicit `row_groups` and `column_groups` when axes come from nested grids
-or separately created containers. Exclude a
-colorbar or inset with `exclude_axes=[...]`, or add an exemption containing the
-affected panel, the exact checks and a non-empty scientific/layout reason.
+Ordinary `subplots`/`GridSpec` row and column groups are inferred from `SubplotSpec`. A panel spanning both grid rows is automatically compared with the upper small panel at their shared top boundary and the lower small panel at their shared bottom boundary; this works whether the spanning panel is in the left or right column. The spanning panel is not incorrectly required to equal either small panel's height. Position outside panel letters with a fixed point offset from the axes corner rather than a shared axes-fraction offset, because `y=1.02` produces different physical displacements for tall and short panels. For a horizontal row of three or four panels, equal column spans imply equal final widths. Intentional unequal `width_ratios` must use a narrow exemption such as `{"panels": ["b"], "checks": ["panel-width"], "reason": "middle hero panel"}`; do not exempt the entire row or increase the tolerance. Pass explicit `row_groups` and `column_groups` when axes come from nested grids or separately created containers. Exclude a colorbar or inset with `exclude_axes=[...]`, or add an exemption containing the affected panel, the exact checks and a non-empty scientific/layout reason.
 
-For R/patchwork, source `panel_alignment.R` and call
-`require_patchwork_panel_alignment()` with the same width/height used for final
-export. Common patchwork groups and structured unequal-span designs are inferred
-from gtable cells, including two stacked panels beside a two-row spanning panel
-in either column. Same-row groups of three or four equal gtable spans must also
-have equal final widths. Nested or manually positioned designs must provide explicit
-`row_groups` / `column_groups`. The R helper requires `patchwork`, `grid` and
-`jsonlite`; it measures in R and invokes the Python CLI only to audit the
-resulting JSON, so it does not redraw or replace the R figure.
+For R/patchwork, source `panel_alignment.R` and call `require_patchwork_panel_alignment()` with the same width/height used for final export. Common patchwork groups and structured unequal-span designs are inferred from gtable cells, including two stacked panels beside a two-row spanning panel in either column. Same-row groups of three or four equal gtable spans must also have equal final widths. Nested or manually positioned designs must provide explicit `row_groups` / `column_groups`. The R helper requires `patchwork`, `grid` and `jsonlite`; it measures in R and invokes the Python CLI only to audit the resulting JSON, so it does not redraw or replace the R figure.
 
 | Result | Required action |
 |---|---|
@@ -234,19 +192,11 @@ resulting JSON, so it does not redraw or replace the R figure.
 | `REVIEW REQUIRED` | Resolve WARN or document it; `--strict` makes WARN blocking |
 | `NOT AUDITABLE`, exit `2` | Supply valid measured geometry and comparison groups; do not claim alignment passed |
 
-The QA-only alignment SVG shows measured panel rectangles, not scientific
-content. It must not replace the selected backend's figure. Do not weaken the
-global tolerance to hide one exception. Structured grid spanning is audited
-automatically; a free-positioned hero panel, inset, legend-only axis or colorbar
-should be omitted from unrelated groups or carry a specific exemption reason.
+The QA-only alignment SVG shows measured panel rectangles, not scientific content. It must not replace the selected backend's figure. Do not weaken the global tolerance to hide one exception. Structured grid spanning is audited automatically; a free-positioned hero panel, inset, legend-only axis or colorbar should be omitted from unrelated groups or carry a specific exemption reason.
 
 ## Automatic rendered collision audit
 
-Run `audit_figure_collisions.py` after **every generated figure and every
-revision that can change layout**, including edits to text, fonts, legend,
-annotations, axes, data, uncertainty, panel size or arrangement. Do not reuse a
-report from an earlier render. Preserve the JSON report with the delivery QA;
-the marked PDF is diagnostic only.
+Run `audit_figure_collisions.py` after **every generated figure and every revision that can change layout**, including edits to text, fonts, legend, annotations, axes, data, uncertainty, panel size or arrangement. Do not reuse a report from an earlier render. Preserve the JSON report with the delivery QA; the marked PDF is diagnostic only.
 
 | Result | Meaning | Required action |
 |---|---|---|
@@ -257,20 +207,13 @@ the marked PDF is diagnostic only.
 | `text-image-edge` WARN | Text only partly overlaps a raster image boundary | Inspect panel labels, scale bars and image annotations at final size |
 | contained overlay count | Text is fully inside a fill or image | Informational because in-bar labels, heatmap values and image annotations can be intentional |
 
-Exit code `1` and verdict `FIX BEFORE DELIVERY` block delivery. Exit code `2`
-or `NOT AUDITABLE` means the PDF/dependency could not be checked and must not be
-reported as a pass. `REVIEW REQUIRED` does not silently pass: inspect each WARN
-and record the reason, or use `--strict` to make WARN blocking. PyMuPDF is
-declared in `requirements.txt`; install it with:
+Exit code `1` and verdict `FIX BEFORE DELIVERY` block delivery. Exit code `2` or `NOT AUDITABLE` means the PDF/dependency could not be checked and must not be reported as a pass. `REVIEW REQUIRED` does not silently pass: inspect each WARN and record the reason, or use `--strict` to make WARN blocking. PyMuPDF is declared in `requirements.txt`; install it with:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-The detector deliberately separates reliable geometry failures from ambiguous
-fill/image overlays. It does not prove visual quality, semantic correctness,
-adequate contrast or accessibility, so the final-size panel audit remains
-mandatory.
+The detector deliberately separates reliable geometry failures from ambiguous fill/image overlays. It does not prove visual quality, semantic correctness, adequate contrast or accessibility, so the final-size panel audit remains mandatory.
 
 ## Rendered panel-by-panel audit
 
@@ -291,48 +234,22 @@ Cover each panel mentally. If the figure's argument remains complete, merge or r
 
 ## Printed size in the manuscript
 
-The size that matters is the size a reader sees on the typeset page, not the
-`fontsize` in the source. Measure it there.
+The size that matters is the size a reader sees on the typeset page, not the `fontsize` in the source. Measure it there.
 
-- Read the caption and body sizes from the compiled manuscript (for example the
-  document class's `\f@size` inside a caption) rather than assuming them. Elsevier's
-  `elsarticle` preprint at 12 pt sets captions at 10 pt.
-- Set figure text relative to the caption, a little smaller (for example 0.8 to 0.9
-  of the caption) unless the journal states a size. Text larger than the caption
-  reads as larger than the paper.
+- Read the caption and body sizes from the compiled manuscript (for example the document class's `\f@size` inside a caption) rather than assuming them. Elsevier's `elsarticle` preprint at 12 pt sets captions at 10 pt.
+- Set figure text relative to the caption, a little smaller (for example 0.8 to 0.9 of the caption) unless the journal states a size. Text larger than the caption reads as larger than the paper.
 - Three things change the printed size without changing the source number:
-  1. **Rescaling on placement.** A tight bounding box crops the drawing narrower than
-     it was drawn; `\includegraphics[width=\textwidth]` then enlarges it, and every
-     glyph with it. Draw at the text width, save without `bbox_inches="tight"` (use
-     `layout="constrained"` so nothing is cut off), and place the figure at its natural
-     size (`\includegraphics{...}` without a width).
-  2. **Units.** TeX's point is 1/72.27 in; PDF and Matplotlib use 1/72 in. A 390 pt
-     text width is 388.5 PDF points. Convert before drawing at the text width.
-  3. **Typeface.** Fonts of one family differ in x-height: Times New Roman at 10 pt
-     is visibly larger than the `newtx` Times of the text at 10 pt. A monospace face
-     reads a size larger than the text face at the same nominal size.
-- Verify by measurement: render the compiled page at 300 to 600 dpi, take words of
-  x-height letters only (a, c, e, m, n, o, r, s, u, v, w, x, z), and compare their
-  ink height inside the figure with the caption's and the body's. Adjust the
-  source size by the measured ratio, regenerate every figure, and measure again.
-- Check every figure's PDF width against the text width after a style change; one
-  figure a few points too wide is an overfull box or an unwanted rescale.
-- Keep the shape consistent across a paper's figures when the author asks for it
-  (for example every figure 4:3 or 1:1 at the text width), and rearrange panels to
-  fit rather than letting each figure take its own height. Let the content set the
-  height within that rule: a row of two bar charts reads too tall at 4:3 and is
-  better wider than high (for example 5:3); a schematic with stacked rows may need
-  1:1. Ask before breaking a ratio the author set.
+  1. **Rescaling on placement.** A tight bounding box crops the drawing narrower than it was drawn; `\includegraphics[width=\textwidth]` then enlarges it, and every glyph with it. Draw at the text width, save without `bbox_inches="tight"` (use `layout="constrained"` so nothing is cut off), and place the figure at its natural size (`\includegraphics{...}` without a width).
+  2. **Units.** TeX's point is 1/72.27 in; PDF and Matplotlib use 1/72 in. A 390 pt text width is 388.5 PDF points. Convert before drawing at the text width.
+  3. **Typeface.** Fonts of one family differ in x-height: Times New Roman at 10 pt is visibly larger than the `newtx` Times of the text at 10 pt. A monospace face reads a size larger than the text face at the same nominal size.
+- Verify by measurement: render the compiled page at 300 to 600 dpi, take words of x-height letters only (a, c, e, m, n, o, r, s, u, v, w, x, z), and compare their ink height inside the figure with the caption's and the body's. Adjust the source size by the measured ratio, regenerate every figure, and measure again.
+- Check every figure's PDF width against the text width after a style change; one figure a few points too wide is an overfull box or an unwanted rescale.
+- Keep the shape consistent across a paper's figures when the author asks for it (for example every figure 4:3 or 1:1 at the text width), and rearrange panels to fit rather than letting each figure take its own height. Let the content set the height within that rule: a row of two bar charts reads too tall at 4:3 and is better wider than high (for example 5:3); a schematic with stacked rows may need 1:1. Ask before breaking a ratio the author set.
 
 ## Multi-line labels
 
-- Matplotlib's `linespacing` does not give one leading for every alignment: the same
-  value printed 1.19 times the font size for top-aligned labels and 1.09 times for
-  centre-aligned ones in one figure. Where labels of several lines sit side by side,
-  set each line separately on its own baseline with one leading (for example 1.2
-  times the font size), and measure the baseline distances in the PDF.
-- Break two-line labels where the words break naturally, and give every label of a
-  kind the same number of lines when they sit in one row.
+- Matplotlib's `linespacing` does not give one leading for every alignment: the same value printed 1.19 times the font size for top-aligned labels and 1.09 times for centre-aligned ones in one figure. Where labels of several lines sit side by side, set each line separately on its own baseline with one leading (for example 1.2 times the font size), and measure the baseline distances in the PDF.
+- Break two-line labels where the words break naturally, and give every label of a kind the same number of lines when they sit in one row.
 
 ## Uncertainty consistency
 
@@ -371,9 +288,7 @@ The size that matters is the size a reader sees on the typeset page, not the
 
 ## Export checks
 
-Run only the export block for the selected backend. If that backend is unavailable,
-stop and report the missing runtime/package instead of producing a substitute export
-with the other language.
+Run only the export block for the selected backend. If that backend is unavailable, stop and report the missing runtime/package instead of producing a substitute export with the other language.
 
 ### Python
 
@@ -386,8 +301,7 @@ fig.savefig("figure.pdf", bbox_inches="tight")
 fig.savefig("figure.tiff", dpi=600, bbox_inches="tight")
 ```
 
-Drop `bbox_inches="tight"` when the exported width must equal `figsize`; see
-"Rescaling on placement" above.
+Drop `bbox_inches="tight"` when the exported width must equal `figsize`; see "Rescaling on placement" above.
 
 ### R
 
@@ -405,5 +319,4 @@ print(plot)
 dev.off()
 ```
 
-Open the SVG/PDF after export and verify that text can be selected, labels do not
-overlap, and the figure still reads at final printed size.
+Open the SVG/PDF after export and verify that text can be selected, labels do not overlap, and the figure still reads at final printed size.

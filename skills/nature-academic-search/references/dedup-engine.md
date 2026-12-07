@@ -1,7 +1,6 @@
 # Dedup Engine
 
-Unified deduplication logic shared by all workflows that merge literature result lists
-(Workflow 1 multi-source search, Workflow 2 citation verification, Workflow 5a related papers).
+Unified deduplication logic shared by all workflows that merge literature result lists (Workflow 1 multi-source search, Workflow 2 citation verification, Workflow 5a related papers).
 
 ## Primary Key: DOI
 

@@ -1,7 +1,6 @@
 # Example: minor revision response package
 
-This synthetic example shows the expected output shape for a minor revision. It is not based on
-real reviewer comments.
+This synthetic example shows the expected output shape for a minor revision. It is not based on real reviewer comments.
 
 ## Input
 

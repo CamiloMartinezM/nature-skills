@@ -342,19 +342,9 @@ Output includes `{ summary, manifest, results }`. The script writes `<project>/m
 
 ## Advanced Browser and Delivery Routes
 
-Keep this router compact and load the detailed operational references only when their conditions
-apply:
+Keep this router compact and load the detailed operational references only when their conditions apply:
 
-- Load [references/institutional-browser-workflow.md](references/institutional-browser-workflow.md)
-  when legitimate OA and applicable publisher-API routes are exhausted and the task needs Web of
-  Science, an institution-authorized browser session, publisher verification, an authentication
-  handoff, or browser-context PDF transfer.
-- Load
-  [references/delivery-verification-and-failures.md](references/delivery-verification-and-failures.md)
-  when the user requests Supporting Information, downloaded files need final verification and
-  naming, or an access attempt reaches a typed failure or retry state.
+- Load [references/institutional-browser-workflow.md](references/institutional-browser-workflow.md) when legitimate OA and applicable publisher-API routes are exhausted and the task needs Web of Science, an institution-authorized browser session, publisher verification, an authentication handoff, or browser-context PDF transfer.
+- Load [references/delivery-verification-and-failures.md](references/delivery-verification-and-failures.md) when the user requests Supporting Information, downloaded files need final verification and naming, or an access attempt reaches a typed failure or retry state.
 
-The boundaries, SI confirmation gate, browser-state principle, status semantics, and token
-discipline in this router remain mandatory when either reference is loaded. Do not treat the
-references as permission to bypass access controls or to expose credentials, cookies, or session
-data.
+The boundaries, SI confirmation gate, browser-state principle, status semantics, and token discipline in this router remain mandatory when either reference is loaded. Do not treat the references as permission to bypass access controls or to expose credentials, cookies, or session data.

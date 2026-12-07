@@ -8,10 +8,7 @@
 - [Download PDF From Browser Context](#download-pdf-from-browser-context)
 
 
-Load this reference only when lawful open-access sources are unavailable and the selected route
-requires the user's institution-authorized browser session. It covers Web of Science discovery,
-publisher verification, institutional authentication handoff, and PDF transfer from the browser
-context.
+Load this reference only when lawful open-access sources are unavailable and the selected route requires the user's institution-authorized browser session. It covers Web of Science discovery, publisher verification, institutional authentication handoff, and PDF transfer from the browser context.
 
 ## Recommended Web Access Workflow
 

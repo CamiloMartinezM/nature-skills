@@ -7,10 +7,7 @@ description: "Search literature across sources, verify or manage citations, and 
 
 ## Routing protocol
 
-For local citation-file conversion with complete supplied records, load
-`references/workflows/wf4-citation-file-mgmt.md` and its format reference directly.
-Source lookup, API setup, and network preflight apply only when retrieval or verification is
-needed; do not require them for a requested offline conversion.
+For local citation-file conversion with complete supplied records, load `references/workflows/wf4-citation-file-mgmt.md` and its format reference directly. Source lookup, API setup, and network preflight apply only when retrieval or verification is needed; do not require them for a requested offline conversion.
 
 For a new task, load the core and matching resources below. Reuse already loaded guidance on follow-ups; load more only when the task needs it.
 

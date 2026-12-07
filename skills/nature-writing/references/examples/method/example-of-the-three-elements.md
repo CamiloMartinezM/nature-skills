@@ -1,7 +1,6 @@
 # Example of the Three Elements
 
-This example uses `%` comments as annotations.
-Each `% ...` annotation explains the paragraph(s) immediately below it.
+This example uses `%` comments as annotations. Each `% ...` annotation explains the paragraph(s) immediately below it.
 
 ```latex
 \begin{quote}

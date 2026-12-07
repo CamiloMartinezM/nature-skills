@@ -16,11 +16,9 @@ Create search queries at three levels:
 2. `synonym`: alternate names and abbreviations
 3. `broad`: field context if no direct paper is found
 
-When formulating queries from complex claims, extract the core scientific concepts into search terms, not the sentence literally. Keep acronyms and
-standard nomenclature unchanged.
+When formulating queries from complex claims, extract the core scientific concepts into search terms, not the sentence literally. Keep acronyms and standard nomenclature unchanged.
 
-Pass each query to `scripts/nature_citation.py` with `--query`, after the `--claim` it belongs to. Without a query, the script
-searches the first words of the sentence as written.
+Pass each query to `scripts/nature_citation.py` with `--query`, after the `--claim` it belongs to. Without a query, the script searches the first words of the sentence as written.
 
 ## Support grading
 
@@ -56,10 +54,7 @@ Citation wording: [how to phrase the manuscript sentence if using this citation]
 
 ## Better search moves
 
-- Add the method or model when results are broad: `single-cell`, `CRISPR screen`, `organoid`,
-  `randomized`, `cohort`, `meta-analysis`, `cryogenic electron microscopy`.
-- Add context terms when there are many irrelevant hits: tissue, species, cell type, disease subtype,
-  exposure, intervention, or outcome.
-- Search the opposite direction if the claim might be overconfident: `inhibits` vs `activates`,
-  `resistance` vs `sensitivity`, `risk` vs `protective`.
+- Add the method or model when results are broad: `single-cell`, `CRISPR screen`, `organoid`, `randomized`, `cohort`, `meta-analysis`, `cryogenic electron microscopy`.
+- Add context terms when there are many irrelevant hits: tissue, species, cell type, disease subtype, exposure, intervention, or outcome.
+- Search the opposite direction if the claim might be overconfident: `inhibits` vs `activates`, `resistance` vs `sensitivity`, `risk` vs `protective`.
 - Use recent limits for fast-moving areas, but remove them if no direct CNS/Nature-series paper appears.

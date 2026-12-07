@@ -1,7 +1,6 @@
 # Figure Contract
 
-Use this reference before writing plotting code. The goal is to make the figure
-serve the paper's scientific logic.
+Use this reference before writing plotting code. The goal is to make the figure serve the paper's scientific logic.
 
 ## Contents
 
@@ -15,9 +14,7 @@ serve the paper's scientific logic.
 
 ## Privacy rule
 
-Keep the figure contract user-facing, but keep the working trail private. Do not mention
-private paths, source filenames, internal reference documents, template identifiers, or
-where a private draft came from unless the user explicitly asks for provenance.
+Keep the figure contract user-facing, but keep the working trail private. Do not mention private paths, source filenames, internal reference documents, template identifiers, or where a private draft came from unless the user explicitly asks for provenance.
 
 ## Required contract
 
@@ -44,28 +41,17 @@ Image-integrity notes:
 Reviewer risk:
 ```
 
-Do not start from a favorite template. Start from the conclusion, then choose the
-minimum set of panels that make the conclusion clear and defensible.
+Do not start from a favorite template. Start from the conclusion, then choose the minimum set of panels that make the conclusion clear and defensible.
 
-Do not start by mapping each input table to a figure. First group tables, metrics,
-and experiments by the scientific claims they can support. Several source tables
-may belong in one evidence chain, while one table may support multiple distinct
-panels. This claim-first pass prevents redundant figures that restate the same result.
+Do not start by mapping each input table to a figure. First group tables, metrics, and experiments by the scientific claims they can support. Several source tables may belong in one evidence chain, while one table may support multiple distinct panels. This claim-first pass prevents redundant figures that restate the same result.
 
 ## Core conclusion rules
 
-- The core conclusion should be one sentence with a verb: "Treatment X reduces
-  Y by restoring Z", not "Treatment results".
-- Every panel must answer a unique question. If covering a panel would not weaken
-  the argument, remove or merge it.
-- Separate primary evidence from supporting evidence. The primary evidence gets
-  the hero panel or the clearest axis; controls and robustness panels should be
-  visually quieter.
-- If the user provides data but no claim, infer a provisional claim from the data
-  request. Confirm only an unresolved interpretive claim that materially changes the final figure; continue independent data checks and layout preparation while waiting. Do not add unsupported causal claims.
-- If observations are matched by dataset, subject, seed, task, or specimen, decide
-  whether the claim concerns the paired change. Marginal distributions can overlap
-  because of between-unit heterogeneity even when paired differences are consistent.
+- The core conclusion should be one sentence with a verb: "Treatment X reduces Y by restoring Z", not "Treatment results".
+- Every panel must answer a unique question. If covering a panel would not weaken the argument, remove or merge it.
+- Separate primary evidence from supporting evidence. The primary evidence gets the hero panel or the clearest axis; controls and robustness panels should be visually quieter.
+- If the user provides data but no claim, infer a provisional claim from the data request. Confirm only an unresolved interpretive claim that materially changes the final figure; continue independent data checks and layout preparation while waiting. Do not add unsupported causal claims.
+- If observations are matched by dataset, subject, seed, task, or specimen, decide whether the claim concerns the paired change. Marginal distributions can overlap because of between-unit heterogeneity even when paired differences are consistent.
 
 ## Archetype selection
 
@@ -78,11 +64,7 @@ panels. This claim-first pass prevents redundant figures that restate the same r
 
 ## Panel logic
 
-For a labelled multi-panel manuscript figure, load
-`multipanel-evidence-architecture.md`. Use `one figure = one major claim` as a
-strong planning default. Panels should be different necessary sentences in the
-same visual argument, not parallel mini-stories or the same comparison mirrored
-across several metrics.
+For a labelled multi-panel manuscript figure, load `multipanel-evidence-architecture.md`. Use `one figure = one major claim` as a strong planning default. Panels should be different necessary sentences in the same visual argument, not parallel mini-stories or the same comparison mirrored across several metrics.
 
 Use this order unless the manuscript story clearly requires another:
 
@@ -92,9 +74,7 @@ Use this order unless the manuscript story clearly requires another:
 4. Quantify the representative image or qualitative observation.
 5. Add robustness, controls, subgroup analysis, or sensitivity analysis.
 
-For Fig. 1 or a method figure, the first panel often defines the visual vocabulary:
-colors, symbols, workflow direction, sample classes, and scale. Reuse that vocabulary
-through the whole figure and, where possible, through the manuscript.
+For Fig. 1 or a method figure, the first panel often defines the visual vocabulary: colors, symbols, workflow direction, sample classes, and scale. Reuse that vocabulary through the whole figure and, where possible, through the manuscript.
 
 ## Aesthetic integration
 
@@ -103,8 +83,7 @@ through the whole figure and, where possible, through the manuscript.
 - Prefer direct labels for stable line identities, channels, and fixed spatial regions.
 - Use a shared legend area when repeated legends would waste space.
 - Avoid equal-sized panels when the evidence is not equally important.
-- Keep schematic colors and quantitative plot colors related. A schematic-led
-  figure should look like one integrated argument, not a pasted collage.
+- Keep schematic colors and quantitative plot colors related. A schematic-led figure should look like one integrated argument, not a pasted collage.
 
 ## Reviewer-risk prompts
 

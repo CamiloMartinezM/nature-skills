@@ -82,12 +82,9 @@ R1-m1 [writing-clarity]
 - A `claim_pointer` is not a quotation unless the exact wording was supplied.
 - An `evidence_pointer` may use a page or line number only when the number was supplied or directly verified.
 - Minor presentation concerns may point to the affected reporting element instead of a scientific claim.
-- The `Technical failings that need to be addressed before the case is established` line is a
-  short roll-up that cross-references `Blocking Yes` IDs; do not duplicate the full concern prose.
-- Use uppercase `M` IDs for Major Concerns (`R1-M1`) and lowercase `m` IDs for Minor Comments
-  (`R1-m1`). Do not change an ID's case after assignment.
-- Every reviewer must show both section headings, but either section may say
-  `None identified from the supplied material`. Do not force a minimum count.
+- The `Technical failings that need to be addressed before the case is established` line is a short roll-up that cross-references `Blocking Yes` IDs; do not duplicate the full concern prose.
+- Use uppercase `M` IDs for Major Concerns (`R1-M1`) and lowercase `m` IDs for Minor Comments (`R1-m1`). Do not change an ID's case after assignment.
+- Every reviewer must show both section headings, but either section may say `None identified from the supplied material`. Do not force a minimum count.
 - Do not emit the complete internal 12-axis coverage matrix.
 
 ## Cross-review synthesis structure
@@ -119,8 +116,7 @@ R1-m1 [writing-clarity]
 
 - Keep tone formal, direct, and evidence-based.
 - Avoid em dashes, en dashes, and colons as routine prose punctuation. Prefer sentences, commas, semicolons, parentheses, or a short label followed by a new line. Keep necessary hyphens in compound terms and concern IDs. Preserve punctuation in faithful source text, formulas, identifiers, URLs, times, and required machine-readable syntax.
-- Make the scientific criticism as direct as the evidence warrants, but never use ridicule,
-  hostility, insinuation, or exaggerated language as a substitute for severity.
+- Make the scientific criticism as direct as the evidence warrants, but never use ridicule, hostility, insinuation, or exaggerated language as a substitute for severity.
 - Do not write as the authors.
 - Do not write a rebuttal, action plan, or editorial decision letter unless the user explicitly asks for one.
 - Do not invent line numbers, figure panels, datasets, prior studies, or missing analyses.

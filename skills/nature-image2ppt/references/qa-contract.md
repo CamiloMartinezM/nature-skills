@@ -62,9 +62,7 @@ Machine inspection proves object structure, not visual fidelity.
 
 ## Region and compound-diagram inspection
 
-`inspect_region_decomposition.py` validates the in-manifest
-`image2ppt_region_decomposition` block against standard object ids and source
-coordinates. It rejects:
+`inspect_region_decomposition.py` validates the in-manifest `image2ppt_region_decomposition` block against standard object ids and source coordinates. It rejects:
 
 - a structured page without 3-5 semantic regions;
 - region references to missing manifest objects;
@@ -90,18 +88,9 @@ Compare `source.png` with the actual PowerPoint/LibreOffice render at matching a
 - composition, text hierarchy, line breaks, font fallback, assets, formula rendering, missing objects, and duplicate source text;
 - no full-slide source image or source reuse masquerades as a render.
 
-Specific structured observations are mandatory. A generic phrase such as "looks
-good" is not sufficient evidence.
+Specific structured observations are mandatory. A generic phrase such as "looks good" is not sufficient evidence.
 
-The evidence must be machine-checkable as well as specific. The first QA run
-writes `visual-review-evidence.template.json`, binding every page to the SHA-256
-hash of its current source and render. Copy it to `visual-review-evidence.json`,
-set each page's `reviewed` field to `true`, and fill every listed check with a
-concrete observation of at least 12 characters. Baseline checks cover composition,
-text, object completeness, and render integrity; arrows, raster assets, formulas,
-and compound diagrams add conditional checks. Missing pages, stale hashes, empty
-checks, or generic notes fail the gate. `--visual-review-notes` is supplemental
-only and never substitutes for this file.
+The evidence must be machine-checkable as well as specific. The first QA run writes `visual-review-evidence.template.json`, binding every page to the SHA-256 hash of its current source and render. Copy it to `visual-review-evidence.json`, set each page's `reviewed` field to `true`, and fill every listed check with a concrete observation of at least 12 characters. Baseline checks cover composition, text, object completeness, and render integrity; arrows, raster assets, formulas, and compound diagrams add conditional checks. Missing pages, stale hashes, empty checks, or generic notes fail the gate. `--visual-review-notes` is supplemental only and never substitutes for this file.
 
 Run the reviewed page gate with:
 
@@ -121,11 +110,9 @@ After every local `image2ppt run finalize`, run `run_final_image2ppt_qa.py`. It 
 - all profiled arrows pass one-object inspection in the rebuilt final deck;
 - every manifest passes region/compound-diagram inspection;
 - every rendered slide was compared with its source;
-- `final/visual-review-evidence.json` covers the current hash of every source and
-  final render with all required structured checks;
+- `final/visual-review-evidence.json` covers the current hash of every source and final render with all required structured checks;
 - `final/image2ppt_qa.json.passed` is true.
 
-The final QA command follows the same two-pass template/evidence flow and uses
-`--visual-review-evidence <run-dir>/final/visual-review-evidence.json`.
+The final QA command follows the same two-pass template/evidence flow and uses `--visual-review-evidence <run-dir>/final/visual-review-evidence.json`.
 
 If final QA fails, fix the authoritative page manifest through the same local lifecycle and finalize again. Do not patch the final deck manually as the only fix.

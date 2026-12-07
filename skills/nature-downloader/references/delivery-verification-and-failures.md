@@ -10,8 +10,7 @@
 - [To Confirm With The User on First Run](#to-confirm-with-the-user-on-first-run)
 
 
-Load this reference when the user requests Supporting Information, when files are ready for
-verification and delivery, or when an access attempt reaches a typed failure or retry state.
+Load this reference when the user requests Supporting Information, when files are ready for verification and delivery, or when an access attempt reaches a typed failure or retry state.
 
 ## Supporting Information
 

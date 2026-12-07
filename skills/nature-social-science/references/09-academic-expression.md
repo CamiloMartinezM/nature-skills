@@ -23,9 +23,7 @@
 
 **Claim ceiling**: the most that the existing evidence and design allow you to conclude, and **what they clearly do not allow you to conclude**.
 
-> The claim ceiling is "the most this evidence and design allow me to conclude". It does not only separate correlation from causation; it also applies to qualitative and historical research.
-> Interviews can explain experiences and meanings, institutional documents can analyze formal wording, and archives can reconstruct documented historical processes,
-> but none of them **can automatically represent what was not accessed, not recorded, or not preserved**.
+> The claim ceiling is "the most this evidence and design allow me to conclude". It does not only separate correlation from causation; it also applies to qualitative and historical research. Interviews can explain experiences and meanings, institutional documents can analyze formal wording, and archives can reconstruct documented historical processes, but none of them **can automatically represent what was not accessed, not recorded, or not preserved**.
 
 **How to write it**: every evidence route needs one sentence stating "What is the most this evidence allows me to say?". The four model statements given in the original text:
 
@@ -83,8 +81,7 @@ The most common distortion in writing is **writing a low status word as a high s
 | `PASS ≠ permanent approval` | New literature, changes in access, ethics opinions, or empirical test results can all turn an earlier PASS into REVISE or STOP. |
 | `REJECT ≠ wasted work` | The rejection record preserves the closest prior work, failure conditions, and boundaries, and can prevent repeating the same mistake later. |
 
-**Do not create a "composite status".** An honest passage can state, at the same time: Step 6 SURVIVE, evidence DOCUMENTED,
-access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE. These labels do not contradict each other; they answer different questions.
+**Do not create a "composite status".** An honest passage can state, at the same time: Step 6 SURVIVE, evidence DOCUMENTED, access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE. These labels do not contradict each other; they answer different questions.
 
 ---
 
@@ -154,8 +151,7 @@ access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE
 
 ## 7. How to write the literature mapping (Step 2 focus)
 
-**Do not arrange it by paper; arrange it by problem structure.** The output should use headings such as "problem families", "theoretical explanations", "debates", and "boundaries";
-an individual paper appears only when it supports a particular structural judgement. **Do not let the list of literature become the skeleton of the text.**
+**Do not arrange it by paper; arrange it by problem structure.** The output should use headings such as "problem families", "theoretical explanations", "debates", and "boundaries"; an individual paper appears only when it supports a particular structural judgement. **Do not let the list of literature become the skeleton of the text.**
 
 If you take notes as "Paper A says… Paper B says… Paper C says…", by the end you may know many conclusions and still not know why they differ.
 
@@ -196,14 +192,12 @@ You must actively search for, and write into the text:
 
 > If this objection holds, why is this candidate no longer worth pursuing? What evidence or revision would be needed to respond to it?
 
-**Keep review disagreements; do not demand an average**: if different review angles give different results, record the dispute —
-for example, the novelty review sees a difference, but the construct review finds that the evidence measures the wrong thing; this candidate still needs REDESIGN or PARK, and it **cannot pass by majority vote**.
+**Keep review disagreements; do not demand an average**: if different review angles give different results, record the dispute — for example, the novelty review sees a difference, but the construct review finds that the evidence measures the wrong thing; this candidate still needs REDESIGN or PARK, and it **cannot pass by majority vote**.
 
 **Distinguish fixable problems from hard failures**:
 
 - Fixable: narrow the question, correct the construct, scale back the claim, change the comparison, respecify the mechanism;
-- Hard failure: the closest prior work has already resolved the same uncertainty with comparable evidence; the core construct is incompatible with the available evidence;
-  the contribution depends entirely on an exact combination; any reasonable revision would turn the problem into a different study.
+- Hard failure: the closest prior work has already resolved the same uncertainty with comparable evidence; the core construct is incompatible with the available evidence; the contribution depends entirely on an exact combination; any reasonable revision would turn the problem into a different study.
 
 ---
 
@@ -225,7 +219,5 @@ for example, the novelty review sees a difference, but the construct review find
 ## 10. Three expression rules about "who makes the judgement"
 
 1. **AI can help you prepare the questions; it cannot grant permission on their behalf.** Where ethics, access, or supervision judgements are involved, write them as items awaiting confirmation, not as consent already given.
-2. **Do not invent supervisor fit.** Unless verified with current official information, do not claim that a particular supervisor is willing to supervise, is recruiting students, or fits the project;
-   first write "which supervision capabilities and institutional resources are needed".
-3. **Do not present personal interest as already-proven scholarly importance.** Personal experience can explain why you care,
-   but the importance of the research still has to be judged through the field landscape.
+2. **Do not invent supervisor fit.** Unless verified with current official information, do not claim that a particular supervisor is willing to supervise, is recruiting students, or fits the project; first write "which supervision capabilities and institutional resources are needed".
+3. **Do not present personal interest as already-proven scholarly importance.** Personal experience can explain why you care, but the importance of the research still has to be judged through the field landscape.

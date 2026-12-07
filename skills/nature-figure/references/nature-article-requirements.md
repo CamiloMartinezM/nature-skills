@@ -1,8 +1,6 @@
 # Flagship Nature Article figure requirements
 
-Use this reference for figures submitted to the flagship journal **Nature**.
-Keep initial-review files separate from accepted-in-principle production files,
-and do not apply these formats automatically to Nature Portfolio subjournals.
+Use this reference for figures submitted to the flagship journal **Nature**. Keep initial-review files separate from accepted-in-principle production files, and do not apply these formats automatically to Nature Portfolio subjournals.
 
 ## Contents
 
@@ -20,25 +18,19 @@ and do not apply these formats automatically to Nature Portfolio subjournals.
 
 Record one stage before auditing:
 
-- `initial_submission`: figures may be embedded in the Word/PDF manuscript;
-  production-quality files are not required
+- `initial_submission`: figures may be embedded in the Word/PDF manuscript; production-quality files are not required
 - `revision`: follow both the public guide and the editor's instructions
-- `accepted_in_principle`: supply production-quality main figures and Extended
-  Data using their different file contracts
+- `accepted_in_principle`: supply production-quality main figures and Extended Data using their different file contracts
 
-Do not fail an initial submission solely because it lacks separate editable
-production artwork. Do fail it when the displayed data are unreadable,
-misrepresented, incomplete or impossible for referees to assess.
+Do not fail an initial submission solely because it lacks separate editable production artwork. Do fail it when the displayed data are unreadable, misrepresented, incomplete or impossible for referees to assess.
 
 ## 2. Initial-submission figures
 
 - Prefer figures embedded with manuscript text in one Word or PDF file.
 - Put each figure legend on the same page as its figure.
 - Use enough resolution for referees to evaluate the data.
-- If embedding is impractical, supply separate files or an accessible
-  repository route and confirm every figure is cited.
-- Run the statistics, source-data and image-integrity checks even though final
-  artwork formatting is deferred.
+- If embedding is impractical, supply separate files or an accessible repository route and confirm every figure is cited.
+- Run the statistics, source-data and image-integrity checks even though final artwork formatting is deferred.
 
 ## 3. Legend contract
 
@@ -49,12 +41,10 @@ For every flagship Nature figure legend:
 - follow with a concise description of what each panel depicts
 - do not use the legend to narrate results or duplicate Methods
 - include definitions needed to understand the figure in isolation
-- state exact `n`, replicate definition, center/spread, error bars, test,
-  correction and P-value display where applicable
+- state exact `n`, replicate definition, center/spread, error bars, test, correction and P-value display where applicable
 - identify adaptations and permissions when third-party material is used
 
-Table legends begin with a short title sentence; explanatory detail may go in
-footnotes.
+Table legends begin with a short title sentence; explanatory detail may go in footnotes.
 
 ## 4. Production dimensions and typography
 
@@ -87,10 +77,7 @@ Also accepted by the current research figure guide when properly prepared:
 - Excel
 - `.ps`
 
-Do not submit flattened `.jpeg`, `.tiff` or `.png` as the final main-figure
-production file merely because the workflow also creates those formats for QA
-or preview. Keep all components embedded rather than externally linked and aim
-to keep each file below 50 MB.
+Do not submit flattened `.jpeg`, `.tiff` or `.png` as the final main-figure production file merely because the workflow also creates those formats for QA or preview. Keep all components embedded rather than externally linked and aim to keep each file below 50 MB.
 
 ## 6. Extended Data production files
 
@@ -101,8 +88,7 @@ Extended Data has a different production contract:
 - keep each file at or below 10 MB
 - use `.jpeg` preferably, or `.tiff`/`.eps`
 - fit each item on one page with room for its legend or footnotes
-- use the journal's required filename pattern based on the corresponding
-  author's surname and the ED figure/table number
+- use the journal's required filename pattern based on the corresponding author's surname and the ED figure/table number
 
 Do not send a main figure through the Extended Data file route or vice versa.
 
@@ -110,18 +96,13 @@ Do not send a main figure through the Extended Data file route or vice versa.
 
 - include axis lines and tick marks
 - label every axis and place units in parentheses
-- avoid background gridlines, drop shadows, decorative icons, patterns,
-  overlapping labels and coloured text
+- avoid background gridlines, drop shadows, decorative icons, patterns, overlapping labels and coloured text
 - use an accessible palette; do not rely on red/green or rainbow scales
-- supply artwork in RGB; photographic images need at least 300 dpi, with
-  450 dpi preferred for the highest online-proof resolution
+- supply artwork in RGB; photographic images need at least 300 dpi, with 450 dpi preferred for the highest online-proof resolution
 - keep scale bars and their labels editable rather than flattened into images
 - use scale bars instead of magnification factors
 
-For microscopy, gels, blots or other processed images, load the image-integrity
-section of `../../nature-shared/core/research-compliance.md`. Record raw-file
-provenance, crop, contrast, gamma, pseudocolour, stitching, lane rearrangement
-and processing software.
+For microscopy, gels, blots or other processed images, load the image-integrity section of `../../nature-shared/core/research-compliance.md`. Record raw-file provenance, crop, contrast, gamma, pseudocolour, stitching, lane rearrangement and processing software.
 
 ## 8. Delivery audit
 
@@ -136,8 +117,7 @@ Before approval:
 - run `scripts/audit_pdf_text.py` on exported PDF text
 - run `scripts/audit_figure_collisions.py` after every generated or layout-affecting revision and resolve every rendered collision FAIL
 - inspect every panel and the assembled figure at final physical size
-- verify that preview/export bundles are not mislabeled as the journal's final
-  accepted upload formats
+- verify that preview/export bundles are not mislabeled as the journal's final accepted upload formats
 
 ## 9. Official sources
 

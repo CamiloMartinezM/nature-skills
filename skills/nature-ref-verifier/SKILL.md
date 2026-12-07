@@ -11,11 +11,7 @@ description: >-
 
 # nature-ref-verifier — Multi-Source Academic Reference Verification
 
-Read `references/common-patterns.md` when handling batch discrepancies, recurring
-field errors, DOI/title conflicts, author-order anomalies, page drift, or report
-wording. Do not preload that file for other tasks; `manifest.yaml` records the same
-on-demand routing, and any new resource must have its load condition written here
-as well.
+Read `references/common-patterns.md` when handling batch discrepancies, recurring field errors, DOI/title conflicts, author-order anomalies, page drift, or report wording. Do not preload that file for other tasks; `manifest.yaml` records the same on-demand routing, and any new resource must have its load condition written here as well.
 
 ## Trigger phrases
 
@@ -47,22 +43,9 @@ Three input formats are supported:
 
 ### Step 2: Query sources in parallel
 
-**Step 2.0 (cheapest, do it first): DOI resolvability check.** For every entry that
-has a DOI, request `https://api.crossref.org/works/<DOI>` first: 200 means you should
-compare the returned record's title, authors, year, volume, issue, and pages against the
-entry with the Step 3 matrix. A record with another title and other authors is a "DOI
-pointing at the wrong paper"; a difference in one field of the right paper is an error
-in that field. A 404 means only that
-Crossref does not hold the DOI, so ask the DOI system itself at
-`https://doi.org/api/handles/<DOI>`. If that also answers 404, the DOI does not exist
-and is very likely mistyped. If it answers 200, the DOI is registered with another
-agency, which `https://api.crossref.org/works/<DOI>/agency` names (`datacite` for arXiv
-and Zenodo, for example); verify the entry against that agency or the publisher page.
-A single request catches the most common class of error in practice (7 of 9 errors in
-one 35-entry audit were of this kind).
+**Step 2.0 (cheapest, do it first): DOI resolvability check.** For every entry that has a DOI, request `https://api.crossref.org/works/<DOI>` first: 200 means you should compare the returned record's title, authors, year, volume, issue, and pages against the entry with the Step 3 matrix. A record with another title and other authors is a "DOI pointing at the wrong paper"; a difference in one field of the right paper is an error in that field. A 404 means only that Crossref does not hold the DOI, so ask the DOI system itself at `https://doi.org/api/handles/<DOI>`. If that also answers 404, the DOI does not exist and is very likely mistyped. If it answers 200, the DOI is registered with another agency, which `https://api.crossref.org/works/<DOI>/agency` names (`datacite` for arXiv and Zenodo, for example); verify the entry against that agency or the publisher page. A single request catches the most common class of error in practice (7 of 9 errors in one 35-entry audit were of this kind).
 
-For each entry, query the following sources in parallel (availability depends on the
-environment configuration):
+For each entry, query the following sources in parallel (availability depends on the environment configuration):
 
 | Source | Applies to | Typical coverage |
 |------|---------|-----------|
@@ -72,27 +55,11 @@ environment configuration):
 | **CNKI / Wanfang** (kimi-datasource / webbridge) | Chinese journals and theses | Required for Chinese-language references |
 | **Local Zotero library** (zotero-mcp) | Entries already in the library | Fast comparison against existing data |
 
-**Query strategy:** try the DOI against Crossref first. When the DOI does not resolve,
-leads to a different paper, or the entry has none, search Crossref with the whole
-reference as written (authors, title, journal, volume, pages, year):
-`https://api.crossref.org/works?query.bibliographic=<the reference>&rows=5`. Do not take
-the first hit: records of reviews, commentaries and reprints with the same or a similar
-title often rank above the paper itself. Accept a hit as the paper only after the Step 3
-comparison of title, first author and year, and fall back to a title-plus-author web
-search when none of the hits passes.
+**Query strategy:** try the DOI against Crossref first. When the DOI does not resolve, leads to a different paper, or the entry has none, search Crossref with the whole reference as written (authors, title, journal, volume, pages, year): `https://api.crossref.org/works?query.bibliographic=<the reference>&rows=5`. Do not take the first hit: records of reviews, commentaries and reprints with the same or a similar title often rank above the paper itself. Accept a hit as the paper only after the Step 3 comparison of title, first author and year, and fall back to a title-plus-author web search when none of the hits passes.
 
-**Pacing:** without a contact address Crossref serves one request at a time (its
-`x-concurrency-limit` response header reads 1; at most five DOI lookups or one search a
-second) and answers HTTP 429 beyond that. Send the requests to Crossref one after
-another, and repeat a request that got 429 after a pause. "In parallel" here means
-across different sources, never several requests at once to one service; subagents that
-work side by side share that limit, so each of them paces its requests and repeats after
-a 429.
+**Pacing:** without a contact address Crossref serves one request at a time (its `x-concurrency-limit` response header reads 1; at most five DOI lookups or one search a second) and answers HTTP 429 beyond that. Send the requests to Crossref one after another, and repeat a request that got 429 after a pause. "In parallel" here means across different sources, never several requests at once to one service; subagents that work side by side share that limit, so each of them paces its requests and repeats after a 429.
 
-**Batch strategy:** beyond 20 entries, split into groups of 10–15 for parallel
-subagents, query each group independently, then merge. At a 35-entry scale, three
-parallel subagents complete the work in a single round trip; running serially is an
-order of magnitude slower.
+**Batch strategy:** beyond 20 entries, split into groups of 10–15 for parallel subagents, query each group independently, then merge. At a 35-entry scale, three parallel subagents complete the work in a single round trip; running serially is an order of magnitude slower.
 
 ### Step 3: Field-level comparison
 
@@ -175,27 +142,17 @@ The following output formats are supported:
 | [55] | No DOI; no hit in Crossref or by web search (internal report) |
 ```
 
-The example is abridged. In a real report every entry number appears in exactly one of
-the four groups, so the reader can see what was checked and found right, not only what
-was found wrong.
+The example is abridged. In a real report every entry number appears in exactly one of the four groups, so the reader can see what was checked and found right, not only what was found wrong.
 
 **BibTeX patch:** emit the corrected `.bib` file content directly.
 
-**Zotero update instructions:** emit a list of correction instructions for bulk-fixing
-a Zotero library. Note the write-path limitations (measured in 2026):
+**Zotero update instructions:** emit a list of correction instructions for bulk-fixing a Zotero library. Note the write-path limitations (measured in 2026):
 
-- **The Zotero 7 local HTTP API (localhost:23119) is read-only** — writes return 501.
-  Instability in zotero-mcp-style integrations usually originates in that wrapper layer
-  or in Zotero being busy; a direct `curl` probe with `--max-time` is enough to tell.
-- **Prefer pyzotero in Web mode for bulk writes** (needs userID + API key; full CRUD,
-  with built-in 429 backoff).
-- Without a key, the local `/connector/saveItems` endpoint can **add** items, but
-  cannot modify existing ones.
-- Editing `zotero.sqlite` directly only works with Zotero closed, and requires
-  maintaining cross-table relations and version numbers by hand — **last resort only**.
-- Before correcting, confirm the item is in the library: if a title search returns
-  nothing, the bib came from somewhere else (a reference-management CSV, for example)
-  and nothing needs fixing on the Zotero side.
+- **The Zotero 7 local HTTP API (localhost:23119) is read-only** — writes return 501. Instability in zotero-mcp-style integrations usually originates in that wrapper layer or in Zotero being busy; a direct `curl` probe with `--max-time` is enough to tell.
+- **Prefer pyzotero in Web mode for bulk writes** (needs userID + API key; full CRUD, with built-in 429 backoff).
+- Without a key, the local `/connector/saveItems` endpoint can **add** items, but cannot modify existing ones.
+- Editing `zotero.sqlite` directly only works with Zotero closed, and requires maintaining cross-table relations and version numbers by hand — **last resort only**.
+- Before correcting, confirm the item is in the library: if a title search returns nothing, the bib came from somewhere else (a reference-management CSV, for example) and nothing needs fixing on the Zotero side.
 
 ## Multi-source cross-verification strategy
 
@@ -248,11 +205,8 @@ a Zotero library. Note the write-path limitations (measured in 2026):
 
 The following tools are optional — enable them when present, degrade when absent:
 
-- `pyzotero[cli]`: the recommended Zotero read/write channel (local read-only plus Web
-  read/write; the CLI can be invoked directly by an agent through Bash, with no
-  long-running process)
-- `zotero-cli` / `zotero-mcp`: Zotero library read/write (local wrapper layer; observed
-  to be less stable)
+- `pyzotero[cli]`: the recommended Zotero read/write channel (local read-only plus Web read/write; the CLI can be invoked directly by an agent through Bash, with no long-running process)
+- `zotero-cli` / `zotero-mcp`: Zotero library read/write (local wrapper layer; observed to be less stable)
 - `kimi-datasource` (scholar): academic search
 - `kimi-webbridge`: CNKI queries with an authenticated session
 - Baseline WebSearch / FetchURL: general fallback

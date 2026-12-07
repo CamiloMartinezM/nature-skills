@@ -69,31 +69,10 @@ For business cooperation, please contact us at [natureskills2026@outlook.com](ma
 
 ### 3.1 Some Personal Views
 
-- Recently, I noticed that the Nature Skills design has drawn attention from
-  Google DeepMind and has been referenced by them. They drew on its citation
-  system, script ideas, and skill-design philosophy to launch Science Skills. To
-  be honest, this makes me pleased: when leading international AI institutions
-  begin to draw inspiration from our work, it means original ideas from Chinese
-  developers are being seen by the world. This is not a feeling of loss from
-  being copied, but a sign of Chinese strength taking root in open source and
-  naturally growing outward.
-- The focus of our skill design has never been to require every user to fully
-  master the whole philosophy. The point is that the philosophy itself can be
-  understood and reused by machines. If you want to create a new skill or adapt
-  this system to your own field, you can give the Nature Skills GitHub repository
-  to Codex and let it learn the design pattern, then help you create or modify a
-  skill. This is how ideas become operational rather than remaining oral
-  explanations.
-- The real value of Nature Skills may not be limited to any individual module.
-  It may be that the project has quietly opened a new door: many people realize
-  for the first time that Codex or other agents can operate a local computer for
-  research. I have been fortunate to witness and accompany many people through
-  this shift in research workflow. When they say, "so research can be done this
-  way," that break in understanding and liberation of thought matters more to me
-  than the skills themselves. This is not merely the success of a tool, but the
-  beginning of a new way of thinking spreading among people.
-- In practice, almost every useful tool can be distilled into a standardized
-  process, and standardized processes can be packaged as reusable skills.
+- Recently, I noticed that the Nature Skills design has drawn attention from Google DeepMind and has been referenced by them. They drew on its citation system, script ideas, and skill-design philosophy to launch Science Skills. To be honest, this makes me pleased: when leading international AI institutions begin to draw inspiration from our work, it means original ideas from Chinese developers are being seen by the world. This is not a feeling of loss from being copied, but a sign of Chinese strength taking root in open source and naturally growing outward.
+- The focus of our skill design has never been to require every user to fully master the whole philosophy. The point is that the philosophy itself can be understood and reused by machines. If you want to create a new skill or adapt this system to your own field, you can give the Nature Skills GitHub repository to Codex and let it learn the design pattern, then help you create or modify a skill. This is how ideas become operational rather than remaining oral explanations.
+- The real value of Nature Skills may not be limited to any individual module. It may be that the project has quietly opened a new door: many people realize for the first time that Codex or other agents can operate a local computer for research. I have been fortunate to witness and accompany many people through this shift in research workflow. When they say, "so research can be done this way," that break in understanding and liberation of thought matters more to me than the skills themselves. This is not merely the success of a tool, but the beginning of a new way of thinking spreading among people.
+- In practice, almost every useful tool can be distilled into a standardized process, and standardized processes can be packaged as reusable skills.
 
 ### 3.2 Tutorials and Community
 
@@ -116,8 +95,7 @@ For business cooperation, please contact us at [natureskills2026@outlook.com](ma
 
 ## 4. Quick Start
 
-After installation, you can give the agent a paper, paragraph, reviewer letter,
-or task description directly. These prompts are ready to copy:
+After installation, you can give the agent a paper, paragraph, reviewer letter, or task description directly. These prompts are ready to copy:
 
 | Goal | Prompt |
 | --- | --- |
@@ -130,44 +108,34 @@ or task description directly. These prompts are ready to copy:
 | Search literature, strict citations, and citer profiles | `Create a table with this paper's citation count, strict external citation count, DOI, and whether major scholars or Fellows cited it.` |
 | Create scientific figures or schematics | `Use this method and result description to draft a publication-ready scientific figure or manuscript schematic.` |
 
-If you are unsure which skill to use, describe the task naturally. If you already
-know the skill name, explicitly say "use `nature-reader`" or "use
-`nature-response`" in the prompt.
+If you are unsure which skill to use, describe the task naturally. If you already know the skill name, explicitly say "use `nature-reader`" or "use `nature-response`" in the prompt.
 
 ## 5. Installation
 
-`nature-skills` is a collection of reusable skill packages organized around
-`SKILL.md`. Each top-level skill directory under `skills/` is an installable unit,
-such as `nature-*`; `nature-shared` is an installable support package read by
-other skills.
+`nature-skills` is a collection of reusable skill packages organized around `SKILL.md`. Each top-level skill directory under `skills/` is an installable unit, such as `nature-*`; `nature-shared` is an installable support package read by other skills.
 
 ### 5.1 `npx skills` Installation
 
-Install [Node.js 18 or later](https://nodejs.org/) first. The CLI does not need
-to be installed globally. List the skill names available in this repository:
+Install [Node.js 18 or later](https://nodejs.org/) first. The CLI does not need to be installed globally. List the skill names available in this repository:
 
 ```bash
 npx skills add CamiloMartinezM/nature-skills --list
 ```
 
-Start with the skills needed for the current task and include their shared dependencies.
-Omit `--global` for project-local installation; add it when the skill should be available
-across projects. For example:
+Start with the skills needed for the current task and include their shared dependencies. Omit `--global` for project-local installation; add it when the skill should be available across projects. For example:
 
 ```bash
 npx skills add CamiloMartinezM/nature-skills --agent codex --skill nature-figure --yes --copy
 ```
 
-When installing `nature-reader`, `nature-paper2ppt`, `nature-polishing`, or
-`nature-writing` alone, select the shared support package as well:
+When installing `nature-reader`, `nature-paper2ppt`, `nature-polishing`, or `nature-writing` alone, select the shared support package as well:
 
 ```bash
 npx skills add CamiloMartinezM/nature-skills --global --agent codex \
   --skill nature-reader --skill nature-shared --yes --copy
 ```
 
-If you need the complete collection, install every skill globally for Codex.
-This selection includes `nature-shared`:
+If you need the complete collection, install every skill globally for Codex. This selection includes `nature-shared`:
 
 ```bash
 npx skills add CamiloMartinezM/nature-skills --global --agent codex --skill '*' --yes --copy
@@ -193,19 +161,11 @@ npx skills update nature-reader --global --yes
 npx skills update --project --yes
 ```
 
-Pass the frontmatter name displayed by `--list` to `--skill`; for example, the
-`nature-proposal-writer` directory is currently listed as `researchwrite`.
-`npx skills` manages skill files only. Optional Python, R, browser, and MCP
-runtime dependencies still need the separate setup described below.
+Pass the frontmatter name displayed by `--list` to `--skill`; for example, the `nature-proposal-writer` directory is currently listed as `researchwrite`. `npx skills` manages skill files only. Optional Python, R, browser, and MCP runtime dependencies still need the separate setup described below.
 
 ### 5.2 Claude Code Installation
 
-Claude Code cannot use `scripts/update-codex-skills.sh` directly because that
-script only syncs skills into Codex's `~/.codex/skills/`. For Claude Code, keep a
-stable local clone and create a subagent or slash command wrapper that points to
-the real `skills/*/SKILL.md`. This preserves the skill directory structure and
-lets the workflow keep using `references/`, `static/`, `manifest.yaml`, scripts,
-assets, and `skills/nature-shared/`.
+Claude Code cannot use `scripts/update-codex-skills.sh` directly because that script only syncs skills into Codex's `~/.codex/skills/`. For Claude Code, keep a stable local clone and create a subagent or slash command wrapper that points to the real `skills/*/SKILL.md`. This preserves the skill directory structure and lets the workflow keep using `references/`, `static/`, `manifest.yaml`, scripts, assets, and `skills/nature-shared/`.
 
 If Claude Code is not installed yet:
 
@@ -222,8 +182,7 @@ cd ~/ai-skills
 git clone https://github.com/CamiloMartinezM/nature-skills.git
 ```
 
-Recommended method: create a Claude Code subagent wrapper for the skills you use
-often. Example for `nature-reader`:
+Recommended method: create a Claude Code subagent wrapper for the skills you use often. Example for `nature-reader`:
 
 ```bash
 mkdir -p ~/.claude/agents
@@ -263,29 +222,22 @@ Use it inside Claude Code:
 /nature-reader Turn this paper into a full-text Markdown reader.
 ```
 
-To install other skills, replace `nature-reader` with the target directory name,
-such as `nature-polishing`, `nature-writing`, `nature-reviewer`,
-`nature-response`, or `nature-figure`. To update later:
+To install other skills, replace `nature-reader` with the target directory name, such as `nature-polishing`, `nature-writing`, `nature-reviewer`, `nature-response`, or `nature-figure`. To update later:
 
 ```bash
 cd ~/ai-skills/nature-skills
 git pull
 ```
 
-As long as the wrapper still points to this stable clone path, no repeated file
-copy is needed.
+As long as the wrapper still points to this stable clone path, no repeated file copy is needed.
 
 **Auto-Update (Optional)**
 
-If you want Claude Code to pull upstream updates automatically on every session
-start, use `scripts/autoupdate-skills.sh` together with a `SessionStart` hook.
+If you want Claude Code to pull upstream updates automatically on every session start, use `scripts/autoupdate-skills.sh` together with a `SessionStart` hook.
 
-This approach **copies** the skills straight into `~/.claude/skills/` (Claude Code
-auto-discovers that directory and loads each skill by its directory name) instead
-of using the wrappers above. Pick whichever one you prefer.
+This approach **copies** the skills straight into `~/.claude/skills/` (Claude Code auto-discovers that directory and loads each skill by its directory name) instead of using the wrappers above. Pick whichever one you prefer.
 
-Keep a **dedicated** stable clone (used only to sync skills — don't make dev
-commits inside it):
+Keep a **dedicated** stable clone (used only to sync skills — don't make dev commits inside it):
 
 ```bash
 mkdir -p ~/ai-skills
@@ -298,8 +250,7 @@ Install once, copying the skills into Claude Code's skills directory:
 ~/ai-skills/nature-skills/scripts/autoupdate-skills.sh --force
 ```
 
-Then add a `SessionStart` hook to `~/.claude/settings.json` (merge this entry into
-an existing `hooks` block rather than replacing it):
+Then add a `SessionStart` hook to `~/.claude/settings.json` (merge this entry into an existing `hooks` block rather than replacing it):
 
 ```json
 {
@@ -320,14 +271,7 @@ an existing `hooks` block rather than replacing it):
 }
 ```
 
-`async: true` runs it in the background so it never blocks startup. The script is
-safe to run constantly: it skips the network if it already checked within the last
-hour, silently skips when offline or the pull fails (`exit 0`, never stalling a
-session), re-syncs when the upstream HEAD changes or the installed copy drifts, and refuses to
-fast-forward a clone that has uncommitted changes. New skills take effect on the
-**next** session (the current one already loaded its skills). Each destination
-has a separate log at
-`~/.local/state/nature-skills/<destination-id>/autoupdate.log`.
+`async: true` runs it in the background so it never blocks startup. The script is safe to run constantly: it skips the network if it already checked within the last hour, silently skips when offline or the pull fails (`exit 0`, never stalling a session), re-syncs when the upstream HEAD changes or the installed copy drifts, and refuses to fast-forward a clone that has uncommitted changes. New skills take effect on the **next** session (the current one already loaded its skills). Each destination has a separate log at `~/.local/state/nature-skills/<destination-id>/autoupdate.log`.
 
 The destination and check interval are both configurable:
 
@@ -340,10 +284,7 @@ The destination and check interval are both configurable:
 
 ### 5.3 Codex Installation
 
-Use the repository script when installing or updating the complete skill collection. It syncs every
-top-level skill directory under `skills/` and verifies the copied contents with
-`diff`. It does not overwrite unrelated Codex skills. For a selected subset, use
-the `npx skills` installation above.
+Use the repository script when installing or updating the complete skill collection. It syncs every top-level skill directory under `skills/` and verifies the copied contents with `diff`. It does not overwrite unrelated Codex skills. For a selected subset, use the `npx skills` installation above.
 
 ```bash
 git clone https://github.com/CamiloMartinezM/nature-skills.git
@@ -364,15 +305,13 @@ Verify that the current Codex installation matches this checkout:
 scripts/update-codex-skills.sh --check
 ```
 
-If you use this script for long-term updates and want to remove directories that
-were previously managed by this installer but no longer exist upstream:
+If you use this script for long-term updates and want to remove directories that were previously managed by this installer but no longer exist upstream:
 
 ```bash
 scripts/update-codex-skills.sh --pull --prune
 ```
 
-`--prune` only removes directories recorded by this installer. It will not guess
-or delete unrelated skills.
+`--prune` only removes directories recorded by this installer. It will not guess or delete unrelated skills.
 
 You can also ask Codex to install the repository for you:
 
@@ -394,11 +333,9 @@ https://github.com/CamiloMartinezM/nature-skills.git
 If the skill needs shared files, install skills/nature-shared as well.
 ```
 
-Key rule: keep the full directory structure. Many skills depend on
-`references/`, `static/`, `manifest.yaml`, scripts, assets, or shared files.
+Key rule: keep the full directory structure. Many skills depend on `references/`, `static/`, `manifest.yaml`, scripts, assets, or shared files.
 
-The installer does not install Python dependencies automatically. Install them
-only when you need the corresponding scripts or MCP services:
+The installer does not install Python dependencies automatically. Install them only when you need the corresponding scripts or MCP services:
 
 ```bash
 python -m pip install -r skills/nature-citation/requirements.txt  # search script of nature-citation
@@ -410,12 +347,9 @@ python -m pip install -r skills/nature-academic-search/mcp-server/requirements.t
 
 If you enable `nature-paper-to-patent` CNIPA published-patent search, also run `python -m playwright install chromium`.
 
-`nature-academic-search` also requires `PUBMED_EMAIL`. Optional Scopus,
-ScienceDirect, and other provider credentials should be configured locally and
-must not be committed to the repository.
+`nature-academic-search` also requires `PUBMED_EMAIL`. Optional Scopus, ScienceDirect, and other provider credentials should be configured locally and must not be committed to the repository.
 
-After installation, start a new Codex session and describe your task naturally,
-for example:
+After installation, start a new Codex session and describe your task naturally, for example:
 
 ```text
 Turn this paper into a full-text Markdown reader.
@@ -429,9 +363,7 @@ For OpenClaw, OpenCode, Hermes, and other open-source agent frameworks, see the 
 
 **Auto-Update (Optional)**
 
-Codex supports a global `SessionStart` hook. With a dedicated clone, it can check
-for updates whenever a Codex session starts or resumes and sync new versions into
-`~/.codex/skills/`.
+Codex supports a global `SessionStart` hook. With a dedicated clone, it can check for updates whenever a Codex session starts or resumes and sync new versions into `~/.codex/skills/`.
 
 Create the dedicated clone and perform the initial sync:
 
@@ -464,17 +396,9 @@ Then create or merge `~/.codex/hooks.json`:
 }
 ```
 
-If `hooks.json` already contains other hooks, merge the `SessionStart` entry
-instead of replacing the file. After enabling or changing the hook, run `/hooks`
-in Codex to review and trust it. Codex currently runs command hooks synchronously,
-so this setup relies on the script's built-in 1-hour throttle, 60-second network
-guard, and offline-safe exit to avoid repeated network checks or blocking startup
-when an update cannot be fetched. Even when upstream is unchanged, the script
-verifies the destination and repairs detected drift.
+If `hooks.json` already contains other hooks, merge the `SessionStart` entry instead of replacing the file. After enabling or changing the hook, run `/hooks` in Codex to review and trust it. Codex currently runs command hooks synchronously, so this setup relies on the script's built-in 1-hour throttle, 60-second network guard, and offline-safe exit to avoid repeated network checks or blocking startup when an update cannot be fetched. Even when upstream is unchanged, the script verifies the destination and repairs detected drift.
 
-Each destination has a separate log at
-`~/.local/state/nature-skills/<destination-id>/autoupdate.log`. Newly fetched
-skills normally take full effect in the next session.
+Each destination has a separate log at `~/.local/state/nature-skills/<destination-id>/autoupdate.log`. Newly fetched skills normally take full effect in the next session.
 
 ### 5.4 Chatbox Installation and Usage
 
@@ -521,22 +445,17 @@ Use **Check Update** in a skill's action menu and follow the prompts to update i
 
 For OpenClaw, OpenCode, and Hermes, see the dedicated [integration guide](docs/open-source-agent-frameworks.md).
 
-For other agents, keep a stable repository clone and create a lightweight
-subagent, slash command, or custom prompt wrapper that points to the real
-`skills/*/SKILL.md` files. Preserve `skills/nature-shared/`.
+For other agents, keep a stable repository clone and create a lightweight subagent, slash command, or custom prompt wrapper that points to the real `skills/*/SKILL.md` files. Preserve `skills/nature-shared/`.
 
 For manual or other-agent use:
 
 1. Copy complete skill directories into your prompt library or project.
-2. Preserve `SKILL.md`, `manifest.yaml`, `static/`, `references/`, scripts,
-   assets, and required `skills/nature-shared/` files.
-3. If the target agent has its own format requirements, adjust the frontmatter
-   and body structure.
+2. Preserve `SKILL.md`, `manifest.yaml`, `static/`, `references/`, scripts, assets, and required `skills/nature-shared/` files.
+3. If the target agent has its own format requirements, adjust the frontmatter and body structure.
 
 ## 6. Skill Index
 
-The current `skills/` directory contains the following triggerable skills.
-`skills/nature-shared/` is shared content and is not counted in the skill index. Click a skill name or the "Details" link to open its dedicated documentation page.
+The current `skills/` directory contains the following triggerable skills. `skills/nature-shared/` is shared content and is not counted in the skill index. Click a skill name or the "Details" link to open its dedicated documentation page.
 
 | Skill | Status | Purpose | Example Triggers | Details |
 |---|---|---|---|---|
@@ -568,17 +487,11 @@ The current `skills/` directory contains the following triggerable skills.
 
 ### 7.1 Shared Design Principles
 
-1. **Prefer primary sources**: rules should be grounded in published Nature
-   content, official journal guidance, or explicit local sources rather than
-   generic taste.
-2. **Make rules explicit**: explain the reason behind each rule instead of
-   giving unsupported assertions.
-3. **Respect section and task context**: writing, figures, citations, and
-   responses depend on the manuscript section and task.
-4. **Output first**: every skill should produce something directly usable, such
-   as paste-ready text, `.svg`, `.pptx`, `.docx`, or concrete instructions.
-5. **Keep skills extensible**: each skill should be self-contained, and adding a
-   new skill should not require modifying existing skills.
+1. **Prefer primary sources**: rules should be grounded in published Nature content, official journal guidance, or explicit local sources rather than generic taste.
+2. **Make rules explicit**: explain the reason behind each rule instead of giving unsupported assertions.
+3. **Respect section and task context**: writing, figures, citations, and responses depend on the manuscript section and task.
+4. **Output first**: every skill should produce something directly usable, such as paste-ready text, `.svg`, `.pptx`, `.docx`, or concrete instructions.
+5. **Keep skills extensible**: each skill should be self-contained, and adding a new skill should not require modifying existing skills.
 
 ### 7.2 Repository Layout
 
@@ -669,10 +582,7 @@ done
 
 **4. Record a usage tutorial**
 
-When submitting a PR, please also record a short usage tutorial explaining what
-problem the skill solves, how to trigger it, what inputs it needs, and what
-outputs it produces. Add the video, screencast link, or public tutorial URL to
-the PR description.
+When submitting a PR, please also record a short usage tutorial explaining what problem the skill solves, how to trigger it, what inputs it needs, and what outputs it produces. Add the video, screencast link, or public tutorial URL to the PR description.
 
 **5. Configure `SKILL.md` frontmatter**
 

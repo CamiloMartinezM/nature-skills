@@ -10,12 +10,7 @@ metadata:
 
 ## Routing protocol
 
-First distinguish creating a reader from answering a question or reading an excerpt.
-For a source-linked question, read `references/grounding-rules.md` and inspect only the relevant
-source material; reuse existing source-map IDs when available. Do not regenerate the reader or
-require a full source map before answering. For an explicit excerpt request, apply the extraction,
-reconstruction, and grounding rules to that excerpt. The full-artifact workflow below applies when
-the user requests a reader or a full-text Markdown version of a paper.
+First distinguish creating a reader from answering a question or reading an excerpt. For a source-linked question, read `references/grounding-rules.md` and inspect only the relevant source material; reuse existing source-map IDs when available. Do not regenerate the reader or require a full source map before answering. For an explicit excerpt request, apply the extraction, reconstruction, and grounding rules to that excerpt. The full-artifact workflow below applies when the user requests a reader or a full-text Markdown version of a paper.
 
 For a new task, load the core and matching resources below. Reuse already loaded guidance on follow-ups; load more only when the task needs it.
 

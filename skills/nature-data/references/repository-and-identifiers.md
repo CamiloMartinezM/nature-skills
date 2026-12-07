@@ -1,18 +1,14 @@
 # Repository and Identifiers
 
-Use this file when selecting repositories, checking accession strategy, or writing dataset
-citations.
+Use this file when selecting repositories, checking accession strategy, or writing dataset citations.
 
 ## Repository decision tree
 
 1. Use a mandated repository when the data type requires it.
 2. If no mandate applies, use a discipline-specific, community-recognised repository.
-3. If no domain repository fits, use a trusted generalist or institutional repository that provides
-   persistent identifiers and durable metadata.
-4. Do not use personal websites, lab websites, ad hoc cloud folders, or unpublished private drives as
-   the only availability route.
-5. For very large data, use a repository or institutional infrastructure that can preserve metadata
-   and provide clear access instructions even if bulk files require special transfer.
+3. If no domain repository fits, use a trusted generalist or institutional repository that provides persistent identifiers and durable metadata.
+4. Do not use personal websites, lab websites, ad hoc cloud folders, or unpublished private drives as the only availability route.
+5. For very large data, use a repository or institutional infrastructure that can preserve metadata and provide clear access instructions even if bulk files require special transfer.
 
 ## What a repository record should provide
 
@@ -47,8 +43,7 @@ Always check the target journal and funder because some data types have mandator
 ## Identifier rules
 
 - Prefer final public identifiers before submission.
-- If the record is private during review, provide an anonymous reviewer link when the repository
-  supports it.
+- If the record is private during review, provide an anonymous reviewer link when the repository supports it.
 - Do not cite temporary sharing links as dataset identifiers.
 - Include accession numbers exactly as assigned by the repository.
 - Use one identifier per coherent dataset record; avoid burying unrelated data under one unclear DOI.
@@ -69,8 +64,7 @@ Add version when meaningful:
 [Creator(s)] ([Year]) [Dataset title], version [version]. [Repository]. [DOI/accession].
 ```
 
-For reused public data, cite the dataset in the reference list when the dataset supports conclusions.
-Mentioning it only in the Data Availability statement may be insufficient.
+For reused public data, cite the dataset in the reference list when the dataset supports conclusions. Mentioning it only in the Data Availability statement may be insufficient.
 
 ## Repository readiness checklist
 

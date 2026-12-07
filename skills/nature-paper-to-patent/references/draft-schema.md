@@ -241,12 +241,9 @@ Populate a UTF-8 JSON file with this structure before rendering a DOCX. Empty op
 ## Rules
 
 - Use integer claim numbers in ascending order.
-- Use stable source IDs: `P` for paper text, `E` for equations, `F` for
-  source figures, and `C` for code or supplementary evidence.
-- Give every `explicit` or `inherent` evidence-ledger item one or more
-  `source_ids`.
-- Add at least one `claim_feature_map` entry for every formal claim. Map each
-  material limitation to evidence-ledger IDs, not merely to a general page.
+- Use stable source IDs: `P` for paper text, `E` for equations, `F` for source figures, and `C` for code or supplementary evidence.
+- Give every `explicit` or `inherent` evidence-ledger item one or more `source_ids`.
+- Add at least one `claim_feature_map` entry for every formal claim. Map each material limitation to evidence-ledger IDs, not merely to a general page.
 - Store claim text without repeating the number at its beginning.
 - Use arrays for paragraphs to preserve paragraph boundaries.
 - Use only `explicit`, `inherent`, `needs-confirmation`, or `unsupported` as evidence status.
@@ -270,12 +267,10 @@ Populate a UTF-8 JSON file with this structure before rendering a DOCX. Empty op
 - Set `source_analysis.contains_core_formulas` after reviewing the paper.
 - Number equations consecutively from 1.
 - Add a valid `latex` field to every equation; the renderer converts it to editable Office Math.
-- Add `source_ids`, structured `symbols`, and `technical_role` to every
-  equation.
+- Add `source_ids`, structured `symbols`, and `technical_role` to every equation.
 - Treat `expression` as a readable audit copy, not as the DOCX rendering source.
 - Record the paper page and original formula number in `source_location`.
 - Define every symbol in `description` and state the technical operation performed by the formula.
 - Include formulas in the standalone specification DOCX; do not place them only in an internal appendix.
 - Record a disposition for every core source formula and methodology figure.
-- Populate `quality_assessment.scores` with a 1-5 score and evidence sentence
-  for each dimension required by `static/core/output-contract.md`.
+- Populate `quality_assessment.scores` with a 1-5 score and evidence sentence for each dimension required by `static/core/output-contract.md`.

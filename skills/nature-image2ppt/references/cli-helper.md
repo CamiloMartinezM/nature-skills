@@ -7,8 +7,7 @@ Usage principles:
 - If a deterministic action can be completed with `image2ppt`, call the CLI directly instead of rewriting it as a temporary Python script.
 - When full CLI parameters are needed, read `image2ppt <command> --help` or `image2ppt image <command> --help` first.
 - In network-restricted agents, `image2ppt prepare`/`image2ppt run hints` with a PaddleOCR token and CLI fallback `image2ppt image generate/edit` calls need network approval. The approval and user-interaction policy lives under "Preflight and OCR choice" and "Image backend selection" in `SKILL.md`.
-- Every page command confines manifest paths, assets, reports, and output overrides
-  to the supplied page directory. Run/final commands confine outputs to the run.
+- Every page command confines manifest paths, assets, reports, and output overrides to the supplied page directory. Run/final commands confine outputs to the run.
 
 ## Contents
 
@@ -69,11 +68,7 @@ image2ppt formula render-latex --help
 
 Public `image2ppt image generate/edit` parameters are intentionally narrow. Required request inputs are `--prompt` or `--prompt-file`, plus at least one `--image` for `edit`. CLI fallback calls should pass an explicit `--out`. Retained useful controls are `--backend`, `--model` (default `gpt-image-2`), `--size` (default `auto`), `--quality` (default `auto`), `--force`, `--dry-run`, `--timeout`, and edit-only `--mask`. `auto` size/quality values are omitted on the API path so the provider chooses its defaults; explicit values pass through. The CLI does not pass any other image API options.
 
-`prepare --image-backend openai-compatible-api` is the provider-neutral pinned
-run contract. Its model metadata is resolved from the active
-`IMAGE2PPT_IMAGE_MODEL` configuration/environment unless `run backend --model`
-explicitly overrides it; preparing a third-party run must not silently record a
-GPT Image model id.
+`prepare --image-backend openai-compatible-api` is the provider-neutral pinned run contract. Its model metadata is resolved from the active `IMAGE2PPT_IMAGE_MODEL` configuration/environment unless `run backend --model` explicitly overrides it; preparing a third-party run must not silently record a GPT Image model id.
 
 ## Skill Script Commands
 
@@ -81,11 +76,7 @@ GPT Image model id.
 python <skill-root>/scripts/build_page_worker_prompt.py <run> --page page_001 --out <absolute-run-dir>/pages/page_001/worker-prompt.md
 ```
 
-Purpose: generate a page-worker prompt from the skill-local
-`prompts/page-worker-base.md` and `prompts/page-worker.md` layers. This preserves
-the pre-migration base-plus-profile ordering while replacing only paths and the CLI
-entrypoint. It is a skill script, not an `image2ppt` CLI command, because it reads
-skill documentation and references.
+Purpose: generate a page-worker prompt from the skill-local `prompts/page-worker-base.md` and `prompts/page-worker.md` layers. This preserves the pre-migration base-plus-profile ordering while replacing only paths and the CLI entrypoint. It is a skill script, not an `image2ppt` CLI command, because it reads skill documentation and references.
 
 The script writes the prompt file and prints JSON with `prompt_file`, `page_id`, and `dispatch_command_template`. It does not create a page worker or claim local execution and must run before `image2ppt run dispatch`.
 

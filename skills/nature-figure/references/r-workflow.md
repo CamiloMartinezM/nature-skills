@@ -12,22 +12,13 @@
 - [Template reuse rule](#template-reuse-rule)
 
 
-Use this when the user chooses R, brings R data/scripts, or asks to reuse the local
-R plotting templates. The R track should still follow the same figure contract:
-claim first, evidence hierarchy second, plotting code third.
+Use this when the user chooses R, brings R data/scripts, or asks to reuse the local R plotting templates. The R track should still follow the same figure contract: claim first, evidence hierarchy second, plotting code third.
 
 ## R-only execution rule
 
-When the user has selected R, do all figure drawing, previewing, exporting, and
-visual QA in R. Do not call Python/matplotlib/seaborn/plotly to create a temporary
-preview, fallback export, or layout approximation. If R, `Rscript`, or required R
-packages are missing, pause rendering, continue independent script or data checks, and report the missing dependency. You
-may still write the R script, provide `install.packages()` commands, or ask permission
-to install dependencies, but do not cross-render the figure in another language.
+When the user has selected R, do all figure drawing, previewing, exporting, and visual QA in R. Do not call Python/matplotlib/seaborn/plotly to create a temporary preview, fallback export, or layout approximation. If R, `Rscript`, or required R packages are missing, pause rendering, continue independent script or data checks, and report the missing dependency. You may still write the R script, provide `install.packages()` commands, or ask permission to install dependencies, but do not cross-render the figure in another language.
 
-Allowed non-R utilities are limited to non-visual tasks such as shell file inspection,
-CSV line counts, checksums, archive extraction, or text search. They must not create
-image/vector outputs or alter visual layout.
+Allowed non-R utilities are limited to non-visual tasks such as shell file inspection, CSV line counts, checksums, archive extraction, or text search. They must not create image/vector outputs or alter visual layout.
 
 ## Required packages by task
 
@@ -108,8 +99,7 @@ fig <- (p_a | p_b) / (p_c | p_d) +
   theme(plot.tag = element_text(size = 8, face = "bold"))
 ```
 
-Use manual labels only when dark image plates or inset geometry make patchwork tags
-misalign.
+Use manual labels only when dark image plates or inset geometry make patchwork tags misalign.
 
 ## Patchwork layout patterns
 
@@ -135,8 +125,7 @@ fig <- p_schematic + p_b + p_c + p_d +
 
 ### Image plate plus quant
 
-Keep black backgrounds inside image panels only. Put scale bars on the image, then
-place quantification next to or below the representative image.
+Keep black backgrounds inside image panels only. Put scale bars on the image, then place quantification next to or below the representative image.
 
 ```r
 p_img <- ggplot(img_df, aes(x, y, fill = intensity)) +
@@ -151,20 +140,9 @@ p_img <- ggplot(img_df, aes(x, y, fill = intensity)) +
 
 ## Patchwork panel-alignment gate
 
-`panel_alignment.R` converts the final patchwork gtable cells to physical-point
-rectangles on a temporary R graphics device with the same dimensions as the
-real export. It then invokes the backend-neutral
-`audit_panel_alignment.py` JSON auditor. Python does not render or modify the R
-figure.
+`panel_alignment.R` converts the final patchwork gtable cells to physical-point rectangles on a temporary R graphics device with the same dimensions as the real export. It then invokes the backend-neutral `audit_panel_alignment.py` JSON auditor. Python does not render or modify the R figure.
 
-Simple patchwork grids infer row/column groups from gtable cells. Structured
-unequal-span designs are also automatic: two stacked panels in the left column
-beside one two-row panel in the right column, and the mirrored arrangement,
-receive shared top/bottom boundary checks without an invalid equal-height
-comparison. Horizontal groups of three or four equal gtable spans must also
-have equal final widths; intentional unequal widths require a reasoned
-`panel-width` exemption. For nested or manually composed figures, declare the intended
-comparisons explicitly:
+Simple patchwork grids infer row/column groups from gtable cells. Structured unequal-span designs are also automatic: two stacked panels in the left column beside one two-row panel in the right column, and the mirrored arrangement, receive shared top/bottom boundary checks without an invalid equal-height comparison. Horizontal groups of three or four equal gtable spans must also have equal final widths; intentional unequal widths require a reasoned `panel-width` exemption. For nested or manually composed figures, declare the intended comparisons explicitly:
 
 ```r
 require_patchwork_panel_alignment(
@@ -190,15 +168,11 @@ require_patchwork_panel_alignment(
 )
 ```
 
-Every exemption must name the panel, the exact check and the reason. Do not
-increase the global tolerance to hide an inset, colorbar, legend-only cell or
-hero panel. A non-zero audit status stops the R delivery script. Preserve both
-the measured layout manifest and audit JSON; the alignment SVG is QA-only.
+Every exemption must name the panel, the exact check and the reason. Do not increase the global tolerance to hide an inset, colorbar, legend-only cell or hero panel. A non-zero audit status stops the R delivery script. Preserve both the measured layout manifest and audit JSON; the alignment SVG is QA-only.
 
 ## ComplexHeatmap export
 
-`ComplexHeatmap` objects are grid objects, not ggplot objects. Export them by opening
-the graphics device, drawing, then closing it.
+`ComplexHeatmap` objects are grid objects, not ggplot objects. Export them by opening the graphics device, drawing, then closing it.
 
 ```r
 library(ComplexHeatmap)

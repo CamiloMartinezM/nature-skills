@@ -19,8 +19,7 @@ Intake Q&A → scope lock → research canon → evidence table → argument map
 → full proposal QA → export
 ```
 
-Each step produces a concrete file or decision. Do not skip foundation steps.
-Drafting begins only after foundation review passes the stage threshold (foundation_score > 7.5).
+Each step produces a concrete file or decision. Do not skip foundation steps. Drafting begins only after foundation review passes the stage threshold (foundation_score > 7.5).
 
 ---
 

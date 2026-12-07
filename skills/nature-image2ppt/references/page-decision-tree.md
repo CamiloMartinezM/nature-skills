@@ -174,9 +174,7 @@ Record completed calibration with `quality_checks.font_size_calibrated=true`.
 
 ### 3.2 Formula Handling
 
-Transcribe each formula from the source into LaTeX, then render it with the local
-CLI into an image asset written inside the page directory (prefer SVG; use PNG
-when SVG preview/PowerPoint compatibility is unstable):
+Transcribe each formula from the source into LaTeX, then render it with the local CLI into an image asset written inside the page directory (prefer SVG; use PNG when SVG preview/PowerPoint compatibility is unstable):
 
 ```bash
 python <image2ppt-root>/cli/image2ppt/cli.py formula render-latex <page_dir> \
@@ -189,12 +187,7 @@ python <image2ppt-root>/cli/image2ppt/cli.py formula render-latex <page_dir> \
 
 Merge the fragment's `images`, `asset_provenance`, and `formula_inventory` into `manifest.json`; the required provenance fields are in `manifest-schema.md`. Never assemble formulas from Unicode subscripts/superscripts or many hand-written text boxes, and never use source-image formula snippets.
 
-If the machine lacks a TeX engine or converter, or compilation fails, keep
-`validation.json.passed=false` and record the formula id, LaTeX source, exact CLI
-error, and required repair. Do not replace the formula with a full-page screenshot.
-Delivery may proceed only when the user explicitly approves omission of that exact
-formula; record `user_approved_exception: true` and a concrete `approval_note` in
-its `formula_inventory` entry.
+If the machine lacks a TeX engine or converter, or compilation fails, keep `validation.json.passed=false` and record the formula id, LaTeX source, exact CLI error, and required repair. Do not replace the formula with a full-page screenshot. Delivery may proceed only when the user explicitly approves omission of that exact formula; record `user_approved_exception: true` and a concrete `approval_note` in its `formula_inventory` entry.
 
 ### 3.3 Structural Primitives and Layout Objects
 
@@ -286,8 +279,7 @@ Every failed self-check item above is a current-page fix, owned by the page auth
 - The input cannot be normalized.
 - The page lacks a buildable `manifest.json`/`page.pptx`, or the PPTX cannot be opened.
 - Text font size or position visibly deviates from the source and causes crowding, overflow, or occlusion.
-- A formula cannot be rendered and lacks an explicit user-approved exception for
-  that exact formula.
+- A formula cannot be rendered and lacks an explicit user-approved exception for that exact formula.
 
 May ship as recorded warnings with the current PPT — but only after the required object-source workflow has succeeded:
 

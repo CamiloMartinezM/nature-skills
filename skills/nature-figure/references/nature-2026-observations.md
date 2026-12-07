@@ -12,9 +12,7 @@
 - [What not to copy blindly](#what-not-to-copy-blindly)
 
 
-This note captures page-level figure patterns observed from a local 2026 sample of `Nature`
-papers, plus one `Nature Biomedical Engineering` paper used as a clinical / ML-adjacent
-cross-check.
+This note captures page-level figure patterns observed from a local 2026 sample of `Nature` papers, plus one `Nature Biomedical Engineering` paper used as a clinical / ML-adjacent cross-check.
 
 Sampled figure sources:
 
@@ -108,14 +106,10 @@ Actionable rules:
 
 ## Palette guidance by modality
 
-- Materials / mechanism pages:
-  `aqua`, `teal`, `lilac`, `soft violet`, with one red accent for callouts only.
-- Imaging plates:
-  `black` + `grey context` + `cyan` + `magenta`.
-- Clinical quantitative figures:
-  `black baseline`, then restrained warm/cool follow-up hues, with pale group shading.
-- Genomics / systems figures:
-  `neutral greys` plus one `red family` and one `blue family` for highlighted biological states.
+- Materials / mechanism pages: `aqua`, `teal`, `lilac`, `soft violet`, with one red accent for callouts only.
+- Imaging plates: `black` + `grey context` + `cyan` + `magenta`.
+- Clinical quantitative figures: `black baseline`, then restrained warm/cool follow-up hues, with pale group shading.
+- Genomics / systems figures: `neutral greys` plus one `red family` and one `blue family` for highlighted biological states.
 
 ## What not to copy blindly
 

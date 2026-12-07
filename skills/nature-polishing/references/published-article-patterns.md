@@ -12,11 +12,7 @@
 - [Overclaim checks from article patterns](#overclaim-checks-from-article-patterns)
 
 
-Use this file when polishing should improve scientific argument, not just English.
-The patterns below are distilled from curated Nature and Nature Communications
-research articles across materials, energy systems, construction decarbonization
-and machine learning. Do not copy their wording. Use the patterns to diagnose
-and reshape the user's manuscript.
+Use this file when polishing should improve scientific argument, not just English. The patterns below are distilled from curated Nature and Nature Communications research articles across materials, energy systems, construction decarbonization and machine learning. Do not copy their wording. Use the patterns to diagnose and reshape the user's manuscript.
 
 ## Abstract pattern
 
@@ -29,13 +25,11 @@ Strong abstracts usually move in six steps:
 5. explain why the result changes what is possible
 6. close with scope, application or boundary
 
-Polishing rule: if an abstract starts with the method, add the problem and gap
-first. If it ends with enthusiasm, replace it with a bounded implication.
+Polishing rule: if an abstract starts with the method, add the problem and gap first. If it ends with enthusiasm, replace it with a bounded implication.
 
 ## Introduction pattern
 
-High-performing introductions often use `scale -> bottleneck -> prior attempts ->
-missing capability -> present study`.
+High-performing introductions often use `scale -> bottleneck -> prior attempts -> missing capability -> present study`.
 
 - `Scale`: quantify why the problem matters, preferably with field-level stakes.
 - `Bottleneck`: name the physical, computational, clinical or practical barrier.
@@ -43,8 +37,7 @@ missing capability -> present study`.
 - `Missing capability`: explain what those strategies still cannot do.
 - `Present study`: state what the paper does, not what it hopes to do.
 
-Polishing rule: keep the gap narrow enough that the study can actually fill it.
-Avoid novelty claims that depend on weakening prior work.
+Polishing rule: keep the gap narrow enough that the study can actually fill it. Avoid novelty claims that depend on weakening prior work.
 
 ## Results pattern
 
@@ -57,9 +50,7 @@ Results sections usually work best as an evidence ladder:
 5. mechanism, interpretation or diagnostic analysis
 6. scale-up, generalization or real-world application
 
-Each Results paragraph should begin with the question or test, then report the
-observation, then give the quantitative or comparative support. Interpretation
-should be brief unless the paragraph is explicitly bridging into Discussion.
+Each Results paragraph should begin with the question or test, then report the observation, then give the quantitative or comparative support. Interpretation should be brief unless the paragraph is explicitly bridging into Discussion.
 
 ## Discussion pattern
 
@@ -71,8 +62,7 @@ Effective Discussion writing starts from the central advance and then widens:
 - what constraints remain
 - what future work is enabled, without promising untested outcomes
 
-Do not turn the Discussion into a second Results section. Use it to state what
-the results mean and where that meaning stops.
+Do not turn the Discussion into a second Results section. Use it to state what the results mean and where that meaning stops.
 
 ## Conclusion pattern
 
@@ -83,8 +73,7 @@ Nature-style conclusions are compact. They usually combine:
 3. the scale or application implied by the work
 4. one boundary condition, if the claim could otherwise overreach
 
-Polishing rule: remove new data from conclusions. Preserve confidence, but add
-scope control.
+Polishing rule: remove new data from conclusions. Preserve confidence, but add scope control.
 
 ## Title pattern
 
@@ -94,8 +83,7 @@ Strong titles are concrete and searchable. They often combine:
 - action or capability
 - application, scale or consequence
 
-Prefer titles that reveal the central scientific move. Avoid titles that sound
-like grant aims, slogans or broad fields.
+Prefer titles that reveal the central scientific move. Avoid titles that sound like grant aims, slogans or broad fields.
 
 ## Sentence-level pattern
 
@@ -109,8 +97,7 @@ Published prose often looks simple because each sentence does one job:
 - implication sentence: meaning with scope
 - limitation sentence: boundary or dependency
 
-When polishing, label each sentence by job. If two jobs compete in one sentence,
-split it or subordinate one job.
+When polishing, label each sentence by job. If two jobs compete in one sentence, split it or subordinate one job.
 
 ## Overclaim checks from article patterns
 
@@ -122,5 +109,4 @@ Flag and soften claims when:
 - a comparison lacks a fair baseline
 - a future application is stated as an achieved outcome
 
-Good Nature-leaning prose can be ambitious, but the ambition must be attached to
-evidence, scale and boundary.
+Good Nature-leaning prose can be ambitious, but the ambition must be attached to evidence, scale and boundary.

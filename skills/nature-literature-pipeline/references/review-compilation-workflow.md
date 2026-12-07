@@ -10,9 +10,7 @@
 - [Stage 6: BibTeX export](#stage-6-bibtex-export)
 - [Appendix: worked example data from a nitrate oxide-film review](#appendix-worked-example-data-from-a-nitrate-oxide-film-review)
 
-The complete review-writing flow from an empty library to submission, for the literature
-consolidation stage once the topic direction is settled. It complements the daily automated
-pipeline: the pipeline handles ongoing discovery, this file handles concentrated compilation.
+The complete review-writing flow from an empty library to submission, for the literature consolidation stage once the topic direction is settled. It complements the daily automated pipeline: the pipeline handles ongoing discovery, this file handles concentrated compilation.
 
 ## Stage 1: Inventory what you have
 
@@ -41,23 +39,20 @@ Common gap types:
 
 - Too little literature on a specific system (the effect of NaNO₂ content, say).
 - Sparse data on a specific mechanistic angle (a quantitative spallation criterion, say).
-- A systematic gap at a specific timescale (>10000 h) — mark it as a field-level gap rather
-  than searching on.
+- A systematic gap at a specific timescale (>10000 h) — mark it as a field-level gap rather than searching on.
 - Missed work from a specific research group.
 
 ### 2.2 Targeted search
 
 - Run `web_search` several times, covering different keyword combinations.
 - Follow the citation chains of key papers (who cited the foundational work in the field?).
-- Papers in regional-language journals can add information for collaborators who read them;
-  search those sources only when the review is written for such readers.
+- Papers in regional-language journals can add information for collaborators who read them; search those sources only when the review is written for such readers.
 
 ### 2.3 Extract and screen
 
 - Pull full text or abstracts of key papers with `web_extract`.
 - Record the gap → literature mapping.
-- Re-assess whether the total is sufficient (a target review journal usually expects
-  80–150 references).
+- Re-assess whether the total is sufficient (a target review journal usually expects 80–150 references).
 
 ## Stage 3: Audience filtering
 
@@ -77,8 +72,7 @@ A typical cut ratio: 90 papers down to 50.
 
 ### 4.1 Overall narrative
 
-- One causal chain runs through it: environment chemistry → structure formation → failure
-  mode → engineering control.
+- One causal chain runs through it: environment chemistry → structure formation → failure mode → engineering control.
 - Avoid a catalogue-style material A → B → C listing.
 - The core chapter (failure modes) takes about 30% of the length.
 
@@ -118,8 +112,7 @@ Taken from published papers, marked "adapted from":
 - Quantitative relationship curves (O²⁻ vs. corrosion rate)
 - Comparison bar charts (isothermal / thermal cycling / thermal shock)
 
-Prefer landmark papers in the field: the foundational series, representative reviews, and
-the most recent breakthroughs.
+Prefer landmark papers in the field: the foundational series, representative reviews, and the most recent breakthroughs.
 
 ## Stage 6: BibTeX export
 
@@ -130,8 +123,7 @@ the most recent breakthroughs.
 
 ## Appendix: worked example data from a nitrate oxide-film review
 
-Based on a session summary from 2026-06-23. These are that review's concrete parameters,
-given for reference:
+Based on a session summary from 2026-06-23. These are that review's concrete parameters, given for reference:
 
 - Topic: material oxidation and failure in high-temperature environments
 - Total references: 90 → 50 (audience-trimmed version)

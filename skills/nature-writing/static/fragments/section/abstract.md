@@ -1,7 +1,6 @@
 # Section: Abstract (writing)
 
-The abstract is the manuscript's shortest evidence chain, not a compressed
-Introduction. Draft it last, when Results and Discussion are stable.
+The abstract is the manuscript's shortest evidence chain, not a compressed Introduction. Draft it last, when Results and Discussion are stable.
 
 ## Default Nature pattern
 
@@ -25,24 +24,17 @@ For ML, CV, materials, or method-heavy manuscripts, choose one variant from `ref
 
 Open `references/abstract.md` for templates and examples.
 
-A variant decides how the contribution is introduced, nothing more. Its templates end on an
-experiment summary; for a Nature Portfolio journal the default pattern above still sets the order
-and the ending, so the abstract closes on the discovery and its bounded implication. The detail is
-in `../../../../nature-shared/core/nature-abstract.md`.
+A variant decides how the contribution is introduced, nothing more. Its templates end on an experiment summary; for a Nature Portfolio journal the default pattern above still sets the order and the ending, so the abstract closes on the discovery and its bounded implication. The detail is in `../../../../nature-shared/core/nature-abstract.md`.
 
 ## Diagnostics before submitting the draft
 
 - Beginning with `Here, we` may signal missing context.
 - Ending with a broad promise may need scope control.
-- A result may feel ungrounded when neither a decisive comparison nor the logic
-  of the supporting test is visible. A number is optional unless it defines the
-  central claim.
+- A result may feel ungrounded when neither a decisive comparison nor the logic of the supporting test is visible. A number is optional unless it defines the central claim.
 
 ## Drafting discipline
 
 - Keep it compact. Cut sentences that re-summarize background the title already implies.
-- Include a quantitative result only when it defines, supports, or materially
-  bounds the central claim. Do not invent numbers or fill the abstract with an
-  experiment inventory.
+- Include a quantitative result only when it defines, supports, or materially bounds the central claim. Do not invent numbers or fill the abstract with an experiment inventory.
 - Keep one main claim and no more than one or two supporting claims.
 - End with what the work enables, not generic importance.

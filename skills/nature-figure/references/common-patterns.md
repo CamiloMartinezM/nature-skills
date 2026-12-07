@@ -142,8 +142,7 @@ method_colors = {
 colors = [method_colors[m] for m in methods]
 ```
 
-Prefer coherent hue families over alternating saturated blue/green/red just because categories differ.
-Green and red should usually be reserved for **directional annotations**, not primary series identity:
+Prefer coherent hue families over alternating saturated blue/green/red just because categories differ. Green and red should usually be reserved for **directional annotations**, not primary series identity:
 
 ```python
 ax.scatter(x_gain, y_gain, marker='^', color='#2E9E44', s=90, zorder=6)  # improvement

@@ -11,20 +11,15 @@
 - [Title](#title)
 
 
-Use this reference when writing or rebuilding manuscript sections. The patterns
-come from curated Nature and Nature Communications examples across materials,
-energy, construction decarbonization and machine learning. They are structural
-patterns, not wording templates.
+Use this reference when writing or rebuilding manuscript sections. The patterns come from curated Nature and Nature Communications examples across materials, energy, construction decarbonization and machine learning. They are structural patterns, not wording templates.
 
 ## Full-paper argument
 
 A strong paper can usually be reduced to:
 
-`field-scale need -> unresolved bottleneck -> proposed move -> decisive evidence
--> broader implication -> boundary`
+`field-scale need -> unresolved bottleneck -> proposed move -> decisive evidence -> broader implication -> boundary`
 
-Before drafting, force the user's material into this chain. If one link is
-missing, mark it as missing rather than writing around it.
+Before drafting, force the user's material into this chain. If one link is missing, mark it as missing rather than writing around it.
 
 ## Abstract
 
@@ -74,8 +69,7 @@ Subsection opening rule:
 
 `To test [question], we [action].`
 
-Then report the result and evidence. Keep interpretation short unless the
-paragraph explicitly transitions toward Discussion.
+Then report the result and evidence. Keep interpretation short unless the paragraph explicitly transitions toward Discussion.
 
 ## Discussion
 
@@ -114,5 +108,4 @@ Examples of title logic:
 - process plus scale
 - model plus data regime
 
-Avoid vague prestige words such as `novel`, `advanced`, `powerful`, `green`,
-`efficient` unless they are made concrete by the rest of the title.
+Avoid vague prestige words such as `novel`, `advanced`, `powerful`, `green`, `efficient` unless they are made concrete by the rest of the title.

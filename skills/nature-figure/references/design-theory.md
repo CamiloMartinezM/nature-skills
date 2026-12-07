@@ -15,10 +15,7 @@
 - [11) Reproduction Checklist](#11-reproduction-checklist)
 
 
-This file is an original synthesis of publication-figure typography, color,
-composition, and export rules. External repositories may be consulted only as
-visual references after their license and reuse terms have been verified; see
-[demos.md](demos.md).
+This file is an original synthesis of publication-figure typography, color, composition, and export rules. External repositories may be consulted only as visual references after their license and reuse terms have been verified; see [demos.md](demos.md).
 
 ---
 
@@ -42,9 +39,7 @@ visual references after their license and reuse terms have been verified; see
 | Legend text on large panels | 28–38 | — |
 | Tick labels | 20–36 | — |
 
-When targeting the final dimensions of a two-column `Nature` figure page, start smaller than
-slide-sized preview figures. The sampled 2026 papers routinely landed in the `7–9 pt` final-text
-regime for dense composites.
+When targeting the final dimensions of a two-column `Nature` figure page, start smaller than slide-sized preview figures. The sampled 2026 papers routinely landed in the `7–9 pt` final-text regime for dense composites.
 
 The submission floor applies to rendered glyphs, not only source-level parent sizes. Mathtext often scales scripts to about `0.7×`; a 7 pt `$R^2$` can therefore contain a 4.9 pt superscript. Prefer a supported Unicode glyph such as `R²` when appropriate, or raise the parent size and verify the exported PDF with `scripts/audit_pdf_text.py`. Also compare each long label's rendered bounding-box width with its allocated slot width in millimetres.
 
@@ -65,8 +60,7 @@ plt.rcParams['legend.frameon'] = False      # frameless legends everywhere
 
 ## 3) Color Palette
 
-Semantic: blue = proposed method, green = positive variants, red/pink = baselines, neutral = reference/background.
-For dense multi-panel figures, however, **family consistency beats maximal hue separation**.
+Semantic: blue = proposed method, green = positive variants, red/pink = baselines, neutral = reference/background. For dense multi-panel figures, however, **family consistency beats maximal hue separation**.
 
 ```python
 PALETTE = {
@@ -109,8 +103,7 @@ DEFAULT_COLOR_ORDER = [
 
 ### Unified-family rule (recommended for NMI-style pages)
 
-Publication figures should read like **one figure**, not six unrelated plots. Prefer one cool family for
-baselines and one lilac/rose family for the proposed method line.
+Publication figures should read like **one figure**, not six unrelated plots. Prefer one cool family for baselines and one lilac/rose family for the proposed method line.
 
 ```python
 PALETTE_NMI_PASTEL = {
@@ -146,12 +139,9 @@ Rules:
 ### Modality-specific palette discipline from sampled 2026 Nature figures
 
 - **Imaging plates**: grayscale context + 1–2 fluorescent accent channels on black.
-- **Schematic/material pages**: derive the palette from the physical objects in the schematic,
-  then reuse softened versions of those colors in the support plots.
-- **Clinical composites**: dark baseline/reference series, restrained warm/cool follow-up hues,
-  pale background bands in forest plots.
-- **Genomics / systems pages**: neutral grey scaffolds plus a small number of biologically
-  meaningful highlight families, often one red and one blue.
+- **Schematic/material pages**: derive the palette from the physical objects in the schematic, then reuse softened versions of those colors in the support plots.
+- **Clinical composites**: dark baseline/reference series, restrained warm/cool follow-up hues, pale background bands in forest plots.
+- **Genomics / systems pages**: neutral grey scaffolds plus a small number of biologically meaningful highlight families, often one red and one blue.
 
 ### Ablation alpha encoding
 When ablating components of one method, use a **single color with varying alpha**:
@@ -188,13 +178,11 @@ ax_legend.set_axis_off()
 ```
 
 ### Dynamic y-axis scaling
-Never use fixed 0–100 when values sit in a narrow band.
-Tighten limits to data range: e.g., `ax.set_ylim([data.min() - margin, data.max() + margin])`.
+Never use fixed 0–100 when values sit in a narrow band. Tighten limits to data range: e.g., `ax.set_ylim([data.min() - margin, data.max() + margin])`.
 
 ### Nature page archetypes from sampled 2026 papers
 
-`Nature` figures were not uniformly dashboard-like. They repeatedly used a few strong page
-archetypes:
+`Nature` figures were not uniformly dashboard-like. They repeatedly used a few strong page archetypes:
 
 | Archetype | Layout signal | Practical rule |
 |-----------|---------------|----------------|
@@ -349,9 +337,7 @@ text_color = 'white' if luminance < 0.5 else 'black'
 
 ### SVG is the required primary format
 
-SVG preserves editable text (when `svg.fonttype = 'none'`), supports lossless scaling,
-and is required for any figure where text labels may need post-hoc alignment in
-Illustrator or Inkscape. Always save SVG first.
+SVG preserves editable text (when `svg.fonttype = 'none'`), supports lossless scaling, and is required for any figure where text labels may need post-hoc alignment in Illustrator or Inkscape. Always save SVG first.
 
 ```python
 import os
@@ -371,9 +357,7 @@ plt.close(fig)   # always close to free memory
 - `dpi=300` — standard for all figure types.
 - `dpi=600` — dense bar panels with many methods.
 
-**Never** use `svg.fonttype = 'path'` (matplotlib default): it converts glyphs to bezier
-curves, breaking text editability. The mandatory three rcParams lines (see api.md) must
-be set before any `savefig` call.
+**Never** use `svg.fonttype = 'path'` (matplotlib default): it converts glyphs to bezier curves, breaking text editability. The mandatory three rcParams lines (see api.md) must be set before any `savefig` call.
 
 ---
 
@@ -381,11 +365,7 @@ be set before any `savefig` call.
 
 ### Rule: Every panel must answer a unique scientific question
 
-In a multi-panel figure, each panel should be independently necessary but need
-not tell an independent story. Covering one panel must remove a distinct
-inferential step that cannot be recovered from the others. For figure-level
-claim design, evidence-role selection, placement decisions and manuscript
-figure progression, load `multipanel-evidence-architecture.md`.
+In a multi-panel figure, each panel should be independently necessary but need not tell an independent story. Covering one panel must remove a distinct inferential step that cannot be recovered from the others. For figure-level claim design, evidence-role selection, placement decisions and manuscript figure progression, load `multipanel-evidence-architecture.md`.
 
 **Recommended three-level progression**:
 

@@ -9,11 +9,9 @@ metadata:
 
 This skill turns a practical topic-selection workflow for social-science master's and doctoral students (based on the ideas of "Finding a PhD Topic with Codex") into an executable writing and self-check process, covering quantitative, qualitative, ethnographic, archival, documentary, corpus, and digital research.
 
-**Scope**: the social sciences and adjacent humanities disciplines. Quantitative, qualitative, ethnographic, archival, documentary, corpus, and digital research can all use it.
-The judging criteria are always the same: **Is the question clear? Does the evidence match? Are the claims honest? Can this researcher actually complete the project?**
+**Scope**: the social sciences and adjacent humanities disciplines. Quantitative, qualitative, ethnographic, archival, documentary, corpus, and digital research can all use it. The judging criteria are always the same: **Is the question clear? Does the evidence match? Are the claims honest? Can this researcher actually complete the project?**
 
-**What it does not do**: it does not generate a "correct topic" for you, does not guarantee novelty, admission, funding, publication, or thesis success,
-and does not treat any method as the default answer for high-quality research. **AI confidence is not evidence; a completed form is not proof of passing.**
+**What it does not do**: it does not generate a "correct topic" for you, does not guarantee novelty, admission, funding, publication, or thesis success, and does not treat any method as the default answer for high-quality research. **AI confidence is not evidence; a completed form is not proof of passing.**
 
 ---
 
@@ -33,9 +31,7 @@ and does not treat any method as the default answer for high-quality research. *
 | Needs ready-made prompts | — | Take them by step | `05-prompt-library.md` (the single authoritative version) |
 | Needs worksheet templates | — | Take them by step | `06-worksheets.md` |
 
-**Entry check (mandatory first step)**: only an interest → Mode A; a broad topic or relationship → Mode B;
-a tentative research question → Mode C (**an audit route, not an advanced route**).
-When the user has only a dataset or a method preference, first ask "what unresolved phenomenon can it help us understand?"; if that cannot be answered, start from Mode A.
+**Entry check (mandatory first step)**: only an interest → Mode A; a broad topic or relationship → Mode B; a tentative research question → Mode C (**an audit route, not an advanced route**). When the user has only a dataset or a method preference, first ask "what unresolved phenomenon can it help us understand?"; if that cannot be answered, start from Mode A.
 
 ---
 
@@ -93,8 +89,7 @@ Run every judgement about a topic or an argument through this table first. For t
 
 > Step 5 briefly expands the candidates and then narrows them again, so **this is not a purely linear pipeline**.
 
-**Fallback rule**: if the design can only provide a weak proxy, the wrong unit, or an unsuitable time frame → go back to Question;
-if even the knowledge consequence of the problem disappears → go back to Problem.
+**Fallback rule**: if the design can only provide a weak proxy, the wrong unit, or an unsuitable time frame → go back to Question; if even the knowledge consequence of the problem disappears → go back to Problem.
 
 ---
 
@@ -117,9 +112,7 @@ if even the knowledge consequence of the problem disappears → go back to Probl
 - `PASS ≠ permanent approval` — new literature, changes in access, ethics opinions, or empirical test results can all turn it into REVISE or STOP.
 - `REJECT ≠ wasted work` — the rejection record preserves the closest prior work, failure conditions, and boundaries, and can prevent repeating the same mistake later.
 
-**Do not create a "composite status".** A candidate can perfectly well be, at the same time:
-Step 6 SURVIVE, evidence DOCUMENTED, access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE.
-These labels do not contradict each other; they answer different questions. See `07-status-terminology.md` for details.
+**Do not create a "composite status".** A candidate can perfectly well be, at the same time: Step 6 SURVIVE, evidence DOCUMENTED, access dependency UNKNOWN, Step 7 disposition PARK, and current-step Gate REVISE. These labels do not contradict each other; they answer different questions. See `07-status-terminology.md` for details.
 
 ---
 
@@ -131,16 +124,13 @@ These labels do not contradict each other; they answer different questions. See 
 4. Review the result with the quality checks and Red flags; **stop when human judgement is needed**;
 5. Update `Current Research State`, then move to the next step or pause for now according to `08-usage-handoff.md`.
 
-**Context control**: at each step transition, carry only the `Carry forward` content and actively drop the `Leave behind` content.
-`08-usage-handoff.md` gives, for each of the nine handoffs, what to carry, what to drop, which judgement must be made by the user,
-and which kinds of unknowns block progress.
+**Context control**: at each step transition, carry only the `Carry forward` content and actively drop the `Leave behind` content. `08-usage-handoff.md` gives, for each of the nine handoffs, what to carry, what to drop, which judgement must be made by the user, and which kinds of unknowns block progress.
 
 ---
 
 ## 7. When you must stop and bring in a human
 
-When you cannot judge how much weight a debate carries in this discipline, when key full texts or source documentation cannot be obtained, when the research involves sensitive participants or high-risk materials,
-when the cost of learning a method is unclear, or when the project depends on a particular supervisor, institution, or data provider — **hand the current card to the right person**.
+When you cannot judge how much weight a debate carries in this discipline, when key full texts or source documentation cannot be obtained, when the research involves sensitive participants or high-risk materials, when the cost of learning a method is unclear, or when the project depends on a particular supervisor, institution, or data provider — **hand the current card to the right person**.
 
 AI can help you prepare the questions; **it cannot grant permission on their behalf**.
 
@@ -150,11 +140,9 @@ For typical scenarios and methods for handing off to a human, see `08-usage-hand
 
 ## 8. Usage conventions
 
-- **How the prompts refer to the assistant**: the prompts in `05-prompt-library.md` are originals **kept verbatim**; in the text they say "I am using Codex".
-  Copy them directly; if you use them in another agent, you may replace `Codex` with the current assistant's name and leave every other word unchanged.
+- **How the prompts refer to the assistant**: the prompts in `05-prompt-library.md` are originals **kept verbatim**; in the text they say "I am using Codex". Copy them directly; if you use them in another agent, you may replace `Codex` with the current assistant's name and leave every other word unchanged.
 - **The single authoritative version of the prompts is `05-prompt-library.md`**. The "Short preview" in each step file is only for explanation; do not create a separate version to maintain in parallel.
-- **Quick / Deep tiers**: Steps 2, 4, 6, and 7 offer two tiers, Quick Run and Deep Run.
-  Quick Run reduces the first-pass workload; it **does not lower the evidence, ethics, access, or hard-failure standards**.
+- **Quick / Deep tiers**: Steps 2, 4, 6, and 7 offer two tiers, Quick Run and Deep Run. Quick Run reduces the first-pass workload; it **does not lower the evidence, ethics, access, or hard-failure standards**.
 - **Do not treat a long conversation as the record**: every conclusion must land in the corresponding worksheet in `06-worksheets.md` and in `Current Research State`.
 - **Write "unknown" for anything uncertain**; do not accept optimistic gap-filling from anyone (including yourself).
 

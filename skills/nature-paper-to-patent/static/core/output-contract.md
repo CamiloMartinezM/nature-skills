@@ -21,16 +21,13 @@ The structured draft is the source of truth. DOCX files are rendered outputs.
 - Every material claim feature maps to at least one source ID.
 - Every source-supported core equation has a recorded disposition.
 - Every formal term uses the terminology ledger's canonical form.
-- Every numbered claim step maps to one main-flowchart node and one embodiment
-  explanation.
-- Every methodology figure is source-supported or explicitly identified as a
-  redrawing of supported operations.
+- Every numbered claim step maps to one main-flowchart node and one embodiment explanation.
+- Every methodology figure is source-supported or explicitly identified as a redrawing of supported operations.
 
 ## Formal-document rules
 
 - Use English for claims, specification, abstract, and figure labels.
-- Do not place source IDs, support labels, drafting notes, or quality scores in
-  formal claims.
+- Do not place source IDs, support labels, drafting notes, or quality scores in formal claims.
 - Render formal equations as editable Office Math.
 - Use a concrete final method output; do not use vague phrases like "technical result", "processing result", or "final result".
 - Keep the abstract concise and free of promotional or unsupported promises.
@@ -47,11 +44,8 @@ Score each dimension from 1 to 5 and record one sentence of evidence:
 - formula coverage: at least 4 when core formulas exist;
 - figure alignment: at least 4 when figures are required.
 
-Any validation `ERROR`, an unmapped material claim feature, or a missing core
-formula forces the status `incomplete draft`.
+Any validation `ERROR`, an unmapped material claim feature, or a missing core formula forces the status `incomplete draft`.
 
 ## Delivery note
 
-State that the package requires inventor confirmation and qualified
-patent-professional review. Do not describe it as filing-ready merely because
-the automated checks pass.
+State that the package requires inventor confirmation and qualified patent-professional review. Do not describe it as filing-ready merely because the automated checks pass.

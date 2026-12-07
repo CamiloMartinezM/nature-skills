@@ -58,18 +58,12 @@ Classify impact, not tone, difficulty, cost, or preferred reviewer style.
 
 Calibration rules:
 
-- A missing detail is Major when it prevents evaluation or reproduction of a result central to the
-  paper; it is Minor when the result remains interpretable and the correction is localized.
-- A figure or statistical issue is not automatically Minor. Misleading uncertainty, denominators,
-  scales, tests, or replicate definitions may be Major or blocking when they affect inference.
-- A writing issue is Major when ambiguity changes the main claim or scientific interpretation;
-  ordinary clarity, terminology, and formatting issues are Minor.
-- `not assessable` is an evidence-status label, not a severity. Do not convert absent material into
-  a Major Concern unless the supplied package was expected to contain it and the omission itself is
-  verifiable.
+- A missing detail is Major when it prevents evaluation or reproduction of a result central to the paper; it is Minor when the result remains interpretable and the correction is localized.
+- A figure or statistical issue is not automatically Minor. Misleading uncertainty, denominators, scales, tests, or replicate definitions may be Major or blocking when they affect inference.
+- A writing issue is Major when ambiguity changes the main claim or scientific interpretation; ordinary clarity, terminology, and formatting issues are Minor.
+- `not assessable` is an evidence-status label, not a severity. Do not convert absent material into a Major Concern unless the supplied package was expected to contain it and the omission itself is verifiable.
 - Minor Comments must be actionable and manuscript-specific; omit taste-only copyediting.
-- Never manufacture concerns to meet a numeric quota. Use `None identified from the supplied
-  material` when a severity tier has no grounded item.
+- Never manufacture concerns to meet a numeric quota. Use `None identified from the supplied material` when a severity tier has no grounded item.
 
 ## Reviewer-local use
 
@@ -77,5 +71,4 @@ Calibration rules:
 - Apply the taxonomy independently inside each isolated reviewer context. Do not allocate concerns or axes based on another report.
 - Do not expose specialist personas such as `Statistics Reviewer` or infer reviewer-selection history.
 - Use reviewer-local issue keys while drafting. Map equivalent concerns to synthesis keys only after all reports are frozen.
-- Classify Major and Minor concerns according to evidence and emphasis, not fixed counts. A reviewer
-  may legitimately have no concern at one severity level.
+- Classify Major and Minor concerns according to evidence and emphasis, not fixed counts. A reviewer may legitimately have no concern at one severity level.

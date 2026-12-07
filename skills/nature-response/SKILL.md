@@ -27,28 +27,17 @@ Unlike nature-writing or nature-figure, nature-response has no fragment axis. It
 - **task mode** — `draft` / `audit` / `revise` / `triage-only` / `cover-letter` / `revision-package` / `latex-template` / `appeal-like`.
 - **decision type** — minor revision, major revision, revise-and-resubmit, transfer after review, or unclear.
 
-Decision type is required for a new package-level revision strategy or complete response package.
-First extract it from the editor letter or task context. If it remains unclear, ask whether this
-is a `Major Revision` or `Minor Revision` and pause only decision-dependent work. A local wording
-edit, audit of an existing reply, or comment-level triage may proceed with decision type marked
-unknown. Do not infer the decision from the number, tone, or difficulty of reviewer comments.
+Decision type is required for a new package-level revision strategy or complete response package. First extract it from the editor letter or task context. If it remains unclear, ask whether this is a `Major Revision` or `Minor Revision` and pause only decision-dependent work. A local wording edit, audit of an existing reply, or comment-level triage may proceed with decision type marked unknown. Do not infer the decision from the number, tone, or difficulty of reviewer comments.
 
 Use `references/intake-and-routing.md` to fix the task mode, minimum inputs, and readiness state before drafting. Route appeal-like cases separately; do not draft an appeal as the default path.
 
-For a local edit or bounded audit, return the revised passage or findings and relevant missing
-facts. Do not expand it into a master tracker, cover letter, or complete revision package unless
-requested. Apply the package workflow below only to the parts needed for the requested output.
+For a local edit or bounded audit, return the revised passage or findings and relevant missing facts. Do not expand it into a master tracker, cover letter, or complete revision package unless requested. Apply the package workflow below only to the parts needed for the requested output.
 
 ### 3. Run the workflow
 
 Follow the workflow in `static/core/workflow.md`: if the user pasted a journal email, first parse manuscript metadata, decision type, editor instructions, reviewer reports, required files, deadlines, and reviewer-visibility rules from the email; identify mode and pass the decision-type gate; apply the Major- or Minor-Revision strategy without downgrading the severity of individual comments; extract editor instructions (IDs `E.1`) then reviewer comments (`R1.1`, `R2.1`) when present; classify each item by response action and independently verified work status; build an internal/editor master strategy and tracker; draft a standalone privacy-filtered response for each mutually blind reviewer; when a reviewer missed material already present in the manuscript, treat that as a clarity signal and revise the presentation instead of replying that the point was already stated; draft a revision cover letter when required; map every claimed change to a manuscript location or explicit placeholder; mark changed manuscript text in red on a backed-up copy when editing; format quoted revised manuscript text in the response letter in italics; flag missing author input; run QA; and derive package readiness from the per-item statuses and blocking state.
 
-Whenever a response proposes or performs a manuscript main-text edit, also load
-`../nature-shared/core/main-text-discipline.md`. Answer the reviewer completely
-in the letter, but keep the manuscript change to the shortest text needed for
-the reader. Prefer replacement or compression over appending, and route
-non-central robustness or reconciliation detail to SI unless it changes the
-central interpretation.
+Whenever a response proposes or performs a manuscript main-text edit, also load `../nature-shared/core/main-text-discipline.md`. Answer the reviewer completely in the letter, but keep the manuscript change to the shortest text needed for the reader. Prefer replacement or compression over appending, and route non-central robustness or reconciliation detail to SI unless it changes the central interpretation.
 
 Never invent experiments, citations, line numbers, figure panels, supplementary items, editor instructions, or manuscript changes. Mark anything the author must supply as `AUTHOR_INPUT_NEEDED`.
 

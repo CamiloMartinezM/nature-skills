@@ -9,16 +9,13 @@
 - [Related files](#related-files)
 
 
-End-to-end walkthroughs for the most common publication figure types.
-All examples use helpers from [api.md](api.md) and patterns from [common-patterns.md](common-patterns.md).
-For the retained third-party demo map, copyright boundary, and original reimplementation guidance, open [demos.md](demos.md).
+End-to-end walkthroughs for the most common publication figure types. All examples use helpers from [api.md](api.md) and patterns from [common-patterns.md](common-patterns.md). For the retained third-party demo map, copyright boundary, and original reimplementation guidance, open [demos.md](demos.md).
 
 ---
 
 ## Tutorial 1: Grouped bar chart (multi-metric comparison)
 
-**Goal**: Several methods compared across multiple metrics. Legend in a dedicated panel.
-When methods belong to related families, use one coherent baseline family plus one coherent hero family.
+**Goal**: Several methods compared across multiple metrics. Legend in a dedicated panel. When methods belong to related families, use one coherent baseline family plus one coherent hero family.
 
 ```python
 import os

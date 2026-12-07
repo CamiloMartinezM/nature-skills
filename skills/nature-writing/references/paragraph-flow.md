@@ -1,7 +1,6 @@
 # Paragraph Flow
 
-Use this reference when the user asks whether a paragraph flows, makes sense, or
-is clear.
+Use this reference when the user asks whether a paragraph flows, makes sense, or is clear.
 
 ## Core principle
 
@@ -39,8 +38,6 @@ If reverse outlining is hard, the section probably has a hidden structure proble
 
 - Split paragraphs that contain two messages.
 - Move definitions before terms are reused.
-- Replace vague transitions with explicit relations such as `therefore`,
-  `however`, `by contrast`, `for example`, or `as a result`.
-- Add temporary subsection labels during revision, then remove labels that are
-  not needed in the final manuscript.
+- Replace vague transitions with explicit relations such as `therefore`, `however`, `by contrast`, `for example`, or `as a result`.
+- Add temporary subsection labels during revision, then remove labels that are not needed in the final manuscript.
 - Keep paragraph openings claim-first unless the section needs a brief setup.
