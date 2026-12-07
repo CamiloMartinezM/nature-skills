@@ -1,1 +1,5 @@
+# Python backend: the plotting stack of static/fragments/backend/python.md.
+matplotlib
+numpy
+# Rendered collision audit (scripts/audit_figure_collisions.py).
 PyMuPDF>=1.24.0,<2.0.0

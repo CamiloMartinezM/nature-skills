@@ -137,6 +137,11 @@ python scripts/audit_panel_alignment.py path/to/figure.alignment-layout.json \
   --overlay-svg path/to/figure.alignment.svg \
   --strict
 
+# The command above reads a layout manifest: the JSON the R helper writes, or in Python
+# json.dump(matplotlib_layout_manifest(fig), ...). It does not read back the
+# figure.alignment.json report of require_matplotlib_panel_alignment(), which already
+# holds the verdict; a Python figure that passed that gate needs no second run.
+
 # Mandatory rendered collision audit for Python and R figures
 python scripts/audit_figure_collisions.py path/to/figure.pdf \
   --json-out path/to/figure.collision-audit.json \

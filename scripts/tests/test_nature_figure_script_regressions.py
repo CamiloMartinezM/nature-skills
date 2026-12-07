@@ -69,6 +69,18 @@ class ValidateFigureWidthTests(unittest.TestCase):
         source = "mm = 1 / 25.4\nsize = (89 * mm, 60 * mm)\nfig = plt.figure(figsize=size)\n"
         self.assertEqual(self.module.candidate_widths_mm(source, "python"), [89.0])
 
+    def test_figsize_names_assigned_together_are_read(self) -> None:
+        source = "FIG_W_MM, FIG_H_MM = 183, 68\nMM = 1 / 25.4\nfig = plt.figure(figsize=(FIG_W_MM * MM, FIG_H_MM * MM))\n"
+        self.assertEqual(self.module.candidate_widths_mm(source, "python"), [183.0])
+        bracketed = "[w, h] = [89, 60]\nmm = 1 / 25.4\nfig = plt.figure(figsize=(w * mm, h * mm))\n"
+        self.assertEqual(self.module.candidate_widths_mm(bracketed, "python"), [89.0])
+
+    def test_figsize_names_unpacked_from_an_unknown_value_are_not_guessed(self) -> None:
+        for first_line in ("w, h = page_size()", "w, *rest = 183, 68, 2", "w, h = 183, 68, 2"):
+            with self.subTest(first_line=first_line):
+                source = first_line + "\nmm = 1 / 25.4\nfig = plt.figure(figsize=(w * mm, 3))\n"
+                self.assertEqual(self.module.candidate_widths_mm(source, "python"), [])
+
     def test_figsize_with_an_unknown_name_is_not_guessed(self) -> None:
         source = "from layout import MM\nfig = plt.figure(figsize=(183 * MM, 86 * MM))\n"
         self.assertEqual(self.module.candidate_widths_mm(source, "python"), [])
@@ -99,6 +111,81 @@ class ValidateFigureWidthTests(unittest.TestCase):
         result = self.module.check_dimensions(source, "python")
         self.assertEqual(result.level, "PASS")
         self.assertIn("180.0 mm", result.message)
+
+
+class ValidateFigureEditableTextTests(unittest.TestCase):
+    """Text stays editable when both rcParams are set, however the script writes them."""
+
+    def setUp(self) -> None:
+        self.module = load_module("validate_figure_editable_text", "validate_figure.py")
+
+    def level(self, *lines: str) -> str:
+        return self.module.check_editable_text("\n".join(lines), "python").level
+
+    def test_the_subscript_form_of_the_references_passes(self) -> None:
+        # references/qa-contract.md and references/api.md write the settings this way.
+        self.assertEqual(self.level('mpl.rcParams["svg.fonttype"] = "none"', 'mpl.rcParams["pdf.fonttype"] = 42'), "PASS")
+        self.assertEqual(self.level("plt.rcParams['svg.fonttype'] = 'none'", "plt.rcParams['pdf.fonttype'] = 42"), "PASS")
+
+    def test_the_dictionary_form_of_the_python_fragment_passes(self) -> None:
+        self.assertEqual(self.level('mpl.rcParams.update({"svg.fonttype": "none", "pdf.fonttype": 42})'), "PASS")
+
+    def test_the_rc_call_form_passes(self) -> None:
+        self.assertEqual(self.level('plt.rc("svg", fonttype="none")', 'mpl.rc("pdf", fonttype=42)'), "PASS")
+
+    def test_a_missing_or_wrong_setting_still_fails(self) -> None:
+        for lines in (
+            ('mpl.rcParams["svg.fonttype"] = "none"',),
+            ('mpl.rcParams["pdf.fonttype"] = 42',),
+            ('mpl.rcParams["svg.fonttype"] = "path"', 'mpl.rcParams["pdf.fonttype"] = 42'),
+            ('mpl.rcParams["svg.fonttype"] = "none"', 'mpl.rcParams["pdf.fonttype"] = 3'),
+            ('plt.rc("svg", fonttype="path")', 'plt.rc("pdf", fonttype=42)'),
+        ):
+            with self.subTest(lines=lines):
+                self.assertEqual(self.level(*lines), "FAIL")
+
+
+class ValidateFigureVectorExportTests(unittest.TestCase):
+    """The SVG that counts is an export of the figure, not the overlay of a quality check."""
+
+    def setUp(self) -> None:
+        self.module = load_module("validate_figure_vector_export", "validate_figure.py")
+
+    def level(self, *lines: str) -> str:
+        return self.module.check_vector_exports("\n".join(lines), "python").level
+
+    GATE = 'require_matplotlib_panel_alignment(fig, json_out=f"{name}.alignment.json", overlay_svg=f"{name}.alignment.svg")'
+
+    def test_an_overlay_of_the_alignment_check_is_not_an_export_of_the_figure(self) -> None:
+        self.assertEqual(self.level(self.GATE, 'fig.savefig(f"{name}.pdf")', 'fig.savefig(f"{name}.png", dpi=600)'), "FAIL")
+        self.assertEqual(self.level('audit(overlay_svg = out / "figure.alignment.svg")', 'fig.savefig("figure.pdf")'), "FAIL")
+
+    def test_the_keyword_is_found_across_lines_and_spaces(self) -> None:
+        call = (
+            "require_matplotlib_panel_alignment(",
+            "    fig,",
+            '    json_out=f"{name}.alignment.json",',
+            '    overlay_svg = f"{name}.alignment.svg",',
+            ")",
+        )
+        self.assertEqual(self.level(*call, 'fig.savefig(f"{name}.pdf")'), "FAIL")
+
+    def test_a_figure_that_is_itself_an_overlay_or_an_alignment_counts(self) -> None:
+        # A mask drawn over a micrograph, or a sequence alignment, is a figure like any other.
+        for lines in (
+            ('overlay_path = out / "fig3_overlay.svg"', "fig.savefig(overlay_path)"),
+            ('OVERLAY_SVG = "fig3_overlay.svg"', "fig.savefig(OVERLAY_SVG)"),
+            ('seg_overlay_svg = out / "segmentation.svg"', "fig.savefig(seg_overlay_svg)"),
+            ('overlay_svg = out / "mask_overlay.svg"', "fig.savefig(overlay_svg)"),
+            ('fig.savefig("msa.alignment.svg")',),
+        ):
+            with self.subTest(lines=lines):
+                self.assertEqual(self.level(*lines, 'fig.savefig("figure.pdf")'), "PASS")
+
+    def test_a_figure_saved_as_svg_and_pdf_passes_with_or_without_an_overlay(self) -> None:
+        exports = ('fig.savefig(f"{name}.svg")', 'fig.savefig(f"{name}.pdf")')
+        self.assertEqual(self.level(*exports), "PASS")
+        self.assertEqual(self.level(self.GATE, *exports), "PASS")
 
 
 class ValidateFigureLegendTests(unittest.TestCase):

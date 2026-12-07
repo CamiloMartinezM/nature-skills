@@ -426,8 +426,16 @@ def check_colormaps(source: str, _backend: str) -> Finding:
 
 def check_editable_text(source: str, backend: str) -> Finding:
     if backend == "python":
-        has_svg = bool(re.search(r"svg\.fonttype['\"]?\s*[:=]\s*['\"]none['\"]", source, re.IGNORECASE))
-        has_pdf = bool(re.search(r"pdf\.fonttype['\"]?\s*[:=]\s*42\b", source, re.IGNORECASE))
+        # Three spellings set an rcParam: a dictionary entry ("svg.fonttype": "none"), a subscript
+        # (rcParams["svg.fonttype"] = "none") and an rc() call (rc("svg", fonttype="none")).
+        def is_set(group: str, value: str) -> bool:
+            quote = "['\"]"
+            by_key = rf"{group}\.fonttype{quote}?\]?\s*[:=]\s*{value}"
+            by_call = rf"\brc\(\s*{quote}{group}{quote}\s*,[^)]*\bfonttype\s*=\s*{value}"
+            return bool(re.search(f"{by_key}|{by_call}", source, re.IGNORECASE))
+
+        has_svg = is_set("svg", "['\"]none['\"]")
+        has_pdf = is_set("pdf", r"42\b")
         if has_svg and has_pdf:
             return finding("EDITABLE-TEXT", "PASS", "SVG and PDF editable-text settings are configured")
         missing = []
@@ -455,8 +463,14 @@ def check_editable_text(source: str, backend: str) -> Finding:
     return finding("EDITABLE-TEXT", "FAIL", "Missing preferred editable-vector devices", missing)
 
 
+# The overlay a quality check draws is not an export of the figure. Only the keyword argument of
+# the alignment gate is left out, overlay_svg=... inside a call: a figure may itself be called an
+# overlay or an alignment.
+QA_OVERLAY = re.compile(r"(?<=[(,])\s*overlay_svg\s*=\s*[^,\n)]+")
+
+
 def check_vector_exports(source: str, _backend: str) -> Finding:
-    has_svg = bool(re.search(r"\.svg\b|svglite\s*\(", source, re.IGNORECASE))
+    has_svg = bool(re.search(r"\.svg\b|svglite\s*\(", QA_OVERLAY.sub("", source), re.IGNORECASE))
     has_pdf = bool(re.search(r"\.pdf\b|cairo_pdf\s*\(|\bpdf\s*\(", source, re.IGNORECASE))
     if has_svg and has_pdf:
         return finding("EXPORT-VECTOR", "PASS", "Both SVG and PDF exports are present")
@@ -498,7 +512,7 @@ _ARITHMETIC: dict[type, Callable[[float, float], float]] = {
 
 
 def _single_bindings(tree: ast.AST) -> dict[str, ast.expr]:
-    """Map every name the source binds exactly once, by plain assignment, to its value.
+    """Map every name the source binds exactly once, by plain or unpacking assignment, to its value.
 
     A name that is rebound, imported, looped over or taken as a parameter has no single
     static value, so it is left out and anything that depends on it stays unknown.
@@ -520,6 +534,18 @@ def _single_bindings(tree: ast.AST) -> dict[str, ast.expr]:
             count(node.name)
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             values[node.targets[0].id] = node.value
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1:
+            # Names assigned together from a literal of the same length: W, H = 183, 68.
+            target, value = node.targets[0], node.value
+            if (
+                isinstance(target, (ast.Tuple, ast.List))
+                and isinstance(value, (ast.Tuple, ast.List))
+                and len(target.elts) == len(value.elts)
+                and all(isinstance(element, ast.Name) for element in target.elts)
+                and not any(isinstance(element, ast.Starred) for element in value.elts)
+            ):
+                for name, element in zip(target.elts, value.elts):
+                    values[name.id] = element
         elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
             values[node.target.id] = node.value
     return {name: value for name, value in values.items() if bound.get(name) == 1}
