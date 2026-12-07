@@ -15,7 +15,7 @@ Open-access, broader than a subfield journal but more specialist-tolerant than N
 - Significance framing matters, but a less aggressive opening than Nature is acceptable.
 - Word count is more forgiving than Nature, but **the ~5,000-word cap includes Methods**. If polishing brings the manuscript near the limit, surface a word-budget check rather than just compressing prose.
 - Methods can stay more detailed in-line; do not strip reproducibility content just to hit length.
-- Same em-dash and hedging defaults as Nature.
+- Same em-dash and hedging defaults as Nature: no em dashes in body prose, and calibrated hedging that avoids both overclaim (`proves`, `definitive`) and timidity (`might possibly suggest`).
 - Abstract is unstructured, 150 words, no citations. If the user's abstract has citations or is structured (Background/Methods/Results), restructure before sentence polishing.
 
 ## Length-aware polishing checks

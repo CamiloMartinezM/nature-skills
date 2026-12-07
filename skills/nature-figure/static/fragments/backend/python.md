@@ -2,6 +2,8 @@
 
 **Python-only execution rule.** When the user has selected Python, do all figure drawing, previewing, exporting, and visual QA in Python. Do not call R/ggplot2, ComplexHeatmap, patchwork, or any R graphics device to create a temporary preview, fallback export, or layout approximation. If Python or required Python plotting packages are missing, pause rendering, continue independent script or data checks, and report the missing dependency. You may still write the Python script, provide `pip`/environment install commands, or ask permission to install dependencies, but do not cross-render the figure in R.
 
+**Packages.** `requirements.txt` in the skill folder declares what this backend and its checks need: matplotlib, numpy and PyMuPDF. Install it for the Python that runs the figure script with `python -m pip install -r requirements.txt`. seaborn is optional and not declared there; install it only when a figure uses it.
+
 ## Python quick-start
 
 ```python

@@ -45,7 +45,7 @@ Backend selection applies only to rendering or editing plotting code. Reuse a ch
 
 Resolve the plotting backend from the current task before consulting the saved default. Decide the `backend` value in this order:
 
-1. If the current request explicitly chooses Python or R, use that backend and save it with `scripts/nature_figure_backend.py set python` or `scripts/nature_figure_backend.py set r`.
+1. If the current request explicitly chooses Python or R, use that backend and save it with `scripts/nature_figure_backend.py set python` or `scripts/nature_figure_backend.py set r`. This writes a preference file outside the project; item 3 says where, and how to keep it elsewhere.
 2. If the request provides a clearly language-specific input file/workflow, use that backend and save it.
 3. Otherwise reuse a Python/R choice already established in this task. If none exists, run `scripts/nature_figure_backend.py get` and use a returned `python` or `r` preference. The preference is kept in `~/.config/nature-skills/nature-figure.json`; set the environment variable `NATURE_FIGURE_CONFIG` to another path to keep it elsewhere, for example inside the project.
 4. If neither a task choice nor a saved preference exists, ask exactly one concise question — **Python or R? I will remember this as your default.** — and pause only dependent plotting steps. After the user answers, save the answer before proceeding.

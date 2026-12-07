@@ -21,6 +21,8 @@
 
 Conventions, constants, and reusable code blocks. Implement in your script or adapt as needed.
 
+The defaults of the helpers below (`font_size=16`, `axes_linewidth=2.5`, `tight_layout`) suit large slide-sized panels. For a manuscript figure at final size, `static/fragments/backend/python.md` and `references/qa-contract.md` govern: 7 pt text, 0.8 pt axes, constrained layout, `pdf.fonttype` 42 next to `svg.fonttype`, and SVG, PDF and TIFF exports. Use those values in place of the defaults.
+
 ---
 
 ## Constants

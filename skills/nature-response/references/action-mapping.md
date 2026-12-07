@@ -92,7 +92,7 @@ Status rules:
 |---|---|
 | `ready_to_submit` | No item blocks finalization, every claimed completed change is verified, and no unresolved placeholder remains |
 | `draft_with_placeholders` | Draft can proceed, but placeholders must remain visible |
-| `needs_author_input` | Do not draft final wording until author supplies facts |
+| `needs_author_input` | Do not present wording as final until the author supplies the facts; a partial draft with explicit placeholders is allowed |
 | `blocked` | Revision response would be misleading or non-credible without author action |
 
 Derive package readiness conservatively:

@@ -6,7 +6,7 @@ A publication-quality scientific figure is a visual argument, not an isolated pr
 
 Backend selection applies only to rendering or editing plotting code. Reuse a choice already established in the same task and its follow-ups; do not ask again merely because a new message omits the language. Read-only figure review and backend-independent data inspection may proceed without this choice. If the backend remains unresolved, retain the one-time Python/R question and pause only dependent plotting steps. Explicit approval requirements and backend exclusivity remain in force.
 
-For plotting tasks, first honor an explicit Python/R choice in the current request or a clearly language-specific input file/workflow. Save that backend as the user's default with `scripts/nature_figure_backend.py set python` or `scripts/nature_figure_backend.py set r`.
+For plotting tasks, first honor an explicit Python/R choice in the current request or a clearly language-specific input file/workflow. Save that backend as the user's default with `scripts/nature_figure_backend.py set python` or `scripts/nature_figure_backend.py set r`. The preference is kept in `~/.config/nature-skills/nature-figure.json` unless the environment variable `NATURE_FIGURE_CONFIG` names another path.
 
 If the current request does not specify a backend, first reuse the choice established in this task; otherwise check the saved preference with `scripts/nature_figure_backend.py get`. If it returns `python` or `r`, use that backend without asking again.
 
@@ -22,7 +22,7 @@ The backend-neutral `audit_panel_alignment.py`, `audit_pdf_text.py` and `audit_f
 
 ## Missing runtime/package rule
 
-After the backend is selected, check the selected runtime early (`Rscript`/R for R; Python and required plotting packages for Python). If the selected runtime or required packages are unavailable, pause rendering, continue independent script or data checks, and report the exact blocker. You may provide a selected-backend script and installation commands, or ask permission to install dependencies, but you must not fall back to the other language to make a substitute figure.
+After the backend is selected, check the selected runtime early (`Rscript`/R for R; Python and required plotting packages for Python, which `requirements.txt` in the skill folder declares). If the selected runtime or required packages are unavailable, pause rendering, continue independent script or data checks, and report the exact blocker. You may provide a selected-backend script and installation commands, or ask permission to install dependencies, but you must not fall back to the other language to make a substitute figure.
 
 ## Data-integrity gate
 

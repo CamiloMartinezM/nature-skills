@@ -146,6 +146,10 @@ python scripts/audit_figure_collisions.py path/to/figure.pdf \
 python scripts/audit_figure_collisions.py path/to/figure.pdf --strict
 ```
 
+`EXPORT-VECTOR` and `EXPORT-RASTER` check for the skill's whole delivery bundle, whichever formats the request names: `EXPORT-VECTOR` fails unless the source writes both SVG and PDF, and `EXPORT-RASTER` warns when there is a PNG but no TIFF. Keep the whole bundle in the plotting source, as the backend quick-start does, and hand over the formats the user asked for.
+
+`DEMO-DATA` warns at any random-number call, because the preflight reads the source and cannot tell simulated values from a random offset that only spreads observed points apart. For such jitter, record that reason next to the WARN, or use a fixed, seeded or deterministic offset.
+
 The source preflight checks syntax, font configuration and size floor, mathtext shrinkage risk, literal legend-label capitalization, unsafe color maps, editable-text settings, vector/raster exports, DPI, common journal widths, potential sampling or unreported missing-data exclusion, simulated-data leakage, log guards, interpolation monotonicity, stochastic uncertainty encoding, rotated-text anchoring, risky annotation workarounds, and obvious cross-backend plotting references. The panel-alignment gate reads final axes/grob rectangles measured by the selected backend and applies one physical-point contract to Python and R. The PDF text audit scans supported content streams for actual `Tf` font-size operators and catches reduced script glyphs that source-level `fontsize` checks miss. The rendered collision audit uses PyMuPDF geometry from the final PDF and therefore applies equally to Python- and R-generated figures.
 
 Treat the result as a deterministic source audit, not as evidence that the analysis or rendered figure is correct. Resolve all `FAIL` findings before delivery. Review every `WARN`, then run the selected backend and inspect the actual SVG/PDF/TIFF/PNG outputs at final size. A warning may be acceptable only when the QA notes state the reason.

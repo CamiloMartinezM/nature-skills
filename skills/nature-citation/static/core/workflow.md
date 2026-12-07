@@ -25,7 +25,7 @@ If the claim is too broad, split it into citable subclaims rather than searching
 
 ## 3. Search candidate papers
 
-Prefer `scripts/nature_citation.py` when internet access is available. It restricts every Crossref request to the publishers or journals of the chosen scope, so the rows that come back are not crowded out by other publishers. The full flag list, rate-limit options, and the long-article batch strategy are in `references/script-usage.md`.
+Prefer `scripts/nature_citation.py` when internet access is available. It restricts every Crossref request to the publishers or journals of the chosen scope, so the rows that come back are not crowded out by other publishers. The full flag list, rate-limit options, and the long-article batch strategy are in `references/script-usage.md`. The script needs one package outside the Python standard library, `defusedxml`, declared in `requirements.txt` in the skill folder; install it for the Python you run the script with (`python -m pip install -r requirements.txt`).
 
 Give each claim the queries from step 2. The script searches them in place of the claim sentence, and searches the sentence itself only when they find nothing in scope:
 
@@ -42,6 +42,8 @@ python scripts/nature_citation.py \
 
 Repeat `--claim` with its `--query` options for more claims, or list them in a file for `--claim-file`: one claim per line, with `query: ...` lines under it. To have the script segment a whole text and search every sentence as written, pass `--text` or `--text-file` instead; expect weaker matches than with explicit queries.
 
+Ask for more candidates per claim than the user wants references: `--per-segment` (default 3) counts candidates, and the support check in step 4 rejects some of them. Twice the user's limit is a reasonable start; the limit applies to the references you accept.
+
 When the topic is biomedical or PubMed-indexed, also search PubMed with journal filters and compare results against Crossref. Use NCBI E-utilities rate limits and include `tool`/`email` parameters if running repeated searches.
 
 ## 4. Evaluate whether each paper supports the segment
@@ -54,7 +56,7 @@ Use a conservative support scale:
 - `contradictory/limiting`: the paper conflicts with or narrows the claim.
 - `metadata-only candidate`: title/metadata suggest relevance, but abstract/full text has not been checked.
 
-Never cite a `metadata-only candidate` as support without checking the abstract or publisher page. If a paper is a review, label it as review/context and avoid using it as primary evidence for an experimental claim when primary articles are available.
+Never cite a `metadata-only candidate` as support without checking the abstract or publisher page. If a paper is a review, label it as review/context and avoid using it as primary evidence for an experimental claim when primary articles are available. Crossref lists comments, news pieces and editorials as journal articles, so they can come back as candidates; the publisher page gives the article type, and such an item is context at most.
 
 ## 5. Export reference-manager file
 

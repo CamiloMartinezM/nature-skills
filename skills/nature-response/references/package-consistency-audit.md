@@ -24,9 +24,10 @@ Response letters quote manuscript text. Every quote is a promise that the manusc
 
 Checks:
 
-- Every quoted passage in the letter appears **verbatim** in the expanded manuscript source, including statically named `\\input{...}` and `\\include{...}` files.
+- Every quoted passage in the letter appears **verbatim** in the expanded manuscript source, including statically named `\input{...}` and `\include{...}` files.
 - Editing a quoted manuscript sentence triggers a letter update in the same commit, not later.
 - Whitespace, hyphenation, and unit changes count — `4.5 cm` in the letter against `45 mm` in the manuscript is a mismatch.
+- The script skips quotes shorter than 40 characters, because short fragments match by chance. Check those by eye, or lower the limit with `--minimum-quote-length N`.
 - Where the letter resolves a cross-reference for readability (`Table \ref{tab:x}` printed as `Table 1`), record that substitution with a repeated `--substitution SOURCE=RENDERED` argument so the automated check does not flag it every round.
 
 Script the check rather than eyeballing it. Resolve the script relative to this skill directory, then pass the actual package paths:
@@ -40,7 +41,7 @@ python scripts/check_package_consistency.py \
   --substitution 'Table \ref{tab:x}=Table 1'
 ```
 
-The checker expands existing statically named `\\input` and `\\include` files, normalizes LaTeX and whitespace, checks the arguments of `\\RevisedExcerpt`, `\\revtext`, and `\\oldtext` against the manuscript, compares the number of `\\ReviewerComment` and `\\AuthorResponse` blocks, removes `\\deletedtext` / `\\deleted` passages from the marked copy, and confirms that clean and marked sources otherwise have the same text after revision markup is removed. Use repeated `--quote-macro NAME` arguments when a project defines a different quote macro and repeated `--substitution SOURCE=RENDERED` arguments for deliberate rendered substitutions. Use `--json` for machine-readable findings. A non-zero exit status means the package still contains a mechanical mismatch.
+The checker expands existing statically named `\input` and `\include` files, normalizes LaTeX and whitespace, checks the arguments of `\RevisedExcerpt`, `\revtext`, and `\oldtext` against the manuscript, compares the number of `\ReviewerComment` and `\AuthorResponse` blocks, removes `\deletedtext` / `\deleted` passages from the marked copy, and confirms that clean and marked sources otherwise have the same text after revision markup is removed. Use repeated `--quote-macro NAME` arguments when a project defines a different quote macro and repeated `--substitution SOURCE=RENDERED` arguments for deliberate rendered substitutions. Use `--json` for machine-readable findings. A non-zero exit status means the package still contains a mechanical mismatch.
 
 Re-run it after **every** manuscript edit. It does not replace compiled-PDF page checks, color inspection, citation/reference diagnostics, or editorial judgement. Those remain manual gates in the sections below.
 

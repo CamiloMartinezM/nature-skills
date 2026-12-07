@@ -44,6 +44,8 @@ Apply the loaded fragments in this priority order:
 5. Journal-specific framing and constraints.
 6. Language-specific sentence and paragraph rules (apply last).
 
+Items 2 to 6 run from general to specific. Where two of them disagree, the later one in the list wins: a journal fragment that says to lead the abstract with the finding overrides the section default that opens on the problem and gap. Nothing overrides the core stance in item 1.
+
 For `task=manuscript`, use `static/core/workflow.md` at the requested scale. Plan the argument for a new section or substantial restructuring; a title, single paragraph, or local follow-up needs only the applicable evidence, wording, and consistency checks. Complete the requested prose unless a material unresolved decision blocks it or the user requested an outline for approval first.
 
 When drafting or restructuring Results, or compressing a full manuscript's main text, also load `../nature-shared/core/main-text-discipline.md` before building the paragraph map. Classify every result by function, allocate it across main text, captions, Methods/source data, and SI, then draft the shortest sufficient evidence chain. Do not equate a complete analysis record with a complete main text.

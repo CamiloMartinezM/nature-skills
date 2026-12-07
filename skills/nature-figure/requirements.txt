@@ -1,4 +1,5 @@
 # Python backend: the plotting stack of static/fragments/backend/python.md.
+# seaborn, which that fragment also names, is optional: install it only when a figure uses it.
 matplotlib
 numpy
 # Rendered collision audit (scripts/audit_figure_collisions.py).
