@@ -31,7 +31,7 @@ DO  - DOI
 AN  - PMID:12345678
 UR  - URL
 SN  - ISSN
-N2  - Abstract or short metadata note, only when safely available
+N1  - Note: an author-metadata warning, a retraction or similar notice, or the metadata-only marker of a search hit
 ER  -
 ```
 

@@ -7,7 +7,7 @@
 This is the graceful-degradation path for agents/environments that do not mount
 the MCP server (plain CLI use, skill auto-discovery, CI). It mirrors what
 `nature-citation/scripts/nature_citation.py` already does for CrossRef: a single
-self-contained file hitting a public HTTP API with no third-party dependencies.
+self-contained file hitting a public HTTP API. This file needs only the standard library.
 
 Source: OpenAlex (https://openalex.org). Basic queries work without a key, but
 since 2026 OpenAlex meters usage per API key (a free key raises the daily budget

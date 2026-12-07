@@ -58,6 +58,8 @@ Never cite a `metadata-only candidate` as support without checking the abstract 
 
 ## 5. Export reference-manager file
 
+A search export holds every candidate; in RIS each carries the note `Metadata-only candidate`, in ENW and Zotero RDF no note at all. After the support check, export the references you accept once more by identifier (`--doi` or `--pmid`, one per reference), so that the file the user imports holds only those and carries no candidate note.
+
 Default behavior: write one reference-manager file; support publication time filters with `--from-year` and `--to-year`; for long or ambiguous texts, use `--with-artifacts` so the HTML browser is available.
 
 Default file is `references.ris`. Optionally write `references.enw` for EndNote tagged import or `references.rdf` for Zotero RDF. If the user asks to choose the download format, treat `RIS`, `ENW`, and `Zotero RDF` as the supported options and return only one export file unless they explicitly ask for multiple. Do not invent missing fields. If DOI, pages, volume, or issue are missing, leave them absent.

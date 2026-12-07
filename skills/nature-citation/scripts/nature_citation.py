@@ -26,14 +26,26 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Sequence
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
-import defusedxml.ElementTree as ET
+try:
+    import defusedxml.ElementTree as ET
+except ImportError as error:
+    # The one package outside the standard library; it reads PubMed's XML safely.
+    _requirements = Path(__file__).resolve().parents[1] / "requirements.txt"
+    _missing = (
+        "nature_citation.py needs the package defusedxml, which is not installed for this Python. "
+        f'Install it with: "{sys.executable}" -m pip install -r "{_requirements}"'
+    )
+    if __name__ == "__main__":
+        sys.exit(_missing)
+    raise ModuleNotFoundError(_missing) from error
 xml_escape = lambda data: data.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 quoteattr = lambda data: '"%s"' % xml_escape(data).replace('"', "&quot;")
 
 
 CROSSREF_API = "https://api.crossref.org/works"
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-USER_AGENT = "codex-nature-citation/1.0 (mailto:unknown@example.com)"
+# The requests name a contact address only when the user gives one (--mailto, --ncbi-email).
+USER_AGENT = "codex-nature-citation/1.0"
 EXPORT_FORMAT_CHOICES = ("enw", "ris", "zotero-rdf", "rdf")
 DEFAULT_EXPORT_FORMAT = "ris"
 ZOTERO_RDF_NS = {
@@ -1008,7 +1020,7 @@ def candidate_from_crossref(item: dict[str, Any], source_query: str) -> Candidat
 
 
 def crossref_headers(mailto: str | None = None) -> dict[str, str]:
-    return {"User-Agent": USER_AGENT if not mailto else f"codex-nature-citation/1.0 (mailto:{mailto})"}
+    return {"User-Agent": USER_AGENT if not mailto else f"{USER_AGENT} (mailto:{mailto})"}
 
 
 # Crossref's limits, read from its x-rate-limit response headers on 2026-12-06: searches, one
@@ -1259,7 +1271,7 @@ def fetch_pubmed(pmids: list[str], email: str | None = None) -> list[ET.Element]
         params["email"] = email
     request = Request(
         f"{PUBMED_EFETCH}?{urlencode(params)}",
-        headers={"User-Agent": USER_AGENT if not email else f"codex-nature-citation/1.0 (mailto:{email})"},
+        headers={"User-Agent": USER_AGENT if not email else f"{USER_AGENT} (mailto:{email})"},
     )
     with urlopen(request, timeout=45) as response:
         root = ET.fromstring(response.read())
@@ -1484,12 +1496,27 @@ def write_zotero_rdf(candidates: list[Candidate], path: Path, allow_incomplete_a
     path.write_text(build_zotero_rdf_document(candidates), encoding="utf-8")
 
 
+def read_input_file(name: str) -> str:
+    """Read a text input file the way Windows tools write it.
+
+    The files are UTF-8. PowerShell and Notepad may put a byte-order mark at the start, which
+    would stick to the first claim, DOI or PMID, and Windows PowerShell's `>` writes UTF-16
+    with its own mark; both are read. Any other encoding stops with a message that says so.
+    """
+    data = Path(name).read_bytes()
+    utf16 = data[:2] in (bytes([0xFF, 0xFE]), bytes([0xFE, 0xFF]))
+    try:
+        return data.decode("utf-16" if utf16 else "utf-8-sig")
+    except UnicodeDecodeError:
+        raise SystemExit(f"{name} is not a UTF-8 text file; save it as UTF-8 and run again.") from None
+
+
 def read_text_inputs(args: argparse.Namespace) -> str:
     parts: list[str] = []
     if args.text:
         parts.extend(args.text)
     if args.text_file:
-        parts.append(Path(args.text_file).read_text(encoding="utf-8"))
+        parts.append(read_input_file(args.text_file))
     return "\n\n".join(part for part in parts if part.strip())
 
 
@@ -1504,7 +1531,7 @@ def read_claims(args: argparse.Namespace) -> list[tuple[str, list[str]]]:
         claims[index][1].append(query)
     if args.claim_file:
         in_file = 0
-        for line in Path(args.claim_file).read_text(encoding="utf-8").splitlines():
+        for line in read_input_file(args.claim_file).splitlines():
             line = line.strip()
             if not line:
                 continue
@@ -1524,7 +1551,7 @@ def read_dois(args: argparse.Namespace) -> list[str]:
     if args.doi:
         dois.extend(args.doi)
     if args.doi_file:
-        for line in Path(args.doi_file).read_text(encoding="utf-8").splitlines():
+        for line in read_input_file(args.doi_file).splitlines():
             line = line.strip()
             if line and not line.startswith("#"):
                 dois.append(line)
@@ -1542,7 +1569,7 @@ def read_pmids(args: argparse.Namespace) -> list[str]:
     if args.pmid:
         raw_pmids.extend(args.pmid)
     if args.pmid_file:
-        for line in Path(args.pmid_file).read_text(encoding="utf-8").splitlines():
+        for line in read_input_file(args.pmid_file).splitlines():
             line = line.strip()
             if line and not line.startswith("#"):
                 raw_pmids.append(line)

@@ -4,6 +4,8 @@ Open this reference when running `scripts/nature_citation.py` or when the input 
 
 ## Running the script
 
+The script needs one package outside the Python standard library, `defusedxml`, which reads PubMed's XML safely. Install it once for the Python you run the script with, from the skill folder: `python -m pip install -r requirements.txt`. Without it the script stops at once and names the package.
+
 Start with `scripts/nature_citation.py` when internet access is available:
 
 ```bash
@@ -39,6 +41,8 @@ query: LLZO lithium-ion conductor
 - `--per-segment 3`: number of citation candidates to keep per segment.
 - `--max-retries 2`: retry transient Crossref failures before skipping a query.
 - `--format ris|enw|zotero-rdf`: export format. RIS is the default. If omitted and `--output-file` is set, infer from suffix.
+- `--output-file references.ris`: where the export goes. A relative name is taken from the current folder, not from `--outdir`; give the folder in the name (`out/accepted.ris`) to keep the export beside the artifacts.
+- `--citations-per-segment 2`: how many of a segment's candidates the suggested in-text citation names; the default is 2, so a segment with three candidates lists all three but suggests two.
 - `--mailto you@example.com`: use Crossref's polite pool.
 - `--ncbi-email you@example.com`: identify repeated PubMed E-utilities requests.
 - `--allow-incomplete-authors`: bypass the default author-integrity block. Use only when an incomplete record is intentional; warning notes remain in the export.

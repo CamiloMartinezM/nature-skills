@@ -30,6 +30,11 @@
 - Optional JSON, TSV, Markdown, or HTML review materials.
 - Reference-management export file. RIS is the default; choose `Reference Manager (RIS)` when importing it into EndNote.
 
+## Requirements
+
+- The search script needs Python and one package, `defusedxml`: `python -m pip install -r requirements.txt` from this folder.
+- Internet access: Crossref for searching and for records by DOI, PubMed for records by PMID.
+
 ## Boundaries
 
 - Candidate papers are support options, not a guarantee that the final citation is appropriate.

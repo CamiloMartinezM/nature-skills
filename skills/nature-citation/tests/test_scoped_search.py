@@ -948,5 +948,78 @@ class PubMedTitleTests(unittest.TestCase):
         self.assertEqual(self.title_of("Garnets conduct lithium."), "Garnets conduct lithium")
 
 
+class InputFileTests(unittest.TestCase):
+    """Windows tools (PowerShell, Notepad) put a byte-order mark at the start of a UTF-8 file."""
+
+    def read(self, reader: str, option: str, text: str):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "input.txt"
+            path.write_bytes(bytes([0xEF, 0xBB, 0xBF]) + text.encode("utf-8"))
+            values = {"text": None, "text_file": None, "claim": None, "claim_file": None, "query": [],
+                      "doi": None, "doi_file": None, "pmid": None, "pmid_file": None}
+            values[option] = str(path)
+            return getattr(MODULE, reader)(argparse.Namespace(**values))
+
+    def test_a_utf16_file_as_powershell_redirection_writes_it_is_read(self) -> None:
+        # Windows PowerShell 5.1 writes UTF-16 with a byte-order mark for `>` and Out-File.
+        for codec in ("utf-16-le", "utf-16-be"):
+            with self.subTest(codec=codec), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "dois.txt"
+                mark = bytes([0xFF, 0xFE]) if codec == "utf-16-le" else bytes([0xFE, 0xFF])
+                path.write_bytes(mark + "10.1038/s41524-020-00390-8\r\n".encode(codec))
+                values = {"doi": None, "doi_file": str(path)}
+                self.assertEqual(MODULE.read_dois(argparse.Namespace(**values)), ["10.1038/s41524-020-00390-8"])
+
+    def test_a_file_in_another_encoding_stops_with_a_message_that_names_it(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "dois.txt"
+            path.write_bytes(bytes([0x31, 0x30, 0x2E, 0xE9, 0x0A]))  # not UTF-8, no byte-order mark
+            with self.assertRaises(SystemExit) as stopped:
+                MODULE.read_dois(argparse.Namespace(doi=None, doi_file=str(path)))
+        self.assertIn("dois.txt", str(stopped.exception))
+        self.assertIn("UTF-8", str(stopped.exception))
+
+    def test_a_doi_file_with_a_byte_order_mark_gives_clean_dois(self) -> None:
+        dois = self.read("read_dois", "doi_file", "10.1038/s41524-020-00390-8\n10.1038/s41467-023-36792-7\n")
+        self.assertEqual(dois, ["10.1038/s41524-020-00390-8", "10.1038/s41467-023-36792-7"])
+
+    def test_a_pmid_file_with_a_byte_order_mark_gives_clean_pmids(self) -> None:
+        self.assertEqual(self.read("read_pmids", "pmid_file", "36894536\n40389426\n"), ["36894536", "40389426"])
+
+    def test_a_claim_file_with_a_byte_order_mark_gives_clean_claims(self) -> None:
+        claims = self.read("read_claims", "claim_file", "Garnets conduct lithium.\nquery: garnet lithium conductor\n")
+        self.assertEqual(claims[0][0], "Garnets conduct lithium.")
+
+    def test_a_text_file_with_a_byte_order_mark_gives_clean_text(self) -> None:
+        self.assertEqual(self.read("read_text_inputs", "text_file", "Garnets conduct lithium."), "Garnets conduct lithium.")
+
+
+class ContactDetailsTests(unittest.TestCase):
+    """A request names a contact address only when the user gave one."""
+
+    def test_a_crossref_request_carries_no_address_unless_one_is_given(self) -> None:
+        agent = MODULE.crossref_headers()["User-Agent"]
+        self.assertNotIn("mailto", agent)
+        self.assertNotIn("@", agent)
+        self.assertIn("mailto:someone@example.org", MODULE.crossref_headers("someone@example.org")["User-Agent"])
+
+    def test_a_pubmed_request_carries_no_address_unless_one_is_given(self) -> None:
+        sent: list = []
+
+        def fake_urlopen(request, timeout=0):
+            sent.append(request)
+            return Response(b"<PubmedArticleSet></PubmedArticleSet>")
+
+        with mock.patch.object(MODULE, "urlopen", fake_urlopen):
+            MODULE.fetch_pubmed(["36539423"])
+            MODULE.fetch_pubmed(["36539423"], email="someone@example.org")
+        without, with_address = sent
+        self.assertNotIn("mailto", without.get_header("User-agent"))
+        self.assertNotIn("@", without.get_header("User-agent"))
+        self.assertNotIn("email=", without.full_url)
+        self.assertIn("mailto:someone@example.org", with_address.get_header("User-agent"))
+        self.assertIn("email=someone%40example.org", with_address.full_url)
+
+
 if __name__ == "__main__":
     unittest.main()
