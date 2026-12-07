@@ -40,7 +40,7 @@ Dual surnames (paternal + maternal) have multiple acceptable abbreviation styles
 
 ### 2.5 "et al." vs. Full Author List
 
-In Chinese-language citations, the Chinese equivalent of "et al." is acceptable. If listing all authors (recommended for 3–5 authors), ensure the order matches the original publication exactly.
+"et al." after the named authors is acceptable wherever the citation style uses it (Nature-style lists, for example), and so is its Chinese equivalent in Chinese-language citations; neither is a missing-author error. If listing all authors (recommended for 3–5 authors), ensure the order matches the original publication exactly.
 
 ## 3. Page Number Errors
 

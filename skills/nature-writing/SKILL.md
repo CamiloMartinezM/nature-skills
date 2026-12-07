@@ -102,6 +102,8 @@ The files under `references/` are deep references and the example library, not d
 - The target is Nature Machine Intelligence and exact content-type, submission,
   data/code or production requirements matter →
   `../nature-shared/journal-formats/nature-machine-intelligence.md`.
+- The target is Nature Communications and its formatting facts or limits matter →
+  `../nature-shared/journal-formats/nat-comms.md`.
 - Any Nature / Nature Portfolio target needs Results claim progression,
   evidence-bound interpretation, robustness placement, or Discussion synthesis
   → `../nature-shared/core/nature-results-discussion.md`.

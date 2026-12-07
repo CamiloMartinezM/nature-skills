@@ -41,3 +41,19 @@ def test_punctuation_guard_is_present_in_core_and_qa() -> None:
 
     assert "Avoid em dashes, en dashes, and colons" in stance
     assert "No avoidable em dash, en dash, or colon" in qa
+
+
+def test_templates_load_setspace_only_where_they_use_it() -> None:
+    # A small TeX installation has no setspace; a template that loads it without using it
+    # cannot be compiled there for no reason.
+    commands = (
+        "\\setstretch",
+        "\\onehalfspacing",
+        "\\doublespacing",
+        "\\singlespacing",
+        "{spacing}",
+    )
+    for name in ("response-to-reviewers.tex", "cover-letter.tex", "revised-manuscript-redline.tex"):
+        template = read(f"templates/{name}")
+        if "\\usepackage{setspace}" in template:
+            assert any(command in template for command in commands), name

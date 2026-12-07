@@ -49,8 +49,10 @@ Three input formats are supported:
 
 **Step 2.0 (cheapest, do it first): DOI resolvability check.** For every entry that
 has a DOI, request `https://api.crossref.org/works/<DOI>` first: 200 means you should
-compare the returned record's title, authors, volume, issue, and pages against the
-entry, and any mismatch is a "DOI pointing at the wrong paper". A 404 means only that
+compare the returned record's title, authors, year, volume, issue, and pages against the
+entry with the Step 3 matrix. A record with another title and other authors is a "DOI
+pointing at the wrong paper"; a difference in one field of the right paper is an error
+in that field. A 404 means only that
 Crossref does not hold the DOI, so ask the DOI system itself at
 `https://doi.org/api/handles/<DOI>`. If that also answers 404, the DOI does not exist
 and is very likely mistyped. If it answers 200, the DOI is registered with another
@@ -70,8 +72,22 @@ environment configuration):
 | **CNKI / Wanfang** (kimi-datasource / webbridge) | Chinese journals and theses | Required for Chinese-language references |
 | **Local Zotero library** (zotero-mcp) | Entries already in the library | Fast comparison against existing data |
 
-**Query strategy:** try the DOI against Crossref first; on failure, fall back to a
-title-plus-author web search.
+**Query strategy:** try the DOI against Crossref first. When the DOI does not resolve,
+leads to a different paper, or the entry has none, search Crossref with the whole
+reference as written (authors, title, journal, volume, pages, year):
+`https://api.crossref.org/works?query.bibliographic=<the reference>&rows=5`. Do not take
+the first hit: records of reviews, commentaries and reprints with the same or a similar
+title often rank above the paper itself. Accept a hit as the paper only after the Step 3
+comparison of title, first author and year, and fall back to a title-plus-author web
+search when none of the hits passes.
+
+**Pacing:** without a contact address Crossref serves one request at a time (its
+`x-concurrency-limit` response header reads 1; at most five DOI lookups or one search a
+second) and answers HTTP 429 beyond that. Send the requests to Crossref one after
+another, and repeat a request that got 429 after a pause. "In parallel" here means
+across different sources, never several requests at once to one service; subagents that
+work side by side share that limit, so each of them paces its requests and repeats after
+a 429.
 
 **Batch strategy:** beyond 20 entries, split into groups of 10–15 for parallel
 subagents, query each group independently, then merge. At a 35-entry scale, three
@@ -87,10 +103,11 @@ Run the following comparison matrix over each entry, graded into three severitie
 | Check | Description | Typical case |
 |--------|------|---------|
 | Author **name or order** mismatch | Different first author, reversed order, or fabricated names | Smogavec→Leckebusch, Vainikainen→Mikhnev |
-| **Missing authors** | Entry lists fewer authors than the publisher record (common when a 5+ author paper records only the first 3–4) | TGRS 2019 PCA paper missing 5th author Ge; TAES 2021 UAV paper missing 5th author Kim |
+| **Missing authors** | Entry lists fewer authors than the publisher record (common when a 5+ author paper records only the first 3–4). An entry that ends its author list with "et al.", as the Nature style does for long lists, is not missing authors; check that the authors it names are right and in order | TGRS 2019 PCA paper missing 5th author Ge; TAES 2021 UAV paper missing 5th author Kim |
 | **Page** difference ≥5 | Compare first page with first page and last page with last page; the larger of the two differences decides. At 5 or more the pages belong to another article or are badly mistyped | Noon: 1309-1319→1444-1449 |
 | **Article-number letter misread** | A letter in an article number transcribed as a look-alike digit (T/7, l/1, O/0) | SPIE 101880T recorded as 1018807 |
 | **Title keyword** mismatch | Beyond case or punctuation differences | Iwasaki T→Wu K H, Zhang W→Zhu M H |
+| **Volume** wrong | The title, authors and pages are those of the record but the volume number differs, outside the Early Access case of the 🟡 table | Entry says volume 530; the record says 529 |
 | **Publication year** wrong | The entry's year matches neither the volume year nor the online year of the publisher record (the 🟡 volume-year and Early Access rows cover the cases where it matches one of them) | Entry says 1966; the record says 1965 |
 | **DOI does not resolve** | `https://doi.org/api/handles/<DOI>` answers 404, so the DOI is registered nowhere: it is mistyped or invented. A Crossref 404 alone does not show this; DOIs registered with DataCite (arXiv, Zenodo) or CNKI and some older IEEE DOIs are valid but missing from Crossref (see "Known limitations and responses") | 10.1103/PhysRevLett.77.3866→10.1103/PhysRevLett.77.3865 |
 | **DOI points at a different paper** | The DOI resolves, but the record it leads to has another title and other authors. A single wrong digit is enough | Abidi 1995: 10.1109/4.482157→10.1109/4.482187; JAG 2017 SVD paper's DOI points at an ERT paper in the same volume; AST 2022 rotor paper's DOI points at a turbine-noise paper |
@@ -148,7 +165,19 @@ The following output formats are supported:
 | # | Problem | Detail |
 |---|------|------|
 | [18] | Volume year / DOI year mismatch | Volume year 2025, DOI year 2024 |
+
+### ✅ Verified
+[1]–[5], [7]–[17], [19]–[30], …
+
+### ❓ Unverifiable
+| # | What was tried |
+|---|------|
+| [55] | No DOI; no hit in Crossref or by web search (internal report) |
 ```
+
+The example is abridged. In a real report every entry number appears in exactly one of
+the four groups, so the reader can see what was checked and found right, not only what
+was found wrong.
 
 **BibTeX patch:** emit the corrected `.bib` file content directly.
 

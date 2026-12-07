@@ -128,6 +128,8 @@ references:
       path: ../nature-shared/journal-formats/nature.md
     - condition: Nature Machine Intelligence article-type selection, exact word/display limits, initial-submission package, stage classification, data/code duties, or production preflight
       path: ../nature-shared/journal-formats/nature-machine-intelligence.md
+    - condition: Nature Communications formatting facts, abstract and length limits, initial-submission package, or submission-readiness audit
+      path: ../nature-shared/journal-formats/nat-comms.md
     - condition: human or animal ethics, clinical research, reporting summaries, image integrity, structures, chemistry, taxonomy, geological, archaeological, or palaeontological compliance is involved
       path: ../nature-shared/core/research-compliance.md
     - condition: user wants concrete abstract/introduction/method examples
