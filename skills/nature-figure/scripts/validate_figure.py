@@ -231,15 +231,25 @@ def literal_legend_labels(source: str, backend: str) -> list[str]:
     return labels
 
 
-# A legend label needs a capital only when it opens with an ordinary lowercase word. A symbol
-# ("y = x", "n = 300"), a formula in math mode and a name with its own capitalisation or
-# punctuation ("t-SNE", "mRNA", "pH", "scikit-learn") are written as they are.
-PLAIN_LOWERCASE_WORD = re.compile(r"[a-z]{2,}[,.:;]?")
+# A legend label needs a capital only when it opens with an ordinary lowercase word, alone or as
+# a compound: "train loss", "wild-type", "train/test split", "model's estimate". A symbol
+# ("y = x", "n = 300", "log2 fold change"), a formula in math mode and a name with its own
+# capitalisation or a one-letter part ("t-SNE", "mRNA", "pH", "k-means") are written as they are.
+PLAIN_LOWERCASE_PART = re.compile(r"[a-z]{2,}")
+COMPOUND_SEPARATOR = re.compile(r"[-/'\N{RIGHT SINGLE QUOTATION MARK}\N{EN DASH}\N{EM DASH}]")
+POSSESSIVE_AND_PUNCTUATION = re.compile(r"(?:['\N{RIGHT SINGLE QUOTATION MARK}]s)?[,.:;]?$")
+# Names that are lowercase on purpose although every part is an ordinary word.
+CANONICAL_LOWERCASE_NAMES = {"scikit-learn", "scikit-image"}
 
 
 def opens_with_lowercase_word(label: str) -> bool:
     words = re.sub(r"^\s*\+\s*", "", label).split()
-    return bool(words) and bool(PLAIN_LOWERCASE_WORD.fullmatch(words[0]))
+    if not words:
+        return False
+    first = POSSESSIVE_AND_PUNCTUATION.sub("", words[0], count=1)
+    if first in CANONICAL_LOWERCASE_NAMES:
+        return False
+    return all(PLAIN_LOWERCASE_PART.fullmatch(part) for part in COMPOUND_SEPARATOR.split(first))
 
 
 def check_legend_label_case(source: str, backend: str) -> Finding:
@@ -689,14 +699,15 @@ def check_log_guards(source: str, _backend: str) -> Finding:
             r"not\s+0\s*<[^\n]{0,80}",
             r"np\.any\s*\([^)]*<=\s*0",
             # Checks on the plotted values themselves: (x > 0).all(), (x <= 0).any(), all(x > 0),
-            # any(x <= 0), x.min() > 0, a filter such as table[table["n"] > 0], and np.clip.
+            # any(x <= 0), x.min() > 0, a mask such as table[table["n"] > 0] (a subscript, not a
+            # list comprehension), and np.clip with a positive floor (a floor of 0 keeps zeros).
             r">\s*0\s*\)\s*\.all\s*\(",
             r"<=\s*0\s*\)\s*\.any\s*\(",
             r"\ball\s*\(\s*[\w.\[\]\"']+\s*>\s*0",
             r"\bany\s*\(\s*[\w.\[\]\"']+\s*<=\s*0",
             r"\.min\s*\(\s*\)\s*>\s*0",
-            r"\[[^\n]*?>\s*0\s*\]",
-            r"np\.clip\s*\(",
+            r"(?<=[\w\])])\[(?![^\]\n]*\bfor\b)[^\n]*?>\s*0\s*\]",
+            r"np\.clip\s*\([^,\n]+,\s*(?:a_min\s*=\s*)?(?:\d*\.?\d+e-\d+|0*\.\d*[1-9]\d*|[1-9]\d*(?:\.\d+)?)\s*[,)]",
             r"(?:padj|pval|p_value|pvalue)[^\n]{0,50}<=\s*0",
             r"non.?positive",
             r"strictly\s+positive|pseudocount|epsilon|eps\b",

@@ -23,9 +23,11 @@ mpl.rcParams.update({
     "legend.frameon": False,
 })
 
-def save_pub_py(fig, filename, dpi=600):
+def save_pub_py(fig, filename, dpi=600, **alignment_options):
     # Run after every layout-affecting change, before export. Single-panel
     # figures record NOT APPLICABLE; unresolved multi-panel geometry blocks.
+    # An axes that holds no panel (a shared legend, a colorbar, an inset) has no
+    # panel letter: pass exclude_axes=[legend_ax, colorbar.ax].
     require_matplotlib_panel_alignment(
         fig,
         json_out=f"{filename}.alignment.json",
@@ -34,6 +36,7 @@ def save_pub_py(fig, filename, dpi=600):
         gutter_tolerance_pt=1.5,
         require_panel_labels=True,
         strict=True,
+        **alignment_options,
     )
     fig.savefig(f"{filename}.svg", bbox_inches="tight")
     fig.savefig(f"{filename}.pdf", bbox_inches="tight")

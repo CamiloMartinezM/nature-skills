@@ -9,7 +9,7 @@ from pathlib import Path
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement
-from docx.shared import Pt
+from docx.shared import Cm, Pt
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "reference_layout.py"
 spec = importlib.util.spec_from_file_location("reference_layout", SCRIPT)
@@ -71,6 +71,69 @@ class ReferenceLayoutTests(unittest.TestCase):
         _, inspection = self.build_draft()
         text = json.dumps(inspection, ensure_ascii=False)
         self.assertLess(max(map(ord, text)), 0x2E80)
+
+    def comments_of(self, change):
+        """Build a draft from the fixture after ``change`` has altered the document."""
+        change(self.doc)
+        draft, _ = self.build_draft()
+        return [line for line in draft.splitlines() if line.startswith("#")], draft
+
+    def assert_english(self, comments):
+        for line in comments:
+            # Code points from U+2E80 up are CJK scripts and full-width forms.
+            self.assertLess(max(map(ord, line)), 0x2E80, line)
+
+    def test_a_note_about_the_table_header_row_is_in_english(self):
+        def add_table_with_header_row(doc):
+            style = doc.styles.add_style("Table", WD_STYLE_TYPE.TABLE)
+            first_row = OxmlElement("w:tblStylePr")
+            first_row.set(reference_layout.q("type"), "firstRow")
+            properties = OxmlElement("w:rPr")
+            properties.append(OxmlElement("w:b"))
+            first_row.append(properties)
+            style.element.append(first_row)
+            doc.add_table(rows=2, cols=2).style = style
+
+        comments, _ = self.comments_of(add_table_with_header_row)
+        self.assertTrue(any(line.startswith("# Table Header Row: ") for line in comments), comments)
+        self.assert_english(comments)
+
+    def test_the_note_for_a_reference_without_page_setup_is_in_english(self):
+        def drop_section_properties(doc):
+            body = doc.element.body
+            for section in body.findall(reference_layout.q("sectPr")):
+                body.remove(section)
+
+        comments, _ = self.comments_of(drop_section_properties)
+        self.assertIn("# no sectPr found, so the page setup could not be read", comments)
+        self.assert_english(comments)
+
+    def test_the_comment_on_an_unusual_paper_size_is_in_english(self):
+        def set_paper(doc):
+            doc.sections[0].page_width, doc.sections[0].page_height = Cm(17), Cm(24)
+
+        comments, _ = self.comments_of(set_paper)
+        self.assertTrue(any(line.startswith("# Paper: ") and line.endswith("(neither A4 nor Letter)")
+                            for line in comments), comments)
+        self.assert_english(comments)
+
+    def test_a_note_the_helper_does_not_know_is_replaced_not_passed_on(self):
+        unknown = chr(0x65B0) + chr(0x7684) + chr(0x63D0) + chr(0x793A)
+        rule = chr(0x6B63) + chr(0x6587) + chr(0xFF1A) + "Times New Roman 11pt"
+        lines = ["# " + unknown, "# " + unknown, rule, "", "# ── needs a human check ──", "# " + unknown]
+        result = reference_layout.english_comments(lines, Path("reference.docx"))
+        self.assertIn(rule, result)
+        comments = [line for line in result if line.startswith("#")]
+        self.assert_english(comments)
+        self.assertEqual(sum("could not be put into English" in line for line in comments), 1)
+
+    def test_only_the_two_banner_lines_are_replaced_at_the_top(self):
+        banner = chr(0x8349) + chr(0x7A3F)
+        lines = ["# " + banner, "# " + banner, "# kept comment", "Paper: A4"]
+        result = reference_layout.english_comments(lines, Path("reference.docx"))
+        self.assertEqual(result[:2], ["# Draft read from reference.docx by md-to-word-template; check every line.",
+                                      "# Source: reference.docx"])
+        self.assertEqual(result[2:], ["# kept comment", "Paper: A4"])
 
     def assert_emphasis(self, bold, italic):
         clauses = self.extract_body().split()

@@ -1,6 +1,6 @@
 # Evaluation rubric
 
-Score each dimension 0-10. Anchors below are for Chinese doctoral proposals in materials/chemistry/engineering domains.
+Score each dimension 0-10. Anchors below are for doctoral proposals in materials/chemistry/engineering domains.
 
 ## Contents
 

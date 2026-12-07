@@ -130,6 +130,29 @@ class ValidateFigureLegendTests(unittest.TestCase):
                 self.assertEqual(self.level(label), "PASS")
 
 
+    def test_ordinary_words_joined_by_a_hyphen_slash_or_apostrophe_are_flagged(self) -> None:
+        labels = (
+            "wild-type",
+            "zero-shot",
+            "fine-tuned model",
+            "single-cell",
+            "two-sided test",
+            "self-supervised",
+            "model's estimate",
+            "train/test split",
+            "baseline" + chr(0x2014) + "no augmentation",
+            "mean: five seeds",
+        )
+        for label in labels:
+            with self.subTest(label=label):
+                self.assertEqual(self.level(label), "WARN")
+
+    def test_a_first_word_with_a_digit_or_a_one_letter_part_is_a_symbol(self) -> None:
+        for label in ("log2 fold change", "log10(p)", "x1", "x-axis offset", "z-score", "p-value"):
+            with self.subTest(label=label):
+                self.assertEqual(self.level(label), "PASS")
+
+
 class ValidateFigureLogGuardTests(unittest.TestCase):
     def setUp(self) -> None:
         self.module = load_module("validate_figure_log_guard", "validate_figure.py")
@@ -160,6 +183,22 @@ class ValidateFigureLogGuardTests(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertEqual(self.level(line, 'ax.set_xscale("log")'), "PASS")
                 self.assertEqual(self.level(line, "y = np.log10(x)"), "PASS")
+
+
+    def test_a_clip_or_filter_that_does_not_keep_the_values_positive_is_no_guard(self) -> None:
+        lines = (
+            "colour = np.clip(base_colour + 0.2, 0, 1)",
+            "y = np.clip(y, 0, None)",
+            "kept = [name for name in names if len(name) > 0]",
+        )
+        for line in lines:
+            with self.subTest(line=line):
+                self.assertEqual(self.level(line, 'ax.set_xscale("log")'), "WARN")
+
+    def test_a_clip_with_a_positive_floor_is_a_guard(self) -> None:
+        for line in ("x = np.clip(x, 0.001, 10)", "x = np.clip(x, a_min=1e-9, a_max=None)", "values = values[values > 0]"):
+            with self.subTest(line=line):
+                self.assertEqual(self.level(line, 'ax.set_xscale("log")'), "PASS")
 
 
 class BackendConfigTests(unittest.TestCase):

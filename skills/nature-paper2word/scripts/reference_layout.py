@@ -12,7 +12,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from lxml import etree
-from md_to_word.spec.constants import STYLE_CN, STYLE_EN, STYLE_MAP
+from md_to_word.spec.constants import ROW_NAME_EN, STYLE_CN, STYLE_EN, STYLE_MAP
 from md_to_word.template.extractor import Ref, _build_draft, clauses_for, q
 
 # The engine separates a role name from its rules with a full-width colon, and the names in a
@@ -129,30 +129,64 @@ def sample_style(ref, paragraph, run):
     return synthetic
 
 
+# Words of the engine that can reach the comment lines of a draft. They are written as escapes
+# because this fork holds no Chinese text; the comment beside each gives its meaning.
+HEADER_ROW_CN = "\u8868\u5934\u884c"  # "table header row"
+PAPER_CN = "\u7eb8\u5f20"  # "paper"
+NOT_A4_OR_LETTER_CN = "\uff08\u4e0d\u662f A4/Letter\uff09"  # "(not A4/Letter)"
+ENGINE_NOTES_EN = {
+    # "reading the style of the first (header) row failed"
+    "\u7b2c\u4e00\u884c\uff08\u8868\u5934\uff09\u6837\u5f0f\u8bfb\u53d6\u5931\u8d25":
+        "the style of the first (header) row could not be read",
+    # "sectPr not found, the page setup cannot be read"
+    "\u627e\u4e0d\u5230 sectPr\uff0c\u9875\u9762\u8bbe\u7f6e\u8bfb\u4e0d\u51fa\u6765":
+        "no sectPr found, so the page setup could not be read",
+}
+UNTRANSLATED_NOTE = "# (an engine note could not be put into English and was left out; check the reference by hand)"
+
+
 def english_role(name):
-    """Return the English name of a role, whichever of the engine's two spellings is given."""
-    return STYLE_EN.get(STYLE_MAP.get(name, name), name)
+    """Return the English name of a role or table row, whichever of the engine's spellings is given."""
+    if name == HEADER_ROW_CN:
+        return "Table Header Row"
+    return STYLE_EN.get(STYLE_MAP.get(name, name), ROW_NAME_EN.get(name, name))
+
+
+def has_cjk(text):
+    """Code points from U+2E80 up are CJK scripts and full-width forms."""
+    return any(ord(char) >= 0x2E80 for char in text)
+
+
+def english_comment(line):
+    """Put one comment line of the engine into English; a line that resists is replaced, never passed on."""
+    line = line.replace(IDEOGRAPHIC_COMMA, ", ")
+    note = line[1:].strip()
+    if note in ENGINE_NOTES_EN:
+        return "# " + ENGINE_NOTES_EN[note]
+    if line.startswith("# ") and FULL_WIDTH_COLON in line:
+        name, note = line[2:].split(FULL_WIDTH_COLON, 1)
+        if name == PAPER_CN and note.endswith(NOT_A4_OR_LETTER_CN):
+            return f"# Paper: {note[:-len(NOT_A4_OR_LETTER_CN)]} (neither A4 nor Letter)"
+        line = f"# {english_role(name)}: {ENGINE_NOTES_EN.get(note, note)}"
+    return UNTRANSLATED_NOTE if has_cjk(line) else line
 
 
 def english_comments(lines, source):
     """Put the comment lines of a draft into English; rule lines are left as the engine wrote them.
 
     The engine writes the rules of a draft in its own Chinese rule words whatever the message
-    language, and it reads them back as they are. Its comments are for a person: the two banner
-    lines, and the points to confirm, each headed by a role name and a full-width colon.
+    language, and it reads them back as they are. Its comments are for a person: two banner lines
+    at the top, and the points to confirm, most of them headed by a role name and a full-width
+    colon. No comment leaves this function with Chinese text in it.
     """
+    body = list(lines)
+    banner = 0
+    while banner < 2 and banner < len(body) and body[banner].startswith("#") and has_cjk(body[banner]):
+        banner += 1
     rewritten = [f"# Draft read from {source.name} by md-to-word-template; check every line.",
                  f"# Source: {source.name}"]
-    body = list(lines)
-    while body and body[0].startswith("#"):
-        body.pop(0)  # the engine's banner
-    for line in body:
-        if line.startswith("#"):
-            line = line.replace(IDEOGRAPHIC_COMMA, ", ")
-            if line.startswith("# ") and FULL_WIDTH_COLON in line:
-                name, note = line[2:].split(FULL_WIDTH_COLON, 1)
-                line = f"# {english_role(name)}: {note}"
-        rewritten.append(line)
+    for line in body[banner:]:
+        rewritten.append(english_comment(line) if line.startswith("#") else line)
     return rewritten
 
 
