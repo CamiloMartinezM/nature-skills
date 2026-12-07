@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import importlib.util
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -231,6 +233,47 @@ class ConsistencyCheckerTests(unittest.TestCase):
             ["EQUIVALENT_ENERGY_UNIT_VARIANT"],
             [item.code for item in CHECKER.check_equivalent_units(sources)],
         )
+
+
+class ConsoleEncodingTests(unittest.TestCase):
+    """A redirected stream takes the console code page on Windows; the checker must still write."""
+
+    def run_checker(self, text: str, *options: str) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "manuscript.md"
+            path.write_text(text, encoding="utf-8")
+            # cp1252 has no Greek letters: the ANSI code page of a redirected stream on a western Windows.
+            environment = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+            return subprocess.run(
+                [sys.executable, str(SCRIPT), str(path), *options], capture_output=True, env=environment
+            )
+
+    def test_a_greek_mu_in_a_finding_is_written_as_utf8(self) -> None:
+        text = "The grain size was 5 " + chr(0x3BC) + "m. Later it was 5000 nm."
+        for options in ((), ("--json",)):
+            with self.subTest(options=options):
+                result = self.run_checker(text, *options)
+                self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+                self.assertIn("5 " + chr(0x3BC) + "m", result.stdout.decode("utf-8"))
+
+    def test_a_file_that_cannot_be_read_gives_its_own_exit_code(self) -> None:
+        # Exit code 1 means findings under --fail-on-findings; a missing file or a folder is 2.
+        with tempfile.TemporaryDirectory() as directory:
+            for target in (Path(directory) / "absent.md", Path(directory)):
+                with self.subTest(target=target.name):
+                    result = subprocess.run(
+                        [sys.executable, str(SCRIPT), str(target), "--fail-on-findings"], capture_output=True
+                    )
+                    self.assertEqual(result.returncode, 2)
+                    self.assertNotIn(b"Traceback", result.stderr)
+                    self.assertIn(target.name.encode(), result.stderr)
+
+    def test_a_crash_cannot_be_mistaken_for_findings(self) -> None:
+        text = "The grain size was 5 " + chr(0x3BC) + "m. Later it was 5000 nm."
+        result = self.run_checker(text, "--fail-on-findings")
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn(b"Traceback", result.stderr)
+        self.assertIn("EQUIVALENT_LENGTH_UNIT_VARIANT", result.stdout.decode("utf-8"))
 
 
 if __name__ == "__main__":

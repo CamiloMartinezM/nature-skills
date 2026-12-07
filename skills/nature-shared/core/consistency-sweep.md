@@ -38,6 +38,11 @@ python scripts/check_consistency.py manuscript.tex tables.tex \
   --term-group 'method-name=GraphNet|Graph Net'
 ```
 
+The example shows the checker's arguments; give the script's full path, since the command runs
+from the manuscript folder. `--no-default-term-groups` switches the two built-in groups off.
+The exit code is 0, or 1 when `--fail-on-findings` is set and there are findings; 2 means a file
+could not be read.
+
 The checker reports built-in self-reference and standard-deviation variants (`standard deviation`,
 `SD`, `s.d.`, `Std`), user-supplied term groups, equal numeric values printed at different
 precision, and one quantity written in two units, such as `35 mm` against `3.5 cm`, `0.25 eV`

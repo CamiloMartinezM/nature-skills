@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 import unicodedata
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
@@ -403,10 +404,21 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # A redirected stream takes the ANSI code page on Windows, which cannot write a Greek
+    # letter such as the mu of a unit. The output is UTF-8 wherever it goes; each stream keeps
+    # its own way of handling a character it cannot write.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors=stream.errors)
     args = build_parser().parse_args(argv)
     groups = {} if args.no_default_term_groups else dict(DEFAULT_TERM_GROUPS)
     groups.update(dict(args.term_group))
-    findings = run_checks(args.paths, groups)
+    try:
+        findings = run_checks(args.paths, groups)
+    except OSError as error:
+        # Exit code 1 is taken by --fail-on-findings; a file that cannot be read is another matter.
+        print(f"check_consistency.py: cannot read {error.filename or error}: {error.strerror or error}", file=sys.stderr)
+        return 2
 
     if args.as_json:
         print(json.dumps([asdict(item) for item in findings], ensure_ascii=False, indent=2))
